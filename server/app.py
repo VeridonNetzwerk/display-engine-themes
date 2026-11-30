@@ -388,28 +388,93 @@ def publish(sub, data, by):
 # --------------------------------------------------------------------------------- Dashboard
 
 CSS = """
-*{box-sizing:border-box}body{margin:0;background:#313338;color:#f2f3f5;font:14px/1.45 "Segoe UI",system-ui,sans-serif}
-a{color:#949cf7}header{background:#1e1f22;padding:12px 20px;display:flex;gap:16px;align-items:center}
-header b{font-size:16px}header form{margin-left:auto}main{padding:20px;max-width:1300px;margin:auto}
-h2{font-size:15px;color:#949cf7;letter-spacing:.04em;text-transform:uppercase;margin:24px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.card{background:#2b2d31;border-radius:6px;overflow:hidden;border:1px solid #3a3c42}
-.card a{text-decoration:none;color:inherit;display:block}.card img{width:100%;height:150px;object-fit:contain;background:#111214;display:block}
-.card div{padding:8px 10px}.muted{color:#949ba4;font-size:12px}
-.pill{display:inline-block;border-radius:10px;padding:1px 8px;font-size:12px;background:#4e5058}
-.pending{background:#5865f2}.approved{background:#23a55a}.rejected{background:#da373c}
-.big{width:100%;max-height:420px;object-fit:contain;background:#111214;border-radius:6px}
-table{border-collapse:collapse}td{padding:3px 12px 3px 0;vertical-align:top}
-.assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.assets figure{margin:0;background:#2b2d31;border-radius:6px;padding:8px}
-.assets img,.assets video{width:100%;max-height:260px;object-fit:contain;background:#111214}
-.assets audio{width:100%}figcaption{font-size:12px;color:#b5bac1;margin-top:4px;word-break:break-all}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.actions form{display:flex;gap:6px}
-button{border:0;border-radius:4px;padding:8px 14px;color:#fff;background:#4e5058;font:inherit;cursor:pointer}
-button.ok{background:#23a55a}button.bad{background:#da373c}button.acc{background:#5865f2}
-input[type=text]{background:#1e1f22;color:#f2f3f5;border:1px solid #3f4147;border-radius:4px;padding:7px;min-width:260px}
-pre{background:#1e1f22;padding:10px;border-radius:6px;overflow:auto;max-height:400px;font-size:12px}
-.warn{color:#f0b232}.texts li{margin:2px 0}
+:root{--bg:#313338;--panel:#2b2d31;--card2:#383a40;--input:#1e1f22;--header:#1e1f22;--line:#3f4147;
+--text:#f2f3f5;--text2:#dbdee1;--muted:#b5bac1;--dim:#949ba4;--acc:#5865f2;--acc-h:#4752c4;--acc2:#949cf7;
+--ok:#23a55a;--bad:#da373c;--warn:#f0b232;--black:#111214}
+*{box-sizing:border-box}html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
+a{color:var(--acc2);text-decoration:none}a:hover{text-decoration:underline}
+code{font:12px Consolas,ui-monospace,monospace;background:var(--input);padding:1px 5px;border-radius:4px;word-break:break-all}
+.top{position:sticky;top:0;z-index:5;background:var(--header);border-bottom:1px solid #00000040;height:56px;
+display:flex;align-items:center;gap:22px;padding:0 24px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:650;font-size:15px}
+.brand:hover{text-decoration:none}.brand img{width:34px;height:34px;object-fit:contain}.brand span{color:var(--dim);font-weight:400}
+.nav{display:flex;gap:4px}.nav a{color:var(--muted);padding:6px 12px;border-radius:6px;font-weight:500}
+.nav a:hover{background:#ffffff0d;color:var(--text);text-decoration:none}.nav a.on{background:var(--acc);color:#fff}
+.user{margin-left:auto;display:flex;align-items:center;gap:10px}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;
+font-weight:700;font-size:13px;text-transform:uppercase}
+main{max-width:1320px;margin:0 auto;padding:26px 24px 60px}
+h1{font-size:22px;margin:0;font-weight:650}
+h2{font-size:12px;color:var(--acc2);letter-spacing:.06em;text-transform:uppercase;margin:30px 0 12px;font-weight:700;
+display:flex;align-items:center;gap:8px}
+.count{background:var(--card2);color:var(--text2);border-radius:10px;padding:0 8px;font-size:11px;letter-spacing:0}
+.muted{color:var(--dim)}.small{font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;border-left:4px solid var(--acc)}
+.stat b{display:block;font-size:26px;line-height:1.1;font-weight:650}.stat span{color:var(--dim);font-size:12px}
+.stat.ok{border-left-color:var(--ok)}.stat.bad{border-left-color:var(--bad)}.stat.warn{border-left-color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;color:inherit;display:block;
+transition:transform .12s,border-color .12s,box-shadow .12s}
+a.card:hover{text-decoration:none;transform:translateY(-2px);border-color:var(--acc);box-shadow:0 8px 24px #00000055}
+.thumb{aspect-ratio:16/9;background:var(--black);display:grid;place-items:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.cbody{padding:11px 13px 13px}.ctitle{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chip{background:var(--card2);color:var(--text2);border-radius:5px;padding:1px 7px;font-size:11.5px}
+.pill{display:inline-block;border-radius:10px;padding:1px 9px;font-size:12px;font-weight:600;color:#fff;background:#4e5058;
+vertical-align:middle}
+.pill.pending{background:var(--acc)}.pill.approved{background:var(--ok)}.pill.rejected{background:var(--bad)}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:8px;padding:34px;text-align:center;color:var(--dim)}
+.empty b{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
+.empty i{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#23a55a26;color:var(--ok);
+font-style:normal;font-size:22px;margin-bottom:10px}
+table.list{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.list th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);font-weight:600;
+padding:9px 12px;background:#00000018}
+.list td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}.list tr:hover td{background:#ffffff06}
+.back{display:inline-block;margin-bottom:14px;color:var(--muted)}
+.titlebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:22px;align-items:start}
+.side{position:sticky;top:76px;display:flex;flex-direction:column;gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.box h3{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc2)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}dt{color:var(--dim)}dd{margin:0;min-width:0}
+.hero{background:var(--black);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.hero img{width:100%;max-height:470px;object-fit:contain;display:block}
+.hint{color:var(--dim);font-size:12px;margin:8px 2px 0}
+.desc{white-space:pre-wrap;color:var(--text2);margin:0}
+.callout{background:#f0b2321a;border:1px solid #f0b23255;color:var(--warn);border-radius:8px;padding:10px 12px}
+.assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.assets figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.assets img,.assets video{width:100%;height:180px;object-fit:contain;background:var(--black);display:block}
+.assets audio{width:100%;margin:12px 0 0;display:block}
+.font{height:180px;display:grid;place-items:center;background:var(--black);font-size:54px;color:var(--text2)}
+figcaption{font-size:12px;color:var(--muted);padding:8px 10px;word-break:break-all}
+.texts{list-style:none;margin:0;padding:0}.texts li{padding:6px 0;border-top:1px solid var(--line)}
+.texts li:first-child{border-top:0}.texts code{margin-right:8px}
+details summary{cursor:pointer;color:var(--muted);margin:22px 0 8px}
+pre{background:var(--input);border:1px solid var(--line);padding:12px;border-radius:8px;overflow:auto;max-height:440px;
+font:12px/1.45 Consolas,ui-monospace,monospace}
+form{margin:0}.stack{display:flex;flex-direction:column;gap:8px}
+.check{display:flex;gap:8px;align-items:flex-start;color:var(--text2);font-size:13px;cursor:pointer}
+.check input{margin-top:3px;accent-color:var(--ok)}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+button{border:0;border-radius:6px;padding:9px 14px;color:#fff;background:#4e5058;font:inherit;font-weight:600;cursor:pointer;
+transition:filter .12s}button:hover{filter:brightness(1.12)}
+button.ok{background:var(--ok)}button.bad{background:var(--bad)}button.acc{background:var(--acc)}
+button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:500;padding:6px 12px}
+button.ghost:hover{color:var(--text);background:#ffffff0d}button.wide{width:100%}
+input[type=text],textarea{width:100%;background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:6px;
+padding:8px 10px;font:inherit;resize:vertical}input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+details.ban summary{margin:0;color:var(--bad);font-size:13px}
+.hello{min-height:calc(100vh - 56px);display:grid;place-items:center;padding:24px}
+.hello .box{max-width:460px;text-align:center;padding:34px 30px}
+.hello img{width:96px;height:96px;object-fit:contain}.hello h1{margin:12px 0 6px}.hello p{color:var(--text2)}
+.btn{display:inline-block;background:var(--acc);color:#fff;border-radius:6px;padding:10px 18px;font-weight:600;margin-top:8px}
+.btn:hover{background:var(--acc-h);text-decoration:none}
+@media (max-width:900px){.layout{grid-template-columns:1fr}.side{position:static}.nav{display:none}}
 """
 
 
@@ -417,15 +482,46 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
-def page(title, body, session=None):
-    top = ""
+def ago(iso):
+    """„vor 5 Min.“ aus einem ISO-Zeitstempel."""
+    try:
+        t = datetime.datetime.fromisoformat(iso)
+    except (TypeError, ValueError):
+        return ""
+    sec = int((datetime.datetime.now(datetime.timezone.utc) - t).total_seconds())
+    if sec < 60:
+        return "gerade eben"
+    for n, unit in ((86400, "Tag"), (3600, "Std."), (60, "Min.")):
+        if sec >= n:
+            v = sec // n
+            return f"vor {v} {unit}" + ("en" if unit == "Tag" and v != 1 else "")
+    return ""
+
+
+def size_text(n):
+    return f"{n / 1048576:.1f} MB" if n >= 1048576 else f"{max(1, n // 1024)} KB"
+
+
+def page(title, body, session=None, nav=""):
+    """Seitenrahmen. Ohne Sitzung (Startseite, Fehler) steht der Inhalt in einer Karte in der Mitte."""
+    right = ""
+    links = ""
     if session:
-        top = (f'<form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{esc(session["csrf"])}">'
-               f'<span class="muted">{esc(session["login"])}</span> <button>Abmelden</button></form>')
+        right = (f'<div class="user"><div class="avatar">{esc(session["login"][:1])}</div>'
+                 f'<span class="muted">{esc(session["login"])}</span>'
+                 f'<form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{esc(session["csrf"])}">'
+                 '<button class="ghost">Abmelden</button></form></div>')
+        links = '<nav class="nav">' + "".join(
+            f'<a href="{h}"{" class=on" if nav == k else ""}>{t}</a>'
+            for k, h, t in (("list", "/admin", "Übersicht"), ("done", "/admin?ansicht=entschieden", "Entschieden"))) + "</nav>"
+        content = f"<main>{body}</main>"
+    else:
+        content = f'<div class="hello"><div class="box"><img src="/static/icon.png" alt="">{body}</div></div>'
     return (f'<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" '
-            f'content="width=device-width,initial-scale=1"><title>{esc(title)}</title><style>{CSS}</style></head>'
-            f'<body><header><b>Display Engine · Theme-Prüfung</b><a href="/admin">Übersicht</a>{top}</header>'
-            f'<main>{body}</main></body></html>')
+            f'content="width=device-width,initial-scale=1"><title>{esc(title)} · Display Engine</title>'
+            f'<link rel="icon" href="/static/icon.png"><style>{CSS}</style></head><body>'
+            f'<header class="top"><a class="brand" href="/admin"><img src="/static/icon.png" alt="">Display Engine '
+            f'<span>Theme-Prüfung</span></a>{links}{right}</header>{content}</body></html>')
 
 
 def theme_texts(theme):
@@ -456,10 +552,15 @@ def theme_texts(theme):
 
 
 def sub_card(s):
-    img = f'<img loading="lazy" src="/admin/s/{s["id"]}/file?name=preview.png" alt="">' if s["status"] == "pending" else ""
-    return (f'<div class="card"><a href="/admin/s/{s["id"]}">{img}<div><b>{esc(s["title"])}</b><br>'
-            f'<span class="muted">{esc(s["login"])} · {esc(s["created"][:16].replace("T", " "))}</span><br>'
-            f'<span class="pill {s["status"]}">{status_text(s["status"])}</span></div></a></div>')
+    chips = [esc(s["license"]), size_text(s.get("size", 0))]
+    if s.get("width"):
+        chips.append(f'{s["width"]}×{s["height"]}')
+    chips += [esc(t) for t in s.get("tags", [])[:3]]
+    return (f'<a class="card" href="/admin/s/{s["id"]}"><div class="thumb">'
+            f'<img loading="lazy" src="/admin/s/{s["id"]}/file?name=preview.png" alt=""></div>'
+            f'<div class="cbody"><div class="ctitle">{esc(s["title"])}</div>'
+            f'<div class="muted small">von <b>{esc(s["login"])}</b> · {ago(s["created"])}</div>'
+            '<div class="chips">' + "".join(f'<span class="chip">{c}</span>' for c in chips) + '</div></div></a>')
 
 
 def status_text(st):
@@ -572,8 +673,13 @@ class Handler(BaseHTTPRequestHandler):
         u = urllib.parse.urlsplit(self.path)
         p, q = u.path, urllib.parse.parse_qs(u.query)
         if p == "/":
-            return self.html(200, page("Display Engine", '<p>Hier nimmt <a href="https://github.com/VeridonNetzwerk/display-engine">'
-                                       'Display Engine</a> eigene Themes für „Entdecken“ an.</p>'))
+            return self.html(200, page("Theme-Prüfung", '<h1>Display Engine</h1><p>Hier kommen eigene Themes für '
+                                       '„Entdecken“ an und werden von Hand geprüft, bevor sie öffentlich werden.</p>'
+                                       '<a class="btn" href="/admin">Zum Dashboard</a><p class="muted small">'
+                                       '<a href="https://github.com/VeridonNetzwerk/display-engine">Display Engine auf GitHub</a>'
+                                       '</p>'))
+        if p in ("/static/icon.png", "/favicon.ico"):
+            return self.static_icon()
         if p == "/api/health":
             return self.json(200, {"ok": True, "version": VERSION})
         if p == "/api/config":
@@ -699,6 +805,14 @@ class Handler(BaseHTTPRequestHandler):
         self.json(201, {"id": info["id"], "status": "pending"})
 
     # ---------- Dashboard
+    def static_icon(self):
+        try:
+            with open(os.path.join(HERE, "static", "icon.png"), "rb") as f:
+                data = f.read()
+        except OSError:
+            return self.send(404, "Nicht gefunden")
+        self.send(200, data, "image/png", {"Cache-Control": "public, max-age=86400"})
+
     def admin_login(self):
         if not (CFG.client_id and CFG.client_secret and CFG.public_url):
             return self.html(400, page("Nicht eingerichtet", "<p>GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET und "
@@ -755,80 +869,123 @@ class Handler(BaseHTTPRequestHandler):
     def admin_list(self, s, q):
         subs = STORE.all()
         pending = [x for x in subs if x["status"] == "pending"]
-        done = [x for x in subs if x["status"] != "pending"][:60]
-        body = f"<h2>Wartet auf Prüfung ({len(pending)})</h2>"
-        body += '<div class="grid">' + "".join(sub_card(x) for x in pending) + "</div>" if pending else \
-            '<p class="muted">Nichts zu tun.</p>'
-        body += "<h2>Zuletzt entschieden</h2>"
-        body += '<div class="grid">' + "".join(sub_card(x) for x in done) + "</div>" if done else \
-            '<p class="muted">Noch nichts.</p>'
+        done = [x for x in subs if x["status"] != "pending"]
+        n_ok = sum(x["status"] == "approved" for x in done)
+        view = (q.get("ansicht") or [""])[0]
+        body = ('<div class="stats">'
+                f'<div class="stat"><b>{len(pending)}</b><span>warten auf Prüfung</span></div>'
+                f'<div class="stat ok"><b>{n_ok}</b><span>freigegeben</span></div>'
+                f'<div class="stat bad"><b>{len(done) - n_ok}</b><span>abgelehnt</span></div>'
+                f'<div class="stat warn"><b>{len(STORE.bans)}</b><span>gesperrte Konten</span></div></div>')
+        if view != "entschieden":
+            body += f'<h2>Wartet auf Prüfung <span class="count">{len(pending)}</span></h2>'
+            body += ('<div class="grid">' + "".join(sub_card(x) for x in pending) + "</div>") if pending else \
+                '<div class="empty"><i>✓</i><b>Alles geprüft</b>Neue Einreichungen erscheinen hier.</div>'
+        limit = 200 if view == "entschieden" else 15
+        body += f'<h2>Zuletzt entschieden <span class="count">{len(done)}</span></h2>'
+        if done:
+            body += ('<table class="list"><tr><th>Status</th><th>Theme</th><th>Von</th><th>Entschieden</th><th>Grund</th></tr>'
+                     + "".join(
+                         f'<tr><td><span class="pill {x["status"]}">{status_text(x["status"])}</span></td>'
+                         f'<td><a href="/admin/s/{x["id"]}">{esc(x["title"])}</a></td><td>{esc(x["login"])}</td>'
+                         f'<td class="muted">{esc(x.get("decided_by", ""))} · {ago(x.get("decided_at") or x["created"])}</td>'
+                         f'<td class="muted">{esc(x.get("reason", ""))}</td></tr>' for x in done[:limit]) + "</table>")
+            if len(done) > limit:
+                body += '<p><a href="/admin?ansicht=entschieden">Alle anzeigen</a></p>'
+        else:
+            body += '<p class="muted">Noch nichts.</p>'
         if STORE.bans:
-            body += "<h2>Gesperrt</h2><ul>" + "".join(
-                f"<li>{esc(b['login'])} – {esc(b.get('reason', ''))} <span class='muted'>({esc(b['at'][:10])})</span></li>"
-                for b in STORE.bans.values()) + "</ul>"
-        self.html(200, page("Theme-Prüfung", body, s))
+            body += (f'<h2>Gesperrte Konten <span class="count">{len(STORE.bans)}</span></h2>'
+                     '<table class="list"><tr><th>Konto</th><th>Grund</th><th>Seit</th></tr>' + "".join(
+                         f'<tr><td>{esc(b["login"])}</td><td class="muted">{esc(b.get("reason", ""))}</td>'
+                         f'<td class="muted">{esc(b["at"][:10])}</td></tr>' for b in STORE.bans.values()) + "</table>")
+        self.html(200, page("Theme-Prüfung", body, s, "done" if view == "entschieden" else "list"))
 
     def admin_detail(self, s, sid):
         sub = STORE.get(sid)
         if not sub:
             return self.send(404, "Nicht gefunden")
-        body = f"<h2>{esc(sub['title'])} <span class='pill {sub['status']}'>{status_text(sub['status'])}</span></h2>"
-        rows = [("Eingereicht von", f"<a href='https://github.com/{esc(sub['login'])}' rel='noreferrer'>{esc(sub['login'])}</a>"),
-                ("Am", esc(sub["created"].replace("T", " "))),
-                ("Für Display", f"{esc(sub.get('display') or 'beliebig')} ({sub.get('width')}×{sub.get('height')})"),
-                ("Lizenz", esc(sub["license"])), ("Größe", f"{sub['size'] // 1024} KB"),
-                ("Stichwörter", esc(", ".join(sub.get("tags", [])))),
-                ("SHA-256", f"<code>{esc(sub['sha256'])}</code>")]
-        if sub.get("reason"):
-            rows.append(("Grund", esc(sub["reason"])))
+        rows = [("Von", f"<a href='https://github.com/{esc(sub['login'])}' rel='noreferrer' target='_blank'>{esc(sub['login'])}</a>"),
+                ("Eingereicht", f"{esc(sub['created'][:16].replace('T', ' '))} <span class='muted'>({ago(sub['created'])})</span>"),
+                ("Display", f"{esc(sub.get('display') or 'beliebig')} · {sub.get('width')}×{sub.get('height')}"),
+                ("Lizenz", esc(sub["license"])), ("Größe", size_text(sub["size"])),
+                ("Stichwörter", esc(", ".join(sub.get("tags", []))) or "<span class='muted'>–</span>"),
+                ("SHA-256", f"<code>{esc(sub['sha256'][:16])}…</code>")]
         if sub.get("theme_id"):
-            rows.append(("In der Sammlung", f"<code>{esc(sub['theme_id'])}</code>"))
-        if sub.get("decided_by"):
-            rows.append(("Entschieden von", esc(f"{sub['decided_by']} am {sub.get('decided_at', '')[:16]}")))
+            rows.append(("Kennung", f"<code>{esc(sub['theme_id'])}</code>"))
+        side = ('<div class="box"><h3>Angaben</h3><dl>'
+                + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows) + "</dl></div>")
+        side += ("<div class='box'><h3>Beschreibung</h3><p class='desc'>"
+                 + (esc(sub["description"]) or "<span class='muted'>Keine Beschreibung.</span>") + "</p></div>")
+        side += "".join(f"<div class='callout'>{esc(n)}</div>" for n in sub.get("notes", []))
+        if sub["status"] == "pending":
+            c = f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">'
+            side += ('<div class="box"><h3>Entscheidung</h3>'
+                     f'<form class="stack" method="post" action="/admin/s/{sid}/approve">{c}'
+                     '<label class="check"><input type="checkbox" required> Ich habe Vorschau, alle Dateien und Texte '
+                     'angesehen. Nichts Anstößiges, keine fremden Inhalte ohne Erlaubnis.</label>'
+                     '<button class="ok wide">Freigeben und veröffentlichen</button></form><hr>'
+                     f'<form class="stack" method="post" action="/admin/s/{sid}/reject">{c}'
+                     '<textarea name="reason" rows="2" required maxlength="300" '
+                     'placeholder="Grund für die Ablehnung (sieht der Einsender)"></textarea>'
+                     '<button class="bad wide">Ablehnen</button></form><hr>'
+                     '<details class="ban"><summary>Konto sperren …</summary>'
+                     f'<form class="stack" method="post" action="/admin/s/{sid}/ban" style="margin-top:10px">{c}'
+                     '<input type="text" name="reason" maxlength="300" placeholder="Grund der Sperre">'
+                     '<p class="muted small" style="margin:0">Lehnt alle wartenden Themes dieses Kontos ab; '
+                     'es kann nichts mehr einreichen.</p>'
+                     '<button class="bad wide">Ablehnen und sperren</button></form></details></div>')
+        else:
+            dec = f"{esc(sub.get('decided_by', ''))} · {esc(sub.get('decided_at', '')[:16].replace('T', ' '))}"
+            side += (f"<div class='box'><h3>Entscheidung</h3><p style='margin:0'>"
+                     f"<span class='pill {sub['status']}'>{status_text(sub['status'])}</span> <span class='muted'>{dec}</span></p>"
+                     + (f"<p class='desc' style='margin-top:8px'>{esc(sub['reason'])}</p>" if sub.get("reason") else "")
+                     + "</div>")
+        main = ""
         path = STORE.theme_path(sid)
-        has_file = os.path.exists(path)
-        if has_file:
-            body += f'<img class="big" src="/admin/s/{sid}/file?name=preview.png" alt="Vorschau">'
-            body += '<p class="muted">Das Vorschaubild erzeugt der Einsender. Sieh dir deshalb auch jede Datei unten an.</p>'
-        body += "<table>" + "".join(f"<tr><td class='muted'>{k}</td><td>{v}</td></tr>" for k, v in rows) + "</table>"
-        body += f"<h2>Beschreibung</h2><p style='white-space:pre-wrap'>{esc(sub['description']) or '<span class=muted>–</span>'}</p>"
-        for n in sub.get("notes", []):
-            body += f"<p class='warn'>{esc(n)}</p>"
-        if has_file:
+        if os.path.exists(path):
+            main += (f'<div class="hero"><img src="/admin/s/{sid}/file?name=preview.png" alt="Vorschau"></div>'
+                     '<p class="hint">Das Vorschaubild erzeugt der Einsender selbst. Sieh dir deshalb auch jede Datei '
+                     'unten an.</p>')
             with open(path, "rb") as f:
                 data = f.read()
             with zipfile.ZipFile(io.BytesIO(data)) as z:
                 theme = json.loads(z.read("theme.json").decode("utf-8-sig"))
                 assets = [i for i in z.infolist() if i.filename.startswith("assets/") and not i.is_dir()]
+            main += f'<h2>Dateien <span class="count">{len(assets)}</span></h2>'
+            if assets:
+                main += '<div class="assets">'
+                for i in assets:
+                    ext = i.filename.rsplit(".", 1)[-1].lower()
+                    src = f"/admin/s/{sid}/file?name={urllib.parse.quote(i.filename)}"
+                    cap = f"<figcaption>{esc(i.filename[7:])} · {size_text(i.file_size)}</figcaption>"
+                    if ext in ("png", "jpg", "jpeg", "gif", "webp", "bmp"):
+                        media = f'<a href="{src}" target="_blank"><img loading="lazy" src="{src}" alt=""></a>'
+                    elif MIME.get(ext, "").startswith("video/"):
+                        media = f'<video controls muted preload="metadata" src="{src}"></video>'
+                    elif MIME.get(ext, "").startswith("audio/"):
+                        media = f'<div class="font" style="font-size:40px">♪</div><audio controls preload="none" src="{src}"></audio>'
+                    else:
+                        media = '<div class="font">Aa</div>'
+                    main += f"<figure>{media}{cap}</figure>"
+                main += "</div>"
+            else:
+                main += '<p class="muted">Keine Bilder, Videos, Töne oder Schriften.</p>'
             texts = theme_texts(theme)
-            body += "<h2>Texte im Theme</h2>"
-            body += ("<ul class='texts'>" + "".join(f"<li><span class='muted'>{esc(w)}</span> {esc(t)}</li>" for w, t in texts)
-                     + "</ul>") if texts else "<p class='muted'>Keine.</p>"
-            body += f"<h2>Dateien ({len(assets)})</h2><div class='assets'>"
-            for i in assets:
-                ext = i.filename.rsplit(".", 1)[-1].lower()
-                src = f"/admin/s/{sid}/file?name={urllib.parse.quote(i.filename)}"
-                cap = f"<figcaption>{esc(i.filename)} · {i.file_size // 1024} KB</figcaption>"
-                if ext in ("png", "jpg", "jpeg", "gif", "webp", "bmp"):
-                    media = f'<img loading="lazy" src="{src}" alt="">'
-                elif MIME.get(ext, "").startswith("video/"):
-                    media = f'<video controls muted preload="metadata" src="{src}"></video>'
-                elif MIME.get(ext, "").startswith("audio/"):
-                    media = f'<audio controls preload="none" src="{src}"></audio>'
-                else:
-                    media = '<p class="muted">Schriftart</p>'
-                body += f"<figure>{media}{cap}</figure>"
-            body += "</div>"
-            body += f"<details><summary class='muted'>theme.json</summary><pre>{esc(json.dumps(theme, indent=2, ensure_ascii=False))}</pre></details>"
-        if sub["status"] == "pending":
-            c = f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">'
-            body += ('<div class="actions">'
-                     f'<form method="post" action="/admin/s/{sid}/approve">{c}<button class="ok">Freigeben</button></form>'
-                     f'<form method="post" action="/admin/s/{sid}/reject">{c}<input type="text" name="reason" '
-                     'placeholder="Grund (sieht der Einsender)" required maxlength="300"><button class="bad">Ablehnen</button></form>'
-                     f'<form method="post" action="/admin/s/{sid}/ban">{c}<input type="text" name="reason" '
-                     'placeholder="Grund der Sperre" maxlength="300"><button class="bad">Ablehnen und sperren</button></form>'
-                     "</div>")
+            main += f'<h2>Texte im Theme <span class="count">{len(texts)}</span></h2>'
+            main += ('<div class="box"><ul class="texts">' + "".join(
+                f"<li><code>{esc(w)}</code>{esc(t)}</li>" for w, t in texts) + "</ul></div>") if texts else \
+                '<p class="muted">Keine.</p>'
+            main += (f"<details><summary>theme.json anzeigen</summary>"
+                     f"<pre>{esc(json.dumps(theme, indent=2, ensure_ascii=False))}</pre></details>")
+        else:
+            main += ('<div class="empty"><b>Datei nicht mehr auf dem Server</b>Nach einer Entscheidung wird die '
+                     'hochgeladene Datei gelöscht.' + (f' Freigegebene Themes liegen im <a href="https://github.com/'
+                                                       f'{esc(CFG.repo)}" target="_blank">Repository</a>.'
+                                                       if sub["status"] == "approved" else "") + '</div>')
+        body = (f'<a class="back" href="/admin">← Übersicht</a><div class="titlebar"><h1>{esc(sub["title"])}</h1>'
+                f'<span class="pill {sub["status"]}">{status_text(sub["status"])}</span></div>'
+                f'<div class="layout"><div>{main}</div><aside class="side">{side}</aside></div>')
         self.html(200, page(sub["title"], body, s))
 
     def admin_file(self, sid, name):
