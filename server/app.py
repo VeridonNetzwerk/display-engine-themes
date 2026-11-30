@@ -636,7 +636,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def api_submit(self):
         if not (CFG.client_id and CFG.bot_token):
-            return self.error(503, "off")
+            return self.error(409, "off")
         if not SUBMIT_RATE.ok(self.client_ip()):
             return self.error(429, "rate")
         # Erst den ganzen Upload lesen: Wer mitten im Senden abbricht, sieht sonst keinen Grund.
@@ -658,7 +658,7 @@ class Handler(BaseHTTPRequestHandler):
         if sum(s["created"] > day for s in mine) >= CFG.max_per_day:
             return self.error(429, "daily", CFG.max_per_day)
         if sum(s["status"] == "pending" for s in subs) >= CFG.max_pending_total:
-            return self.error(503, "full")
+            return self.error(429, "full")
 
         h = lambda k: urllib.parse.unquote(self.headers.get(k, ""))  # noqa: E731
         title = clean(h("X-DE-Title"), 80)
@@ -701,7 +701,7 @@ class Handler(BaseHTTPRequestHandler):
     # ---------- Dashboard
     def admin_login(self):
         if not (CFG.client_id and CFG.client_secret and CFG.public_url):
-            return self.html(503, page("Nicht eingerichtet", "<p>GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET und "
+            return self.html(400, page("Nicht eingerichtet", "<p>GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET und "
                                        "PUBLIC_URL müssen gesetzt sein.</p>"))
         state = secrets.token_urlsafe(24)
         with SESS_LOCK:
@@ -719,15 +719,29 @@ class Handler(BaseHTTPRequestHandler):
             ok = OAUTH_STATES.pop(state, 0) > time.time()
         if not ok or not code:
             return self.html(400, page("Fehler", "<p>Anmeldung abgelaufen. <a href='/admin/login'>Neu anmelden</a></p>"))
+        # Fehler hier mit 400 beantworten, nicht 5xx: Ein Reverse Proxy ersetzt 5xx-Seiten oft
+        # durch seine eigene, dann sieht man den Grund nicht.
+        def failed(reason):
+            log("Dashboard-Anmeldung fehlgeschlagen:", reason)
+            return self.html(400, page("Fehler", "<p>GitHub hat die Anmeldung nicht bestätigt.</p>"
+                                       f"<p class='muted'>Grund: <code>{esc(reason)}</code></p>"
+                                       "<p><a href='/admin/login'>Neu anmelden</a></p>"))
         try:
             _, tok = http_json("POST", f"{CFG.github_web}/login/oauth/access_token", form={
                 "client_id": CFG.client_id, "client_secret": CFG.client_secret, "code": code,
                 "redirect_uri": CFG.public_url + "/admin/callback"})
-            token = (tok or {}).get("access_token", "")
+        except (GitHubError, OSError) as e:
+            return failed(f"Token-Abfrage: {e}")
+        tok = tok if isinstance(tok, dict) else {}
+        token = tok.get("access_token", "")
+        if not token:
+            # GitHub antwortet hier mit 200 und z. B. error=incorrect_client_credentials,
+            # bad_verification_code oder redirect_uri_mismatch.
+            return failed(str(tok.get("error") or "kein Zugangsschlüssel"))
+        try:
             _, u = http_json("GET", CFG.github_api + "/user", token=token)
         except (GitHubError, OSError) as e:
-            log("Anmeldung fehlgeschlagen:", e)
-            return self.html(502, page("Fehler", "<p>GitHub hat die Anmeldung nicht bestätigt.</p>"))
+            return failed(f"Konto-Abfrage: {e}")
         if u["login"].lower() not in CFG.admins:
             log("Dashboard verweigert für", u["login"])
             return self.html(403, page("Kein Zugang", "<p>Dieses Konto darf das Dashboard nicht öffnen.</p>"))
@@ -859,7 +873,7 @@ class Handler(BaseHTTPRequestHandler):
                 tid = publish(sub, data, s["login"])
             except (GitHubError, OSError, KeyError) as e:
                 log("Freigabe fehlgeschlagen:", sid, e)
-                return self.html(502, page("Fehler", f"<p>Freigeben ging nicht: {esc(e)}</p><p><a href='/admin/s/{sid}'>Zurück</a></p>", s))
+                return self.html(409, page("Fehler", f"<p>Freigeben ging nicht: {esc(e)}</p><p><a href='/admin/s/{sid}'>Zurück</a></p>", s))
             sub.update(status="approved", theme_id=tid)
             log("freigegeben:", sid, "als", tid, "von", s["login"])
         else:

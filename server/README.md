@@ -26,7 +26,7 @@ GitHub → *Settings* → *Developer settings* → *OAuth Apps* → *New OAuth A
 |---|---|
 | Application name | Display Engine |
 | Homepage URL | `https://github.com/VeridonNetzwerk/display-engine` |
-| Authorization callback URL | `https://themes.tabelmono.me/admin/callback` |
+| Authorization callback URL | `https://themes.tabemono.me/admin/callback` |
 | **Enable Device Flow** | anhaken |
 
 Danach *Generate a new client secret*. Die **Client ID** kommt nach `GITHUB_CLIENT_ID`, das
@@ -91,12 +91,12 @@ Display Engine zeigt das dem Nutzer an.
 Display Engine spricht nur HTTPS. Der Python-Server selbst kann kein HTTPS. Davor gehört ein
 Reverse Proxy, der das Zertifikat hat:
 
-1. **DNS:** `themes.tabelmono.me` als A-Eintrag auf die öffentliche IP des Servers (oder als
-   CNAME, wenn `tabelmono.me` schon dorthin zeigt).
+1. **DNS:** `themes.tabemono.me` als A-Eintrag auf die öffentliche IP des Servers (oder als
+   CNAME, wenn `tabemono.me` schon dorthin zeigt).
 2. **Proxy** auf dem Server selbst (nicht im Container), z. B. Caddy, das Zertifikate selbst holt:
 
    ```
-   themes.tabelmono.me {
+   themes.tabemono.me {
        reverse_proxy 127.0.0.1:<Pterodactyl-Port>
        request_body {
            max_size 30MB
@@ -109,9 +109,9 @@ Reverse Proxy, der das Zertifikat hat:
    ```nginx
    server {
        listen 443 ssl;
-       server_name themes.tabelmono.me;
-       ssl_certificate     /etc/letsencrypt/live/themes.tabelmono.me/fullchain.pem;
-       ssl_certificate_key /etc/letsencrypt/live/themes.tabelmono.me/privkey.pem;
+       server_name themes.tabemono.me;
+       ssl_certificate     /etc/letsencrypt/live/themes.tabemono.me/fullchain.pem;
+       ssl_certificate_key /etc/letsencrypt/live/themes.tabemono.me/privkey.pem;
        client_max_body_size 30m;
        location / {
            proxy_pass http://127.0.0.1:<Pterodactyl-Port>;
@@ -126,17 +126,17 @@ Reverse Proxy, der das Zertifikat hat:
 3. Alternativ ein **Cloudflare Tunnel** (`cloudflared`), wenn Port 443 nicht frei erreichbar ist.
    Dann muss am Router nichts geöffnet werden. Achtung: Cloudflare (kostenlos) lässt nur
    Uploads bis 100 MB durch; das reicht.
-4. In `server.env`: `PUBLIC_URL=https://themes.tabelmono.me` und `TRUST_PROXY=1`.
+4. In `server.env`: `PUBLIC_URL=https://themes.tabemono.me` und `TRUST_PROXY=1`.
    `TRUST_PROXY=1` nur setzen, wenn der Port des Containers **nicht** direkt aus dem Internet
    erreichbar ist, sonst könnte jemand seine IP fälschen. Die IP wird ohnehin nur gehasht und
    gekürzt bei der Einreichung gespeichert; die Limits zählen je GitHub-Konto.
 
-Prüfen: `https://themes.tabelmono.me/api/health` muss `"ok": true` liefern, dann
-`https://themes.tabelmono.me/admin` öffnen und mit GitHub anmelden.
+Prüfen: `https://themes.tabemono.me/api/health` muss `"ok": true` liefern, dann
+`https://themes.tabemono.me/admin` öffnen und mit GitHub anmelden.
 
 ## Andere Adresse
 
-Display Engine fragt standardmäßig `https://themes.tabelmono.me`. Ein eigener Build kann eine
+Display Engine fragt standardmäßig `https://themes.tabemono.me`. Ein eigener Build kann eine
 andere Adresse einbauen: Umgebungsvariable `DE_SHARE_URL` beim Bauen setzen.
 
 ## Lokal testen
