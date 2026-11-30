@@ -11,7 +11,8 @@ Reiter **„Entdecken“**.
 
 *English: Themes for [Display Engine](https://github.com/VeridonNetzwerk/display-engine) only.
 They appear in the app's "Discover" tab. The `.detheme` files do not work in vendor apps or in
-Wallpaper Engine.*
+Wallpaper Engine. To share your own theme, select it in the library and click "Share on Discover";
+you sign in with GitHub, and every theme is reviewed by hand before it is published.*
 
 ## Themes nutzen
 
@@ -21,31 +22,32 @@ es liegt danach in der Bibliothek. Kostenlos, ohne Konto.
 ## Eigenes Theme teilen
 
 1. In Display Engine das Theme in der **Bibliothek** auswählen und rechts
-   **„Auf „Entdecken“ teilen …“** klicken. Das Programm speichert eine ZIP-Datei mit
-   Vorschaubild in „Downloads“ und öffnet das Formular.
-2. Im Formular Name, Beschreibung und Lizenz eintragen und die ZIP-Datei in das Feld
-   **Theme-Datei** ziehen (GitHub erlaubt höchstens 25 MB). Du brauchst dafür ein GitHub-Konto.
-3. Absenden. Alles Weitere passiert hier im Issue.
+   **„Auf „Entdecken“ teilen …“** klicken.
+2. Beim ersten Mal **mit GitHub anmelden**: Das Programm zeigt einen Code, den du auf
+   github.com bestätigst. Display Engine liest dabei nur deinen öffentlichen Namen, es bekommt
+   keinen Zugriff auf deine Repositorys.
+3. Name, Beschreibung, Stichwörter und Lizenz eintragen, bestätigen, dass du die Rechte hast,
+   **Hochladen**. Den Stand siehst du danach im selben Fenster unter „Deine Einreichungen“.
 
 Ausführlich: [EINREICHEN.md](EINREICHEN.md).
 
 ## Wie die Sammlung sauber bleibt
 
-Jede Einreichung durchläuft zwei Stufen. Öffentlich wird nichts automatisch.
+Öffentlich wird nichts automatisch. Jede Einreichung durchläuft zwei Stufen.
 
-1. **Automatische Prüfung** (GitHub Actions, [`tools/`](tools)):
+1. **Automatische Prüfung** beim Hochladen ([`server/`](server), [`tools/detheme.py`](tools/detheme.py)):
    - nur `theme.json`, `preview.png` und Dateien unter `assets/`, keine Pfade nach außen;
    - nur Bilder, Schriften, Videos und Töne, und jede Datei muss **nach ihrem Inhalt** zu ihrer
      Endung passen (eine umbenannte `.exe` fällt auf);
    - Grenzen gegen übergroße Dateien und ZIP-Bomben, `theme.json` gegen das
      [JSON-Schema](tools/detheme-1.schema.json);
-   - Schutz vor Spam: GitHub-Konto mindestens 7 Tage alt, höchstens 3 offene Einreichungen
-     je Konto.
-
-   Besteht die Datei, legt der Bot einen **Pull Request** mit Vorschaubild an. Wenn nicht,
-   schreibt er die Gründe ins Issue; nach dem Bearbeiten wird neu geprüft.
-2. **Freigabe von Hand:** Die Verwaltung sieht sich Vorschau, Bilder und Videos an und führt den
-   Pull Request zusammen. Erst dann steht das Theme in „Entdecken“.
+   - Schutz vor Spam: Anmeldung mit GitHub, Konto mindestens 7 Tage alt, höchstens 3 Themes je
+     Konto gleichzeitig in Prüfung, höchstens 10 am Tag; gesperrte Konten können nichts mehr
+     hochladen.
+2. **Freigabe von Hand:** Die Verwaltung sieht sich im Dashboard des Servers Vorschau, jedes
+   Bild, Video und jeden Ton sowie alle Texte an und gibt frei, lehnt mit Begründung ab oder
+   sperrt das Konto. Erst nach der Freigabe schreibt der Server das Theme in dieses Repository,
+   und es steht in „Entdecken“.
 
 Themes sind reine Daten: Display Engine führt aus einem Theme nie Code aus und prüft jede
 heruntergeladene Datei noch einmal (SHA-256-Prüfsumme und dieselbe Prüfung wie beim Öffnen einer
@@ -62,7 +64,8 @@ index.json            Liste für „Entdecken“ (wird automatisch gebaut, nicht
 meta/<id>.json        Angaben zu einem Theme
 themes/<id>.detheme   das Theme
 previews/<id>.png     Vorschaubild
-tools/                Prüfung (detheme.py), Einreichung (einreichung.py), Liste (index.py)
+tools/                Prüfung (detheme.py) und Liste (index.py)
+server/               Annahme der Einreichungen und Prüf-Dashboard, siehe server/README.md
 ```
 
 Format der Liste: [docs/formats/store.md](https://github.com/VeridonNetzwerk/display-engine/blob/main/docs/formats/store.md)
@@ -71,4 +74,4 @@ im Display-Engine-Repository.
 ## Lizenzen
 
 Jedes Theme steht unter der Lizenz, die beim Einreichen gewählt wurde (Feld `license` in
-`meta/<id>.json` und `index.json`). Die Werkzeuge in `tools/` stehen unter GPL-3.0-or-later.
+`meta/<id>.json` und `index.json`). Die Werkzeuge in `tools/` und `server/` stehen unter GPL-3.0-or-later.

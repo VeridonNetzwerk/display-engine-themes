@@ -1,0 +1,149 @@
+# Server für eigene Themes
+
+Ein einzelnes Python-Programm ([`app.py`](app.py)), nur Standardbibliothek plus `jsonschema`.
+Es nimmt Themes aus Display Engine an, prüft sie und zeigt sie in einem Dashboard zur
+Freigabe von Hand. Freigegebene Themes schreibt es in dieses Repository.
+
+```
+Display Engine ──(GitHub-Anmeldung, Upload)──▶ Server ──(nach Freigabe)──▶ GitHub-Repository
+                                                 ▲                                 │
+                                   Verwaltung: /admin                      index.json → „Entdecken“
+```
+
+- Display Engine: `POST /api/submissions` (Upload), `GET /api/submissions` (eigene Einreichungen),
+  `GET /api/config`.
+- Dashboard: `/admin`. Anmeldung mit GitHub, nur Namen aus `ADMINS`. Zeigt Vorschau, jede
+  Datei (Bilder, Videos, Töne), alle Texte und `theme.json`. Knöpfe **Freigeben**, **Ablehnen**
+  (mit Grund) und **Sperren**.
+- Nach einer Entscheidung wird die hochgeladene Datei auf dem Server gelöscht; nur die Angaben
+  bleiben.
+
+## 1. GitHub OAuth App
+
+GitHub → *Settings* → *Developer settings* → *OAuth Apps* → *New OAuth App*:
+
+| Feld | Wert |
+|---|---|
+| Application name | Display Engine |
+| Homepage URL | `https://github.com/VeridonNetzwerk/display-engine` |
+| Authorization callback URL | `https://themes.tabelmono.me/admin/callback` |
+| **Enable Device Flow** | anhaken |
+
+Danach *Generate a new client secret*. Die **Client ID** kommt nach `GITHUB_CLIENT_ID`, das
+Secret nach `GITHUB_CLIENT_SECRET`.
+
+Die Client ID ist nicht geheim. Display Engine fragt sie beim Server ab (`/api/config`), sie
+muss also nicht ins Programm eingebaut werden. Die App fordert keine Berechtigungen an (leerer
+Scope), sie liest nur den öffentlichen Namen.
+
+## 2. Bot-Token
+
+GitHub → *Settings* → *Developer settings* → *Personal access tokens* → *Fine-grained tokens* →
+*Generate new token*:
+
+- *Repository access*: **Only select repositories** → `display-engine-themes`
+- *Permissions* → *Repository permissions* → **Contents: Read and write** (Metadata: read
+  wird automatisch gesetzt). Sonst nichts.
+- Ablaufdatum setzen und rechtzeitig erneuern. Ist das Token abgelaufen, schlägt nur das
+  Freigeben fehl; nichts geht verloren.
+
+Das Token kommt nach `GITHUB_BOT_TOKEN`.
+
+## 3. Pterodactyl
+
+Ein Server mit einem allgemeinen **Python-Egg** (z. B. „Python Generic“ aus den
+Pelican-/Parkervcp-Eggs). Die Namen der Egg-Variablen können je nach Version abweichen;
+gemeint ist:
+
+| Egg-Variable | Wert |
+|---|---|
+| Git Repo Address (`GIT_ADDRESS`) | `https://github.com/VeridonNetzwerk/display-engine-themes` |
+| Install Branch (`BRANCH`) | `main` |
+| Auto Update (`AUTO_UPDATE`) | `1`. Holt beim Start die neueste Fassung |
+| App py file (`PY_FILE`) | `server/app.py` |
+| Requirements file (`REQUIREMENTS_FILE`) | `server/requirements.txt` |
+
+- **Port:** Der Server hört auf dem zugewiesenen Port (`SERVER_PORT` setzt Pterodactyl selbst).
+- **Ressourcen:** 256 MB RAM und 1 CPU reichen. Speicher: Platz für die wartenden Themes
+  (höchstens `MAX_PENDING_TOTAL` × `MAX_UPLOAD_MB`, also 5 GB bei den Vorgaben).
+- **Einstellungen:** Pterodactyl gibt nur die Variablen des Eggs in den Container. Deshalb im
+  Dateimanager `server/server.env.example` als **`server.env`** in den Hauptordner kopieren
+  (neben `README.md`) und ausfüllen. Die Datei steht in `.gitignore`, ein `git pull` lässt sie
+  in Ruhe.
+- **Daten:** in `data/` (Einreichungen, Sperrliste, Sitzungen). Diesen Ordner sichern; ohne ihn
+  sind wartende Einreichungen und Sperren weg, die veröffentlichten Themes liegen aber
+  ohnehin auf GitHub.
+
+Beim Start schreibt der Server in die Konsole, welche Einstellungen fehlen. Ohne
+`GITHUB_CLIENT_ID` oder `GITHUB_BOT_TOKEN` meldet `/api/config` „nicht eingerichtet“, und
+Display Engine zeigt das dem Nutzer an.
+
+### Sicherheit auf einem gemeinsamen Server
+
+- Der Container sieht nur seinen eigenen Ordner, nicht den Rest des Servers.
+- Der Server führt aus hochgeladenen Themes nichts aus: Er liest das ZIP, prüft die Dateien nach
+  ihrem Inhalt und speichert es unverändert. Videos und Bilder werden im Dashboard nur
+  angezeigt, mit einer Content-Security-Policy, die Skripte verbietet.
+- Uploads sind auf `MAX_UPLOAD_MB` begrenzt; ohne GitHub-Anmeldung wird nichts angenommen.
+
+## 4. HTTPS und Adresse
+
+Display Engine spricht nur HTTPS. Der Python-Server selbst kann kein HTTPS. Davor gehört ein
+Reverse Proxy, der das Zertifikat hat:
+
+1. **DNS:** `themes.tabelmono.me` als A-Eintrag auf die öffentliche IP des Servers (oder als
+   CNAME, wenn `tabelmono.me` schon dorthin zeigt).
+2. **Proxy** auf dem Server selbst (nicht im Container), z. B. Caddy, das Zertifikate selbst holt:
+
+   ```
+   themes.tabelmono.me {
+       reverse_proxy 127.0.0.1:<Pterodactyl-Port>
+       request_body {
+           max_size 30MB
+       }
+   }
+   ```
+
+   oder nginx (Zertifikat z. B. mit certbot):
+
+   ```nginx
+   server {
+       listen 443 ssl;
+       server_name themes.tabelmono.me;
+       ssl_certificate     /etc/letsencrypt/live/themes.tabelmono.me/fullchain.pem;
+       ssl_certificate_key /etc/letsencrypt/live/themes.tabelmono.me/privkey.pem;
+       client_max_body_size 30m;
+       location / {
+           proxy_pass http://127.0.0.1:<Pterodactyl-Port>;
+           proxy_set_header Host $host;
+           proxy_set_header X-Forwarded-For $remote_addr;
+           proxy_request_buffering on;
+       }
+   }
+   ```
+
+   Läuft das Panel schon hinter nginx, reicht ein weiterer `server`-Block.
+3. Alternativ ein **Cloudflare Tunnel** (`cloudflared`), wenn Port 443 nicht frei erreichbar ist.
+   Dann muss am Router nichts geöffnet werden. Achtung: Cloudflare (kostenlos) lässt nur
+   Uploads bis 100 MB durch; das reicht.
+4. In `server.env`: `PUBLIC_URL=https://themes.tabelmono.me` und `TRUST_PROXY=1`.
+   `TRUST_PROXY=1` nur setzen, wenn der Port des Containers **nicht** direkt aus dem Internet
+   erreichbar ist, sonst könnte jemand seine IP fälschen. Die IP wird ohnehin nur gehasht und
+   gekürzt bei der Einreichung gespeichert; die Limits zählen je GitHub-Konto.
+
+Prüfen: `https://themes.tabelmono.me/api/health` muss `"ok": true` liefern, dann
+`https://themes.tabelmono.me/admin` öffnen und mit GitHub anmelden.
+
+## Andere Adresse
+
+Display Engine fragt standardmäßig `https://themes.tabelmono.me`. Ein eigener Build kann eine
+andere Adresse einbauen: Umgebungsvariable `DE_SHARE_URL` beim Bauen setzen.
+
+## Lokal testen
+
+```
+pip install -r server/requirements.txt
+PUBLIC_URL=http://127.0.0.1:8080 python server/app.py
+```
+
+Ohne echte GitHub-Daten startet der Server, meldet aber „nicht eingerichtet“.

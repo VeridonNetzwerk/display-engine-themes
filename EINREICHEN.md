@@ -13,31 +13,35 @@ Nur Themes für **Display Engine** (`.detheme`). Dateien für Hersteller-Apps we
 ## Schritte
 
 1. Display Engine → **Bibliothek** → Theme auswählen → rechts **„Auf „Entdecken“ teilen …“**.
-   - Die ZIP-Datei landet in deinem Ordner „Downloads“, das Formular öffnet sich im Browser.
-2. Formular ausfüllen:
+2. Beim ersten Mal **„Mit GitHub anmelden“**:
+   - Im Browser öffnet sich `github.com/login/device`. Gib dort den Code aus dem Programm ein und
+     bestätige.
+   - Display Engine liest nur deinen öffentlichen GitHub-Namen; es bekommt keinen Zugriff auf
+     deine Repositorys. Die Anmeldung bleibt in der Windows-Anmeldeinformationsverwaltung
+     gespeichert, „Abmelden“ löscht sie.
+3. Angaben eintragen:
    - **Name**, **Beschreibung** und **Stichwörter** erscheinen so in „Entdecken“.
-   - **Lizenz**: wie andere das Theme nutzen dürfen. Im Zweifel `CC-BY-4.0`
+   - **Lizenz**: was andere mit dem Theme dürfen. Im Zweifel `CC-BY-4.0`
      (Nutzung erlaubt, Name muss genannt werden).
-   - **Theme-Datei**: die ZIP-Datei hineinziehen.
-   - Beide Häkchen bei **Rechte** setzen.
-3. Absenden. Nach etwa einer Minute antwortet der Bot im Issue:
-   - **bestanden** → es gibt einen Pull Request; das Theme wird angesehen und freigegeben.
-   - **noch nicht** → die Gründe stehen im Kommentar. Issue bearbeiten (z. B. neue Datei
-     hineinziehen), dann wird automatisch neu geprüft.
+   - Häkchen bei den **Rechten** setzen.
+4. **Hochladen.** Der Server prüft die Datei sofort. Klappt etwas nicht, steht der Grund im
+   Fenster.
+5. Danach wird das Theme von Hand angesehen. Den Stand siehst du jederzeit im selben Fenster
+   unter **„Deine Einreichungen“**: *wird geprüft*, *freigegeben* oder *abgelehnt* mit Grund.
 
-## Ohne Display Engine einreichen
-
-Eine `.detheme`-Datei ist ein ZIP-Archiv. Benenne sie in `.zip` um oder packe sie in eine ZIP-Datei.
-Sie muss ein Vorschaubild `preview.png` enthalten; der Editor von Display Engine legt es beim
-Speichern an.
+Höchstens 3 Themes je Konto können gleichzeitig in Prüfung sein, höchstens 10 am Tag, und ein Theme
+darf höchstens 25 MB groß sein.
 
 ## Ändern oder zurückziehen
 
-- Neue Version: neues Issue mit derselben Beschreibung; schreib dazu, welches Theme sie ersetzt.
-- Zurückziehen: Issue mit [„Theme melden“](../../issues/new?template=melden.yml), Grund „Anderes“.
+- Neue Version: einfach noch einmal hochladen und in der Beschreibung schreiben, welches Theme sie
+  ersetzt.
+- Zurückziehen: [„Theme melden“](../../issues/new?template=melden.yml), Grund „Anderes“.
 
 ---
 
-*English: Use "Share on Discover" in the library, fill in the form, drag the ZIP file in and
-submit. A bot checks the file within about a minute; after that a maintainer reviews and
-publishes it. You need the rights to every image, video, sound and font in the theme.*
+*English: In the library, select your theme and click "Share on Discover". Sign in with GitHub
+once (Display Engine only reads your public name), fill in name, description, tags and license,
+confirm that you hold the rights and click Upload. The server checks the file right away; after
+that a maintainer reviews it by hand. You can follow the status in the same window. You need
+the rights to every image, video, sound and font in the theme.*
