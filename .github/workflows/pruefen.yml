@@ -1,0 +1,21 @@
+# Prüft bei jedem Pull Request und jeder Änderung an main alle Themes und die Liste.
+name: Sammlung prüfen
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet "jsonschema==4.*"
+      - name: Themes prüfen
+        run: python -I tools/index.py --check

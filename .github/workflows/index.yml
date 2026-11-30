@@ -1,0 +1,35 @@
+# Baut index.json neu, sobald sich auf main Themes ändern (Zusammenführen, Entfernen).
+# So kommen sich mehrere offene Einreichungen bei index.json nicht in die Quere.
+name: Liste aktualisieren
+
+on:
+  push:
+    branches: [main]
+    paths: ["meta/**", "themes/**", "previews/**", "tools/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: index
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet "jsonschema==4.*"
+      - name: index.json bauen
+        run: python -I tools/index.py
+      - name: Übernehmen
+        run: |
+          if git diff --quiet index.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -am "index.json aktualisiert"
+          git push

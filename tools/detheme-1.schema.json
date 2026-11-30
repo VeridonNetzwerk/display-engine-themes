@@ -1,0 +1,680 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Display Engine Theme (theme.json), Version 1",
+  "description": "Inhalt von theme.json in einer .detheme-Datei (ZIP). Positionen und Größen sind Anteile der Leinwand (0–1), Schriftgrößen und Radien Anteile der Leinwandhöhe.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "meta",
+    "canvas"
+  ],
+  "properties": {
+    "format": {
+      "const": "detheme"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string",
+          "description": "SPDX-Kennung, z. B. CC-BY-4.0"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "display": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]{1,64}$",
+          "description": "Katalog-Kennung des Displays, für das das Theme gemacht ist"
+        }
+      }
+    },
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 4096
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 4096
+        },
+        "background": {
+          "$ref": "#/$defs/color",
+          "default": "#000000"
+        },
+        "refresh_ms": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 60000,
+          "default": 1000
+        }
+      }
+    },
+    "layers": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/layer"
+      }
+    },
+    "properties": {
+      "type": "array",
+      "maxItems": 32,
+      "description": "Eigene Eigenschaften, in der Bibliothek einstellbar",
+      "items": {
+        "$ref": "#/$defs/userprop"
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "src"
+      ],
+      "description": "Ton in Schleife über die Lautsprecher des PCs, solange das Theme auf einem Display läuft.",
+      "properties": {
+        "src": {
+          "type": "string",
+          "pattern": "^assets/.+\\.(mp3|wav|m4a|aac|wma|flac|ogg|MP3|WAV|M4A|AAC|WMA|FLAC|OGG)$"
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1
+        }
+      }
+    }
+  },
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+    },
+    "rect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "w": {
+          "type": "number"
+        },
+        "h": {
+          "type": "number"
+        }
+      }
+    },
+    "sensor": {
+      "type": "string",
+      "description": "Standardname: cpu.load, cpu.clock, cpu.core.<n>.load, mem.load, mem.used, mem.total, uptime, net.down, net.up, gpu.load, gpu.vram.used, gpu.vram.total, gpu.temp, gpu.clock, gpu.fan, gpu.fan.rpm, gpu.power, disk.<Laufwerk>.load|used|free|total",
+      "pattern": "^(cpu\\.(load|clock|core\\.[0-9]+\\.load)|mem\\.(load|used|total)|uptime|net\\.(down|up)|gpu\\.(load|vram\\.used|vram\\.total|temp|clock|fan|fan\\.rpm|power)|disk\\.[A-Z]\\.(load|used|free|total))$"
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "size"
+      ],
+      "properties": {
+        "font": {
+          "type": "string",
+          "default": "Segoe UI",
+          "description": "Windows-Schriftfamilie oder assets/<datei>.ttf"
+        },
+        "bold": {
+          "type": "boolean",
+          "default": false
+        },
+        "size": {
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 1
+        },
+        "color": {
+          "$ref": "#/$defs/color",
+          "default": "#ffffff"
+        },
+        "align": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
+          "default": "left"
+        },
+        "gdi": {
+          "type": "boolean",
+          "default": false,
+          "description": "Unter Windows mit GDI+ zeichnen wie die TURZX-App (oben am Rechteck verankert)"
+        }
+      }
+    },
+    "layer": {
+      "type": "object",
+      "required": [
+        "type",
+        "rect"
+      ],
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "rect"
+            },
+            "rect": {
+              "$ref": "#/$defs/rect"
+            },
+            "color": {
+              "$ref": "#/$defs/color"
+            },
+            "radius": {
+              "type": "number",
+              "default": 0
+            },
+            "fx": {
+              "$ref": "#/$defs/fx"
+            }
+          },
+          "required": [
+            "color"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "image"
+            },
+            "rect": {
+              "$ref": "#/$defs/rect"
+            },
+            "src": {
+              "type": "string",
+              "pattern": "^assets/[^/\\\\]+$"
+            },
+            "cover": {
+              "type": "boolean",
+              "default": false
+            },
+            "fx": {
+              "$ref": "#/$defs/fx"
+            }
+          },
+          "required": [
+            "src"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "text"
+            },
+            "rect": {
+              "$ref": "#/$defs/rect"
+            },
+            "text": {
+              "type": "string"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "fx": {
+              "$ref": "#/$defs/fx"
+            }
+          },
+          "required": [
+            "text",
+            "style"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "sensor"
+            },
+            "rect": {
+              "$ref": "#/$defs/rect"
+            },
+            "sensor": {
+              "$ref": "#/$defs/sensor"
+            },
+            "format": {
+              "enum": [
+                "value_unit",
+                "value",
+                "mb",
+                "gb",
+                "ghz",
+                "kb_s",
+                "mb_s"
+              ],
+              "default": "value_unit"
+            },
+            "prefix": {
+              "type": "string"
+            },
+            "suffix": {
+              "type": "string"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "fx": {
+              "$ref": "#/$defs/fx"
+            }
+          },
+          "required": [
+            "sensor",
+            "style"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "bar"
+            },
+            "rect": {
+              "$ref": "#/$defs/rect"
+            },
+            "sensor": {
+              "$ref": "#/$defs/sensor"
+            },
+            "min": {
+              "type": "number",
+              "default": 0
+            },
+            "max": {
+              "type": "number",
+              "default": 100
+            },
+            "color": {
+              "$ref": "#/$defs/color"
+            },
+            "background": {
+              "$ref": "#/$defs/color",
+              "default": "#ffffff22"
+            },
+            "radius": {
+              "type": "number",
+              "default": 0
+            },
+            "vertical": {
+              "type": "boolean",
+              "default": false
+            },
+            "fx": {
+              "$ref": "#/$defs/fx"
+            }
+          },
+          "required": [
+            "sensor",
+            "color"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "ring"
+            },
+            "rect": {
+              "$ref": "#/$defs/rect"
+            },
+            "sensor": {
+              "$ref": "#/$defs/sensor"
+            },
+            "min": {
+              "type": "number",
+              "default": 0
+            },
+            "max": {
+              "type": "number",
+              "default": 100
+            },
+            "color": {
+              "$ref": "#/$defs/color"
+            },
+            "background": {
+              "$ref": "#/$defs/color",
+              "default": "#ffffff22"
+            },
+            "thickness": {
+              "type": "number"
+            },
+            "start": {
+              "type": "number",
+              "default": -135,
+              "description": "Grad, 0 = oben, im Uhrzeigersinn"
+            },
+            "sweep": {
+              "type": "number",
+              "default": 270
+            },
+            "fx": {
+              "$ref": "#/$defs/fx"
+            }
+          },
+          "required": [
+            "sensor",
+            "color",
+            "thickness"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "graph"
+            },
+            "rect": {
+              "$ref": "#/$defs/rect"
+            },
+            "sensor": {
+              "$ref": "#/$defs/sensor"
+            },
+            "min": {
+              "type": "number",
+              "default": 0
+            },
+            "max": {
+              "type": "number",
+              "default": 100
+            },
+            "color": {
+              "$ref": "#/$defs/color"
+            },
+            "points": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 3600,
+              "default": 60
+            },
+            "fx": {
+              "$ref": "#/$defs/fx"
+            }
+          },
+          "required": [
+            "sensor",
+            "color"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "clock"
+            },
+            "rect": {
+              "$ref": "#/$defs/rect"
+            },
+            "format": {
+              "enum": [
+                "time",
+                "time_seconds",
+                "date_long",
+                "date_short",
+                "weekday",
+                "date_iso",
+                "weekday_short",
+                "weekday_short_en"
+              ],
+              "default": "time"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "fx": {
+              "$ref": "#/$defs/fx"
+            }
+          },
+          "required": [
+            "style"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "src"
+          ],
+          "properties": {
+            "type": {
+              "const": "video"
+            },
+            "rect": {
+              "$ref": "#/$defs/rect"
+            },
+            "src": {
+              "type": "string",
+              "pattern": "^assets/[^/\\\\]+\\.(mp4|m4v|mov|wmv|avi|mkv|MP4|M4V|MOV|WMV|AVI|MKV)$"
+            },
+            "cover": {
+              "type": "boolean",
+              "default": false
+            },
+            "poster": {
+              "type": "string",
+              "pattern": "^assets/[^/\\\\]+$"
+            },
+            "fx": {
+              "$ref": "#/$defs/fx"
+            },
+            "crop": {
+              "$ref": "#/$defs/rect",
+              "description": "Ausschnitt des Videos (Anteile 0–1), vor dem Einpassen"
+            }
+          }
+        }
+      ]
+    },
+    "userprop": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "type",
+        "value"
+      ],
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,32}$"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 48
+            },
+            "type": {
+              "const": "color"
+            },
+            "value": {
+              "$ref": "#/$defs/color"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,32}$"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 48
+            },
+            "type": {
+              "const": "toggle"
+            },
+            "value": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,32}$"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 48
+            },
+            "type": {
+              "const": "slider"
+            },
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,32}$"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 48
+            },
+            "type": {
+              "const": "text"
+            },
+            "value": {
+              "type": "string",
+              "maxLength": 200
+            }
+          }
+        }
+      ]
+    },
+    "fx": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Allgemeine Einstellungen einer Ebene; alle Felder optional",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "hidden": {
+          "type": "boolean",
+          "default": false
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1
+        },
+        "rotate": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360,
+          "default": 0
+        },
+        "anim": {
+          "enum": [
+            "none",
+            "pulse",
+            "blink",
+            "spin",
+            "scroll_left",
+            "scroll_right",
+            "scroll_up",
+            "scroll_down",
+            "shake",
+            "float",
+            "breathe"
+          ],
+          "default": "none"
+        },
+        "period": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 600,
+          "default": 2
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.5
+        },
+        "show_if": {
+          "type": "string",
+          "description": "id einer eigenen Eigenschaft"
+        },
+        "color_from": {
+          "type": "string",
+          "description": "id einer eigenen Eigenschaft"
+        },
+        "text_from": {
+          "type": "string",
+          "description": "id einer eigenen Eigenschaft"
+        },
+        "opacity_from": {
+          "type": "string",
+          "description": "id einer eigenen Eigenschaft"
+        }
+      }
+    }
+  }
+}

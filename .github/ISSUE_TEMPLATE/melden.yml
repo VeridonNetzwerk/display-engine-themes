@@ -1,0 +1,27 @@
+name: "Theme melden / Report a theme"
+description: "Ein Theme verstößt gegen Rechte oder ist anstößig / A theme infringes rights or is offensive"
+title: "Meldung: "
+labels: ["meldung"]
+body:
+  - type: input
+    id: kennung
+    attributes:
+      label: "Welches Theme? / Which theme?"
+      description: "Name oder Kennung aus „Entdecken“ / Name or id from Discover"
+    validations:
+      required: true
+  - type: dropdown
+    id: grund
+    attributes:
+      label: "Grund / Reason"
+      options:
+        - "Urheberrecht / Copyright"
+        - "Anstößig / Offensive"
+        - "Funktioniert nicht / Broken"
+        - "Anderes / Other"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Einzelheiten / Details"

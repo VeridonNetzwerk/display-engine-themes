@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Fehler in Display Engine / Bug in Display Engine"
+    url: https://github.com/VeridonNetzwerk/display-engine/issues
+    about: "Probleme mit dem Programm selbst bitte dort melden / Report program issues there"
