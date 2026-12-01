@@ -85,7 +85,7 @@ class Config:
         self.repo = env("THEME_REPO", "VeridonNetzwerk/display-engine-themes")
         self.branch = env("THEME_BRANCH", "main")
         owner = self.repo.split("/")[0]
-        self.admins = {a.strip().lower() for a in env("ADMINS", owner).split(",") if a.strip()}
+        self.admins = {a.strip().lower() for a in (env("ADMINS") or owner).split(",") if a.strip()}
         self.data = env("DATA_DIR") or os.path.join(ROOT, "data")
         self.trust_proxy = env("TRUST_PROXY", "0") == "1"
         self.max_upload = int(env("MAX_UPLOAD_MB", "25")) * 1024 * 1024
