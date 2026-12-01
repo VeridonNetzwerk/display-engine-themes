@@ -99,6 +99,8 @@ class Config:
 
 CFG = Config()
 # Eine Lizenz für alle Themes: nutzen, ändern, weitergeben, Urheber nennen.
+# Feste Kategorien, gleiche Kennungen wie in der App.
+CATEGORIES = {"gaming", "anime", "scifi", "monitor", "minimal", "nature", "vehicles", "abstract", "other"}
 LICENSES = ["CC-BY-4.0"]
 SUB_ID = re.compile(r"^[a-f0-9]{16}$")
 MIME = {
@@ -351,6 +353,7 @@ def publish(sub, data, by):
         "width": sub.get("width", 0),
         "height": sub.get("height", 0),
         "tags": sub.get("tags", []),
+        **({"category": sub["category"]} if sub.get("category") else {}),
         "file": f"themes/{tid}.detheme",
         "preview": f"previews/{tid}.png",
         "size": len(data),
@@ -778,6 +781,10 @@ class Handler(BaseHTTPRequestHandler):
         title = clean(h("X-DE-Title"), 80)
         desc = clean(h("X-DE-Description"), 1000, lines=True)
         tags = [clean(t, 30) for t in re.split(r"[,;]", h("X-DE-Tags")) if t.strip()][:12]
+        # Kategorie wie in der App (store.rs, CATEGORIES); leer = App leitet sie aus den Tags ab.
+        category = h("X-DE-Category")
+        if category not in CATEGORIES:
+            category = ""
         lic = h("X-DE-License")
         if not title:
             return self.error(400, "title")
@@ -804,6 +811,7 @@ class Handler(BaseHTTPRequestHandler):
             "author": user["login"],
             "description": desc,
             "tags": tags,
+            "category": category,
             "license": lic,
             "ported_from": origin,
             "original_author": original if origin else "",
@@ -927,6 +935,7 @@ class Handler(BaseHTTPRequestHandler):
                 *([("Umgewandelt aus", esc(sub["ported_from"])),
                    ("Original von", esc(sub.get("original_author", "")))] if sub.get("ported_from") else []),
                 ("Stichwörter", esc(", ".join(sub.get("tags", []))) or "<span class='muted'>–</span>"),
+                ("Kategorie", esc(sub.get("category", "")) or "<span class='muted'>automatisch</span>"),
                 ("SHA-256", f"<code>{esc(sub['sha256'][:16])}…</code>")]
         if sub.get("theme_id"):
             rows.append(("Kennung", f"<code>{esc(sub['theme_id'])}</code>"))
