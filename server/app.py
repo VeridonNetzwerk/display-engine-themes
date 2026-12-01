@@ -98,7 +98,8 @@ class Config:
 
 
 CFG = Config()
-LICENSES = ["CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "MIT", "GPL-3.0-or-later"]
+# Eine Lizenz für alle Themes: nutzen, ändern, weitergeben, Urheber nennen.
+LICENSES = ["CC-BY-4.0"]
 SUB_ID = re.compile(r"^[a-f0-9]{16}$")
 MIME = {
     "png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "gif": "image/gif",
@@ -120,7 +121,10 @@ MSG = {
              "Too many themes are waiting for review right now. Please try again later."),
     "size": ("Das Theme ist größer als {0} MB.", "The theme is larger than {0} MB."),
     "title": ("Der Name fehlt oder ist zu lang.", "The name is missing or too long."),
-    "license": ("Unbekannte Lizenz.", "Unknown license."),
+    "license": ("Alle Themes stehen unter CC BY 4.0. Bitte Display Engine aktualisieren.",
+                "All themes are licensed CC BY 4.0. Please update Display Engine."),
+    "original": ("Bei umgewandelten Themes fehlt der ursprüngliche Urheber.",
+                 "The original author of this converted theme is missing."),
     "invalid": ("Das Theme hat die Prüfung nicht bestanden.", "The theme did not pass the check."),
     "rate": ("Zu viele Anfragen. Versuch es später noch einmal.", "Too many requests. Please try again later."),
     "off": ("Teilen ist auf diesem Server nicht eingerichtet.", "Sharing is not set up on this server."),
@@ -352,6 +356,8 @@ def publish(sub, data, by):
         "size": len(data),
         "sha256": hashlib.sha256(data).hexdigest(),
         "license": sub["license"],
+        **({"ported_from": sub["ported_from"], "original_author": sub.get("original_author", "")}
+           if sub.get("ported_from") else {}),
         "added": datetime.date.today().isoformat(),
         "submitted_by": sub["login"],
         "submission": sub["id"],
@@ -528,7 +534,7 @@ def theme_texts(theme):
     """Alle Texte, die ein Theme anzeigt oder beschreibt (zum Prüfen auf Anstößiges)."""
     out = []
     meta = theme.get("meta") or {}
-    for k in ("name", "author", "license"):
+    for k in ("name", "author", "license", "origin"):
         if isinstance(meta.get(k), str) and meta[k]:
             out.append((f"meta.{k}", meta[k]))
     for t in meta.get("tags") or []:
@@ -553,6 +559,8 @@ def theme_texts(theme):
 
 def sub_card(s):
     chips = [esc(s["license"]), size_text(s.get("size", 0))]
+    if s.get("ported_from"):
+        chips.insert(0, "Portiert")
     if s.get("width"):
         chips.append(f'{s["width"]}×{s["height"]}')
     chips += [esc(t) for t in s.get("tags", [])[:3]]
@@ -781,6 +789,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.error(422, "invalid", details=r.errors[:20])
         meta = r.theme.get("meta") or {}
         canvas = r.theme.get("canvas") or {}
+        # Umgewandelt? Die Angabe im Theme zählt, die App schickt sie zusätzlich mit.
+        origin = clean(h("X-DE-Origin"), 100) or (clean(meta["origin"], 100) if isinstance(meta.get("origin"), str) else "")
+        original = clean(h("X-DE-Original-Author"), 100)
+        if origin and not original:
+            return self.error(400, "original")
         info = {
             "id": secrets.token_hex(8),
             "status": "pending",
@@ -792,6 +805,8 @@ class Handler(BaseHTTPRequestHandler):
             "description": desc,
             "tags": tags,
             "license": lic,
+            "ported_from": origin,
+            "original_author": original if origin else "",
             "display": meta.get("display", "") if isinstance(meta.get("display"), str) else "",
             "width": canvas.get("width", 0),
             "height": canvas.get("height", 0),
@@ -909,6 +924,8 @@ class Handler(BaseHTTPRequestHandler):
                 ("Eingereicht", f"{esc(sub['created'][:16].replace('T', ' '))} <span class='muted'>({ago(sub['created'])})</span>"),
                 ("Display", f"{esc(sub.get('display') or 'beliebig')} · {sub.get('width')}×{sub.get('height')}"),
                 ("Lizenz", esc(sub["license"])), ("Größe", size_text(sub["size"])),
+                *([("Umgewandelt aus", esc(sub["ported_from"])),
+                   ("Original von", esc(sub.get("original_author", "")))] if sub.get("ported_from") else []),
                 ("Stichwörter", esc(", ".join(sub.get("tags", []))) or "<span class='muted'>–</span>"),
                 ("SHA-256", f"<code>{esc(sub['sha256'][:16])}…</code>")]
         if sub.get("theme_id"):
@@ -917,6 +934,11 @@ class Handler(BaseHTTPRequestHandler):
                 + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows) + "</dl></div>")
         side += ("<div class='box'><h3>Beschreibung</h3><p class='desc'>"
                  + (esc(sub["description"]) or "<span class='muted'>Keine Beschreibung.</span>") + "</p></div>")
+        if sub.get("ported_from"):
+            side += ("<div class='callout'>Umgewandeltes Theme. Bitte prüfen, ob „"
+                     + esc(sub.get("original_author", "")) + "“ das Teilen erlaubt (z. B. eigenes Werk, "
+                     "freie Lizenz des Originals). Bilder und Videos aus Spielen, Anime oder Filmen "
+                     "gehören meist nicht dem Theme-Autor.</div>")
         side += "".join(f"<div class='callout'>{esc(n)}</div>" for n in sub.get("notes", []))
         if sub["status"] == "pending":
             c = f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">'

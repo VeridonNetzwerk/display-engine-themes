@@ -21,8 +21,10 @@ Nur Themes für **Display Engine** (`.detheme`). Dateien für Hersteller-Apps we
      gespeichert, „Abmelden“ löscht sie.
 3. Angaben eintragen:
    - **Name**, **Beschreibung** und **Stichwörter** erscheinen so in „Entdecken“.
-   - **Lizenz**: was andere mit dem Theme dürfen. Im Zweifel `CC-BY-4.0`
-     (Nutzung erlaubt, Name muss genannt werden).
+   - Die **Lizenz** ist für alle Themes gleich: CC BY 4.0. Jeder darf dein Theme benutzen,
+     verändern und weitergeben, solange dein Name genannt wird.
+   - **Umgewandelte Themes** (aus TURZX, Turing usw.): Trag ein, wer das Original gemacht hat,
+     und bestätige, dass du es teilen darfst (eigenes Werk oder Erlaubnis des Urhebers).
    - Häkchen bei den **Rechten** setzen.
 4. **Hochladen.** Der Server prüft die Datei sofort. Klappt etwas nicht, steht der Grund im
    Fenster.

@@ -26,7 +26,7 @@ es liegt danach in der Bibliothek. Kostenlos, ohne Konto.
 2. Beim ersten Mal **mit GitHub anmelden**: Das Programm zeigt einen Code, den du auf
    github.com bestätigst. Display Engine liest dabei nur deinen öffentlichen Namen, es bekommt
    keinen Zugriff auf deine Repositorys.
-3. Name, Beschreibung, Stichwörter und Lizenz eintragen, bestätigen, dass du die Rechte hast,
+3. Name, Beschreibung und Stichwörter eintragen, bestätigen, dass du die Rechte hast,
    **Hochladen**. Den Stand siehst du danach im selben Fenster unter „Deine Einreichungen“.
 
 Ausführlich: [EINREICHEN.md](EINREICHEN.md).
@@ -73,5 +73,11 @@ im Display-Engine-Repository.
 
 ## Lizenzen
 
-Jedes Theme steht unter der Lizenz, die beim Einreichen gewählt wurde (Feld `license` in
-`meta/<id>.json` und `index.json`). Die Werkzeuge in `tools/` und `server/` stehen unter GPL-3.0-or-later.
+Alle Themes stehen unter derselben Lizenz: **CC BY 4.0**
+([in einfachen Worten](https://creativecommons.org/licenses/by/4.0/deed.de)). Jeder darf ein Theme
+kostenlos benutzen, verändern und weitergeben, solange der Urheber genannt wird. Eine Lizenz für
+alle, damit niemand Lizenzen vergleichen muss.
+
+Umgewandelte Themes (z. B. aus TURZX) tragen zusätzlich `ported_from` (Herkunftsformat) und
+`original_author` (ursprünglicher Urheber) in `meta/<id>.json` und `index.json`. Beim Einreichen
+bestätigt man, dass man das Original selbst gemacht hat oder dessen Urheber das Teilen erlaubt. Die Werkzeuge in `tools/` und `server/` stehen unter GPL-3.0-or-later.

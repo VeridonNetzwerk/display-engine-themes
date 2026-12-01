@@ -43,6 +43,11 @@
           "type": "string",
           "pattern": "^[A-Za-z0-9._-]{1,64}$",
           "description": "Katalog-Kennung des Displays, für das das Theme gemacht ist"
+        },
+        "origin": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Fremdes Format, aus dem das Theme umgewandelt wurde (leer: eigenes Theme)"
         }
       }
     },
@@ -457,7 +462,12 @@
                 "weekday",
                 "date_iso",
                 "weekday_short",
-                "weekday_short_en"
+                "weekday_short_en",
+                "year",
+                "month",
+                "day",
+                "hour",
+                "minute"
               ],
               "default": "time"
             },
@@ -502,6 +512,11 @@
             "crop": {
               "$ref": "#/$defs/rect",
               "description": "Ausschnitt des Videos (Anteile 0–1), vor dem Einpassen"
+            },
+            "rotate": {
+              "enum": [0, 90, 180, 270],
+              "default": 0,
+              "description": "Drehung des Videobilds im Uhrzeigersinn, nach crop"
             }
           }
         }
