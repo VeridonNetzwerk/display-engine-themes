@@ -148,8 +148,8 @@
     },
     "sensor": {
       "type": "string",
-      "description": "Standardname: cpu.load, cpu.clock, cpu.core.<n>.load, mem.load, mem.used, mem.total, uptime, net.down, net.up, gpu.load, gpu.vram.used, gpu.vram.total, gpu.temp, gpu.clock, gpu.fan, gpu.fan.rpm, gpu.power, disk.<Laufwerk>.load|used|free|total",
-      "pattern": "^(cpu\\.(load|clock|core\\.[0-9]+\\.load)|mem\\.(load|used|total)|uptime|net\\.(down|up)|gpu\\.(load|vram\\.used|vram\\.total|temp|clock|fan|fan\\.rpm|power)|disk\\.[A-Z]\\.(load|used|free|total))$"
+      "description": "Standardname wie in Display Engine (de-sensors): audio.volume, cpu.load|clock|power|temp|voltage|fan, cpu.core.<n>.load, game.fps, gpu.load|clock|temp|fan|fan.rpm|power|voltage, gpu.vram.load|used|total, mem.load|used|free|total, net.down|up, uptime, weather.temp|feels|humidity|wind, drive.<n>.temp, board.fan.<1-7>, disk.<Laufwerk>.load|used|free|total",
+      "pattern": "^(audio\\.volume|cpu\\.(clock|fan|load|power|temp|voltage|core\\.[0-9]+\\.load)|game\\.fps|gpu\\.(clock|fan|fan\\.rpm|load|power|temp|voltage|vram\\.(load|total|used))|mem\\.(free|load|total|used)|net\\.(down|up)|uptime|weather\\.(feels|humidity|temp|wind)|drive\\.[0-9]+\\.temp|board\\.fan\\.[1-7]|disk\\.[A-Z]\\.(load|used|free|total))$"
     },
     "style": {
       "type": "object",
@@ -291,7 +291,8 @@
                 "gb",
                 "ghz",
                 "kb_s",
-                "mb_s"
+                "mb_s",
+                "value2"
               ],
               "default": "value_unit"
             },
@@ -514,7 +515,12 @@
               "description": "Ausschnitt des Videos (Anteile 0–1), vor dem Einpassen"
             },
             "rotate": {
-              "enum": [0, 90, 180, 270],
+              "enum": [
+                0,
+                90,
+                180,
+                270
+              ],
               "default": 0,
               "description": "Drehung des Videobilds im Uhrzeigersinn, nach crop"
             }
