@@ -1245,6 +1245,18 @@ class Handler(BaseHTTPRequestHandler):
         self.redirect("/admin")
 
 
+class Server(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def handle_error(self, request, client_address):
+        """Abgebrochene Verbindungen (Browser schließt, Scanner, Zeitüberschreitung) sind normal
+        und kommen ohne Stacktrace ins Protokoll; alles andere wie gewohnt."""
+        err = sys.exc_info()[1]
+        if isinstance(err, (ConnectionError, TimeoutError)):
+            return
+        super().handle_error(request, client_address)
+
+
 def main():
     global STORE, VOTES
     for stream in (sys.stdout, sys.stderr):
@@ -1264,8 +1276,7 @@ def main():
         import jsonschema  # noqa: F401,PLC0415
     except ImportError:
         log("Achtung: jsonschema fehlt, theme.json wird nicht gegen das Schema geprüft.")
-    srv = ThreadingHTTPServer((CFG.host, CFG.port), Handler)
-    srv.daemon_threads = True
+    srv = Server((CFG.host, CFG.port), Handler)
     log(f"Display Engine Share {VERSION} hört auf {CFG.host}:{CFG.port}, Repo {CFG.repo}, "
         f"Daten in {CFG.data}, {sum(s['status'] == 'pending' for s in STORE.all())} wartend")
     try:
