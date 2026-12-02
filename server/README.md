@@ -71,7 +71,7 @@ gemeint ist:
   Dateimanager `server/server.env.example` als **`server.env`** in den Hauptordner kopieren
   (neben `README.md`) und ausfüllen. Die Datei steht in `.gitignore`, ein `git pull` lässt sie
   in Ruhe.
-- **Daten:** in `data/` (Einreichungen, Sperrliste, Sitzungen). Diesen Ordner sichern; ohne ihn
+- **Daten:** in `data/` (Einreichungen, Sperrliste, Sitzungen, Bewertungen in `votes.json`). Diesen Ordner sichern; ohne ihn
   sind wartende Einreichungen und Sperren weg, die veröffentlichten Themes liegen aber
   ohnehin auf GitHub.
 
@@ -148,3 +148,12 @@ PUBLIC_URL=http://127.0.0.1:8080 python server/app.py
 ```
 
 Ohne echte GitHub-Daten startet der Server, meldet aber „nicht eingerichtet“.
+
+## Bewertungen
+
+`GET /api/votes` liefert für jedes Theme `[Likes, Dislikes]`; mit `Authorization: Bearer …`
+dazu die eigenen Stimmen. `POST /api/votes` mit `{"theme": "<id>", "vote": 1 | -1 | 0}` setzt
+oder entfernt die eigene Stimme. Abstimmen geht nur angemeldet, nicht mit gesperrtem Konto und
+erst ab `MIN_ACCOUNT_DAYS` Kontoalter (wie beim Einreichen), höchstens 300 Stimmen pro Stunde und
+Konto, und nur für veröffentlichte Themes. Gespeichert wird pro Theme nur die GitHub-Konto-ID mit
+ihrer Stimme.

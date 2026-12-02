@@ -11,6 +11,8 @@ einem Pterodactyl-Container. Ablauf:
    Bild, Video und jeden Ton sowie alle Texte an und gibt frei, lehnt ab oder sperrt.
 3. Freigeben schreibt Theme, Vorschau und Eintrag mit einem Bot-Schlüssel ins Theme-Repository.
    Dort baut ein Workflow `index.json` neu; ab dann erscheint das Theme in „Entdecken“.
+4. Likes und Dislikes (`/api/votes`): lesen darf jeder, abstimmen nur mit GitHub-Anmeldung,
+   eine Stimme pro Konto und Theme.
 
 Einstellungen über Umgebungsvariablen, siehe `server/README.md`.
 """
@@ -102,6 +104,11 @@ CFG = Config()
 # Feste Kategorien, gleiche Kennungen wie in der App.
 CATEGORIES = {"gaming", "anime", "scifi", "monitor", "minimal", "nature", "vehicles", "abstract", "other"}
 LICENSES = ["CC-BY-4.0"]
+# Fragebogen beim Teilen, gleiche Schlüssel wie in der App (store.rs, QUESTIONS und COLORS).
+DETAIL_KEYS = {"game", "anime", "character", "franchise", "hardware", "style", "motif", "brand", "model",
+               "subject", "color"}
+COLORS = {"black", "white", "red", "orange", "yellow", "green", "cyan", "blue", "purple", "pink", "colorful"}
+THEME_ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 SUB_ID = re.compile(r"^[a-f0-9]{16}$")
 MIME = {
     "png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "gif": "image/gif",
@@ -130,6 +137,11 @@ MSG = {
     "invalid": ("Das Theme hat die Prüfung nicht bestanden.", "The theme did not pass the check."),
     "rate": ("Zu viele Anfragen. Versuch es später noch einmal.", "Too many requests. Please try again later."),
     "off": ("Teilen ist auf diesem Server nicht eingerichtet.", "Sharing is not set up on this server."),
+    "vote_banned": ("Dein Konto darf nicht mehr bewerten.", "Your account may no longer rate themes."),
+    "vote_young": ("Bewerten geht erst mit einem GitHub-Konto, das mindestens {0} Tage alt ist.",
+                   "Rating needs a GitHub account that is at least {0} days old."),
+    "unknown_theme": ("Dieses Theme gibt es nicht (mehr).", "This theme does not exist (anymore)."),
+    "bad_vote": ("Ungültige Bewertung.", "Invalid rating."),
 }
 
 
@@ -322,6 +334,111 @@ class RateLimit:
 
 SUBMIT_RATE = RateLimit(30)
 API_RATE = RateLimit(600)
+VOTE_RATE = RateLimit(300)
+
+
+def clean_details(raw):
+    """Antworten aus dem Fragebogen: nur bekannte Schlüssel, Farbe aus der festen Liste, kurz."""
+    try:
+        d = json.loads(raw) if raw else {}
+    except ValueError:
+        return {}
+    if not isinstance(d, dict):
+        return {}
+    out = {}
+    for k, v in d.items():
+        if k not in DETAIL_KEYS or not isinstance(v, str):
+            continue
+        v = clean(v, 60)
+        if v and (k != "color" or v in COLORS):
+            out[k] = v
+    return dict(list(out.items())[:8])
+
+
+# ------------------------------------------------------------------------------- Bewertungen
+
+class Votes:
+    """Likes/Dislikes in DATA_DIR/votes.json: Theme → {GitHub-Konto-ID: 1 oder -1}."""
+
+    def __init__(self, root):
+        self.path = os.path.join(root, "votes.json")
+        self.lock = threading.Lock()
+        self.data = {}
+        if os.path.exists(self.path):
+            with open(self.path, encoding="utf-8") as f:
+                self.data = json.load(f)
+
+    def counts(self, tid):
+        v = self.data.get(tid, {}).values()
+        return [sum(x == 1 for x in v), sum(x == -1 for x in v)]
+
+    def all(self):
+        with self.lock:
+            return {tid: self.counts(tid) for tid in self.data if self.data[tid]}
+
+    def mine(self, user_id):
+        uid = str(user_id)
+        with self.lock:
+            return {tid: v[uid] for tid, v in self.data.items() if uid in v}
+
+    def set(self, tid, user_id, vote):
+        uid = str(user_id)
+        with self.lock:
+            v = self.data.setdefault(tid, {})
+            if vote:
+                v[uid] = vote
+            else:
+                v.pop(uid, None)
+                if not v:
+                    self.data.pop(tid, None)
+            tmp = self.path + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(self.data, f, ensure_ascii=False)
+            os.replace(tmp, self.path)
+            return self.counts(tid)
+
+
+VOTES = None
+
+
+class KnownThemes:
+    """Kennungen veröffentlichter Themes: meta/ im Checkout, eigene Freigaben und index.json auf
+    GitHub (höchstens alle 10 Minuten geholt). Bewertet werden kann nur, was es gibt."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.ids = set()
+        self.until = 0
+
+    def refresh(self):
+        ids = set()
+        meta = os.path.join(ROOT, "meta")
+        if os.path.isdir(meta):
+            ids |= {n[:-5] for n in os.listdir(meta) if n.endswith(".json")}
+        ids |= {s["theme_id"] for s in STORE.all() if s.get("theme_id")}
+        url = f"https://raw.githubusercontent.com/{CFG.repo}/{CFG.branch}/index.json"
+        try:
+            _, idx = http_json("GET", url, timeout=20)
+            ids |= {t.get("id", "") for t in (idx or {}).get("themes", []) if isinstance(t, dict)}
+        except (GitHubError, OSError, ValueError):
+            pass
+        return {i for i in ids if THEME_ID.match(i or "")}
+
+    def has(self, tid):
+        with self.lock:
+            fresh = time.time() < self.until
+            if fresh and tid in self.ids:
+                return True
+        if fresh:
+            return False
+        ids = self.refresh()
+        with self.lock:
+            self.ids = ids
+            self.until = time.time() + 600
+            return tid in ids
+
+
+KNOWN = KnownThemes()
 
 
 # ----------------------------------------------------------------------------------- Freigabe
@@ -354,6 +471,7 @@ def publish(sub, data, by):
         "height": sub.get("height", 0),
         "tags": sub.get("tags", []),
         **({"category": sub["category"]} if sub.get("category") else {}),
+        **({"details": sub["details"]} if sub.get("details") else {}),
         "file": f"themes/{tid}.detheme",
         "preview": f"previews/{tid}.png",
         "size": len(data),
@@ -699,6 +817,8 @@ class Handler(BaseHTTPRequestHandler):
                                    "enabled": bool(CFG.client_id and CFG.bot_token)})
         if p == "/api/submissions":
             return self.api_mine()
+        if p == "/api/votes":
+            return self.api_votes()
         if p == "/admin/login":
             return self.admin_login()
         if p == "/admin/callback":
@@ -721,6 +841,8 @@ class Handler(BaseHTTPRequestHandler):
         p = u.path
         if p == "/api/submissions":
             return self.api_submit()
+        if p == "/api/votes":
+            return self.api_vote()
         if p.startswith("/admin/"):
             s = self.session()
             f = self.form()
@@ -750,6 +872,44 @@ class Handler(BaseHTTPRequestHandler):
                  "created": s["created"], "theme_id": s.get("theme_id", "")}
                 for s in STORE.all() if s["user_id"] == user["id"]][:50]
         self.json(200, {"login": user["login"], "submissions": mine})
+
+    def api_votes(self):
+        """Zahlen für alle; mit gültiger Anmeldung dazu die eigenen Stimmen."""
+        out = {"votes": VOTES.all()}
+        token = self.bearer()
+        if token:
+            user = USERS.get(token)
+            if not user:
+                return self.error(401, "auth")
+            out["login"] = user["login"]
+            out["mine"] = VOTES.mine(user["id"])
+        self.json(200, out)
+
+    def api_vote(self):
+        """{"theme": Kennung, "vote": 1 | -1 | 0}. Nur angemeldet, nicht gesperrt, Konto alt genug."""
+        if not API_RATE.ok(self.client_ip()):
+            return self.error(429, "rate")
+        raw = self.read_body(4096)
+        user = self.api_user()
+        if not user:
+            return
+        if STORE.is_banned(user["id"]):
+            return self.error(403, "vote_banned")
+        if user["login"].lower() not in CFG.admins and account_days(user) < CFG.min_account_days:
+            return self.error(403, "vote_young", CFG.min_account_days)
+        if not VOTE_RATE.ok(f"u{user['id']}"):
+            return self.error(429, "rate")
+        try:
+            body = json.loads(raw or b"")
+            tid, vote = body["theme"], body["vote"]
+        except (ValueError, KeyError, TypeError):
+            return self.error(400, "bad_vote")
+        if not isinstance(tid, str) or not THEME_ID.match(tid) or vote not in (-1, 0, 1) or isinstance(vote, bool):
+            return self.error(400, "bad_vote")
+        if not KNOWN.has(tid):
+            return self.error(404, "unknown_theme")
+        up, down = VOTES.set(tid, user["id"], vote)
+        self.json(200, {"theme": tid, "up": up, "down": down, "mine": vote})
 
     def api_submit(self):
         if not (CFG.client_id and CFG.bot_token):
@@ -781,6 +941,7 @@ class Handler(BaseHTTPRequestHandler):
         title = clean(h("X-DE-Title"), 80)
         desc = clean(h("X-DE-Description"), 1000, lines=True)
         tags = [clean(t, 30) for t in re.split(r"[,;]", h("X-DE-Tags")) if t.strip()][:12]
+        details = clean_details(h("X-DE-Details"))
         # Kategorie wie in der App (store.rs, CATEGORIES); leer = App leitet sie aus den Tags ab.
         category = h("X-DE-Category")
         if category not in CATEGORIES:
@@ -812,6 +973,7 @@ class Handler(BaseHTTPRequestHandler):
             "description": desc,
             "tags": tags,
             "category": category,
+            "details": details,
             "license": lic,
             "ported_from": origin,
             "original_author": original if origin else "",
@@ -936,6 +1098,7 @@ class Handler(BaseHTTPRequestHandler):
                    ("Original von", esc(sub.get("original_author", "")))] if sub.get("ported_from") else []),
                 ("Stichwörter", esc(", ".join(sub.get("tags", []))) or "<span class='muted'>–</span>"),
                 ("Kategorie", esc(sub.get("category", "")) or "<span class='muted'>automatisch</span>"),
+                *[(esc(k), esc(v)) for k, v in sub.get("details", {}).items()],
                 ("SHA-256", f"<code>{esc(sub['sha256'][:16])}…</code>")]
         if sub.get("theme_id"):
             rows.append(("Kennung", f"<code>{esc(sub['theme_id'])}</code>"))
@@ -1083,13 +1246,14 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    global STORE
+    global STORE, VOTES
     for stream in (sys.stdout, sys.stderr):
         try:
             stream.reconfigure(encoding="utf-8", errors="replace")
         except (AttributeError, ValueError):
             pass
     STORE = Store(CFG.data)
+    VOTES = Votes(CFG.data)
     if ENV_LOADED:
         log(f"{ENV_LOADED} Einstellungen aus {ENV_FILE} gelesen")
     missing = [n for n, v in (("GITHUB_CLIENT_ID", CFG.client_id), ("GITHUB_CLIENT_SECRET", CFG.client_secret),
