@@ -1,4 +1,32 @@
 {
   "format": 1,
-  "themes": []
+  "themes": [
+    {
+      "id": "future-gadget-lab-system-monitor",
+      "title": "Future Gadget Lab | System Monitor",
+      "author": "VeridonNetzwerk",
+      "description": "\"The choice of Steins;Gate.\"\n\nEl Psy Kongroo.",
+      "display": "",
+      "width": 1920,
+      "height": 480,
+      "tags": [
+        "turzx"
+      ],
+      "category": "anime",
+      "details": {
+        "anime": "Steins;Gate",
+        "character": "OSHMKUFA 2010"
+      },
+      "file": "themes/future-gadget-lab-system-monitor.detheme",
+      "preview": "previews/future-gadget-lab-system-monitor.png",
+      "size": 401090,
+      "sha256": "825162236e23bcbcd34df0b50bd52348c20ae6f71f7ce45fc87e92e0f86d1196",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "VeridonNetzwerk",
+      "added": "2026-12-03",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "efc3377c6a11391b"
+    }
+  ]
 }
