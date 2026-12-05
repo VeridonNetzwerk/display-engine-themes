@@ -26,7 +26,25 @@ FONT = {"ttf", "otf"}
 VIDEO = {"mp4", "m4v", "mov", "wmv", "avi", "mkv"}
 AUDIO = {"mp3", "wav", "m4a", "aac", "wma", "flac", "ogg"}
 
-SAFE_ASSET = re.compile(r"^assets/[A-Za-z0-9À-ɏ _.\-]{1,128}$")
+def safe_asset(name):
+    """Wie `safe_name` in Display Engine (de-theme/src/package.rs): `assets/<name>`, Name aus
+    Buchstaben und Ziffern jeder Schrift (auch z. B. Chinesisch) sowie - _ . und Leerzeichen,
+    höchstens 128 Byte, beginnt nicht mit einem Punkt, kein „..“."""
+    if not name.startswith("assets/"):
+        return False
+    rest = name[len("assets/"):]
+    return (0 < len(rest.encode("utf-8")) <= 128
+            and all(c.isalnum() or c in "-_. " for c in rest)
+            and not rest.startswith(".") and ".." not in rest)
+
+
+class _SafeAsset:
+    @staticmethod
+    def match(name):
+        return safe_asset(name)
+
+
+SAFE_ASSET = _SafeAsset()
 
 
 def _magic_ok(ext, data):
