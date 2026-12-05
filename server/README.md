@@ -151,7 +151,8 @@ Ohne echte GitHub-Daten startet der Server, meldet aber „nicht eingerichtet“
 
 ## Bewertungen
 
-`GET /api/votes` liefert für jedes Theme `[Likes, Dislikes]`; mit `Authorization: Bearer …`
+`GET /api/votes` liefert für jedes Theme `[Likes, Dislikes, Likes der letzten 30 Tage,
+Dislikes der letzten 30 Tage]` (für „Im Trend“); mit `Authorization: Bearer …`
 dazu die eigenen Stimmen. `POST /api/votes` mit `{"theme": "<id>", "vote": 1 | -1 | 0}` setzt
 oder entfernt die eigene Stimme. Abstimmen geht nur angemeldet, nicht mit gesperrtem Konto und
 erst ab `MIN_ACCOUNT_DAYS` Kontoalter (wie beim Einreichen), höchstens 300 Stimmen pro Stunde und

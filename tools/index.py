@@ -1,8 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Baut index.json aus meta/*.json und prüft dabei jedes Theme erneut.
 
-    python tools/index.py           index.json schreiben
+    python tools/index.py           index.json schreiben (und kleine Vorschaubilder)
     python tools/index.py --check   nur prüfen (für Pull Requests), nichts schreiben
+
+Zu jedem Vorschaubild entstehen verkleinerte JPEGs in previews/sized/<id>-<Breite>.jpg (Breiten
+in SIZES, nur kleiner als das Original). Display Engine lädt davon nur die Größe, die es gerade
+braucht. Dafür ist Pillow nötig.
 
 Fehlerhafte Einträge brechen mit Exit-Code 1 ab.
 """
@@ -19,6 +23,33 @@ import detheme  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA = os.path.join(ROOT, "tools", "detheme-1.schema.json")
 ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+SIZES = (320, 640, 1280)
+SIZED = os.path.join(ROOT, "previews", "sized")
+
+
+def sized_previews(tid, png_path, write):
+    """Verkleinerte Fassungen eines Vorschaubilds. Gibt (Breite, Höhe) des Originals und
+    {Breite: Pfad} zurück; mit write werden fehlende Dateien erzeugt."""
+    from PIL import Image  # nur hier gebraucht
+
+    with Image.open(png_path) as img:
+        w, h = img.size
+        out = {}
+        for sw in SIZES:
+            if sw >= w:
+                break
+            rel = f"previews/sized/{tid}-{sw}.jpg"
+            out[str(sw)] = rel
+            path = os.path.join(ROOT, rel)
+            if write and not os.path.exists(path):
+                os.makedirs(SIZED, exist_ok=True)
+                rgba = img.convert("RGBA")
+                flat = Image.new("RGBA", rgba.size, (0, 0, 0, 255))
+                flat.alpha_composite(rgba)
+                sh = max(1, round(h * sw / w))
+                flat.convert("RGB").resize((sw, sh), Image.LANCZOS).save(
+                    path, "JPEG", quality=85, optimize=True)
+    return [w, h], out
 
 
 def main():
@@ -47,6 +78,12 @@ def main():
             continue
         if not os.path.exists(os.path.join(ROOT, e["preview"])):
             problems.append(f"{where}: {e['preview']} fehlt")
+        else:
+            try:
+                e["preview_size"], e["sized"] = sized_previews(
+                    tid, os.path.join(ROOT, e["preview"]), not check_only)
+            except (OSError, ValueError) as x:
+                problems.append(f"{where}: Vorschaubild unlesbar ({x})")
         if hashlib.sha256(data).hexdigest() != e.get("sha256") or len(data) != e.get("size"):
             problems.append(f"{where}: sha256/size passen nicht zur Datei")
         r = detheme.check(data, SCHEMA)
@@ -56,13 +93,19 @@ def main():
     for d, ext in (("themes", ".detheme"), ("previews", ".png")):
         p = os.path.join(ROOT, d)
         for n in sorted(os.listdir(p)) if os.path.isdir(p) else []:
-            if n == ".gitkeep":
+            if n in (".gitkeep", "sized"):
                 continue
             if not n.endswith(ext) or f"{n[: -len(ext)]}.detheme" not in known:
                 problems.append(f"{d}/{n}: gehört zu keinem Eintrag in meta/")
     if problems:
         print("\n".join(problems))
         sys.exit(1)
+    # Kleine Vorschaubilder entfernter Themes löschen.
+    wanted = {os.path.basename(p) for t in themes for p in t.get("sized", {}).values()}
+    if not check_only and os.path.isdir(SIZED):
+        for n in os.listdir(SIZED):
+            if n not in wanted:
+                os.remove(os.path.join(SIZED, n))
     themes.sort(key=lambda t: (t.get("added", ""), t["id"]), reverse=True)
     index = {"format": 1, "themes": themes}
     text = json.dumps(index, indent=2, ensure_ascii=False) + "\n"

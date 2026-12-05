@@ -26,7 +26,16 @@
       "original_author": "VeridonNetzwerk",
       "added": "2026-12-03",
       "submitted_by": "VeridonNetzwerk",
-      "submission": "efc3377c6a11391b"
+      "submission": "efc3377c6a11391b",
+      "preview_size": [
+        1920,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/future-gadget-lab-system-monitor-320.jpg",
+        "640": "previews/sized/future-gadget-lab-system-monitor-640.jpg",
+        "1280": "previews/sized/future-gadget-lab-system-monitor-1280.jpg"
+      }
     }
   ]
 }

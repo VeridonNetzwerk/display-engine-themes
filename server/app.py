@@ -357,8 +357,12 @@ def clean_details(raw):
 
 # ------------------------------------------------------------------------------- Bewertungen
 
+TREND_DAYS = 30
+
+
 class Votes:
-    """Likes/Dislikes in DATA_DIR/votes.json: Theme → {GitHub-Konto-ID: 1 oder -1}."""
+    """Likes/Dislikes in DATA_DIR/votes.json: Theme → {GitHub-Konto-ID: [1 oder -1, Unix-Zeit]}.
+    Ältere Dateien haben nur die Zahl (ohne Zeit); solche Stimmen zählen nicht zum Trend."""
 
     def __init__(self, root):
         self.path = os.path.join(root, "votes.json")
@@ -368,9 +372,18 @@ class Votes:
             with open(self.path, encoding="utf-8") as f:
                 self.data = json.load(f)
 
+    @staticmethod
+    def _split(x):
+        if isinstance(x, list) and len(x) == 2:
+            return x[0], x[1]
+        return x, 0
+
     def counts(self, tid):
-        v = self.data.get(tid, {}).values()
-        return [sum(x == 1 for x in v), sum(x == -1 for x in v)]
+        """[Likes, Dislikes, Likes der letzten 30 Tage, Dislikes der letzten 30 Tage]"""
+        since = time.time() - TREND_DAYS * 86400
+        v = [self._split(x) for x in self.data.get(tid, {}).values()]
+        return [sum(x == 1 for x, _ in v), sum(x == -1 for x, _ in v),
+                sum(x == 1 and t >= since for x, t in v), sum(x == -1 and t >= since for x, t in v)]
 
     def all(self):
         with self.lock:
@@ -379,14 +392,16 @@ class Votes:
     def mine(self, user_id):
         uid = str(user_id)
         with self.lock:
-            return {tid: v[uid] for tid, v in self.data.items() if uid in v}
+            return {tid: self._split(v[uid])[0] for tid, v in self.data.items() if uid in v}
 
     def set(self, tid, user_id, vote):
         uid = str(user_id)
         with self.lock:
             v = self.data.setdefault(tid, {})
             if vote:
-                v[uid] = vote
+                # Gleiche Stimme noch einmal: Zeitpunkt bleibt (sonst ließe sich der Trend pflegen).
+                old, ts = self._split(v.get(uid))
+                v[uid] = [vote, ts if old == vote and ts else int(time.time())]
             else:
                 v.pop(uid, None)
                 if not v:
@@ -441,6 +456,48 @@ class KnownThemes:
 KNOWN = KnownThemes()
 
 
+def fold(s):
+    """Vergleichsschlüssel für Antworten: ohne Groß/klein, Akzente, Leer- und Satzzeichen."""
+    s = s.lower().replace("ß", "ss").replace("ä", "ae").replace("ö", "oe").replace("ü", "ue")
+    s = unicodedata.normalize("NFKD", s)
+    return "".join(c for c in s if c.isalnum())
+
+
+def existing_answers():
+    """Antworten veröffentlichter Themes je Frage: {Schlüssel: {fold(Antwort): Antwort}}."""
+    out = {}
+    entries = []
+    meta = os.path.join(ROOT, "meta")
+    if os.path.isdir(meta):
+        for n in sorted(os.listdir(meta)):
+            if n.endswith(".json"):
+                try:
+                    with open(os.path.join(meta, n), encoding="utf-8") as f:
+                        entries.append(json.load(f))
+                except (OSError, ValueError):
+                    pass
+    url = f"https://raw.githubusercontent.com/{CFG.repo}/{CFG.branch}/index.json"
+    try:
+        _, idx = http_json("GET", url, timeout=20)
+        entries += [t for t in (idx or {}).get("themes", []) if isinstance(t, dict)]
+    except (GitHubError, OSError, ValueError):
+        pass
+    for e in entries:
+        for k, v in (e.get("details") or {}).items():
+            if isinstance(v, str) and v.strip() and k != "color":
+                out.setdefault(k, {}).setdefault(fold(v), v.strip())
+    return out
+
+
+def canonical_details(details, known):
+    """Gleiche Antwort anders geschrieben („genshin impact“, „Genshin-Impact“): die Schreibweise
+    des schon veröffentlichten Themes nehmen, damit der Filter in „Entdecken“ nicht zerfällt."""
+    out = {}
+    for k, v in details.items():
+        out[k] = known.get(k, {}).get(fold(v), v) if k != "color" else v
+    return out
+
+
 # ----------------------------------------------------------------------------------- Freigabe
 
 def publish(sub, data, by):
@@ -459,6 +516,8 @@ def publish(sub, data, by):
     tid = slug(sub["title"])
     if tid in taken:
         tid = f"{tid}-{sub['id'][:6]}"
+    if sub.get("details"):
+        sub = dict(sub, details=canonical_details(sub["details"], existing_answers()))
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         preview = z.read("preview.png")
     entry = {
@@ -908,7 +967,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.error(400, "bad_vote")
         if not KNOWN.has(tid):
             return self.error(404, "unknown_theme")
-        up, down = VOTES.set(tid, user["id"], vote)
+        up, down = VOTES.set(tid, user["id"], vote)[:2]
         self.json(200, {"theme": tid, "up": up, "down": down, "mine": vote})
 
     def api_submit(self):
