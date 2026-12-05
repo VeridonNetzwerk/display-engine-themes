@@ -121,6 +121,8 @@ MIME = {
 
 MSG = {
     "auth": ("Bitte melde dich mit GitHub an.", "Please sign in with GitHub."),
+    "github_down": ("GitHub ist gerade nicht erreichbar. Bitte versuche es gleich noch einmal.",
+                    "GitHub cannot be reached right now. Please try again in a moment."),
     "banned": ("Dein Konto darf keine Themes mehr einreichen.", "Your account may no longer submit themes."),
     "young": ("Dein GitHub-Konto ist jünger als {0} Tage.", "Your GitHub account is younger than {0} days."),
     "pending": ("Du hast schon {0} Themes, die noch geprüft werden. Warte bitte, bis sie angesehen wurden.",
@@ -204,8 +206,18 @@ def http_json(method, url, token=None, body=None, form=None, timeout=60):
         raise GitHubError(e.code, j) from None
 
 
+class GitHubDown(Exception):
+    """GitHub hat nicht geantwortet (Netz, Zeitüberschreitung, 5xx, Ratenlimit).
+    Sagt nichts über den Schlüssel: die App darf deshalb nicht abmelden."""
+
+
 class UserCache:
-    """GitHub-Zugangsschlüssel → Konto, 10 Minuten zwischengespeichert (nur der Hash des Schlüssels)."""
+    """GitHub-Zugangsschlüssel → Konto, 6 Stunden zwischengespeichert (nur der Hash des Schlüssels).
+
+    Nur wenn GitHub den Schlüssel ausdrücklich ablehnt (401), gilt er als ungültig. Kann GitHub
+    nicht gefragt werden, hilft ein abgelaufener Eintrag weiter; sonst kommt `GitHubDown`."""
+
+    TTL = 6 * 3600
 
     def __init__(self):
         self.lock = threading.Lock()
@@ -221,13 +233,23 @@ class UserCache:
                 return hit[1]
         try:
             _, u = http_json("GET", CFG.github_api + "/user", token=token, timeout=20)
-        except (GitHubError, OSError):
-            return None
+        except GitHubError as e:
+            if e.status == 401:
+                with self.lock:
+                    self.items.pop(key, None)
+                return None
+            if hit:
+                return hit[1]
+            raise GitHubDown(str(e)) from None
+        except (OSError, ValueError) as e:
+            if hit:
+                return hit[1]
+            raise GitHubDown(str(e)) from None
         user = {"login": u["login"], "id": u["id"], "created_at": u.get("created_at", "")}
         with self.lock:
             if len(self.items) > 5000:
                 self.items.clear()
-            self.items[key] = (time.time() + 600, user)
+            self.items[key] = (time.time() + self.TTL, user)
         return user
 
 
@@ -918,7 +940,11 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---------- API für Display Engine
     def api_user(self):
-        user = USERS.get(self.bearer())
+        try:
+            user = USERS.get(self.bearer())
+        except GitHubDown:
+            self.error(503, "github_down")
+            return None
         if not user:
             self.error(401, "auth")
         return user
@@ -937,7 +963,13 @@ class Handler(BaseHTTPRequestHandler):
         out = {"votes": VOTES.all()}
         token = self.bearer()
         if token:
-            user = USERS.get(token)
+            try:
+                user = USERS.get(token)
+            except GitHubDown:
+                # Zahlen trotzdem zeigen, eigene Stimmen fehlen diesmal. Die App bleibt angemeldet.
+                out["github_down"] = True
+                self.json(200, out)
+                return
             if not user:
                 return self.error(401, "auth")
             out["login"] = user["login"]
