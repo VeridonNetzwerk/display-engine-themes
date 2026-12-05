@@ -18,6 +18,7 @@ MAX_FILES = 256
 MAX_FILE_BYTES = 32 * 1024 * 1024
 MAX_TOTAL_BYTES = 96 * 1024 * 1024
 MAX_PREVIEW_BYTES = 3 * 1024 * 1024
+MAX_ANIM_BYTES = 4 * 1024 * 1024
 MAX_RATIO = 200  # entpackt / gepackt, gegen ZIP-Bomben
 MAX_CANVAS = 4096
 
@@ -107,6 +108,8 @@ class Result:
         self.notes = []
         self.theme = None
         self.preview = None
+        # Kurze Vorschau-Animation (preview.gif), freiwillig
+        self.anim = None
         self.sha256 = None
         self.size = 0
 
@@ -136,7 +139,7 @@ def check(data, schema_path=None):
         if name in files:
             r.errors.append(f"„{name}“ kommt doppelt vor.")
             continue
-        if not (name in ("theme.json", "preview.png") or SAFE_ASSET.match(name)) or ".." in name:
+        if not (name in ("theme.json", "preview.png", "preview.gif") or SAFE_ASSET.match(name)) or ".." in name:
             r.errors.append(f"Nicht erlaubter Dateiname „{name}“.")
             continue
         if i.flag_bits & 0x1:
@@ -200,6 +203,18 @@ def check(data, schema_path=None):
         if not (1 <= pw <= MAX_CANVAS and 1 <= ph <= MAX_CANVAS):
             r.errors.append("preview.png hat eine unsinnige Größe.")
         r.preview = preview
+
+    anim = files.pop("preview.gif", None)
+    if anim is not None:
+        if len(anim) > MAX_ANIM_BYTES or anim[:6] not in (b"GIF87a", b"GIF89a"):
+            r.errors.append("preview.gif ist kein GIF oder größer als 4 MB.")
+        else:
+            aw = int.from_bytes(anim[6:8], "little")
+            ah = int.from_bytes(anim[8:10], "little")
+            if not (1 <= aw <= 1024 and 1 <= ah <= 1024):
+                r.errors.append("preview.gif hat eine unsinnige Größe (höchstens 1024 Pixel).")
+            else:
+                r.anim = anim
 
     for name, b in files.items():
         ext = name.rsplit(".", 1)[-1].lower() if "." in name else ""

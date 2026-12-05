@@ -522,6 +522,21 @@ def canonical_details(details, known):
 
 # ----------------------------------------------------------------------------------- Freigabe
 
+def split_anim(data):
+    """Nimmt preview.gif aus der .detheme-Datei: Die Animation liegt in previews/, die Theme-Datei
+    bleibt so, wie auch ältere Versionen von Display Engine sie lesen. Gibt (Theme, GIF|None)."""
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        if "preview.gif" not in z.namelist():
+            return data, None
+        anim = z.read("preview.gif")
+        out = io.BytesIO()
+        with zipfile.ZipFile(out, "w") as o:
+            for i in z.infolist():
+                if i.filename != "preview.gif":
+                    o.writestr(i, z.read(i), compress_type=i.compress_type)
+    return out.getvalue(), anim
+
+
 def publish(sub, data, by):
     """Schreibt Theme, Vorschau und meta/<id>.json in einem Commit ins Theme-Repository."""
     if not CFG.bot_token:
@@ -540,6 +555,7 @@ def publish(sub, data, by):
         tid = f"{tid}-{sub['id'][:6]}"
     if sub.get("details"):
         sub = dict(sub, details=canonical_details(sub["details"], existing_answers()))
+    data, anim = split_anim(data)
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         preview = z.read("preview.png")
     entry = {
@@ -555,6 +571,7 @@ def publish(sub, data, by):
         **({"details": sub["details"]} if sub.get("details") else {}),
         "file": f"themes/{tid}.detheme",
         "preview": f"previews/{tid}.png",
+        **({"anim": f"previews/{tid}.gif"} if anim else {}),
         "size": len(data),
         "sha256": hashlib.sha256(data).hexdigest(),
         "license": sub["license"],
@@ -567,6 +584,7 @@ def publish(sub, data, by):
     files = [
         (entry["file"], data),
         (entry["preview"], preview),
+        *([(entry["anim"], anim)] if anim else []),
         (f"meta/{tid}.json", (json.dumps(entry, indent=2, ensure_ascii=False) + "\n").encode()),
     ]
     blobs = []

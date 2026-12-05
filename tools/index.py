@@ -84,18 +84,22 @@ def main():
                     tid, os.path.join(ROOT, e["preview"]), not check_only)
             except (OSError, ValueError) as x:
                 problems.append(f"{where}: Vorschaubild unlesbar ({x})")
+        if "anim" in e and (e["anim"] != f"previews/{tid}.gif"
+                            or not os.path.exists(os.path.join(ROOT, e["anim"]))):
+            problems.append(f"{where}: anim muss previews/{tid}.gif sein und existieren")
         if hashlib.sha256(data).hexdigest() != e.get("sha256") or len(data) != e.get("size"):
             problems.append(f"{where}: sha256/size passen nicht zur Datei")
         r = detheme.check(data, SCHEMA)
         problems += [f"{e['file']}: {x}" for x in r.errors]
         themes.append(e)
     known = {f"{t['id']}.detheme" for t in themes}
-    for d, ext in (("themes", ".detheme"), ("previews", ".png")):
+    for d, exts in (("themes", (".detheme",)), ("previews", (".png", ".gif"))):
         p = os.path.join(ROOT, d)
         for n in sorted(os.listdir(p)) if os.path.isdir(p) else []:
             if n in (".gitkeep", "sized"):
                 continue
-            if not n.endswith(ext) or f"{n[: -len(ext)]}.detheme" not in known:
+            ext = next((x for x in exts if n.endswith(x)), None)
+            if ext is None or f"{n[: -len(ext)]}.detheme" not in known:
                 problems.append(f"{d}/{n}: gehört zu keinem Eintrag in meta/")
     if problems:
         print("\n".join(problems))
