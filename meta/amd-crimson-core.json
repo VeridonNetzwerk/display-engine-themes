@@ -1,0 +1,27 @@
+{
+  "id": "amd-crimson-core",
+  "title": "AMD Crimson Core",
+  "author": "VeridonNetzwerk",
+  "description": "A futuristic system monitoring theme inspired by AMD's iconic red and black design language.",
+  "display": "",
+  "width": 1920,
+  "height": 480,
+  "tags": [
+    "turzx"
+  ],
+  "category": "monitor",
+  "details": {
+    "hardware": "AMD"
+  },
+  "file": "themes/amd-crimson-core.detheme",
+  "preview": "previews/amd-crimson-core.png",
+  "anim": "previews/amd-crimson-core.gif",
+  "size": 4706241,
+  "sha256": "b0a8940cecdffdd65f15782536c41b8f5b533e8289b0a9ca2256ec9e748bd767",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "TURZX",
+  "added": "2026-12-06",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "a43363436b0cc7c7"
+}
