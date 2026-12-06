@@ -108,6 +108,27 @@ LICENSES = ["CC-BY-4.0"]
 DETAIL_KEYS = {"game", "anime", "character", "franchise", "hardware", "style", "motif", "brand", "model",
                "subject", "color"}
 COLORS = {"black", "white", "red", "orange", "yellow", "green", "cyan", "blue", "purple", "pink", "colorful"}
+# Fragen je Kategorie (wie QUESTIONS in store.rs); dazu bei allen „color“.
+QUESTIONS = {"gaming": ["game", "character"], "anime": ["anime", "character"],
+             "scifi": ["franchise", "character"], "monitor": ["hardware"], "minimal": ["style"],
+             "nature": ["motif"], "vehicles": ["brand", "model"], "abstract": ["style"], "other": ["subject"]}
+DETAIL_LABELS = {"game": "Spiel", "anime": "Anime", "character": "Figur / Objekt", "franchise": "Reihe",
+                 "hardware": "Hardware", "style": "Stil", "motif": "Motiv", "brand": "Marke",
+                 "model": "Modell", "subject": "Thema", "color": "Farben"}
+CATEGORY_LABELS = {"gaming": "Gaming", "anime": "Anime", "scifi": "Sci-Fi", "monitor": "Systemmonitor",
+                   "minimal": "Minimal", "nature": "Natur", "vehicles": "Fahrzeuge", "abstract": "Abstrakt",
+                   "other": "Sonstiges"}
+# Farbnamen → fester Schlüssel (sonst bleibt die Farbe freier Text).
+COLOR_NAMES = {
+    "black": ["schwarz", "dunkel", "black", "dark"], "white": ["weiss", "weiß", "hell", "white", "light"],
+    "red": ["rot", "red"], "orange": ["orange"], "yellow": ["gelb", "yellow"], "green": ["grün", "gruen", "green"],
+    "cyan": ["türkis", "tuerkis", "cyan", "turquoise"], "blue": ["blau", "blue"],
+    "purple": ["lila", "violett", "purple", "violet"], "pink": ["pink", "rosa"],
+    "colorful": ["bunt", "colorful", "colourful"],
+}
+COLOR_DE = {"black": "Schwarz", "white": "Weiß", "red": "Rot", "orange": "Orange", "yellow": "Gelb",
+            "green": "Grün", "cyan": "Türkis", "blue": "Blau", "purple": "Lila", "pink": "Pink",
+            "colorful": "Bunt"}
 THEME_ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 SUB_ID = re.compile(r"^[a-f0-9]{16}$")
 MIME = {
@@ -367,9 +388,18 @@ def detail_values(v):
     return [x.strip() for x in v.split(",") if x.strip()]
 
 
+def color_key(x):
+    """Bekannte Farbe („Rot“, „red“) → Schlüssel, sonst der Text."""
+    f = fold(x)
+    for k, names in COLOR_NAMES.items():
+        if f == fold(k) or f in (fold(n) for n in names):
+            return k
+    return x
+
+
 def clean_details(raw):
-    """Antworten aus dem Fragebogen: nur bekannte Schlüssel, Farben aus der festen Liste, je Frage
-    höchstens MAX_VALUES kurze Antworten (doppelte fallen weg)."""
+    """Antworten aus dem Fragebogen: nur bekannte Schlüssel, je Frage höchstens MAX_VALUES kurze
+    Antworten (doppelte fallen weg); bekannte Farben als Schlüssel."""
     try:
         d = json.loads(raw) if raw else {}
     except ValueError:
@@ -383,7 +413,9 @@ def clean_details(raw):
         vals, seen = [], set()
         for x in detail_values(v):
             x = clean(x, 60)
-            if not x or (k == "color" and x not in COLORS) or fold(x) in seen:
+            if k == "color" and x:
+                x = color_key(x)
+            if not x or fold(x) in seen:
                 continue
             seen.add(fold(x))
             vals.append(x)
@@ -521,7 +553,7 @@ def existing_answers():
         pass
     for e in entries:
         for k, v in (e.get("details") or {}).items():
-            if isinstance(v, str) and k != "color":
+            if isinstance(v, str):
                 for x in detail_values(v):
                     out.setdefault(k, {}).setdefault(fold(x), x)
     return out
@@ -532,8 +564,7 @@ def canonical_details(details, known):
     des schon veröffentlichten Themes nehmen, damit der Filter in „Entdecken“ nicht zerfällt."""
     out = {}
     for k, v in details.items():
-        out[k] = v if k == "color" else ", ".join(known.get(k, {}).get(fold(x), x)
-                                                  for x in detail_values(v))
+        out[k] = ", ".join(known.get(k, {}).get(fold(x), x) for x in detail_values(v))
     return out
 
 
@@ -632,65 +663,72 @@ def publish(sub, data, by):
 
 CSS = """
 :root{--bg:#313338;--panel:#2b2d31;--card2:#383a40;--input:#1e1f22;--header:#1e1f22;--line:#3f4147;
+--hover:#3a3c42;--btn:#4e5058;--btn-h:#6d6f78;
 --text:#f2f3f5;--text2:#dbdee1;--muted:#b5bac1;--dim:#949ba4;--acc:#5865f2;--acc-h:#4752c4;--acc2:#949cf7;
 --ok:#23a55a;--bad:#da373c;--warn:#f0b232;--black:#111214}
 *{box-sizing:border-box}html{color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
 a{color:var(--acc2);text-decoration:none}a:hover{text-decoration:underline}
 code{font:12px Consolas,ui-monospace,monospace;background:var(--input);padding:1px 5px;border-radius:4px;word-break:break-all}
-.top{position:sticky;top:0;z-index:5;background:var(--header);border-bottom:1px solid #00000040;height:56px;
-display:flex;align-items:center;gap:22px;padding:0 24px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--acc);height:56px;
+display:flex;align-items:flex-end;gap:22px;padding:0 16px}
+.top>*{margin-bottom:8px}.top .nav{margin-bottom:0}
 .brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:650;font-size:15px}
 .brand:hover{text-decoration:none}.brand img{width:34px;height:34px;object-fit:contain}.brand span{color:var(--dim);font-weight:400}
-.nav{display:flex;gap:4px}.nav a{color:var(--muted);padding:6px 12px;border-radius:6px;font-weight:500}
-.nav a:hover{background:#ffffff0d;color:var(--text);text-decoration:none}.nav a.on{background:var(--acc);color:#fff}
+.nav{display:flex;gap:2px}.nav a{color:var(--text2);padding:7px 14px;border-radius:4px 4px 0 0;font-weight:500;
+font-size:15px;background:var(--panel)}
+.nav a:hover{background:var(--hover);color:var(--text);text-decoration:none}.nav a.on{background:var(--acc);color:#fff}
 .user{margin-left:auto;display:flex;align-items:center;gap:10px}
 .avatar{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;
 font-weight:700;font-size:13px;text-transform:uppercase}
-main{max-width:1320px;margin:0 auto;padding:26px 24px 60px}
+main{max-width:1400px;margin:0 auto;padding:16px 16px 60px}
 h1{font-size:22px;margin:0;font-weight:650}
-h2{font-size:12px;color:var(--acc2);letter-spacing:.06em;text-transform:uppercase;margin:30px 0 12px;font-weight:700;
+h2{font-size:12px;color:var(--dim);letter-spacing:.04em;text-transform:uppercase;margin:26px 0 10px;font-weight:700;
 display:flex;align-items:center;gap:8px}
 .count{background:var(--card2);color:var(--text2);border-radius:10px;padding:0 8px;font-size:11px;letter-spacing:0}
 .muted{color:var(--dim)}.small{font-size:12px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;border-left:4px solid var(--acc)}
-.stat b{display:block;font-size:26px;line-height:1.1;font-weight:650}.stat span{color:var(--dim);font-size:12px}
-.stat.ok{border-left-color:var(--ok)}.stat.bad{border-left-color:var(--bad)}.stat.warn{border-left-color:var(--warn)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;color:inherit;display:block;
-transition:transform .12s,border-color .12s,box-shadow .12s}
-a.card:hover{text-decoration:none;transform:translateY(-2px);border-color:var(--acc);box-shadow:0 8px 24px #00000055}
-.thumb{aspect-ratio:16/9;background:var(--black);display:grid;place-items:center;overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:contain;display:block}
-.cbody{padding:11px 13px 13px}.ctitle{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.chip{background:var(--card2);color:var(--text2);border-radius:5px;padding:1px 7px;font-size:11.5px}
-.pill{display:inline-block;border-radius:10px;padding:1px 9px;font-size:12px;font-weight:600;color:#fff;background:#4e5058;
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.stat{background:var(--panel);border-radius:6px;padding:12px 16px}
+.stat b{display:block;font-size:26px;line-height:1.1;font-weight:650;color:var(--acc2)}.stat span{color:var(--dim);font-size:12px}
+.stat.ok b{color:var(--ok)}.stat.bad b{color:var(--bad)}.stat.warn b{color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.card{background:var(--panel);border-radius:6px;overflow:hidden;color:inherit;display:block;outline:2px solid transparent;
+outline-offset:-2px;transition:outline-color .1s}
+a.card:hover{text-decoration:none;outline-color:#ffffff70}
+.thumb{position:relative;aspect-ratio:4/3;background:var(--black);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .name{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 8px;text-align:center;
+background:linear-gradient(180deg,#0000,#000000d0)}
+.ctitle{font-weight:600;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumb .by{color:#ffffffb0;font-size:11.5px}
+.cbody{padding:8px 10px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{background:transparent;border:1px solid var(--line);color:var(--text2);border-radius:11px;padding:0 8px;font-size:11.5px}
+.pill{display:inline-block;border-radius:11px;padding:1px 9px;font-size:12px;font-weight:600;color:#fff;background:#4e5058;
 vertical-align:middle}
 .pill.pending{background:var(--acc)}.pill.approved{background:var(--ok)}.pill.rejected{background:var(--bad)}
-.empty{background:var(--panel);border:1px dashed var(--line);border-radius:8px;padding:34px;text-align:center;color:var(--dim)}
+.empty{background:var(--panel);border-radius:6px;padding:34px;text-align:center;color:var(--dim)}
 .empty b{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
 .empty i{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#23a55a26;color:var(--ok);
 font-style:normal;font-size:22px;margin-bottom:10px}
-table.list{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+table.list{width:100%;border-collapse:collapse;background:var(--panel);border-radius:6px;overflow:hidden}
 .list th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);font-weight:600;
 padding:9px 12px;background:#00000018}
-.list td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}.list tr:hover td{background:#ffffff06}
+.list td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}.list tr:hover td{background:var(--hover)}
 .back{display:inline-block;margin-bottom:14px;color:var(--muted)}
 .titlebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:22px;align-items:start}
-.side{position:sticky;top:76px;display:flex;flex-direction:column;gap:14px}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
-.box h3{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc2)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:12px;align-items:start}
+.side{position:sticky;top:70px;display:flex;flex-direction:column;gap:8px}
+.box{background:var(--panel);border-radius:6px;padding:14px 16px}
+.box h3{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--dim)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}dt{color:var(--dim)}dd{margin:0;min-width:0}
-.hero{background:var(--black);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.hero{background:var(--black);border-radius:6px;overflow:hidden}
 .hero img{width:100%;max-height:470px;object-fit:contain;display:block}
 .hint{color:var(--dim);font-size:12px;margin:8px 2px 0}
 .desc{white-space:pre-wrap;color:var(--text2);margin:0}
-.callout{background:#f0b2321a;border:1px solid #f0b23255;color:var(--warn);border-radius:8px;padding:10px 12px}
-.assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.assets figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.callout{background:#f0b2321a;color:var(--warn);border-radius:6px;padding:10px 12px}
+.assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.assets figure{margin:0;background:var(--panel);border-radius:6px;overflow:hidden}
 .assets img,.assets video{width:100%;height:180px;object-fit:contain;background:var(--black);display:block}
 .assets audio{width:100%;margin:12px 0 0;display:block}
 .font{height:180px;display:grid;place-items:center;background:var(--black);font-size:54px;color:var(--text2)}
@@ -698,24 +736,26 @@ figcaption{font-size:12px;color:var(--muted);padding:8px 10px;word-break:break-a
 .texts{list-style:none;margin:0;padding:0}.texts li{padding:6px 0;border-top:1px solid var(--line)}
 .texts li:first-child{border-top:0}.texts code{margin-right:8px}
 details summary{cursor:pointer;color:var(--muted);margin:22px 0 8px}
-pre{background:var(--input);border:1px solid var(--line);padding:12px;border-radius:8px;overflow:auto;max-height:440px;
+pre{background:var(--input);padding:12px;border-radius:6px;overflow:auto;max-height:440px;
 font:12px/1.45 Consolas,ui-monospace,monospace}
 form{margin:0}.stack{display:flex;flex-direction:column;gap:8px}
 .check{display:flex;gap:8px;align-items:flex-start;color:var(--text2);font-size:13px;cursor:pointer}
 .check input{margin-top:3px;accent-color:var(--ok)}
 hr{border:0;border-top:1px solid var(--line);margin:14px 0}
-button{border:0;border-radius:6px;padding:9px 14px;color:#fff;background:#4e5058;font:inherit;font-weight:600;cursor:pointer;
-transition:filter .12s}button:hover{filter:brightness(1.12)}
-button.ok{background:var(--ok)}button.bad{background:var(--bad)}button.acc{background:var(--acc)}
-button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:500;padding:6px 12px}
-button.ghost:hover{color:var(--text);background:#ffffff0d}button.wide{width:100%}
-input[type=text],textarea{width:100%;background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:6px;
-padding:8px 10px;font:inherit;resize:vertical}input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+button{border:0;border-radius:4px;padding:9px 16px;color:#fff;background:var(--btn);font:inherit;font-weight:500;cursor:pointer;
+transition:background .09s}button:hover{background:var(--btn-h)}
+button.ok{background:var(--acc)}button.ok:hover{background:var(--acc-h)}
+button.bad{background:var(--bad)}button.bad:hover{background:#a12d2f}button.acc{background:var(--acc)}
+button.ghost{background:var(--btn);color:var(--text);padding:6px 12px}
+button.ghost:hover{background:var(--btn-h)}button.wide{width:100%}
+select,input[type=text],textarea{width:100%;background:var(--input);color:var(--text);border:1px solid transparent;
+border-radius:4px;padding:8px 10px;font:inherit;resize:vertical}
+select:focus,input[type=text]:focus,textarea:focus{outline:0;border-color:var(--acc)}
 details.ban summary{margin:0;color:var(--bad);font-size:13px}
 .hello{min-height:calc(100vh - 56px);display:grid;place-items:center;padding:24px}
 .hello .box{max-width:460px;text-align:center;padding:34px 30px}
 .hello img{width:96px;height:96px;object-fit:contain}.hello h1{margin:12px 0 6px}.hello p{color:var(--text2)}
-.btn{display:inline-block;background:var(--acc);color:#fff;border-radius:6px;padding:10px 18px;font-weight:600;margin-top:8px}
+.btn{display:inline-block;background:var(--acc);color:#fff;border-radius:4px;padding:10px 18px;font-weight:600;margin-top:8px}
 .btn:hover{background:var(--acc-h);text-decoration:none}
 @media (max-width:900px){.layout{grid-template-columns:1fr}.side{position:static}.nav{display:none}}
 """
@@ -794,6 +834,52 @@ def theme_texts(theme):
     return out
 
 
+def show_values(k, v):
+    """Antworten zum Anzeigen: bekannte Farben deutsch."""
+    vals = detail_values(v)
+    return ", ".join(COLOR_DE.get(x, x) for x in vals) if k == "color" else ", ".join(vals)
+
+
+def edit_box(sub, sid, c):
+    """Formular „Angaben bearbeiten“ auf der Prüfseite. Vorschläge (datalist) sind die schon
+    veröffentlichten Schreibweisen; mehrere Antworten mit Komma trennen."""
+    known = existing_answers()
+    cat = sub.get("category", "")
+    opts = "".join(f'<option value="{k}"{" selected" if k == cat else ""}>{esc(l)}</option>'
+                   for k, l in CATEGORY_LABELS.items())
+    opts = f'<option value=""{" selected" if not cat else ""}>automatisch</option>' + opts
+    details = sub.get("details", {})
+    fields = ""
+    keys = QUESTIONS.get(cat, []) + ["color"]
+    for k in keys:
+        vals = sorted(known.get(k, {}).values(), key=str.lower)
+        if k == "color":
+            vals = sorted(set(COLOR_DE.get(x, x) for x in vals) | set(COLOR_DE.values()), key=str.lower)
+        dl = "".join(f'<option value="{esc(x)}">' for x in vals[:300])
+        hint = ", ".join(vals[:12])
+        fields += (f'<label class="small muted">{esc(DETAIL_LABELS.get(k, k))}</label>'
+                   f'<input type="text" name="d_{k}" list="dl_{k}" maxlength="400" '
+                   f'value="{esc(show_values(k, details.get(k, "")))}" placeholder="mehrere mit Komma trennen">'
+                   f'<datalist id="dl_{k}">{dl}</datalist>'
+                   + (f'<p class="muted small" style="margin:-4px 0 4px">Schon vorhanden: {esc(hint)}</p>' if hint else ""))
+    other = [k for k in details if k not in keys]
+    note = (f'<p class="muted small" style="margin:0">Antworten zu anderen Kategorien ({esc(", ".join(other))}) '
+            'fallen beim Speichern weg.</p>' if other else "")
+    return ('<div class="box"><h3>Angaben bearbeiten</h3>'
+            f'<form class="stack" method="post" action="/admin/s/{sid}/edit">{c}'
+            '<label class="small muted">Titel</label>'
+            f'<input type="text" name="title" maxlength="80" required value="{esc(sub["title"])}">'
+            '<label class="small muted">Kategorie</label>'
+            f'<select name="category" onchange="this.form.querySelector(\'.catnote\').hidden=false">{opts}</select>'
+            '<p class="catnote muted small" hidden style="margin:0">Erst speichern, dann erscheinen die Fragen der neuen Kategorie.</p>'
+            + fields + note +
+            '<label class="small muted">Stichwörter</label>'
+            f'<input type="text" name="tags" maxlength="400" value="{esc(", ".join(sub.get("tags", [])))}">'
+            '<label class="small muted">Beschreibung</label>'
+            f'<textarea name="description" rows="3" maxlength="1000">{esc(sub.get("description", ""))}</textarea>'
+            '<button class="wide">Speichern</button></form></div>')
+
+
 def sub_card(s):
     chips = [esc(s["license"]), size_text(s.get("size", 0))]
     if s.get("ported_from"):
@@ -802,10 +888,11 @@ def sub_card(s):
         chips.append(f'{s["width"]}×{s["height"]}')
     chips += [esc(t) for t in s.get("tags", [])[:3]]
     return (f'<a class="card" href="/admin/s/{s["id"]}"><div class="thumb">'
-            f'<img loading="lazy" src="/admin/s/{s["id"]}/file?name=preview.png" alt=""></div>'
-            f'<div class="cbody"><div class="ctitle">{esc(s["title"])}</div>'
-            f'<div class="muted small">von <b>{esc(s["login"])}</b> · {ago(s["created"])}</div>'
-            '<div class="chips">' + "".join(f'<span class="chip">{c}</span>' for c in chips) + '</div></div></a>')
+            f'<img loading="lazy" src="/admin/s/{s["id"]}/file?name=preview.png" alt="">'
+            f'<div class="name"><div class="ctitle">{esc(s["title"])}</div>'
+            f'<div class="by">{esc(s["login"])} · {ago(s["created"])}</div></div></div>'
+            '<div class="cbody"><div class="chips">' + "".join(f'<span class="chip">{c}</span>' for c in chips)
+            + '</div></div></a>')
 
 
 def status_text(st):
@@ -968,6 +1055,9 @@ class Handler(BaseHTTPRequestHandler):
                 with SESS_LOCK:
                     SESSIONS.pop(s["sid"], None)
                 return self.redirect("/", {"Set-Cookie": "de_admin=; Max-Age=0; Path=/; HttpOnly; Secure; SameSite=Lax"})
+            m = re.match(r"^/admin/s/([a-f0-9]{16})/edit$", p)
+            if m:
+                return self.admin_edit(s, m.group(1), f)
             m = re.match(r"^/admin/s/([a-f0-9]{16})/(approve|reject|ban)$", p)
             if m:
                 return self.admin_action(s, m.group(1), m.group(2), f)
@@ -1224,7 +1314,7 @@ class Handler(BaseHTTPRequestHandler):
                    ("Original von", esc(sub.get("original_author", "")))] if sub.get("ported_from") else []),
                 ("Stichwörter", esc(", ".join(sub.get("tags", []))) or "<span class='muted'>–</span>"),
                 ("Kategorie", esc(sub.get("category", "")) or "<span class='muted'>automatisch</span>"),
-                *[(esc(k), esc(v)) for k, v in sub.get("details", {}).items()],
+                *[(esc(DETAIL_LABELS.get(k, k)), esc(show_values(k, v))) for k, v in sub.get("details", {}).items()],
                 ("SHA-256", f"<code>{esc(sub['sha256'][:16])}…</code>")]
         if sub.get("theme_id"):
             rows.append(("Kennung", f"<code>{esc(sub['theme_id'])}</code>"))
@@ -1240,6 +1330,7 @@ class Handler(BaseHTTPRequestHandler):
         side += "".join(f"<div class='callout'>{esc(n)}</div>" for n in sub.get("notes", []))
         if sub["status"] == "pending":
             c = f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">'
+            side += edit_box(sub, sid, c)
             side += ('<div class="box"><h3>Entscheidung</h3>'
                      f'<form class="stack" method="post" action="/admin/s/{sid}/approve">{c}'
                      '<label class="check"><input type="checkbox" required> Ich habe Vorschau, alle Dateien und Texte '
@@ -1337,6 +1428,24 @@ class Handler(BaseHTTPRequestHandler):
             h["Content-Range"] = f"bytes {a}-{b}/{n}"
             return self.send(206, data[a:b + 1], ctype, h)
         self.send(200, data, ctype, h)
+
+    def admin_edit(self, s, sid, f):
+        """Angaben vor der Freigabe ändern (Titel, Kategorie, Stichwörter, Antworten)."""
+        sub = STORE.get(sid)
+        if not sub or sub["status"] != "pending":
+            return self.redirect(f"/admin/s/{sid}")
+        title = clean(f.get("title", ""), 80)
+        if title:
+            sub["title"] = title
+        sub["description"] = clean(f.get("description", ""), 1000, lines=True)
+        sub["tags"] = [clean(t, 30) for t in re.split(r"[,;]", f.get("tags", "")) if t.strip()][:12]
+        cat = f.get("category", "")
+        sub["category"] = cat if cat in CATEGORIES else ""
+        keys = QUESTIONS.get(sub["category"], []) + ["color"]
+        sub["details"] = clean_details(json.dumps({k: f.get("d_" + k, "") for k in keys}))
+        STORE.save(sub)
+        log("Angaben geändert:", sid, "von", s["login"])
+        self.redirect(f"/admin/s/{sid}?gespeichert=1")
 
     def admin_action(self, s, sid, action, f):
         sub = STORE.get(sid)
