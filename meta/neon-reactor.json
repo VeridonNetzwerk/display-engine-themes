@@ -1,0 +1,28 @@
+{
+  "id": "neon-reactor",
+  "title": "NEON REACTOR",
+  "author": "VeridonNetzwerk",
+  "description": "A cyberpunk HUD interface built around a glowing reactor core. Electric cyan and neon magenta bring a sleek, high-tech cockpit feel to your desktop.",
+  "display": "",
+  "width": 1920,
+  "height": 480,
+  "tags": [
+    "turzx"
+  ],
+  "category": "monitor",
+  "details": {
+    "color": "blue",
+    "hardware": "Intel, ROG (ASUS)"
+  },
+  "file": "themes/neon-reactor.detheme",
+  "preview": "previews/neon-reactor.png",
+  "anim": "previews/neon-reactor.gif",
+  "size": 8323045,
+  "sha256": "e72d24dda8f7bcb59ad6876eb5028cb9af0b94ec96fa7a483c6ec45dff4a76d5",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "TURZX",
+  "added": "2026-12-06",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "337379155ff1d8d0"
+}
