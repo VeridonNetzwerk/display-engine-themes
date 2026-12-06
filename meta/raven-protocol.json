@@ -1,0 +1,28 @@
+{
+  "id": "raven-protocol",
+  "title": "RAVEN PROTOCOL",
+  "author": "VeridonNetzwerk",
+  "description": "A dark tactical interface inspired by the intense atmosphere of futuristic warfare. Featuring striking crimson visuals, masked operators and raven-inspired artwork.",
+  "display": "",
+  "width": 1920,
+  "height": 480,
+  "tags": [
+    "turzx"
+  ],
+  "category": "monitor",
+  "details": {
+    "color": "black",
+    "hardware": "APEX Legends"
+  },
+  "file": "themes/raven-protocol.detheme",
+  "preview": "previews/raven-protocol.png",
+  "anim": "previews/raven-protocol.gif",
+  "size": 3918918,
+  "sha256": "37043d6ccfe985aafa1db96283081ed0eede9ee2f7fde576e2c0ea716eec1a51",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "TURZX",
+  "added": "2026-12-06",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "7b648b5f2a936667"
+}
