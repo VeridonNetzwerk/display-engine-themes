@@ -359,8 +359,17 @@ API_RATE = RateLimit(600)
 VOTE_RATE = RateLimit(300)
 
 
+MAX_VALUES = 6
+
+
+def detail_values(v):
+    """Mehrere Antworten auf eine Frage stehen kommagetrennt in einem Text („Naruto, One Piece“)."""
+    return [x.strip() for x in v.split(",") if x.strip()]
+
+
 def clean_details(raw):
-    """Antworten aus dem Fragebogen: nur bekannte Schlüssel, Farbe aus der festen Liste, kurz."""
+    """Antworten aus dem Fragebogen: nur bekannte Schlüssel, Farben aus der festen Liste, je Frage
+    höchstens MAX_VALUES kurze Antworten (doppelte fallen weg)."""
     try:
         d = json.loads(raw) if raw else {}
     except ValueError:
@@ -371,9 +380,15 @@ def clean_details(raw):
     for k, v in d.items():
         if k not in DETAIL_KEYS or not isinstance(v, str):
             continue
-        v = clean(v, 60)
-        if v and (k != "color" or v in COLORS):
-            out[k] = v
+        vals, seen = [], set()
+        for x in detail_values(v):
+            x = clean(x, 60)
+            if not x or (k == "color" and x not in COLORS) or fold(x) in seen:
+                continue
+            seen.add(fold(x))
+            vals.append(x)
+        if vals:
+            out[k] = ", ".join(vals[:MAX_VALUES])
     return dict(list(out.items())[:8])
 
 
@@ -506,8 +521,9 @@ def existing_answers():
         pass
     for e in entries:
         for k, v in (e.get("details") or {}).items():
-            if isinstance(v, str) and v.strip() and k != "color":
-                out.setdefault(k, {}).setdefault(fold(v), v.strip())
+            if isinstance(v, str) and k != "color":
+                for x in detail_values(v):
+                    out.setdefault(k, {}).setdefault(fold(x), x)
     return out
 
 
@@ -516,7 +532,8 @@ def canonical_details(details, known):
     des schon veröffentlichten Themes nehmen, damit der Filter in „Entdecken“ nicht zerfällt."""
     out = {}
     for k, v in details.items():
-        out[k] = known.get(k, {}).get(fold(v), v) if k != "color" else v
+        out[k] = v if k == "color" else ", ".join(known.get(k, {}).get(fold(x), x)
+                                                  for x in detail_values(v))
     return out
 
 
