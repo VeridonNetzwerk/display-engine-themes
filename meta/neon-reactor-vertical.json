@@ -1,0 +1,28 @@
+{
+  "id": "neon-reactor-vertical",
+  "title": "NEON REACTOR // VERTICAL",
+  "author": "VeridonNetzwerk",
+  "description": "The cyberpunk reactor HUD in portrait format for vertical displays. A glowing cyan and magenta core sits above a clean stack of system readouts.",
+  "display": "",
+  "width": 480,
+  "height": 1920,
+  "tags": [
+    "turzx"
+  ],
+  "category": "monitor",
+  "details": {
+    "color": "blue",
+    "hardware": "none"
+  },
+  "file": "themes/neon-reactor-vertical.detheme",
+  "preview": "previews/neon-reactor-vertical.png",
+  "anim": "previews/neon-reactor-vertical.gif",
+  "size": 2737794,
+  "sha256": "02368bdc499e8bef04677782b0133279eef526480eb4475205947560ee0e156f",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "TURZX",
+  "added": "2026-12-06",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "9ef1eaf9cd6dc436"
+}
