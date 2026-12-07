@@ -532,31 +532,58 @@ def fold(s):
     return "".join(c for c in s if c.isalnum())
 
 
-def existing_answers():
-    """Antworten veröffentlichter Themes je Frage: {Schlüssel: {fold(Antwort): Antwort}}."""
-    out = {}
-    entries = []
+def published_entries():
+    """Veröffentlichte Themes (meta/ im Checkout und index.json auf GitHub), je Kennung einmal."""
+    entries = {}
     meta = os.path.join(ROOT, "meta")
     if os.path.isdir(meta):
         for n in sorted(os.listdir(meta)):
             if n.endswith(".json"):
                 try:
                     with open(os.path.join(meta, n), encoding="utf-8") as f:
-                        entries.append(json.load(f))
-                except (OSError, ValueError):
+                        e = json.load(f)
+                    entries[e.get("id") or n[:-5]] = e
+                except (OSError, ValueError, AttributeError):
                     pass
     url = f"https://raw.githubusercontent.com/{CFG.repo}/{CFG.branch}/index.json"
     try:
         _, idx = http_json("GET", url, timeout=20)
-        entries += [t for t in (idx or {}).get("themes", []) if isinstance(t, dict)]
+        for e in (idx or {}).get("themes", []):
+            if isinstance(e, dict):
+                entries.setdefault(e.get("id", ""), e)
     except (GitHubError, OSError, ValueError):
         pass
-    for e in entries:
+    return list(entries.values())
+
+
+def existing_answers(entries=None):
+    """Antworten veröffentlichter Themes je Frage: {Schlüssel: {fold(Antwort): Antwort}}."""
+    out = {}
+    for e in published_entries() if entries is None else entries:
         for k, v in (e.get("details") or {}).items():
             if isinstance(v, str):
                 for x in detail_values(v):
                     out.setdefault(k, {}).setdefault(fold(x), x)
     return out
+
+
+def answer_stats(entries):
+    """Für die Tag-Auswahl der Prüfseite: je Frage (und „tags“) [Antwort, Anzahl Themes, Likes],
+    Farben deutsch; bekannte Farben stehen immer zur Wahl."""
+    acc = {}
+    for e in entries:
+        likes = VOTES.counts(e.get("id", ""))[0] if VOTES else 0
+        vals = [(k, x) for k, v in (e.get("details") or {}).items() if isinstance(v, str) for x in detail_values(v)]
+        vals += [("tags", t) for t in e.get("tags", []) if isinstance(t, str)]
+        for k, x in vals:
+            if k == "color":
+                x = COLOR_DE.get(color_key(x), x)
+            row = acc.setdefault(k, {}).setdefault(fold(x), [x, 0, 0])
+            row[1] += 1
+            row[2] += likes
+    for c in COLOR_DE.values():
+        acc.setdefault("color", {}).setdefault(fold(c), [c, 0, 0])
+    return {k: list(v.values()) for k, v in acc.items()}
 
 
 def canonical_details(details, known):
@@ -789,14 +816,30 @@ details.ban summary{margin:0;color:var(--bad);font-size:13px}
 .list th[data-sort]{cursor:pointer;user-select:none}.list th[data-sort]:hover{color:var(--text)}
 .list th.asc:after{content:" ▲"}.list th.desc:after{content:" ▼"}
 .list td.t a{color:var(--text);font-weight:600}.list td .id{display:block;color:var(--dim);font-size:11.5px}
+.tagbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:2px;background:var(--acc);color:#fff;border-radius:14px;
+padding:3px 4px 3px 11px;font-size:13px;font-weight:500}
+.tag button{background:transparent;color:#fff;padding:0 6px;border-radius:10px;font-size:15px;line-height:18px;opacity:.85}
+.tag button:hover{background:#ffffff26;opacity:1}
+button.addpill{background:var(--card2);color:var(--text2);border-radius:14px;padding:4px 12px;font-size:13px}
+button.addpill:hover{background:var(--btn-h);color:#fff}
+.tsearch{position:relative}.tsearch input[type=text]{border-radius:17px;padding:7px 34px 7px 14px}
+.tsearch .x{position:absolute;right:3px;top:3px;background:transparent;color:var(--muted);padding:3px 9px;border-radius:14px}
+.tsearch .x:hover{background:var(--hover);color:var(--text)}
+.tlist{list-style:none;margin:4px 0 0;padding:4px 0;background:var(--input);border-radius:6px;max-height:252px;overflow:auto;
+box-shadow:0 8px 20px #0006}
+.tlist li{padding:6px 12px;cursor:pointer}.tlist li b{display:block;font-weight:600;font-size:13px;color:var(--text)}
+.tlist li span{font-size:11.5px;color:var(--dim)}.tlist li.on,.tlist li:hover{background:#5865f229}
+.tlist li.new b{color:var(--acc2)}
+.tagf{display:flex;flex-direction:column;gap:6px}.tagf[hidden]{display:none}
+.ferr{color:var(--bad);font-size:12.5px;margin:0;background:#da373c1a;border-radius:4px;padding:8px 10px}
 @media (max-width:900px){.layout{grid-template-columns:1fr}.side{position:static}.nav{display:none}}
 """
 
 
 ADMIN_JS = r"""
 document.addEventListener("DOMContentLoaded", () => {
-  for (const s of document.querySelectorAll("select[data-note]"))
-    s.addEventListener("change", () => { const n = s.form.querySelector(".catnote"); if (n) n.hidden = false; });
+  editForm();
   const t = document.getElementById("done");
   if (!t) return;
   const q = document.getElementById("q"), st = document.getElementById("st"), n = document.getElementById("n");
@@ -827,6 +870,163 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   apply();
 });
+"""
+
+
+ADMIN_JS += r"""
+function fold(s) {
+  s = s.toLowerCase().replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue");
+  return s.normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");
+}
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function editForm() {
+  const form = document.querySelector("form.edit");
+  if (!form) return;
+  const data = JSON.parse(document.getElementById("answers").textContent || "{}");
+  const cat = form.querySelector("select[data-cat]");
+  const order = JSON.parse(cat.dataset.q || "{}");
+  const sync = () => {
+    for (const f of form.querySelectorAll(".tagf[data-cats]")) {
+      const cats = f.dataset.cats.split(" ");
+      f.hidden = !(cats.includes("*") || cats.includes(cat.value));
+    }
+    // Fragen in der Reihenfolge der Kategorie (wie in der App), Farben danach
+    const color = form.querySelector('.tagf[data-key="color"]');
+    for (const k of order[cat.value] || [])
+      color.before(form.querySelector(`.tagf[data-key="${k}"]`));
+  };
+  cat.addEventListener("change", sync);
+  sync();
+  const pickers = [...form.querySelectorAll(".tagf")].map(f => tagPicker(f, data[f.dataset.key] || []));
+  const err = form.querySelector(".ferr");
+  form.addEventListener("submit", ev => {
+    const open = pickers.find(p => !p.field.hidden && p.pending());
+    if (open) {
+      ev.preventDefault();
+      err.textContent = `„${open.pending()}“ bei ${open.label} ist noch nicht ausgewählt. Wähle es aus der Liste ` +
+        "(Enter nimmt den ersten Eintrag) oder leere das Suchfeld.";
+      err.hidden = false;
+      open.focus();
+    }
+  });
+}
+
+function tagPicker(field, known) {
+  const input = field.querySelector("input.tagval");
+  const label = field.querySelector("label").textContent;
+  const max = +field.dataset.max || 6;
+  let vals = input.value.split(",").map(x => x.trim()).filter(Boolean);
+  input.type = "hidden";
+  const box = el("div", "tagbox");
+  const search = el("div", "tsearch");
+  const q = el("input");
+  q.type = "text";
+  q.placeholder = "Suchen oder neu anlegen …";
+  q.autocomplete = "off";
+  const x = el("button", "x", "×");
+  x.type = "button";
+  x.title = "Schließen";
+  const list = el("ul", "tlist");
+  search.append(q, x, list);
+  search.hidden = true;
+  field.append(box, search);
+  let items = [], active = 0;
+
+  const save = () => { input.value = vals.join(", "); };
+  const render = () => {
+    box.replaceChildren();
+    vals.forEach((v, i) => {
+      const t = el("span", "tag", v);
+      const rm = el("button", "", "×");
+      rm.type = "button";
+      rm.title = "Entfernen";
+      rm.onclick = () => { vals.splice(i, 1); save(); render(); };
+      t.append(rm);
+      box.append(t);
+    });
+    if (vals.length < max && search.hidden) {
+      const add = el("button", "addpill", "+ Hinzufügen");
+      add.type = "button";
+      add.onclick = open;
+      box.append(add);
+    }
+  };
+  const options = () => {
+    const t = q.value.trim().replace(/,/g, " ");
+    const tf = fold(t);
+    const chosen = new Set(vals.map(fold));
+    const rest = known.filter(k => !chosen.has(fold(k[0])));
+    if (!tf) return [...rest].sort((a, b) => b[1] - a[1] || b[2] - a[2]).slice(0, 12);
+    const hits = rest.filter(k => fold(k[0]).includes(tf))
+      .sort((a, b) => fold(b[0]).startsWith(tf) - fold(a[0]).startsWith(tf) || b[1] - a[1] || b[2] - a[2])
+      .slice(0, 20);
+    const exists = known.some(k => fold(k[0]) === tf) || chosen.has(tf);
+    // Treffer zuerst (Enter nimmt den vorhandenen Eintrag), „Neu anlegen“ danach.
+    return exists ? hits : [...hits, [t, 0, 0, true]];
+  };
+  const draw = () => {
+    items = options();
+    active = Math.min(active, Math.max(items.length - 1, 0));
+    list.replaceChildren();
+    items.forEach((it, i) => {
+      const li = el("li", (it[3] ? "new " : "") + (i === active && q.value.trim() ? "on" : ""));
+      li.append(el("b", "", it[3] ? `Neu anlegen: „${it[0]}“` : it[0]),
+        el("span", "", it[3] ? "Gibt es noch bei keinem Theme"
+          : `${it[1] === 1 ? "1 Theme" : it[1] + " Themes"} · ${it[2] === 1 ? "1 Like" : it[2] + " Likes"}`));
+      li.onmousedown = ev => { ev.preventDefault(); pick(it[0]); };
+      list.append(li);
+    });
+    list.hidden = !items.length;
+  };
+  function open() {
+    search.hidden = false;
+    render();
+    q.value = "";
+    active = 0;
+    draw();
+    q.focus();
+  }
+  const close = () => { q.value = ""; search.hidden = true; render(); };
+  const pick = t => {
+    t = t.replace(/,/g, " ").trim();
+    if (t && vals.length < max && !vals.some(v => fold(v) === fold(t))) vals.push(t);
+    save();
+    close();
+  };
+  q.addEventListener("input", () => { active = 0; draw(); });
+  q.addEventListener("keydown", ev => {
+    if (ev.key === "Enter") {
+      ev.preventDefault();
+      if (items.length && q.value.trim()) pick(items[active][0]);
+    } else if (ev.key === "Escape") {
+      ev.preventDefault();
+      close();
+    } else if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+      ev.preventDefault();
+      active = (active + (ev.key === "ArrowDown" ? 1 : items.length - 1)) % Math.max(items.length, 1);
+      draw();
+    } else if (ev.key === "Backspace" && !q.value && vals.length) {
+      vals.pop();
+      save();
+      render();
+      draw();
+    }
+  });
+  x.onclick = close;
+  render();
+  return {
+    field, label,
+    pending: () => search.hidden ? "" : q.value.trim(),
+    focus: () => q.focus(),
+  };
+}
 """
 
 
@@ -938,42 +1138,40 @@ def show_values(k, v):
 
 
 def edit_box(sub, sid, c):
-    """Formular „Angaben bearbeiten“ auf der Prüfseite. Vorschläge (datalist) sind die schon
-    veröffentlichten Schreibweisen; mehrere Antworten mit Komma trennen."""
-    known = existing_answers()
+    """Formular „Angaben bearbeiten“ auf der Prüfseite. Alle Fragen stehen im Formular; die
+    gewählte Kategorie blendet die passenden ein (admin.js). Antworten und Stichwörter wählt man
+    wie in der App aus einer Liste (mit Anzahl Themes und Likes) oder legt sie neu an."""
+    entries = published_entries()
     cat = sub.get("category", "")
     opts = "".join(f'<option value="{k}"{" selected" if k == cat else ""}>{esc(l)}</option>'
                    for k, l in CATEGORY_LABELS.items())
     opts = f'<option value=""{" selected" if not cat else ""}>automatisch</option>' + opts
     details = sub.get("details", {})
+    keys = []
+    for q in QUESTIONS.values():
+        keys += [k for k in q if k not in keys]
     fields = ""
-    keys = QUESTIONS.get(cat, []) + ["color"]
-    for k in keys:
-        vals = sorted(known.get(k, {}).values(), key=str.lower)
-        if k == "color":
-            vals = sorted(set(COLOR_DE.get(x, x) for x in vals) | set(COLOR_DE.values()), key=str.lower)
-        dl = "".join(f'<option value="{esc(x)}">' for x in vals[:300])
-        hint = ", ".join(vals[:12])
-        fields += (f'<label class="small muted">{esc(DETAIL_LABELS.get(k, k))}</label>'
-                   f'<input type="text" name="d_{k}" list="dl_{k}" maxlength="400" '
-                   f'value="{esc(show_values(k, details.get(k, "")))}" placeholder="mehrere mit Komma trennen">'
-                   f'<datalist id="dl_{k}">{dl}</datalist>'
-                   + (f'<p class="muted small" style="margin:-4px 0 4px">Schon vorhanden: {esc(hint)}</p>' if hint else ""))
-    other = [k for k in details if k not in keys]
-    note = (f'<p class="muted small" style="margin:0">Antworten zu anderen Kategorien ({esc(", ".join(other))}) '
-            'fallen beim Speichern weg.</p>' if other else "")
+    for k in keys + ["color"]:
+        cats = " ".join(c for c, q in QUESTIONS.items() if k in q) if k != "color" else "*"
+        shown = k == "color" or cat in cats.split()
+        fields += (f'<div class="tagf" data-key="{k}" data-max="{MAX_VALUES}" data-cats="{cats}"{"" if shown else " hidden"}>'
+                   f'<label class="small muted">{esc(DETAIL_LABELS.get(k, k))}</label>'
+                   f'<input type="text" class="tagval" name="d_{k}" maxlength="400" '
+                   f'value="{esc(show_values(k, details.get(k, "")))}"></div>')
+    data = json.dumps(answer_stats(entries), ensure_ascii=False).replace("</", "<\\/")
     return ('<div class="box"><h3>Angaben bearbeiten</h3>'
-            f'<form class="stack" method="post" action="/admin/s/{sid}/edit">{c}'
+            f'<form class="stack edit" method="post" action="/admin/s/{sid}/edit">{c}'
+            f'<script type="application/json" id="answers">{data}</script>'
             '<label class="small muted">Titel</label>'
             f'<input type="text" name="title" maxlength="80" required value="{esc(sub["title"])}">'
             '<label class="small muted">Kategorie</label>'
-            f'<select name="category" data-note="1">{opts}</select>'
-            '<p class="catnote muted small" hidden style="margin:0">Erst speichern, dann erscheinen die Fragen der neuen Kategorie.</p>'
-            + fields + note +
-            '<label class="small muted">Stichwörter</label>'
-            f'<input type="text" name="tags" maxlength="400" value="{esc(", ".join(sub.get("tags", [])))}">'
+            f'<select name="category" data-cat="1" data-q="{esc(json.dumps(QUESTIONS))}">{opts}</select>'
+            + fields +
+            '<div class="tagf" data-key="tags" data-max="12"><label class="small muted">Stichwörter</label>'
+            f'<input type="text" class="tagval" name="tags" maxlength="400" value="{esc(", ".join(sub.get("tags", [])))}"></div>'
             '<label class="small muted">Beschreibung</label>'
             f'<textarea name="description" rows="3" maxlength="1000">{esc(sub.get("description", ""))}</textarea>'
+            '<p class="ferr" hidden></p>'
             + ('<p class="muted small" style="margin:0">Das Theme ist schon veröffentlicht: Speichern ändert '
                'seinen Eintrag im Katalog (meta/), der Katalog wird danach automatisch neu gebaut.</p>'
                '<button class="ok wide">Speichern und im Katalog ändern</button>' if sub["status"] == "approved"
