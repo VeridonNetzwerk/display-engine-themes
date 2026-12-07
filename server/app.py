@@ -635,12 +635,19 @@ def publish(sub, data, by):
         *([(entry["anim"], anim)] if anim else []),
         (f"meta/{tid}.json", (json.dumps(entry, indent=2, ensure_ascii=False) + "\n").encode()),
     ]
+    commit_files(files, f"Theme {tid} von {sub['login']} (freigegeben von {by})")
+    return tid
+
+
+def commit_files(files, msg):
+    """Schreibt Dateien (Pfad, Bytes) als einen Commit auf den Zweig des Theme-Repositorys."""
+    api = f"{CFG.github_api}/repos/{CFG.repo}"
+    tok = CFG.bot_token
     blobs = []
     for path, content in files:
         _, b = http_json("POST", f"{api}/git/blobs", token=tok, timeout=300,
                          body={"content": base64.b64encode(content).decode(), "encoding": "base64"})
         blobs.append({"path": path, "mode": "100644", "type": "blob", "sha": b["sha"]})
-    msg = f"Theme {tid} von {sub['login']} (freigegeben von {by})"
     for _ in range(4):
         _, ref = http_json("GET", f"{api}/git/ref/heads/{CFG.branch}", token=tok)
         head = ref["object"]["sha"]
@@ -651,12 +658,32 @@ def publish(sub, data, by):
                            body={"message": msg, "tree": tree["sha"], "parents": [head]})
         try:
             http_json("PATCH", f"{api}/git/refs/heads/{CFG.branch}", token=tok, body={"sha": new["sha"]})
-            return tid
+            return
         except GitHubError as e:
             if e.status != 422:
                 raise
             time.sleep(1)
     raise GitHubError(409, "main hat sich mehrfach gleichzeitig geändert")
+
+
+def update_meta(sub, by):
+    """Geänderte Angaben eines freigegebenen Themes in meta/<id>.json übernehmen. Den Katalog
+    (index.json) baut danach der Workflow „index“ neu."""
+    if not CFG.bot_token:
+        raise GitHubError(0, "GITHUB_BOT_TOKEN fehlt")
+    tid = sub["theme_id"]
+    api = f"{CFG.github_api}/repos/{CFG.repo}"
+    _, cur = http_json("GET", f"{api}/contents/meta/{tid}.json?ref={CFG.branch}", token=CFG.bot_token)
+    entry = json.loads(base64.b64decode(cur["content"]).decode("utf-8"))
+    details = canonical_details(sub["details"], existing_answers()) if sub.get("details") else {}
+    entry.update(title=sub["title"], description=sub.get("description", ""), tags=sub.get("tags", []))
+    for k, v in (("category", sub.get("category", "")), ("details", details)):
+        if v:
+            entry[k] = v
+        else:
+            entry.pop(k, None)
+    commit_files([(f"meta/{tid}.json", (json.dumps(entry, indent=2, ensure_ascii=False) + "\n").encode())],
+                 f"Angaben von {tid} geändert (von {by})")
 
 
 # --------------------------------------------------------------------------------- Dashboard
@@ -757,8 +784,78 @@ details.ban summary{margin:0;color:var(--bad);font-size:13px}
 .hello img{width:96px;height:96px;object-fit:contain}.hello h1{margin:12px 0 6px}.hello p{color:var(--text2)}
 .btn{display:inline-block;background:var(--acc);color:#fff;border-radius:4px;padding:10px 18px;font-weight:600;margin-top:8px}
 .btn:hover{background:var(--acc-h);text-decoration:none}
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.toolbar input{flex:1;min-width:220px}.toolbar select{width:auto;min-width:160px}
+.list th[data-sort]{cursor:pointer;user-select:none}.list th[data-sort]:hover{color:var(--text)}
+.list th.asc:after{content:" ▲"}.list th.desc:after{content:" ▼"}
+.list td.t a{color:var(--text);font-weight:600}.list td .id{display:block;color:var(--dim);font-size:11.5px}
 @media (max-width:900px){.layout{grid-template-columns:1fr}.side{position:static}.nav{display:none}}
 """
+
+
+ADMIN_JS = r"""
+document.addEventListener("DOMContentLoaded", () => {
+  for (const s of document.querySelectorAll("select[data-note]"))
+    s.addEventListener("change", () => { const n = s.form.querySelector(".catnote"); if (n) n.hidden = false; });
+  const t = document.getElementById("done");
+  if (!t) return;
+  const q = document.getElementById("q"), st = document.getElementById("st"), n = document.getElementById("n");
+  const body = t.tBodies[0], rows = [...body.rows];
+  const apply = () => {
+    const w = q ? q.value.trim().toLowerCase() : "", s = st ? st.value : "";
+    let c = 0;
+    for (const r of rows) {
+      const ok = (!s || r.dataset.status === s) && (!w || w.split(/\s+/).every(x => r.dataset.text.includes(x)));
+      r.hidden = !ok;
+      if (ok) c++;
+    }
+    if (n) n.textContent = c;
+  };
+  if (q) q.addEventListener("input", apply);
+  if (st) st.addEventListener("change", apply);
+  const heads = [...t.tHead.rows[0].cells];
+  heads.forEach((th, i) => {
+    if (!th.dataset.sort) return;
+    th.addEventListener("click", () => {
+      const dir = th.classList.contains("asc") ? -1 : 1;
+      heads.forEach(h => h.classList.remove("asc", "desc"));
+      th.classList.add(dir > 0 ? "asc" : "desc");
+      const v = r => r.cells[i].dataset.v ?? r.cells[i].textContent.trim();
+      rows.sort((a, b) => v(a).localeCompare(v(b), "de", { numeric: true, sensitivity: "base" }) * dir);
+      for (const r of rows) body.appendChild(r);
+    });
+  });
+  apply();
+});
+"""
+
+
+def done_table(done, tools):
+    """Entschiedene Einreichungen als Tabelle; mit `tools` durchsuchbar, filterbar und sortierbar."""
+    bar = ""
+    if tools:
+        bar = ('<div class="toolbar"><input type="text" id="q" placeholder="Suchen: Titel, Konto, Kategorie, Grund …" autofocus>'
+               '<select id="st"><option value="">Alle Entscheidungen</option><option value="approved">freigegeben</option>'
+               '<option value="rejected">abgelehnt</option></select>'
+               f'<span class="muted small"><b id="n">{len(done)}</b> Einträge</span></div>')
+    rows = ""
+    for x in done:
+        words = [x["title"], x["login"], x.get("theme_id", ""), CATEGORY_LABELS.get(x.get("category", ""), ""),
+                 x.get("reason", ""), x.get("decided_by", ""), status_text(x["status"]), " ".join(x.get("tags", [])),
+                 *(show_values(k, v) for k, v in x.get("details", {}).items())]
+        when = x.get("decided_at") or x["created"]
+        rows += (f'<tr data-status="{esc(x["status"])}" data-text="{esc(" ".join(words).lower())}">'
+                 f'<td class="t"><a href="/admin/s/{x["id"]}">{esc(x["title"])}</a>'
+                 + (f'<span class="id">{esc(x["theme_id"])}</span>' if x.get("theme_id") else "") + '</td>'
+                 f'<td>{esc(x["login"])}</td>'
+                 f'<td class="muted">{esc(CATEGORY_LABELS.get(x.get("category", ""), "–"))}</td>'
+                 f'<td data-v="{esc(x["status"])}"><span class="pill {x["status"]}">{status_text(x["status"])}</span></td>'
+                 f'<td class="muted" data-v="{esc(when)}">{esc(when[:10])} <span class="small">({ago(when)})</span></td>'
+                 f'<td class="muted">{esc(x.get("decided_by", ""))}</td>'
+                 f'<td class="muted">{esc(x.get("reason", ""))}</td></tr>')
+    return (bar + '<table class="list" id="done"><thead><tr><th data-sort="1">Theme</th><th data-sort="1">Von</th>'
+            '<th data-sort="1">Kategorie</th><th data-sort="1">Status</th><th data-sort="1">Entschieden</th>'
+            '<th data-sort="1">Durch</th><th>Grund</th></tr></thead><tbody>' + rows + '</tbody></table>')
 
 
 def esc(s):
@@ -802,7 +899,7 @@ def page(title, body, session=None, nav=""):
         content = f'<div class="hello"><div class="box"><img src="/static/icon.png" alt="">{body}</div></div>'
     return (f'<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" '
             f'content="width=device-width,initial-scale=1"><title>{esc(title)} · Display Engine</title>'
-            f'<link rel="icon" href="/static/icon.png"><style>{CSS}</style></head><body>'
+            f'<link rel="icon" href="/static/icon.png"><style>{CSS}</style><script src="/static/admin.js" defer></script></head><body>'
             f'<header class="top"><a class="brand" href="/admin"><img src="/static/icon.png" alt="">Display Engine '
             f'<span>Theme-Prüfung</span></a>{links}{right}</header>{content}</body></html>')
 
@@ -870,14 +967,17 @@ def edit_box(sub, sid, c):
             '<label class="small muted">Titel</label>'
             f'<input type="text" name="title" maxlength="80" required value="{esc(sub["title"])}">'
             '<label class="small muted">Kategorie</label>'
-            f'<select name="category" onchange="this.form.querySelector(\'.catnote\').hidden=false">{opts}</select>'
+            f'<select name="category" data-note="1">{opts}</select>'
             '<p class="catnote muted small" hidden style="margin:0">Erst speichern, dann erscheinen die Fragen der neuen Kategorie.</p>'
             + fields + note +
             '<label class="small muted">Stichwörter</label>'
             f'<input type="text" name="tags" maxlength="400" value="{esc(", ".join(sub.get("tags", [])))}">'
             '<label class="small muted">Beschreibung</label>'
             f'<textarea name="description" rows="3" maxlength="1000">{esc(sub.get("description", ""))}</textarea>'
-            '<button class="wide">Speichern</button></form></div>')
+            + ('<p class="muted small" style="margin:0">Das Theme ist schon veröffentlicht: Speichern ändert '
+               'seinen Eintrag im Katalog (meta/), der Katalog wird danach automatisch neu gebaut.</p>'
+               '<button class="ok wide">Speichern und im Katalog ändern</button>' if sub["status"] == "approved"
+               else '<button class="wide">Speichern</button>') + '</form></div>')
 
 
 def sub_card(s):
@@ -949,7 +1049,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def html(self, status, text, headers=None):
         h = {"Content-Security-Policy": "default-src 'none'; img-src 'self'; media-src 'self'; "
-                                        "style-src 'unsafe-inline'; form-action 'self' https://github.com; "
+                                        "style-src 'unsafe-inline'; script-src 'self'; form-action 'self' https://github.com; "
                                         "frame-ancestors 'none'; base-uri 'none'"}
         h.update(headers or {})
         self.send(status, text, "text/html; charset=utf-8", h)
@@ -1012,6 +1112,9 @@ class Handler(BaseHTTPRequestHandler):
                                        '</p>'))
         if p in ("/static/icon.png", "/favicon.ico"):
             return self.static_icon()
+        if p == "/static/admin.js":
+            return self.send(200, ADMIN_JS.encode(), "text/javascript; charset=utf-8",
+                             {"Cache-Control": "no-cache"})
         if p == "/api/health":
             return self.json(200, {"ok": True, "version": VERSION})
         if p == "/api/config":
@@ -1282,17 +1385,13 @@ class Handler(BaseHTTPRequestHandler):
             body += f'<h2>Wartet auf Prüfung <span class="count">{len(pending)}</span></h2>'
             body += ('<div class="grid">' + "".join(sub_card(x) for x in pending) + "</div>") if pending else \
                 '<div class="empty"><i>✓</i><b>Alles geprüft</b>Neue Einreichungen erscheinen hier.</div>'
-        limit = 200 if view == "entschieden" else 15
-        body += f'<h2>Zuletzt entschieden <span class="count">{len(done)}</span></h2>'
+        full = view == "entschieden"
+        done.sort(key=lambda x: x.get("decided_at") or x["created"], reverse=True)
+        body += (f'<h2>{"Entschieden" if full else "Zuletzt entschieden"} <span class="count">{len(done)}</span></h2>')
         if done:
-            body += ('<table class="list"><tr><th>Status</th><th>Theme</th><th>Von</th><th>Entschieden</th><th>Grund</th></tr>'
-                     + "".join(
-                         f'<tr><td><span class="pill {x["status"]}">{status_text(x["status"])}</span></td>'
-                         f'<td><a href="/admin/s/{x["id"]}">{esc(x["title"])}</a></td><td>{esc(x["login"])}</td>'
-                         f'<td class="muted">{esc(x.get("decided_by", ""))} · {ago(x.get("decided_at") or x["created"])}</td>'
-                         f'<td class="muted">{esc(x.get("reason", ""))}</td></tr>' for x in done[:limit]) + "</table>")
-            if len(done) > limit:
-                body += '<p><a href="/admin?ansicht=entschieden">Alle anzeigen</a></p>'
+            body += done_table(done if full else done[:15], full)
+            if not full and len(done) > 15:
+                body += '<p><a href="/admin?ansicht=entschieden">Alle anzeigen, suchen und sortieren</a></p>'
         else:
             body += '<p class="muted">Noch nichts.</p>'
         if STORE.bans:
@@ -1347,6 +1446,8 @@ class Handler(BaseHTTPRequestHandler):
                      'es kann nichts mehr einreichen.</p>'
                      '<button class="bad wide">Ablehnen und sperren</button></form></details></div>')
         else:
+            if sub["status"] == "approved" and sub.get("theme_id"):
+                side += edit_box(sub, sid, f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">')
             dec = f"{esc(sub.get('decided_by', ''))} · {esc(sub.get('decided_at', '')[:16].replace('T', ' '))}"
             side += (f"<div class='box'><h3>Entscheidung</h3><p style='margin:0'>"
                      f"<span class='pill {sub['status']}'>{status_text(sub['status'])}</span> <span class='muted'>{dec}</span></p>"
@@ -1432,8 +1533,10 @@ class Handler(BaseHTTPRequestHandler):
     def admin_edit(self, s, sid, f):
         """Angaben vor der Freigabe ändern (Titel, Kategorie, Stichwörter, Antworten)."""
         sub = STORE.get(sid)
-        if not sub or sub["status"] != "pending":
+        live = bool(sub and sub["status"] == "approved" and sub.get("theme_id"))
+        if not sub or (sub["status"] != "pending" and not live):
             return self.redirect(f"/admin/s/{sid}")
+        sub = dict(sub)
         title = clean(f.get("title", ""), 80)
         if title:
             sub["title"] = title
@@ -1443,6 +1546,13 @@ class Handler(BaseHTTPRequestHandler):
         sub["category"] = cat if cat in CATEGORIES else ""
         keys = QUESTIONS.get(sub["category"], []) + ["color"]
         sub["details"] = clean_details(json.dumps({k: f.get("d_" + k, "") for k in keys}))
+        if live:
+            try:
+                update_meta(sub, s["login"])
+            except (GitHubError, OSError, KeyError, ValueError) as e:
+                log("Katalog-Änderung fehlgeschlagen:", sid, e)
+                return self.html(409, page("Fehler", f"<p>Ändern im Katalog ging nicht: {esc(e)}</p>"
+                                                     f"<p><a href='/admin/s/{sid}'>Zurück</a></p>", s))
         STORE.save(sub)
         log("Angaben geändert:", sid, "von", s["login"])
         self.redirect(f"/admin/s/{sid}?gespeichert=1")
