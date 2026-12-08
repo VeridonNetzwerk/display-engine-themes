@@ -699,6 +699,29 @@ def commit_files(files, msg):
     raise GitHubError(409, "main hat sich mehrfach gleichzeitig geändert")
 
 
+def publish_bg(sid, by):
+    """Freigabe im Hintergrund: Das Dashboard wartet nicht auf GitHub. Bei einem Fehler wartet
+    das Theme wieder, mit dem Fehler als Hinweis."""
+    sub = STORE.get(sid)
+    try:
+        with open(STORE.theme_path(sid), "rb") as fh:
+            data = fh.read()
+        tid = publish(sub, data, by)
+    except (GitHubError, OSError, KeyError, ValueError) as e:
+        log("Freigabe fehlgeschlagen:", sid, e)
+        sub = STORE.get(sid)
+        for k in ("decided_by", "decided_at"):
+            sub.pop(k, None)
+        sub.update(status="pending", notes=[*sub.get("notes", []), f"Freigeben ging nicht: {e}"])
+        STORE.save(sub)
+        return
+    sub = STORE.get(sid)
+    sub.update(status="approved", theme_id=tid)
+    STORE.save(sub)
+    STORE.drop_file(sid)
+    log("freigegeben:", sid, "als", tid, "von", by)
+
+
 def update_meta(sub, by):
     """Geänderte Angaben eines freigegebenen Themes in meta/<id>.json übernehmen. Den Katalog
     (index.json) baut danach der Workflow „index“ neu."""
@@ -839,6 +862,33 @@ box-shadow:0 8px 20px #0006}
 .tlist li.new b{color:var(--acc2)}
 .tagf{display:flex;flex-direction:column;gap:6px}.tagf[hidden]{display:none}
 .ferr{color:var(--bad);font-size:12.5px;margin:0;background:#da373c1a;border-radius:4px;padding:8px 10px}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+vertical-align:-3px;margin-right:7px}
+.nav a{border:1px solid var(--line);border-bottom:0}.nav a.on{border-color:var(--acc)}
+h2{font-size:14px;color:var(--text);text-transform:none;letter-spacing:0;font-weight:600;padding-bottom:6px;
+border-bottom:2px solid var(--acc)}
+.box h3{font-size:13px;color:var(--text);text-transform:none;letter-spacing:0;font-weight:600;padding-bottom:6px;
+border-bottom:2px solid var(--acc)}
+.pill{text-transform:uppercase;font-size:10.5px;font-weight:700;letter-spacing:.03em;border-radius:3px;padding:2px 7px}
+.pill.publishing{background:var(--warn);color:#111}
+.sbox{position:relative;flex:1;min-width:220px;display:block}.sbox input{padding-right:34px}
+.sbox .ic{position:absolute;right:4px;top:10px;color:var(--dim)}
+.list td.tm{width:76px;padding:6px 0 6px 10px;vertical-align:middle}.list td.t{vertical-align:middle;padding-left:14px}
+.tmb{display:block;width:64px;height:40px;padding:0;border-radius:4px;overflow:hidden;background:var(--black);
+outline:2px solid transparent;outline-offset:-2px}
+.tmb:hover{background:var(--black);outline-color:var(--acc)}.tmb img{width:100%;height:100%;object-fit:cover;display:block}
+.tmb.none{display:grid;place-items:center;color:var(--dim)}
+.flash{display:flex;align-items:center;gap:10px;background:#f0b2321a;color:var(--warn);border-radius:6px;
+padding:10px 14px;margin-bottom:12px}.flash.ok{background:#23a55a1f;color:var(--ok)}.flash.bad{background:#da373c1f;color:var(--bad)}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;
+animation:spin .8s linear infinite;flex:none}@keyframes spin{to{transform:rotate(360deg)}}
+.lb{position:fixed;inset:0;z-index:20;background:#000000c8;display:grid;place-items:center;padding:30px}
+.lb .in{background:var(--panel);border-radius:8px;max-width:min(1200px,96vw);overflow:hidden;border:1px solid var(--line)}
+.lb .hd{display:flex;align-items:center;gap:10px;padding:10px 14px;font-weight:600}
+.lb .hd button{margin-left:auto}
+.lb .pic{background:var(--black);min-width:min(640px,90vw);min-height:200px;display:grid;place-items:center}
+.lb .pic img{max-width:100%;max-height:78vh;display:block}
+.lb .load{display:flex;gap:10px;align-items:center;color:var(--muted)}
 @media (max-width:900px){.layout{grid-template-columns:1fr}.side{position:static}.nav{display:none}}
 """
 
@@ -1033,14 +1083,82 @@ function tagPicker(field, known) {
     focus: () => q.focus(),
   };
 }
+
+// Vorschau großer Ansicht: erst die Animation aus dem Repository, sonst das Standbild.
+document.addEventListener("click", ev => {
+  const b = ev.target.closest(".tmb[data-png]");
+  if (!b) return;
+  const lb = el("div", "lb"), box = el("div", "in"), hd = el("div", "hd", b.dataset.title);
+  const close = el("button", "ghost", "Schließen"), pic = el("div", "pic");
+  const load = el("div", "load"); load.append(el("span", "spin"), el("span", "", "Lade Vorschau …"));
+  pic.append(load); hd.append(close); box.append(hd, pic); lb.append(box); document.body.append(lb);
+  const img = new Image();
+  let fallback = b.dataset.gif !== b.dataset.png;
+  img.onload = () => { pic.replaceChildren(img); };
+  img.onerror = () => {
+    if (fallback) { fallback = false; img.src = b.dataset.png; return; }
+    load.lastChild.textContent = "Vorschau nicht gefunden.";
+    load.firstChild.remove();
+  };
+  img.src = b.dataset.gif;
+  const end = () => { lb.remove(); document.removeEventListener("keydown", esc); };
+  const esc = e => { if (e.key === "Escape") end(); };
+  close.addEventListener("click", end);
+  lb.addEventListener("click", e => { if (e.target === lb) end(); });
+  document.addEventListener("keydown", esc);
+});
+
+// Hintergrund-Freigabe: Stand nachfragen, bis sie fertig ist, ohne die Seite neu zu laden.
+document.addEventListener("DOMContentLoaded", () => {
+  for (const node of document.querySelectorAll("[data-poll]")) {
+    const id = node.dataset.poll;
+    const tick = async () => {
+      let r;
+      try { r = await (await fetch(`/admin/s/${id}/status`, { credentials: "same-origin" })).json(); }
+      catch { return setTimeout(tick, 4000); }
+      if (r.status === "publishing") return setTimeout(tick, 2000);
+      const pill = node.querySelector(".pill");
+      if (pill) { pill.className = "pill " + r.status; pill.textContent = r.text; }
+      if (node.classList.contains("flash")) {
+        const ok = r.status === "approved";
+        node.classList.add(ok ? "ok" : "bad");
+        node.querySelector(".spin")?.remove();
+        node.querySelector(".ft").textContent = ok
+          ? `Veröffentlicht als „${r.theme_id}“. Der Katalog aktualisiert sich in ein, zwei Minuten.`
+          : "Veröffentlichen ging nicht. Das Theme wartet wieder; der Fehler steht bei ihm unter Angaben.";
+      }
+    };
+    setTimeout(tick, 1500);
+  }
+});
 """
+
+
+def raw_url(path):
+    """Datei im Theme-Repository (öffentlich, über raw.githubusercontent.com)."""
+    return f"https://raw.githubusercontent.com/{CFG.repo}/{CFG.branch}/{urllib.parse.quote(path)}"
+
+
+def thumb_cell(x):
+    """Kleines Vorschaubild für die Tabelle. Freigegebene Themes kommen aus dem Repository (Klick
+    lädt die Animation), wartende vom Server; abgelehnte haben keine Datei mehr."""
+    tid = x.get("theme_id")
+    if x["status"] == "approved" and tid:
+        png, gif = raw_url(f"previews/{tid}.png"), raw_url(f"previews/{tid}.gif")
+    elif x["status"] == "publishing":
+        png = gif = f'/admin/s/{x["id"]}/file?name=preview.png'
+    else:
+        return '<span class="tmb none" title="Datei nach der Entscheidung gelöscht">–</span>'
+    return (f'<button type="button" class="tmb" data-png="{esc(png)}" data-gif="{esc(gif)}" '
+            f'data-title="{esc(x["title"])}" title="Vorschau ansehen"><img loading="lazy" src="{esc(png)}" alt=""></button>')
 
 
 def done_table(done, tools):
     """Entschiedene Einreichungen als Tabelle; mit `tools` durchsuchbar, filterbar und sortierbar."""
     bar = ""
     if tools:
-        bar = ('<div class="toolbar"><input type="text" id="q" placeholder="Suchen: Titel, Konto, Kategorie, Grund …" autofocus>'
+        bar = ('<div class="toolbar"><span class="sbox"><input type="text" id="q" placeholder="Suchen: Titel, Konto, '
+               f'Kategorie, Grund …" autofocus>{icon("search")}</span>'
                '<select id="st"><option value="">Alle Entscheidungen</option><option value="approved">freigegeben</option>'
                '<option value="rejected">abgelehnt</option></select>'
                f'<span class="muted small"><b id="n">{len(done)}</b> Einträge</span></div>')
@@ -1050,7 +1168,9 @@ def done_table(done, tools):
                  x.get("reason", ""), x.get("decided_by", ""), status_text(x["status"]), " ".join(x.get("tags", [])),
                  *(show_values(k, v) for k, v in x.get("details", {}).items())]
         when = x.get("decided_at") or x["created"]
-        rows += (f'<tr data-status="{esc(x["status"])}" data-text="{esc(" ".join(words).lower())}">'
+        rows += (f'<tr data-status="{esc(x["status"])}" data-text="{esc(" ".join(words).lower())}"'
+                 + (f' data-poll="{x["id"]}"' if x["status"] == "publishing" else "") + '>'
+                 f'<td class="tm">{thumb_cell(x)}</td>'
                  f'<td class="t"><a href="/admin/s/{x["id"]}">{esc(x["title"])}</a>'
                  + (f'<span class="id">{esc(x["theme_id"])}</span>' if x.get("theme_id") else "") + '</td>'
                  f'<td>{esc(x["login"])}</td>'
@@ -1059,7 +1179,7 @@ def done_table(done, tools):
                  f'<td class="muted" data-v="{esc(when)}">{esc(when[:10])} <span class="small">({ago(when)})</span></td>'
                  f'<td class="muted">{esc(x.get("decided_by", ""))}</td>'
                  f'<td class="muted">{esc(x.get("reason", ""))}</td></tr>')
-    return (bar + '<table class="list" id="done"><thead><tr><th data-sort="1">Theme</th><th data-sort="1">Von</th>'
+    return (bar + '<table class="list" id="done"><thead><tr><th></th><th data-sort="1">Theme</th><th data-sort="1">Von</th>'
             '<th data-sort="1">Kategorie</th><th data-sort="1">Status</th><th data-sort="1">Entschieden</th>'
             '<th data-sort="1">Durch</th><th>Grund</th></tr></thead><tbody>' + rows + '</tbody></table>')
 
@@ -1088,6 +1208,15 @@ def size_text(n):
     return f"{n / 1048576:.1f} MB" if n >= 1048576 else f"{max(1, n // 1024)} KB"
 
 
+ICONS = {"grid": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", "check": "M5 12l5 5 9-10",
+         "search": "M10.5 4a6.5 6.5 0 1 0 .01 0M15.5 15.5L20 20"}
+
+
+def icon(name):
+    """Strich-Symbol wie in der App (24×24)."""
+    return (f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS[name]}"/></svg>')
+
+
 def page(title, body, session=None, nav=""):
     """Seitenrahmen. Ohne Sitzung (Startseite, Fehler) steht der Inhalt in einer Karte in der Mitte."""
     right = ""
@@ -1098,8 +1227,9 @@ def page(title, body, session=None, nav=""):
                  f'<form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{esc(session["csrf"])}">'
                  '<button class="ghost">Abmelden</button></form></div>')
         links = '<nav class="nav">' + "".join(
-            f'<a href="{h}"{" class=on" if nav == k else ""}>{t}</a>'
-            for k, h, t in (("list", "/admin", "Übersicht"), ("done", "/admin?ansicht=entschieden", "Entschieden"))) + "</nav>"
+            f'<a href="{h}"{" class=on" if nav == k else ""}>{icon(i)}{t}</a>'
+            for k, h, t, i in (("list", "/admin", "Übersicht", "grid"),
+                               ("done", "/admin?ansicht=entschieden", "Entschieden", "check"))) + "</nav>"
         content = f"<main>{body}</main>"
     else:
         content = f'<div class="hello"><div class="box"><img src="/static/icon.png" alt="">{body}</div></div>'
@@ -1200,7 +1330,8 @@ def sub_card(s):
 
 
 def status_text(st):
-    return {"pending": "wartet", "approved": "freigegeben", "rejected": "abgelehnt"}.get(st, st)
+    return {"pending": "wartet", "approved": "freigegeben", "rejected": "abgelehnt",
+            "publishing": "wird veröffentlicht …"}.get(st, st)
 
 
 # ------------------------------------------------------------------------------------ Server
@@ -1252,7 +1383,7 @@ class Handler(BaseHTTPRequestHandler):
         self.json(status, {"error": code, "message": de.format(*fmt), "message_en": en.format(*fmt), **extra})
 
     def html(self, status, text, headers=None):
-        h = {"Content-Security-Policy": "default-src 'none'; img-src 'self'; media-src 'self'; "
+        h = {"Content-Security-Policy": "default-src 'none'; img-src 'self' https://raw.githubusercontent.com; media-src 'self'; connect-src 'self'; "
                                         "style-src 'unsafe-inline'; script-src 'self'; form-action 'self' https://github.com; "
                                         "frame-ancestors 'none'; base-uri 'none'"}
         h.update(headers or {})
@@ -1339,7 +1470,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self.redirect("/admin/login")
             if p in ("/admin", "/admin/"):
                 return self.admin_list(s, q)
-            m = re.match(r"^/admin/s/([a-f0-9]{16})(/file)?$", p)
+            m = re.match(r"^/admin/s/([a-f0-9]{16})(/file|/status)?$", p)
+            if m and m.group(2) == "/status":
+                x = STORE.get(m.group(1)) or {}
+                return self.json(200, {"status": x.get("status", ""), "text": status_text(x.get("status", "")),
+                                       "theme_id": x.get("theme_id", "")})
             if m and m.group(2):
                 return self.admin_file(m.group(1), (q.get("name") or [""])[0])
             if m:
@@ -1385,7 +1520,8 @@ class Handler(BaseHTTPRequestHandler):
         user = self.api_user()
         if not user:
             return
-        mine = [{"id": s["id"], "title": s["title"], "status": s["status"], "reason": s.get("reason", ""),
+        mine = [{"id": s["id"], "title": s["title"],
+                 "status": "pending" if s["status"] == "publishing" else s["status"], "reason": s.get("reason", ""),
                  "created": s["created"], "theme_id": s.get("theme_id", "")}
                 for s in STORE.all() if s["user_id"] == user["id"]][:50]
         self.json(200, {"login": user["login"], "submissions": mine})
@@ -1579,12 +1715,17 @@ class Handler(BaseHTTPRequestHandler):
         pending = [x for x in subs if x["status"] == "pending"]
         done = [x for x in subs if x["status"] != "pending"]
         n_ok = sum(x["status"] == "approved" for x in done)
+        n_bad = sum(x["status"] == "rejected" for x in done)
         view = (q.get("ansicht") or [""])[0]
+        frei = STORE.get((q.get("frei") or [""])[0]) if SUB_ID.match((q.get("frei") or [""])[0]) else None
         body = ('<div class="stats">'
                 f'<div class="stat"><b>{len(pending)}</b><span>warten auf Prüfung</span></div>'
                 f'<div class="stat ok"><b>{n_ok}</b><span>freigegeben</span></div>'
-                f'<div class="stat bad"><b>{len(done) - n_ok}</b><span>abgelehnt</span></div>'
+                f'<div class="stat bad"><b>{n_bad}</b><span>abgelehnt</span></div>'
                 f'<div class="stat warn"><b>{len(STORE.bans)}</b><span>gesperrte Konten</span></div></div>')
+        if frei:
+            body += (f'<div class="flash" data-poll="{frei["id"]}"><span class="spin"></span><span class="ft">„{esc(frei["title"])}“ '
+                     'wird im Hintergrund veröffentlicht. Du kannst direkt weitermachen.</span></div>')
         if view != "entschieden":
             body += f'<h2>Wartet auf Prüfung <span class="count">{len(pending)}</span></h2>'
             body += ('<div class="grid">' + "".join(sub_card(x) for x in pending) + "</div>") if pending else \
@@ -1767,15 +1908,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.redirect(f"/admin/s/{sid}")
         reason = clean(f.get("reason", ""), 300)
         if action == "approve":
-            try:
-                with open(STORE.theme_path(sid), "rb") as fh:
-                    data = fh.read()
-                tid = publish(sub, data, s["login"])
-            except (GitHubError, OSError, KeyError) as e:
-                log("Freigabe fehlgeschlagen:", sid, e)
-                return self.html(409, page("Fehler", f"<p>Freigeben ging nicht: {esc(e)}</p><p><a href='/admin/s/{sid}'>Zurück</a></p>", s))
-            sub.update(status="approved", theme_id=tid)
-            log("freigegeben:", sid, "als", tid, "von", s["login"])
+            # Sofort zurück zur Übersicht; GitHub braucht oft einige Sekunden.
+            sub.update(status="publishing", decided_by=s["login"], decided_at=now_iso())
+            STORE.save(sub)
+            threading.Thread(target=publish_bg, args=(sid, s["login"]), daemon=True).start()
+            return self.redirect(f"/admin?frei={sid}")
         else:
             if action == "reject" and not reason:
                 return self.redirect(f"/admin/s/{sid}")
@@ -1815,6 +1952,13 @@ def main():
             pass
     STORE = Store(CFG.data)
     VOTES = Votes(CFG.data)
+    for x in STORE.all():
+        if x["status"] == "publishing":
+            log("Freigabe unterbrochen (Neustart), wartet wieder:", x["id"])
+            for k in ("decided_by", "decided_at"):
+                x.pop(k, None)
+            x["status"] = "pending"
+            STORE.save(x)
     if ENV_LOADED:
         log(f"{ENV_LOADED} Einstellungen aus {ENV_FILE} gelesen")
     missing = [n for n, v in (("GITHUB_CLIENT_ID", CFG.client_id), ("GITHUB_CLIENT_SECRET", CFG.client_secret),
