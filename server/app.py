@@ -580,6 +580,51 @@ class Votes:
 VOTES = None
 
 
+class Stats:
+    """Anonyme Zahlen in DATA_DIR/stats.json: Theme → {"d": [...], "f": [...]} mit gekürzten
+    Hashes zufälliger Installations-Kennungen (kein Konto, keine IP). Jede Installation zählt je
+    Theme einmal als Download und höchstens einmal als Favorit."""
+
+    def __init__(self, root):
+        self.path = os.path.join(root, "stats.json")
+        self.lock = threading.Lock()
+        self.data = {}
+        if os.path.exists(self.path):
+            with open(self.path, encoding="utf-8") as f:
+                self.data = json.load(f)
+
+    def all(self):
+        with self.lock:
+            return {tid: [len(v.get("d", [])), len(v.get("f", []))] for tid, v in self.data.items()}
+
+    def get(self, tid):
+        with self.lock:
+            v = self.data.get(tid, {})
+            return len(v.get("d", [])), len(v.get("f", []))
+
+    def event(self, tid, event, client):
+        who = hashlib.sha256(("de-stats:" + client).encode()).hexdigest()[:16]
+        with self.lock:
+            v = self.data.setdefault(tid, {"d": [], "f": []})
+            key = "d" if event == "download" else "f"
+            have = who in v[key]
+            if event in ("download", "fav") and not have:
+                v[key].append(who)
+            elif event == "unfav" and have:
+                v[key].remove(who)
+            else:
+                return False
+            tmp = self.path + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(self.data, f, ensure_ascii=False)
+            os.replace(tmp, self.path)
+            return True
+
+
+STATS = None
+STATS_RATE = RateLimit(300)
+
+
 class KnownThemes:
     """Kennungen veröffentlichter Themes: meta/ im Checkout, eigene Freigaben und index.json auf
     GitHub (höchstens alle 10 Minuten geholt). Bewertet werden kann nur, was es gibt."""
@@ -1864,6 +1909,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.api_vote()
         if p == "/api/reports":
             return self.api_report()
+        if p == "/api/stats":
+            return self.api_stats()
         if p.startswith("/admin/"):
             s = self.session()
             f = self.form()
@@ -1912,7 +1959,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def api_votes(self):
         """Zahlen für alle; mit gültiger Anmeldung dazu die eigenen Stimmen."""
-        out = {"votes": VOTES.all()}
+        out = {"votes": VOTES.all(), "stats": STATS.all()}
         token = self.bearer()
         if token:
             try:
@@ -1927,6 +1974,24 @@ class Handler(BaseHTTPRequestHandler):
             out["login"] = user["login"]
             out["mine"] = VOTES.mine(user["id"])
         self.json(200, out)
+
+    def api_stats(self):
+        """{"theme": Kennung, "event": "download" | "fav" | "unfav", "client": 32 Hexzeichen}."""
+        if not STATS_RATE.ok(self.client_ip()):
+            return self.error(429, "rate")
+        try:
+            body = json.loads(self.read_body(2048) or b"")
+            tid, event, client = body["theme"], body["event"], body["client"]
+        except (ValueError, KeyError, TypeError):
+            return self.error(400, "bad_report")
+        if (not isinstance(tid, str) or not THEME_ID.match(tid) or event not in ("download", "fav", "unfav")
+                or not isinstance(client, str) or not re.match(r"^[0-9a-f]{32}$", client)):
+            return self.error(400, "bad_report")
+        if not KNOWN.has(tid):
+            return self.error(404, "unknown_theme")
+        STATS.event(tid, event, client)
+        d, fav = STATS.get(tid)
+        self.json(200, {"theme": tid, "downloads": d, "favs": fav})
 
     def api_vote(self):
         """{"theme": Kennung, "vote": 1 | -1 | 0}. Nur angemeldet, nicht gesperrt, Konto alt genug."""
@@ -2292,6 +2357,9 @@ class Handler(BaseHTTPRequestHandler):
                 ("SHA-256", f"<code>{esc(sub['sha256'][:16])}…</code>")]
         if sub.get("theme_id"):
             rows.append(("Kennung", f"<code>{esc(sub['theme_id'])}</code>"))
+            d, fav = STATS.get(sub["theme_id"]) if STATS else (0, 0)
+            up, down = (VOTES.counts(sub["theme_id"])[:2]) if VOTES else (0, 0)
+            rows.append(("Zahlen", f"{d} Downloads · {fav} Favoriten · {up} Likes · {down} Dislikes"))
         side = ('<div class="box"><h3>Angaben</h3><dl>'
                 + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows) + "</dl></div>")
         side += ("<div class='box'><h3>Beschreibung</h3><p class='desc'>"
@@ -2468,7 +2536,7 @@ class Server(ThreadingHTTPServer):
 
 
 def main():
-    global STORE, VOTES, REPORTS
+    global STORE, VOTES, REPORTS, STATS
     for stream in (sys.stdout, sys.stderr):
         try:
             stream.reconfigure(encoding="utf-8", errors="replace")
@@ -2477,6 +2545,7 @@ def main():
     STORE = Store(CFG.data)
     VOTES = Votes(CFG.data)
     REPORTS = Reports(CFG.data)
+    STATS = Stats(CFG.data)
     for x in STORE.all():
         if x["status"] == "publishing":
             log("Freigabe unterbrochen (Neustart), wartet wieder:", x["id"])

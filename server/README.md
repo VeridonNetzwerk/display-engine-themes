@@ -184,3 +184,10 @@ Optional zwei Webhooks in `server.env` (nie ins Repository):
 - `DISCORD_WEBHOOK_REPORTS`: neue Meldungen und entfernte Themes.
 
 Erlaubt sind nur Adressen `https://discord.com/api/webhooks/…`. Die Nachrichten erwähnen niemanden.
+
+## Anonyme Zahlen
+
+`POST /api/stats` mit `{"theme": "<id>", "event": "download" | "fav" | "unfav", "client": "<32 Hexzeichen>"}`.
+`client` ist eine zufällige Kennung der Installation (kein Konto); gespeichert wird nur ein
+gekürzter Hash davon in `stats.json`. `GET /api/votes` liefert die Zahlen als
+`"stats": {"<id>": [Downloads, Favoriten]}`. In der App abschaltbar.
