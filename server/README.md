@@ -180,7 +180,7 @@ Sperren gelten nicht mehr; in der Übersicht kann man Konten vorzeitig entsperre
 
 Optional zwei Webhooks in `server.env` (nie ins Repository):
 
-- `DISCORD_WEBHOOK_THEMES`: neue Themes (nach der Freigabe) und geänderte Katalog-Einträge.
+- `DISCORD_WEBHOOK_THEMES`: neue Einreichungen (mit Link ins Dashboard, ohne Bild), veröffentlichte Themes und geänderte Katalog-Einträge.
 - `DISCORD_WEBHOOK_REPORTS`: neue Meldungen und entfernte Themes.
 
 Erlaubt sind nur Adressen `https://discord.com/api/webhooks/…`. Die Nachrichten erwähnen niemanden.

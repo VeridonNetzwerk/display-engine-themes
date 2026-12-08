@@ -2075,6 +2075,10 @@ class Handler(BaseHTTPRequestHandler):
         }
         STORE.add(info, data)
         log("eingereicht:", info["id"], user["login"], repr(title), r.size, "Bytes")
+        discord(CFG.discord_themes, f"Neue Einreichung: {title}", desc,
+                [("Von", user["login"], True), ("Kategorie", CATEGORY_LABELS.get(category, "automatisch"), True),
+                 ("Wartend", str(sum(x["status"] == "pending" for x in subs) + 1), True)],
+                link=(f"{CFG.public_url}/admin/s/{info['id']}" if CFG.public_url else ""), color=0x5865F2)
         self.json(201, {"id": info["id"], "status": "pending"})
 
     # ---------- Dashboard
