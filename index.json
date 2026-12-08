@@ -2,6 +2,43 @@
   "format": 1,
   "themes": [
     {
+      "id": "orbital-array",
+      "title": "ORBITAL ARRAY",
+      "author": "VeridonNetzwerk",
+      "description": "Five glowing gauges sit side by side like the instrument panel of a starship. The icy blue tech look shows your CPU, GPU and FPS at a glance.",
+      "display": "",
+      "width": 1920,
+      "height": 480,
+      "tags": [
+        "turzx"
+      ],
+      "category": "monitor",
+      "details": {
+        "color": "blue",
+        "hardware": "none"
+      },
+      "file": "themes/orbital-array.detheme",
+      "preview": "previews/orbital-array.png",
+      "anim": "previews/orbital-array.gif",
+      "size": 2826268,
+      "sha256": "63cd802d56ade4b5799d35df4a689a772bcff7a902753b320c369fad588172a0",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "TURZX",
+      "added": "2026-12-08",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "5f2be97ef6948ea8",
+      "preview_size": [
+        1920,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/orbital-array-320.jpg",
+        "640": "previews/sized/orbital-array-640.jpg",
+        "1280": "previews/sized/orbital-array-1280.jpg"
+      }
+    },
+    {
       "id": "raven-protocol",
       "title": "RAVEN PROTOCOL",
       "author": "VeridonNetzwerk",
