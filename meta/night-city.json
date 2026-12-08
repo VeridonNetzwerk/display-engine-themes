@@ -1,0 +1,29 @@
+{
+  "id": "night-city",
+  "title": "NIGHT CITY",
+  "author": "VeridonNetzwerk",
+  "description": "A bold yellow-and-black interface straight out of Cyberpunk 2077, with V in the spotlight. Sharp glitch-style readouts track your CPU and GPU like a netrunner's HUD.",
+  "display": "",
+  "width": 1920,
+  "height": 480,
+  "tags": [
+    "turzx"
+  ],
+  "category": "gaming",
+  "details": {
+    "character": "V",
+    "color": "black, yellow",
+    "game": "Cyberpunk 2077"
+  },
+  "file": "themes/night-city.detheme",
+  "preview": "previews/night-city.png",
+  "anim": "previews/night-city.gif",
+  "size": 1792672,
+  "sha256": "ce524ba48a05a0acd3257502ccf63c24c628e5d1beb9bfdaba03cb3f1a83cb9e",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "TURZX",
+  "added": "2026-12-08",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "b3db1e8b4ae04f13"
+}
