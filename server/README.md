@@ -71,7 +71,7 @@ gemeint ist:
   Dateimanager `server/server.env.example` als **`server.env`** in den Hauptordner kopieren
   (neben `README.md`) und ausfüllen. Die Datei steht in `.gitignore`, ein `git pull` lässt sie
   in Ruhe.
-- **Daten:** in `data/` (Einreichungen, Sperrliste, Sitzungen, Bewertungen in `votes.json`). Diesen Ordner sichern; ohne ihn
+- **Daten:** in `data/` (Einreichungen, Sperrliste, Sitzungen, Bewertungen in `votes.json`, Meldungen in `reports.json`). Diesen Ordner sichern; ohne ihn
   sind wartende Einreichungen und Sperren weg, die veröffentlichten Themes liegen aber
   ohnehin auf GitHub.
 
@@ -158,3 +158,29 @@ oder entfernt die eigene Stimme. Abstimmen geht nur angemeldet, nicht mit gesper
 erst ab `MIN_ACCOUNT_DAYS` Kontoalter (wie beim Einreichen), höchstens 300 Stimmen pro Stunde und
 Konto, und nur für veröffentlichte Themes. Gespeichert wird pro Theme nur die GitHub-Konto-ID mit
 ihrer Stimme.
+
+## Meldungen
+
+In „Entdecken“ kann man ein Theme melden. `POST /api/reports` mit
+`{"theme": "<id>", "reason": "copyright" | "offensive" | "broken" | "spam" | "other", "text": "…"}`
+(Text höchstens 500 Zeichen, bei `other` Pflicht). Anmeldung ist freiwillig (`Authorization: Bearer`);
+gesperrte Konten dürfen nicht melden. Je IP 20 Meldungen pro Stunde, je IP oder Konto und Theme
+zählt eine offene Meldung.
+
+Im Dashboard unter „Meldungen“: **Erledigt** schließt die Meldungen, das Theme bleibt.
+**Theme entfernen** löscht Datei, Vorschau und `meta/<id>.json` mit einem Commit; der Katalog
+wird danach vom Workflow neu gebaut.
+
+## Sperren
+
+Beim Sperren wählt man die Dauer (1 Stunde, 1 Tag, 1 Woche, 30 Tage oder dauerhaft). Abgelaufene
+Sperren gelten nicht mehr; in der Übersicht kann man Konten vorzeitig entsperren.
+
+## Discord
+
+Optional zwei Webhooks in `server.env` (nie ins Repository):
+
+- `DISCORD_WEBHOOK_THEMES`: neue Themes (nach der Freigabe) und geänderte Katalog-Einträge.
+- `DISCORD_WEBHOOK_REPORTS`: neue Meldungen und entfernte Themes.
+
+Erlaubt sind nur Adressen `https://discord.com/api/webhooks/…`. Die Nachrichten erwähnen niemanden.

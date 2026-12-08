@@ -76,6 +76,16 @@ def env(name, default=""):
     return os.environ.get(name, default).strip()
 
 
+def webhook(url):
+    """Nur echte Discord-Webhook-Adressen; alles andere wird ignoriert. Die Adresse ist geheim und
+    steht deshalb nie im Protokoll."""
+    if url and not re.match(r"^https://(discord\.com|discordapp\.com)/api/webhooks/\d+/[\w-]+$", url):
+        print("Achtung: ein DISCORD_WEBHOOK_* ist keine discord.com/api/webhooks-Adresse und wird ignoriert",
+              file=sys.stderr)
+        return ""
+    return url
+
+
 class Config:
     def __init__(self):
         self.host = env("BIND", "0.0.0.0")
@@ -97,6 +107,9 @@ class Config:
         self.max_pending_total = int(env("MAX_PENDING_TOTAL", "200"))
         self.github_api = env("GITHUB_API", "https://api.github.com")
         self.github_web = env("GITHUB_WEB", "https://github.com")
+        # Discord: neue und geänderte Themes in einen Kanal, Meldungen in einen anderen.
+        self.discord_themes = webhook(env("DISCORD_WEBHOOK_THEMES"))
+        self.discord_reports = webhook(env("DISCORD_WEBHOOK_REPORTS"))
 
 
 CFG = Config()
@@ -170,7 +183,20 @@ MSG = {
                    "Rating needs a GitHub account that is at least {0} days old."),
     "unknown_theme": ("Dieses Theme gibt es nicht (mehr).", "This theme does not exist (anymore)."),
     "bad_vote": ("Ungültige Bewertung.", "Invalid rating."),
+    "bad_report": ("Ungültige Meldung.", "Invalid report."),
+    "report_text": ("Bitte beschreibe kurz, was nicht stimmt.", "Please describe briefly what is wrong."),
+    "report_banned": ("Dein Konto darf gerade nichts melden.", "Your account may not report anything right now."),
+    "report_full": ("Gerade liegen zu viele Meldungen vor. Versuch es später noch einmal.",
+                    "There are too many open reports right now. Please try again later."),
 }
+
+# Gründe für „Theme melden“ (gleiche Schlüssel wie in der App).
+REPORT_REASONS = {"copyright": "Fremde Inhalte / Urheberrecht", "offensive": "Anstößig oder beleidigend",
+                  "broken": "Funktioniert nicht", "spam": "Spam oder Werbung", "other": "Etwas anderes"}
+
+# Sperrdauern im Dashboard: (Schlüssel, Text, Sekunden; 0 = dauerhaft).
+BAN_TIMES = [("1h", "1 Stunde", 3600), ("1d", "1 Tag", 86400), ("7d", "1 Woche", 7 * 86400),
+             ("30d", "30 Tage", 30 * 86400), ("perm", "Dauerhaft", 0)]
 
 
 def log(*a):
@@ -348,16 +374,79 @@ class Store:
         with self.lock:
             return self.subs.get(sid) if SUB_ID.match(sid or "") else None
 
-    def is_banned(self, user_id):
-        return str(user_id) in self.bans
+    @staticmethod
+    def ban_active(b):
+        """Eine Sperre gilt bis `until` (ISO, UTC); ohne `until` dauerhaft."""
+        return bool(b) and (not b.get("until") or b["until"] > now_iso())
 
-    def ban(self, user, by, reason):
+    def is_banned(self, user_id):
+        return self.ban_active(self.bans.get(str(user_id)))
+
+    def active_bans(self):
         with self.lock:
-            self.bans[str(user["id"])] = {"login": user["login"], "by": by, "reason": reason, "at": now_iso()}
+            return [(uid, b) for uid, b in self.bans.items() if self.ban_active(b)]
+
+    def ban(self, user, by, reason, seconds=0):
+        until = ""
+        if seconds:
+            until = (datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+                     + datetime.timedelta(seconds=seconds)).isoformat()
+        with self.lock:
+            self.bans[str(user["id"])] = {"login": user["login"], "by": by, "reason": reason, "at": now_iso(),
+                                          "until": until}
             self._write(self.bans_path, json.dumps(self.bans, indent=2, ensure_ascii=False))
+
+    def unban(self, user_id):
+        with self.lock:
+            b = self.bans.pop(str(user_id), None)
+            self._write(self.bans_path, json.dumps(self.bans, indent=2, ensure_ascii=False))
+            return b
+
+
+class Reports:
+    """Meldungen aus „Entdecken“ unter DATA_DIR/reports.json. Status: open, done (erledigt,
+    Theme bleibt) oder removed (Theme entfernt)."""
+
+    def __init__(self, root):
+        self.path = os.path.join(root, "reports.json")
+        self.lock = threading.Lock()
+        self.items = []
+        if os.path.exists(self.path):
+            with open(self.path, encoding="utf-8") as f:
+                self.items = json.load(f)
+
+    def _save(self):
+        tmp = self.path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write(json.dumps(self.items, indent=2, ensure_ascii=False))
+        os.replace(tmp, self.path)
+
+    def add(self, item):
+        with self.lock:
+            self.items.append(item)
+            self._save()
+
+    def all(self):
+        with self.lock:
+            return sorted((dict(r) for r in self.items), key=lambda r: r["at"], reverse=True)
+
+    def open(self):
+        return [r for r in self.all() if r["status"] == "open"]
+
+    def close_theme(self, tid, by, status, note=""):
+        """Alle offenen Meldungen eines Themes abschließen; gibt die Anzahl zurück."""
+        n = 0
+        with self.lock:
+            for r in self.items:
+                if r["theme"] == tid and r["status"] == "open":
+                    r.update(status=status, handled_by=by, handled_at=now_iso(), note=note)
+                    n += 1
+            self._save()
+        return n
 
 
 STORE = None
+REPORTS = None
 
 
 class RateLimit:
@@ -383,6 +472,7 @@ class RateLimit:
 SUBMIT_RATE = RateLimit(30)
 API_RATE = RateLimit(600)
 VOTE_RATE = RateLimit(300)
+REPORT_RATE = RateLimit(20)
 
 
 MAX_VALUES = 6
@@ -678,6 +768,9 @@ def commit_files(files, msg):
     tok = CFG.bot_token
     blobs = []
     for path, content in files:
+        if content is None:  # Datei löschen
+            blobs.append({"path": path, "mode": "100644", "type": "blob", "sha": None})
+            continue
         _, b = http_json("POST", f"{api}/git/blobs", token=tok, timeout=300,
                          body={"content": base64.b64encode(content).decode(), "encoding": "base64"})
         blobs.append({"path": path, "mode": "100644", "type": "blob", "sha": b["sha"]})
@@ -697,6 +790,76 @@ def commit_files(files, msg):
                 raise
             time.sleep(1)
     raise GitHubError(409, "main hat sich mehrfach gleichzeitig geändert")
+
+
+def discord(url, title, text="", fields=(), image="", link="", color=0x5865F2):
+    """Nachricht an einen Discord-Webhook, im Hintergrund. Erwähnt niemanden (@everyone, Rollen)."""
+    if not url:
+        return
+    embed = {"title": title[:256], "color": color, "timestamp": now_iso()}
+    if text:
+        embed["description"] = text[:1500]
+    if link:
+        embed["url"] = link
+    if fields:
+        embed["fields"] = [{"name": n[:256], "value": (v or "–")[:1024], "inline": i} for n, v, i in fields][:10]
+    if image:
+        embed["image"] = {"url": image}
+    body = {"username": "Display Engine", "embeds": [embed], "allowed_mentions": {"parse": []}}
+
+    def run():
+        for attempt in range(3):
+            try:
+                http_json("POST", url, body=body, timeout=20)
+                return
+            except GitHubError as e:
+                wait = e.body.get("retry_after", 2) if isinstance(e.body, dict) else 2
+                if e.status == 429 and attempt < 2:
+                    time.sleep(min(float(wait), 30))
+                    continue
+                log("Discord-Nachricht ging nicht:", e.status)
+                return
+            except (OSError, ValueError) as e:
+                log("Discord nicht erreichbar:", type(e).__name__)
+                return
+
+    threading.Thread(target=run, daemon=True).start()
+
+
+def meta_link(tid):
+    return f"{CFG.github_web}/{CFG.repo}/blob/{CFG.branch}/meta/{urllib.parse.quote(tid)}.json"
+
+
+def theme_post(sub, tid, updated=False):
+    """Neues oder geändertes Theme im Theme-Kanal."""
+    fields = [("Von", sub.get("author") or sub.get("login", ""), True),
+              ("Kategorie", CATEGORY_LABELS.get(sub.get("category", ""), "automatisch"), True)]
+    if sub.get("width"):
+        fields.append(("Größe", f'{sub["width"]}×{sub["height"]}', True))
+    if sub.get("tags"):
+        fields.append(("Stichwörter", ", ".join(sub["tags"][:12]), False))
+    discord(CFG.discord_themes, ("Theme geändert: " if updated else "Neues Theme: ") + sub["title"],
+            sub.get("description", ""), fields, raw_url(f"previews/{tid}.png"), meta_link(tid),
+            0xF0B232 if updated else 0x23A55A)
+
+
+def remove_theme(tid, by, reason):
+    """Ein veröffentlichtes Theme aus dem Repository nehmen (Datei, Vorschau, Animation, meta/).
+    Den Katalog baut danach der Workflow „index“ neu."""
+    if not CFG.bot_token:
+        raise GitHubError(0, "GITHUB_BOT_TOKEN fehlt")
+    if not THEME_ID.match(tid or ""):
+        raise ValueError("ungültige Kennung")
+    api = f"{CFG.github_api}/repos/{CFG.repo}"
+    _, cur = http_json("GET", f"{api}/contents/meta/{tid}.json?ref={CFG.branch}", token=CFG.bot_token)
+    entry = json.loads(base64.b64decode(cur["content"]).decode("utf-8"))
+    paths = [f"meta/{tid}.json"]
+    for k in ("file", "preview", "anim"):
+        p = entry.get(k)
+        if isinstance(p, str) and re.match(r"^(themes|previews)/[A-Za-z0-9_.-]+$", p) and ".." not in p:
+            paths.append(p)
+    commit_files([(p, None) for p in paths], f"Theme {tid} entfernt (von {by}): {reason[:120]}")
+    return entry
 
 
 def publish_bg(sid, by):
@@ -720,6 +883,7 @@ def publish_bg(sid, by):
     STORE.save(sub)
     STORE.drop_file(sid)
     log("freigegeben:", sid, "als", tid, "von", by)
+    theme_post(sub, tid)
 
 
 def update_meta(sub, by):
@@ -889,7 +1053,44 @@ animation:spin .8s linear infinite;flex:none}@keyframes spin{to{transform:rotate
 .lb .pic{background:var(--black);min-width:min(640px,90vw);min-height:200px;display:grid;place-items:center}
 .lb .pic img{max-width:100%;max-height:78vh;display:block}
 .lb .load{display:flex;gap:10px;align-items:center;color:var(--muted)}
-@media (max-width:900px){.layout{grid-template-columns:1fr}.side{position:static}.nav{display:none}}
+.acts{display:flex;flex-direction:column;gap:8px}
+dialog.dlg{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);padding:0;
+width:min(480px,92vw);box-shadow:0 24px 70px #000000b0}
+dialog.dlg::backdrop{background:#000000a8;backdrop-filter:blur(2px)}
+dialog.dlg form{padding:18px 20px 0;display:flex;flex-direction:column;gap:10px}
+dialog.dlg h3{margin:0;font-size:18px;font-weight:650}dialog.dlg p{margin:0}
+.dbtn{display:flex;justify-content:flex-end;gap:8px;margin:8px -20px 0;padding:12px 20px;background:#0000002e;
+border-radius:0 0 10px 10px}.dbtn .ghost{padding:9px 16px}
+.dprev{background:var(--black);border-radius:6px;overflow:hidden}.dprev img{width:100%;max-height:220px;object-fit:contain;display:block}
+.fills{display:flex;flex-wrap:wrap;gap:6px}
+.fills button{background:var(--card2);color:var(--text2);border-radius:14px;padding:3px 11px;font-size:12.5px}
+.fills button:hover{background:var(--btn-h);color:#fff}
+.durs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+.durs label{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:6px;background:var(--input);cursor:pointer;
+border:1px solid var(--line)}
+.durs label:has(input:checked){border-color:var(--acc);background:#5865f21f}
+.durs input{accent-color:var(--acc);margin:0}
+.chart{padding:12px 14px 8px}.wchart{width:100%;height:auto;display:block}
+.wchart .gl{stroke:var(--line);stroke-width:1}.wchart .ax{fill:var(--dim);font-size:11px}
+.wchart .hit{fill:transparent}.wchart .wk:hover .hit{fill:#ffffff0d}
+.legend{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:12.5px;color:var(--text2);margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend .muted{margin-left:auto}
+.tview summary{cursor:pointer;color:var(--dim);font-size:12px;margin-top:4px}.tview table{margin-top:8px}
+a.stat{color:inherit}a.stat:hover{text-decoration:none;background:var(--hover)}.stat.rep b{color:var(--bad)}
+.nb{display:inline-block;background:var(--bad);color:#fff;border-radius:9px;padding:0 6px;font-size:11px;font-weight:700;
+margin-left:4px;line-height:17px}
+.list td.r{text-align:right}
+.pill.removed{background:#4e5058}.pill.rep{background:var(--bad)}
+.rcard{display:flex;gap:14px;background:var(--panel);border-radius:6px;padding:12px;margin-bottom:8px}
+.tmb.big{width:180px;height:112px;flex:none}
+.rmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.rhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.rhead b{font-size:15px}.rhead .count{margin-left:auto}
+.rlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rlist li{background:var(--input);border-radius:5px;padding:7px 10px}.rlist .desc{margin:4px 0 0}
+.racts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.racts form{margin-left:auto}
+@media (max-width:900px){.layout{grid-template-columns:1fr}.side{position:static}.nav{display:none}
+.rcard{flex-direction:column}.tmb.big{width:100%;height:auto;aspect-ratio:16/10}}
 """
 
 
@@ -1131,6 +1332,49 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(tick, 1500);
   }
 });
+
+// Zweite Fenster: Knopf mit data-dlg öffnet den Dialog; Abbrechen, Esc und Klick daneben schließen.
+document.addEventListener("DOMContentLoaded", () => {
+  for (const b of document.querySelectorAll("[data-dlg]")) {
+    const d = document.getElementById(b.dataset.dlg);
+    if (!d) continue;
+    b.addEventListener("click", () => { d.showModal(); d.querySelector("textarea")?.focus(); });
+  }
+  for (const d of document.querySelectorAll("dialog.dlg")) {
+    d.addEventListener("click", e => { if (e.target === d) d.close(); });
+    for (const c of d.querySelectorAll("[data-close]")) c.addEventListener("click", () => d.close());
+    d.querySelector("form")?.addEventListener("submit", e => {
+      const btn = e.target.querySelector("button:not([type=button])");
+      if (btn) { btn.disabled = true; btn.textContent = "Einen Moment …"; }
+    });
+  }
+  // Vorschläge füllen das Grund-Feld.
+  for (const f of document.querySelectorAll("[data-fill]")) {
+    f.addEventListener("click", () => {
+      const t = f.closest("form").querySelector("textarea");
+      t.value = f.dataset.fill;
+      t.focus();
+    });
+  }
+  // Formulare mit data-confirm fragen vorher in einem Dialog nach.
+  for (const form of document.querySelectorAll("form[data-confirm]")) {
+    form.addEventListener("submit", e => {
+      if (form.dataset.ok) return;
+      e.preventDefault();
+      const d = document.createElement("dialog");
+      d.className = "dlg";
+      d.innerHTML = '<form method="dialog"><h3>Sicher?</h3><p></p><div class="dbtn">'
+        + '<button value="no" class="ghost">Abbrechen</button><button value="yes" class="ok">Ja</button></div></form>';
+      d.querySelector("p").textContent = form.dataset.confirm;
+      document.body.append(d);
+      d.addEventListener("close", () => {
+        if (d.returnValue === "yes") { form.dataset.ok = "1"; form.requestSubmit(); }
+        d.remove();
+      });
+      d.showModal();
+    });
+  }
+});
 """
 
 
@@ -1160,7 +1404,7 @@ def done_table(done, tools):
         bar = ('<div class="toolbar"><span class="sbox"><input type="text" id="q" placeholder="Suchen: Titel, Konto, '
                f'Kategorie, Grund …" autofocus>{icon("search")}</span>'
                '<select id="st"><option value="">Alle Entscheidungen</option><option value="approved">freigegeben</option>'
-               '<option value="rejected">abgelehnt</option></select>'
+               '<option value="rejected">abgelehnt</option><option value="removed">entfernt</option></select>'
                f'<span class="muted small"><b id="n">{len(done)}</b> Einträge</span></div>')
     rows = ""
     for x in done:
@@ -1209,7 +1453,12 @@ def size_text(n):
 
 
 ICONS = {"grid": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", "check": "M5 12l5 5 9-10",
-         "search": "M10.5 4a6.5 6.5 0 1 0 .01 0M15.5 15.5L20 20"}
+         "search": "M10.5 4a6.5 6.5 0 1 0 .01 0M15.5 15.5L20 20", "flag": "M5 21V4M5 4h12l-2.5 4.5L17 13H5"}
+
+
+def report_badge():
+    n = len(REPORTS.open()) if REPORTS else 0
+    return f' <span class="nb">{n}</span>' if n else ""
 
 
 def icon(name):
@@ -1229,7 +1478,8 @@ def page(title, body, session=None, nav=""):
         links = '<nav class="nav">' + "".join(
             f'<a href="{h}"{" class=on" if nav == k else ""}>{icon(i)}{t}</a>'
             for k, h, t, i in (("list", "/admin", "Übersicht", "grid"),
-                               ("done", "/admin?ansicht=entschieden", "Entschieden", "check"))) + "</nav>"
+                               ("done", "/admin?ansicht=entschieden", "Entschieden", "check"),
+                               ("reports", "/admin/meldungen", "Meldungen" + report_badge(), "flag"))) + "</nav>"
         content = f"<main>{body}</main>"
     else:
         content = f'<div class="hello"><div class="box"><img src="/static/icon.png" alt="">{body}</div></div>'
@@ -1314,6 +1564,116 @@ def edit_box(sub, sid, c):
                else '<button class="wide">Speichern</button>') + '</form></div>')
 
 
+REJECT_HINTS = ["Fremde Bilder oder Videos ohne Erlaubnis", "Vorschau passt nicht zum Theme",
+                "Funktioniert nicht richtig", "Gibt es schon", "Anstößiger Inhalt"]
+
+
+def decide_dialogs(sub, sid, c):
+    """Die zweiten Fenster für Freigeben, Ablehnen (Grund Pflicht) und Sperren (Grund und Dauer)."""
+    who = f'<b>{esc(sub["login"])}</b>'
+    name = f'<b>„{esc(sub["title"])}“</b>'
+    ok = (f'<dialog id="dlg-ok" class="dlg"><form method="post" action="/admin/s/{sid}/approve">{c}'
+          '<h3>Theme freigeben?</h3>'
+          f'<div class="dprev"><img src="/admin/s/{sid}/file?name=preview.png" alt=""></div>'
+          f'<p>{name} von {who} wird veröffentlicht und erscheint danach für alle in „Entdecken“.</p>'
+          '<p class="muted small">Vorschau, Dateien und Texte sollten vorher angesehen sein: nichts '
+          'Anstößiges, keine fremden Inhalte ohne Erlaubnis.</p>'
+          '<div class="dbtn"><button type="button" class="ghost" data-close>Abbrechen</button>'
+          '<button class="ok">Freigeben</button></div></form></dialog>')
+    hints = "".join(f'<button type="button" data-fill="{esc(h)}">{esc(h)}</button>' for h in REJECT_HINTS)
+    no = (f'<dialog id="dlg-no" class="dlg"><form method="post" action="/admin/s/{sid}/reject">{c}'
+          '<h3>Theme ablehnen</h3>'
+          f'<p>{name} von {who} wird nicht veröffentlicht. Den Grund sieht der Einsender in Display Engine.</p>'
+          f'<label class="small muted">Grund *</label><div class="fills">{hints}</div>'
+          '<textarea name="reason" rows="3" required minlength="3" maxlength="300" '
+          'placeholder="Warum wird das Theme abgelehnt?"></textarea>'
+          '<div class="dbtn"><button type="button" class="ghost" data-close>Abbrechen</button>'
+          '<button class="bad">Ablehnen</button></div></form></dialog>')
+    durs = "".join(f'<label><input type="radio" name="dauer" value="{k}"{" checked" if k == "7d" else ""} required>'
+                   f'<span>{esc(t)}</span></label>' for k, t, _ in BAN_TIMES)
+    ban = (f'<dialog id="dlg-ban" class="dlg"><form method="post" action="/admin/s/{sid}/ban">{c}'
+           f'<h3>{esc(sub["login"])} sperren</h3>'
+           f'<p>Lehnt {name} und alle anderen wartenden Themes von {who} ab. Während der Sperre kann das '
+           'Konto nichts einreichen, bewerten oder melden.</p>'
+           f'<label class="small muted">Dauer</label><div class="durs">{durs}</div>'
+           '<label class="small muted">Grund *</label>'
+           '<textarea name="reason" rows="2" required minlength="3" maxlength="300" '
+           'placeholder="Steht beim Theme und in der Sperrliste"></textarea>'
+           '<div class="dbtn"><button type="button" class="ghost" data-close>Abbrechen</button>'
+           '<button class="bad">Ablehnen und sperren</button></div></form></dialog>')
+    return ok + no + ban
+
+
+def week_chart(subs, weeks=12):
+    """Einreichungen je Woche (nach Eingang), gestapelt nach Ergebnis. SVG ohne Skript; Zahlen
+    stehen im Tooltip und in der Tabelle darunter. Farben: freigegeben, wartet, abgelehnt."""
+    today = datetime.date.today()
+    start = today - datetime.timedelta(days=today.weekday(), weeks=weeks - 1)
+    rows = [[0, 0, 0] for _ in range(weeks)]
+    for x in subs:
+        try:
+            d = datetime.datetime.fromisoformat(x["created"]).date()
+        except (KeyError, TypeError, ValueError):
+            continue
+        i = (d - start).days // 7
+        if 0 <= i < weeks:
+            st = x["status"]
+            rows[i][0 if st in ("approved", "removed") else 2 if st == "rejected" else 1] += 1
+    top = max(max(sum(r) for r in rows), 1)
+    step = next(s for s in (1, 2, 5, 10, 20, 50, 100, 200, 500, 1000) if top / s <= 4)
+    top = -(-top // step) * step
+    w, h, left, bottom, pad = 720, 190, 30, 22, 8
+    plot_h = h - bottom - pad
+    band = (w - left) / weeks
+    bar = min(34, band * 0.62)
+    series = (("approved", "freigegeben", "var(--ok)"), ("pending", "wartet", "var(--acc)"),
+              ("rejected", "abgelehnt", "var(--bad)"))
+    out = [f'<svg class="wchart" viewBox="0 0 {w} {h}" role="img" aria-label="Einreichungen pro Woche">']
+    for v in range(0, top + 1, step):
+        y = pad + plot_h - v / top * plot_h
+        out.append(f'<line class="gl" x1="{left}" x2="{w}" y1="{y:.1f}" y2="{y:.1f}"/>'
+                   f'<text class="ax" x="{left - 6}" y="{y + 4:.1f}" text-anchor="end">{v}</text>')
+    table = ""
+    for i, r in enumerate(rows):
+        d0 = start + datetime.timedelta(weeks=i)
+        d1 = d0 + datetime.timedelta(days=6)
+        kw = d0.isocalendar()[1]
+        x = left + i * band + (band - bar) / 2
+        tip = (f"KW {kw} ({d0:%d.%m.}–{d1:%d.%m.}): " + ", ".join(f"{n} {lab}" for n, (_, lab, _) in zip(r, series))
+               + f" – {sum(r)} insgesamt")
+        g = [f'<g class="wk"><title>{esc(tip)}</title>'
+             f'<rect class="hit" x="{left + i * band:.1f}" y="{pad}" width="{band:.1f}" height="{plot_h}"/>']
+        y = pad + plot_h
+        live = [k for k, n in enumerate(r) if n]
+        for k in live:
+            hh = r[k] / top * plot_h
+            seg_top = y - hh
+            gap = 2 if k != live[-1] else 0
+            if k == live[-1]:
+                rr = min(4, hh, bar / 2)
+                path = (f"M{x:.1f},{y:.1f}V{seg_top + rr:.1f}Q{x:.1f},{seg_top:.1f} {x + rr:.1f},{seg_top:.1f}"
+                        f"H{x + bar - rr:.1f}Q{x + bar:.1f},{seg_top:.1f} {x + bar:.1f},{seg_top + rr:.1f}V{y:.1f}Z")
+                g.append(f'<path d="{path}" fill="{series[k][2]}"/>')
+            else:
+                g.append(f'<rect x="{x:.1f}" y="{seg_top + gap:.1f}" width="{bar:.1f}" height="{max(hh - gap, 0.5):.1f}" '
+                         f'fill="{series[k][2]}"/>')
+            y = seg_top
+        if i % 2 == weeks % 2 or i == weeks - 1:
+            last = i == weeks - 1
+            g.append(f'<text class="ax" x="{x + (bar if last else bar / 2):.1f}" y="{h - 6}" '
+                     f'text-anchor="{"end" if last else "middle"}">'
+                     f'{"diese Woche" if i == weeks - 1 else f"KW {kw}"}</text>')
+        out.append("".join(g) + "</g>")
+        table += (f"<tr><td>KW {kw} <span class='muted small'>{d0:%d.%m.}–{d1:%d.%m.}</span></td>"
+                  + "".join(f"<td>{n}</td>" for n in r) + f"<td><b>{sum(r)}</b></td></tr>")
+    out.append("</svg>")
+    legend = ('<div class="legend">' + "".join(f'<span><i style="background:{c}"></i>{lab}</span>' for _, lab, c in series)
+              + f'<span class="muted small">{sum(map(sum, rows))} Einreichungen in {weeks} Wochen</span></div>')
+    tab = ('<details class="tview"><summary>Als Tabelle</summary><table class="list"><tr><th>Woche</th>'
+           + "".join(f"<th>{lab}</th>" for _, lab, _ in series) + "<th>Summe</th></tr>" + table + "</table></details>")
+    return '<div class="box chart">' + legend + "".join(out) + tab + "</div>"
+
+
 def sub_card(s):
     chips = [esc(s["license"]), size_text(s.get("size", 0))]
     if s.get("ported_from"):
@@ -1329,9 +1689,21 @@ def sub_card(s):
             + '</div></div></a>')
 
 
+def ban_until(b):
+    if not b.get("until"):
+        return '<span class="pill rejected">dauerhaft</span>'
+    try:
+        left = datetime.datetime.fromisoformat(b["until"]) - datetime.datetime.now(datetime.timezone.utc)
+    except ValueError:
+        return esc(b["until"])
+    secs = int(left.total_seconds())
+    rest = f"noch {secs // 86400} Tg." if secs >= 86400 else f"noch {max(1, secs // 3600)} Std."
+    return f'{esc(b["until"][:16].replace("T", " "))} <span class="muted small">({rest})</span>'
+
+
 def status_text(st):
     return {"pending": "wartet", "approved": "freigegeben", "rejected": "abgelehnt",
-            "publishing": "wird veröffentlicht …"}.get(st, st)
+            "publishing": "wird veröffentlicht …", "removed": "entfernt"}.get(st, st)
 
 
 # ------------------------------------------------------------------------------------ Server
@@ -1470,6 +1842,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.redirect("/admin/login")
             if p in ("/admin", "/admin/"):
                 return self.admin_list(s, q)
+            if p == "/admin/meldungen":
+                return self.admin_reports(s)
             m = re.match(r"^/admin/s/([a-f0-9]{16})(/file|/status)?$", p)
             if m and m.group(2) == "/status":
                 x = STORE.get(m.group(1)) or {}
@@ -1488,6 +1862,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.api_submit()
         if p == "/api/votes":
             return self.api_vote()
+        if p == "/api/reports":
+            return self.api_report()
         if p.startswith("/admin/"):
             s = self.session()
             f = self.form()
@@ -1503,6 +1879,13 @@ class Handler(BaseHTTPRequestHandler):
             m = re.match(r"^/admin/s/([a-f0-9]{16})/(approve|reject|ban)$", p)
             if m:
                 return self.admin_action(s, m.group(1), m.group(2), f)
+            if p in ("/admin/meldungen/erledigt", "/admin/meldungen/entfernen"):
+                return self.admin_report_action(s, p.rsplit("/", 1)[1], f)
+            if p == "/admin/entsperren":
+                b = STORE.unban(f.get("uid", ""))
+                if b:
+                    log("entsperrt:", b.get("login"), "von", s["login"])
+                return self.redirect("/admin#sperren")
         self.send(404, "Nicht gefunden")
 
     # ---------- API für Display Engine
@@ -1521,7 +1904,8 @@ class Handler(BaseHTTPRequestHandler):
         if not user:
             return
         mine = [{"id": s["id"], "title": s["title"],
-                 "status": "pending" if s["status"] == "publishing" else s["status"], "reason": s.get("reason", ""),
+                 "status": {"publishing": "pending", "removed": "rejected"}.get(s["status"], s["status"]),
+                 "reason": s.get("reason", ""),
                  "created": s["created"], "theme_id": s.get("theme_id", "")}
                 for s in STORE.all() if s["user_id"] == user["id"]][:50]
         self.json(200, {"login": user["login"], "submissions": mine})
@@ -1569,6 +1953,51 @@ class Handler(BaseHTTPRequestHandler):
             return self.error(404, "unknown_theme")
         up, down = VOTES.set(tid, user["id"], vote)[:2]
         self.json(200, {"theme": tid, "up": up, "down": down, "mine": vote})
+
+    def api_report(self):
+        """{"theme": Kennung, "reason": Grund-Schlüssel, "text": Freitext}. Anmeldung freiwillig;
+        je IP und Theme zählt eine offene Meldung."""
+        if not REPORT_RATE.ok(self.client_ip()):
+            return self.error(429, "rate")
+        raw = self.read_body(8192)
+        user = None
+        if self.bearer():
+            try:
+                user = USERS.get(self.bearer())
+            except GitHubDown:
+                user = None
+            if user and STORE.is_banned(user["id"]):
+                return self.error(403, "report_banned")
+        try:
+            body = json.loads(raw or b"")
+            tid, reason = body["theme"], body["reason"]
+            text = clean(body.get("text", ""), 500, lines=True) if isinstance(body.get("text", ""), str) else ""
+        except (ValueError, KeyError, TypeError, AttributeError):
+            return self.error(400, "bad_report")
+        if not isinstance(tid, str) or not THEME_ID.match(tid) or reason not in REPORT_REASONS:
+            return self.error(400, "bad_report")
+        if reason == "other" and not text:
+            return self.error(400, "report_text")
+        if not KNOWN.has(tid):
+            return self.error(404, "unknown_theme")
+        who = hashlib.sha256(("de:" + self.client_ip()).encode()).hexdigest()[:16]
+        open_ = REPORTS.open()
+        if len(open_) >= 2000:
+            return self.error(429, "report_full")
+        if any(r["theme"] == tid and (r["ip_hash"] == who or (user and r.get("user_id") == user["id"])) for r in open_):
+            return self.json(200, {"ok": True, "duplicate": True})
+        REPORTS.add({"id": secrets.token_hex(8), "theme": tid, "reason": reason, "text": text, "at": now_iso(),
+                     "login": user["login"] if user else "", "user_id": user["id"] if user else None,
+                     "ip_hash": who, "status": "open"})
+        log("Meldung:", tid, reason, user["login"] if user else "anonym")
+        n = sum(r["theme"] == tid for r in open_) + 1
+        title = next((x["title"] for x in STORE.all() if x.get("theme_id") == tid), tid)
+        discord(CFG.discord_reports, f"Meldung: {title}", text,
+                [("Grund", REPORT_REASONS[reason], True), ("Von", user["login"] if user else "anonym", True),
+                 ("Offene Meldungen", str(n), True)],
+                raw_url(f"previews/{tid}.png"), (CFG.public_url + "/admin/meldungen") if CFG.public_url else "",
+                0xDA373C)
+        self.json(201, {"ok": True})
 
     def api_submit(self):
         if not (CFG.client_id and CFG.bot_token):
@@ -1716,13 +2145,17 @@ class Handler(BaseHTTPRequestHandler):
         done = [x for x in subs if x["status"] != "pending"]
         n_ok = sum(x["status"] == "approved" for x in done)
         n_bad = sum(x["status"] == "rejected" for x in done)
+        bans = STORE.active_bans()
         view = (q.get("ansicht") or [""])[0]
         frei = STORE.get((q.get("frei") or [""])[0]) if SUB_ID.match((q.get("frei") or [""])[0]) else None
         body = ('<div class="stats">'
                 f'<div class="stat"><b>{len(pending)}</b><span>warten auf Prüfung</span></div>'
                 f'<div class="stat ok"><b>{n_ok}</b><span>freigegeben</span></div>'
                 f'<div class="stat bad"><b>{n_bad}</b><span>abgelehnt</span></div>'
-                f'<div class="stat warn"><b>{len(STORE.bans)}</b><span>gesperrte Konten</span></div></div>')
+                f'<div class="stat warn"><b>{len(bans)}</b><span>gesperrte Konten</span></div>'
+                f'<a class="stat rep" href="/admin/meldungen"><b>{len(REPORTS.open())}</b><span>offene Meldungen</span></a></div>')
+        if view != "entschieden":
+            body += '<h2>Einreichungen pro Woche</h2>' + week_chart(subs)
         if frei:
             body += (f'<div class="flash" data-poll="{frei["id"]}"><span class="spin"></span><span class="ft">„{esc(frei["title"])}“ '
                      'wird im Hintergrund veröffentlicht. Du kannst direkt weitermachen.</span></div>')
@@ -1739,12 +2172,105 @@ class Handler(BaseHTTPRequestHandler):
                 body += '<p><a href="/admin?ansicht=entschieden">Alle anzeigen, suchen und sortieren</a></p>'
         else:
             body += '<p class="muted">Noch nichts.</p>'
-        if STORE.bans:
-            body += (f'<h2>Gesperrte Konten <span class="count">{len(STORE.bans)}</span></h2>'
-                     '<table class="list"><tr><th>Konto</th><th>Grund</th><th>Seit</th></tr>' + "".join(
+        if bans:
+            c = f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">'
+            body += (f'<h2 id="sperren">Gesperrte Konten <span class="count">{len(bans)}</span></h2>'
+                     '<table class="list"><tr><th>Konto</th><th>Grund</th><th>Seit</th><th>Bis</th><th>Durch</th><th></th></tr>'
+                     + "".join(
                          f'<tr><td>{esc(b["login"])}</td><td class="muted">{esc(b.get("reason", ""))}</td>'
-                         f'<td class="muted">{esc(b["at"][:10])}</td></tr>' for b in STORE.bans.values()) + "</table>")
+                         f'<td class="muted">{esc(b["at"][:10])}</td>'
+                         f'<td>{ban_until(b)}</td><td class="muted">{esc(b.get("by", ""))}</td>'
+                         f'<td class="r"><form method="post" action="/admin/entsperren" '
+                         f'data-confirm="{esc(b["login"])} entsperren? Das Konto kann danach wieder einreichen, bewerten und melden.">'
+                         f'{c}<input type="hidden" name="uid" value="{esc(uid)}"><button class="ghost">Entsperren</button></form></td></tr>'
+                         for uid, b in bans) + "</table>")
         self.html(200, page("Theme-Prüfung", body, s, "done" if view == "entschieden" else "list"))
+
+    def admin_reports(self, s):
+        reps = REPORTS.all()
+        open_ = [r for r in reps if r["status"] == "open"]
+        entries = {e.get("id"): e for e in published_entries()}
+        subs = {x["theme_id"]: x for x in STORE.all() if x.get("theme_id")}
+        c = f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">'
+
+        def title(tid):
+            return (entries.get(tid) or subs.get(tid) or {}).get("title", tid)
+
+        groups = {}
+        for r in open_:
+            groups.setdefault(r["theme"], []).append(r)
+        body = f'<h2>Offene Meldungen <span class="count">{len(open_)}</span></h2>'
+        if not groups:
+            body += '<div class="empty"><i>✓</i><b>Keine offenen Meldungen</b>Meldungen aus „Entdecken“ erscheinen hier.</div>'
+        for tid, rs in sorted(groups.items(), key=lambda g: (-len(g[1]), g[1][-1]["at"])):
+            e = entries.get(tid) or {}
+            sub = subs.get(tid)
+            png = raw_url(f"previews/{tid}.png")
+            gif = raw_url(e["anim"]) if e.get("anim") else png
+            by = e.get("author") or (sub or {}).get("login", "")
+            items = "".join(
+                f'<li><span class="pill rep">{esc(REPORT_REASONS.get(r["reason"], r["reason"]))}</span> '
+                f'<span class="muted small">{esc(r.get("login") or "anonym")} · {ago(r["at"])}</span>'
+                + (f'<p class="desc">{esc(r["text"])}</p>' if r.get("text") else "") + "</li>" for r in rs)
+            name = f"„{esc(title(tid))}“"
+            body += (f'<div class="rcard"><button type="button" class="tmb big" data-png="{esc(png)}" data-gif="{esc(gif)}" '
+                     f'data-title="{esc(title(tid))}"><img loading="lazy" src="{esc(png)}" alt=""></button>'
+                     f'<div class="rmain"><div class="rhead"><b>{esc(title(tid))}</b> <code>{esc(tid)}</code>'
+                     f'<span class="muted small">von {esc(by or "?")}</span><span class="count">{len(rs)} '
+                     f'{"Meldung" if len(rs) == 1 else "Meldungen"}</span></div><ul class="rlist">{items}</ul>'
+                     f'<div class="racts"><a class="small" href="{esc(meta_link(tid))}" target="_blank" rel="noreferrer">Im Repository</a>'
+                     + (f'<a class="small" href="/admin/s/{sub["id"]}">Einreichung</a>' if sub else "")
+                     + f'<form method="post" action="/admin/meldungen/erledigt">{c}<input type="hidden" name="theme" value="{esc(tid)}">'
+                     '<button class="ghost">Erledigt, Theme bleibt</button></form>'
+                     f'<button type="button" class="bad" data-dlg="rm-{esc(tid)}">Theme entfernen …</button></div></div>'
+                     f'<dialog id="rm-{esc(tid)}" class="dlg"><form method="post" action="/admin/meldungen/entfernen">{c}'
+                     f'<input type="hidden" name="theme" value="{esc(tid)}"><h3>Theme entfernen?</h3>'
+                     f'<p>{name} wird aus dem Repository gelöscht (Datei, Vorschau, Eintrag) und verschwindet nach dem '
+                     'nächsten Katalog-Bau aus „Entdecken“. Wer es schon geladen hat, behält es.</p>'
+                     '<label class="small muted">Grund *</label><textarea name="reason" rows="2" required minlength="3" '
+                     f'maxlength="300">{esc(REPORT_REASONS.get(rs[0]["reason"], ""))}</textarea>'
+                     '<div class="dbtn"><button type="button" class="ghost" data-close>Abbrechen</button>'
+                     '<button class="bad">Entfernen</button></div></form></dialog></div>')
+        done = [r for r in reps if r["status"] != "open"]
+        body += f'<h2>Erledigt <span class="count">{len(done)}</span></h2>'
+        if done:
+            body += ('<table class="list"><tr><th>Theme</th><th>Grund</th><th>Text</th><th>Von</th><th>Gemeldet</th>'
+                     '<th>Ergebnis</th><th>Durch</th></tr>' + "".join(
+                         f'<tr><td>{esc(title(r["theme"]))} <span class="id">{esc(r["theme"])}</span></td>'
+                         f'<td>{esc(REPORT_REASONS.get(r["reason"], r["reason"]))}</td><td class="muted">{esc(r.get("text", ""))}</td>'
+                         f'<td class="muted">{esc(r.get("login") or "anonym")}</td><td class="muted">{esc(r["at"][:10])}</td>'
+                         f'<td><span class="pill {"rejected" if r["status"] == "removed" else "approved"}">'
+                         f'{"entfernt" if r["status"] == "removed" else "erledigt"}</span></td>'
+                         f'<td class="muted">{esc(r.get("handled_by", ""))}</td></tr>' for r in done[:200]) + "</table>")
+        else:
+            body += '<p class="muted">Noch nichts.</p>'
+        self.html(200, page("Meldungen", body, s, "reports"))
+
+    def admin_report_action(self, s, action, f):
+        tid = f.get("theme", "")
+        if not THEME_ID.match(tid):
+            return self.redirect("/admin/meldungen")
+        if action == "erledigt":
+            n = REPORTS.close_theme(tid, s["login"], "done")
+            log("Meldungen erledigt:", tid, n, "von", s["login"])
+            return self.redirect("/admin/meldungen")
+        reason = clean(f.get("reason", ""), 300)
+        if not reason:
+            return self.redirect("/admin/meldungen")
+        try:
+            remove_theme(tid, s["login"], reason)
+        except (GitHubError, OSError, KeyError, ValueError) as e:
+            log("Entfernen fehlgeschlagen:", tid, e)
+            return self.html(409, page("Fehler", f"<p>Entfernen ging nicht: {esc(e)}</p>"
+                                                 "<p><a href='/admin/meldungen'>Zurück</a></p>", s))
+        for x in STORE.all():
+            if x.get("theme_id") == tid:
+                x.update(status="removed", reason=f"Entfernt: {reason}", decided_by=s["login"], decided_at=now_iso())
+                STORE.save(x)
+        n = REPORTS.close_theme(tid, s["login"], "removed", reason)
+        log("Theme entfernt:", tid, "von", s["login"], f"({n} Meldungen)")
+        discord(CFG.discord_reports, f"Theme entfernt: {tid}", reason, [("Durch", s["login"], True)], color=0x4E5058)
+        self.redirect("/admin/meldungen")
 
     def admin_detail(self, s, sid):
         sub = STORE.get(sid)
@@ -1775,21 +2301,11 @@ class Handler(BaseHTTPRequestHandler):
         if sub["status"] == "pending":
             c = f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">'
             side += edit_box(sub, sid, c)
-            side += ('<div class="box"><h3>Entscheidung</h3>'
-                     f'<form class="stack" method="post" action="/admin/s/{sid}/approve">{c}'
-                     '<label class="check"><input type="checkbox" required> Ich habe Vorschau, alle Dateien und Texte '
-                     'angesehen. Nichts Anstößiges, keine fremden Inhalte ohne Erlaubnis.</label>'
-                     '<button class="ok wide">Freigeben und veröffentlichen</button></form><hr>'
-                     f'<form class="stack" method="post" action="/admin/s/{sid}/reject">{c}'
-                     '<textarea name="reason" rows="2" required maxlength="300" '
-                     'placeholder="Grund für die Ablehnung (sieht der Einsender)"></textarea>'
-                     '<button class="bad wide">Ablehnen</button></form><hr>'
-                     '<details class="ban"><summary>Konto sperren …</summary>'
-                     f'<form class="stack" method="post" action="/admin/s/{sid}/ban" style="margin-top:10px">{c}'
-                     '<input type="text" name="reason" maxlength="300" placeholder="Grund der Sperre">'
-                     '<p class="muted small" style="margin:0">Lehnt alle wartenden Themes dieses Kontos ab; '
-                     'es kann nichts mehr einreichen.</p>'
-                     '<button class="bad wide">Ablehnen und sperren</button></form></details></div>')
+            side += ('<div class="box"><h3>Entscheidung</h3><div class="acts">'
+                     '<button type="button" class="ok wide" data-dlg="dlg-ok">Freigeben …</button>'
+                     '<button type="button" class="bad wide" data-dlg="dlg-no">Ablehnen …</button>'
+                     '<button type="button" class="ghost wide" data-dlg="dlg-ban">Ablehnen und Konto sperren …</button>'
+                     '</div></div>' + decide_dialogs(sub, sid, c))
         else:
             if sub["status"] == "approved" and sub.get("theme_id"):
                 side += edit_box(sub, sid, f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">')
@@ -1898,6 +2414,7 @@ class Handler(BaseHTTPRequestHandler):
                 log("Katalog-Änderung fehlgeschlagen:", sid, e)
                 return self.html(409, page("Fehler", f"<p>Ändern im Katalog ging nicht: {esc(e)}</p>"
                                                      f"<p><a href='/admin/s/{sid}'>Zurück</a></p>", s))
+            theme_post(sub, sub["theme_id"], updated=True)
         STORE.save(sub)
         log("Angaben geändert:", sid, "von", s["login"])
         self.redirect(f"/admin/s/{sid}?gespeichert=1")
@@ -1914,11 +2431,14 @@ class Handler(BaseHTTPRequestHandler):
             threading.Thread(target=publish_bg, args=(sid, s["login"]), daemon=True).start()
             return self.redirect(f"/admin?frei={sid}")
         else:
-            if action == "reject" and not reason:
-                return self.redirect(f"/admin/s/{sid}")
-            sub.update(status="rejected", reason=reason or "Gesperrt")
+            if not reason:
+                return self.redirect(f"/admin/s/{sid}?fehler=grund")
+            sub.update(status="rejected", reason=reason)
             if action == "ban":
-                STORE.ban({"id": sub["user_id"], "login": sub["login"]}, s["login"], reason)
+                secs = next((t for k, _, t in BAN_TIMES if k == f.get("dauer")), None)
+                if secs is None:
+                    return self.redirect(f"/admin/s/{sid}?fehler=dauer")
+                STORE.ban({"id": sub["user_id"], "login": sub["login"]}, s["login"], reason, secs)
                 for other in STORE.all():
                     if other["user_id"] == sub["user_id"] and other["status"] == "pending" and other["id"] != sid:
                         other.update(status="rejected", reason="Konto gesperrt", decided_by=s["login"], decided_at=now_iso())
@@ -1944,7 +2464,7 @@ class Server(ThreadingHTTPServer):
 
 
 def main():
-    global STORE, VOTES
+    global STORE, VOTES, REPORTS
     for stream in (sys.stdout, sys.stderr):
         try:
             stream.reconfigure(encoding="utf-8", errors="replace")
@@ -1952,6 +2472,7 @@ def main():
             pass
     STORE = Store(CFG.data)
     VOTES = Votes(CFG.data)
+    REPORTS = Reports(CFG.data)
     for x in STORE.all():
         if x["status"] == "publishing":
             log("Freigabe unterbrochen (Neustart), wartet wieder:", x["id"])
@@ -1961,6 +2482,8 @@ def main():
             STORE.save(x)
     if ENV_LOADED:
         log(f"{ENV_LOADED} Einstellungen aus {ENV_FILE} gelesen")
+    log("Discord:", "Themes " + ("an" if CFG.discord_themes else "aus") + ", Meldungen "
+        + ("an" if CFG.discord_reports else "aus"))
     missing = [n for n, v in (("GITHUB_CLIENT_ID", CFG.client_id), ("GITHUB_CLIENT_SECRET", CFG.client_secret),
                               ("GITHUB_BOT_TOKEN", CFG.bot_token), ("PUBLIC_URL", CFG.public_url)) if not v]
     if missing:
