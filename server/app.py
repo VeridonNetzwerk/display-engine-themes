@@ -106,15 +106,17 @@ CATEGORIES = {"gaming", "anime", "scifi", "monitor", "minimal", "nature", "vehic
 LICENSES = ["CC-BY-4.0"]
 # Fragebogen beim Teilen, gleiche Schlüssel wie in der App (store.rs, QUESTIONS und COLORS).
 DETAIL_KEYS = {"game", "anime", "character", "franchise", "hardware", "style", "motif", "brand", "model",
-               "subject", "color"}
-COLORS = {"black", "white", "red", "orange", "yellow", "green", "cyan", "blue", "purple", "pink", "colorful"}
+               "subject", "color", "accent"}
+COLORS = {"black", "white", "red", "orange", "yellow", "green", "cyan", "blue", "purple", "pink", "magenta", "brown",
+          "gray", "gold", "silver", "beige", "colorful"}
 # Fragen je Kategorie (wie QUESTIONS in store.rs); dazu bei allen „color“.
 QUESTIONS = {"gaming": ["game", "character"], "anime": ["anime", "character"],
              "scifi": ["franchise", "character"], "monitor": ["hardware"], "minimal": ["style"],
              "nature": ["motif"], "vehicles": ["brand", "model"], "abstract": ["style"], "other": ["subject"]}
 DETAIL_LABELS = {"game": "Spiel", "anime": "Anime", "character": "Figur / Objekt", "franchise": "Reihe",
                  "hardware": "Hardware", "style": "Stil", "motif": "Motiv", "brand": "Marke",
-                 "model": "Modell", "subject": "Thema", "color": "Farben"}
+                 "model": "Modell", "subject": "Thema", "color": "Hauptfarben",
+                 "accent": "Akzentfarben"}
 CATEGORY_LABELS = {"gaming": "Gaming", "anime": "Anime", "scifi": "Sci-Fi", "monitor": "Systemmonitor",
                    "minimal": "Minimal", "nature": "Natur", "vehicles": "Fahrzeuge", "abstract": "Abstrakt",
                    "other": "Sonstiges"}
@@ -124,11 +126,14 @@ COLOR_NAMES = {
     "red": ["rot", "red"], "orange": ["orange"], "yellow": ["gelb", "yellow"], "green": ["grün", "gruen", "green"],
     "cyan": ["türkis", "tuerkis", "cyan", "turquoise"], "blue": ["blau", "blue"],
     "purple": ["lila", "violett", "purple", "violet"], "pink": ["pink", "rosa"],
+    "magenta": ["magenta"], "brown": ["braun", "brown"], "gray": ["grau", "gray", "grey"],
+    "gold": ["gold", "golden"], "silver": ["silber", "silver"], "beige": ["beige"],
     "colorful": ["bunt", "colorful", "colourful"],
 }
 COLOR_DE = {"black": "Schwarz", "white": "Weiß", "red": "Rot", "orange": "Orange", "yellow": "Gelb",
             "green": "Grün", "cyan": "Türkis", "blue": "Blau", "purple": "Lila", "pink": "Pink",
-            "colorful": "Bunt"}
+            "magenta": "Magenta", "brown": "Braun", "gray": "Grau", "gold": "Gold", "silver": "Silber",
+            "beige": "Beige", "colorful": "Bunt"}
 THEME_ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 SUB_ID = re.compile(r"^[a-f0-9]{16}$")
 MIME = {
@@ -413,7 +418,7 @@ def clean_details(raw):
         vals, seen = [], set()
         for x in detail_values(v):
             x = clean(x, 60)
-            if k == "color" and x:
+            if k in ("color", "accent") and x:
                 x = color_key(x)
             if not x or fold(x) in seen:
                 continue
@@ -576,13 +581,14 @@ def answer_stats(entries):
         vals = [(k, x) for k, v in (e.get("details") or {}).items() if isinstance(v, str) for x in detail_values(v)]
         vals += [("tags", t) for t in e.get("tags", []) if isinstance(t, str)]
         for k, x in vals:
-            if k == "color":
+            if k in ("color", "accent"):
                 x = COLOR_DE.get(color_key(x), x)
             row = acc.setdefault(k, {}).setdefault(fold(x), [x, 0, 0])
             row[1] += 1
             row[2] += likes
     for c in COLOR_DE.values():
-        acc.setdefault("color", {}).setdefault(fold(c), [c, 0, 0])
+        for k in ("color", "accent"):
+            acc.setdefault(k, {}).setdefault(fold(c), [c, 0, 0])
     return {k: list(v.values()) for k, v in acc.items()}
 
 
@@ -1134,7 +1140,7 @@ def theme_texts(theme):
 def show_values(k, v):
     """Antworten zum Anzeigen: bekannte Farben deutsch."""
     vals = detail_values(v)
-    return ", ".join(COLOR_DE.get(x, x) for x in vals) if k == "color" else ", ".join(vals)
+    return ", ".join(COLOR_DE.get(x, x) for x in vals) if k in ("color", "accent") else ", ".join(vals)
 
 
 def edit_box(sub, sid, c):
@@ -1151,9 +1157,9 @@ def edit_box(sub, sid, c):
     for q in QUESTIONS.values():
         keys += [k for k in q if k not in keys]
     fields = ""
-    for k in keys + ["color"]:
-        cats = " ".join(c for c, q in QUESTIONS.items() if k in q) if k != "color" else "*"
-        shown = k == "color" or cat in cats.split()
+    for k in keys + ["color", "accent"]:
+        cats = " ".join(c for c, q in QUESTIONS.items() if k in q) if k not in ("color", "accent") else "*"
+        shown = k in ("color", "accent") or cat in cats.split()
         fields += (f'<div class="tagf" data-key="{k}" data-max="{MAX_VALUES}" data-cats="{cats}"{"" if shown else " hidden"}>'
                    f'<label class="small muted">{esc(DETAIL_LABELS.get(k, k))}</label>'
                    f'<input type="text" class="tagval" name="d_{k}" maxlength="400" '
@@ -1742,7 +1748,7 @@ class Handler(BaseHTTPRequestHandler):
         sub["tags"] = [clean(t, 30) for t in re.split(r"[,;]", f.get("tags", "")) if t.strip()][:12]
         cat = f.get("category", "")
         sub["category"] = cat if cat in CATEGORIES else ""
-        keys = QUESTIONS.get(sub["category"], []) + ["color"]
+        keys = QUESTIONS.get(sub["category"], []) + ["color", "accent"]
         sub["details"] = clean_details(json.dumps({k: f.get("d_" + k, "") for k in keys}))
         if live:
             try:
