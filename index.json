@@ -2,6 +2,44 @@
   "format": 1,
   "themes": [
     {
+      "id": "task-force-141",
+      "title": "TASK FORCE 141",
+      "author": "VeridonNetzwerk",
+      "description": "A gritty tactical interface featuring Ghost from Modern Warfare II. The dark design with toxic green readouts gives your system stats the look of a covert mission briefing.",
+      "display": "",
+      "width": 1920,
+      "height": 480,
+      "tags": [
+        "turzx"
+      ],
+      "category": "gaming",
+      "details": {
+        "character": "Ghost",
+        "color": "black, green",
+        "game": "Call of Duty"
+      },
+      "file": "themes/task-force-141.detheme",
+      "preview": "previews/task-force-141.png",
+      "anim": "previews/task-force-141.gif",
+      "size": 12017147,
+      "sha256": "1fc3e074eeeeabe7f830cbd11d86c3d03f0473991eb1ed0e5603b2d364da2feb",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "TURZX",
+      "added": "2026-12-08",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "dac7b9ac1556b42f",
+      "preview_size": [
+        1920,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/task-force-141-320.jpg",
+        "640": "previews/sized/task-force-141-640.jpg",
+        "1280": "previews/sized/task-force-141-1280.jpg"
+      }
+    },
+    {
       "id": "orbital-array",
       "title": "ORBITAL ARRAY",
       "author": "VeridonNetzwerk",
