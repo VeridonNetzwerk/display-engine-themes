@@ -40,6 +40,43 @@
       }
     },
     {
+      "id": "pale-blue-dot",
+      "title": "PALE BLUE DOT",
+      "author": "VeridonNetzwerk",
+      "description": "A calm, minimalist interface with a view of Earth from orbit. Thin typography and clean readouts show your system stats, weather and time against the darkness of space.",
+      "display": "",
+      "width": 1920,
+      "height": 480,
+      "tags": [
+        "turzx"
+      ],
+      "category": "minimal",
+      "details": {
+        "color": "black, blue, white",
+        "style": "clean, space, modern"
+      },
+      "file": "themes/pale-blue-dot.detheme",
+      "preview": "previews/pale-blue-dot.png",
+      "anim": "previews/pale-blue-dot.gif",
+      "size": 3402041,
+      "sha256": "9507d061ee579cf5beb07050841eef83f2cd02fd2154d18054c70d8bbf31218a",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "TURZX",
+      "added": "2026-12-08",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "55c245a528f38d59",
+      "preview_size": [
+        1920,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/pale-blue-dot-320.jpg",
+        "640": "previews/sized/pale-blue-dot-640.jpg",
+        "1280": "previews/sized/pale-blue-dot-1280.jpg"
+      }
+    },
+    {
       "id": "orbital-array",
       "title": "ORBITAL ARRAY",
       "author": "VeridonNetzwerk",
