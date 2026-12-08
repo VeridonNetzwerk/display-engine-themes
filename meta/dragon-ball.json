@@ -1,0 +1,29 @@
+{
+  "id": "dragon-ball",
+  "title": "Dragon Ball",
+  "author": "VeridonNetzwerk",
+  "description": "A vibrant split-panel interface featuring Goku in Ultra Instinct and Super Saiyan forms. Bold orange, teal and pink panels show your system stats, so you always know when your PC is over 9000.",
+  "display": "",
+  "width": 1920,
+  "height": 480,
+  "tags": [
+    "turzx"
+  ],
+  "category": "anime",
+  "details": {
+    "anime": "Dragon Ball",
+    "character": "Goku",
+    "color": "blue, green, orange, pink"
+  },
+  "file": "themes/dragon-ball.detheme",
+  "preview": "previews/dragon-ball.png",
+  "anim": "previews/dragon-ball.gif",
+  "size": 5175537,
+  "sha256": "fcfeaa6f75a9b1a6fed4f5463bfeb49f96faaaacdc3b93ae852207c59cdad321",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "TURZX",
+  "added": "2026-12-08",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "0c32dd2aa1f2901e"
+}
