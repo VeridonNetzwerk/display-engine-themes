@@ -115,24 +115,63 @@ class Config:
 CFG = Config()
 # Eine Lizenz für alle Themes: nutzen, ändern, weitergeben, Urheber nennen.
 # Feste Kategorien, gleiche Kennungen wie in der App.
-CATEGORIES = {"gaming", "anime", "scifi", "monitor", "minimal", "nature", "vehicles", "abstract", "other"}
+CATEGORIES = {"gaming", "anime", "scifi", "film", "music", "seasonal", "monitor", "minimal", "nature", "vehicles",
+              "abstract", "other"}
+# Höchstens so viele Kategorien je Theme (wie MAX_CATEGORIES in store.rs).
+MAX_CATEGORIES = 3
 LICENSES = ["CC-BY-4.0"]
 # Fragebogen beim Teilen, gleiche Schlüssel wie in der App (store.rs, QUESTIONS und COLORS).
 DETAIL_KEYS = {"game", "anime", "character", "franchise", "hardware", "style", "motif", "brand", "model",
-               "subject", "color", "accent"}
+               "subject", "artist", "occasion", "color", "accent"}
 COLORS = {"black", "white", "red", "orange", "yellow", "green", "cyan", "blue", "purple", "pink", "magenta", "brown",
           "gray", "gold", "silver", "beige", "colorful"}
 # Fragen je Kategorie (wie QUESTIONS in store.rs); dazu bei allen „color“.
 QUESTIONS = {"gaming": ["game", "character"], "anime": ["anime", "character"],
              "scifi": ["franchise", "character"], "monitor": ["hardware"], "minimal": ["style"],
-             "nature": ["motif"], "vehicles": ["brand", "model"], "abstract": ["style"], "other": ["subject"]}
+             "nature": ["motif"], "vehicles": ["brand", "model"], "abstract": ["style"],
+             "film": ["franchise", "character"], "music": ["artist"], "seasonal": ["occasion"],
+             "other": ["subject"]}
 DETAIL_LABELS = {"game": "Spiel", "anime": "Anime", "character": "Figur / Objekt", "franchise": "Reihe",
                  "hardware": "Hardware", "style": "Stil", "motif": "Motiv", "brand": "Marke",
-                 "model": "Modell", "subject": "Thema", "color": "Hauptfarben",
+                 "model": "Modell", "subject": "Thema", "artist": "Künstler", "occasion": "Anlass",
+                 "color": "Hauptfarben",
                  "accent": "Akzentfarben"}
-CATEGORY_LABELS = {"gaming": "Gaming", "anime": "Anime", "scifi": "Sci-Fi", "monitor": "Systemmonitor",
+CATEGORY_LABELS = {"gaming": "Gaming", "anime": "Anime", "scifi": "Sci-Fi", "film": "Film & Serien",
+                   "music": "Musik", "seasonal": "Saisonal", "monitor": "Systemmonitor",
                    "minimal": "Minimal", "nature": "Natur", "vehicles": "Fahrzeuge", "abstract": "Abstrakt",
                    "other": "Sonstiges"}
+
+
+def clean_categories(values):
+    """Bekannte Kategorien in Reihenfolge, ohne doppelte, höchstens MAX_CATEGORIES;
+    „Sonstiges“ nur allein."""
+    out = []
+    for c in values:
+        c = (c or "").strip()
+        if c in CATEGORIES and c not in out:
+            out.append(c)
+    if len(out) > 1:
+        out = [c for c in out if c != "other"]
+    return out[:MAX_CATEGORIES]
+
+
+def cats_of(sub):
+    """Kategorien einer Einreichung (ältere haben nur „category“)."""
+    return clean_categories(sub.get("categories") or [sub.get("category", "")])
+
+
+def cats_text(sub, empty="automatisch"):
+    return ", ".join(CATEGORY_LABELS[c] for c in cats_of(sub)) or empty
+
+
+def questions_of(cats):
+    """Fragen aller Kategorien, jede einmal."""
+    keys = []
+    for c in cats:
+        keys += [k for k in QUESTIONS.get(c, []) if k not in keys]
+    return keys
+
+
 # Farbnamen → fester Schlüssel (sonst bleibt die Farbe freier Text).
 COLOR_NAMES = {
     "black": ["schwarz", "dunkel", "black", "dark"], "white": ["weiss", "weiß", "hell", "white", "light"],
@@ -783,7 +822,8 @@ def publish(sub, data, by):
         "width": sub.get("width", 0),
         "height": sub.get("height", 0),
         "tags": sub.get("tags", []),
-        **({"category": sub["category"]} if sub.get("category") else {}),
+        # „category“ (erste) für ältere App-Versionen, „categories“ für alle.
+        **({"category": cats_of(sub)[0], "categories": cats_of(sub)} if cats_of(sub) else {}),
         **({"details": sub["details"]} if sub.get("details") else {}),
         "file": f"themes/{tid}.detheme",
         "preview": f"previews/{tid}.png",
@@ -878,7 +918,7 @@ def meta_link(tid):
 def theme_post(sub, tid, updated=False):
     """Neues oder geändertes Theme im Theme-Kanal."""
     fields = [("Von", sub.get("author") or sub.get("login", ""), True),
-              ("Kategorie", CATEGORY_LABELS.get(sub.get("category", ""), "automatisch"), True)]
+              ("Kategorie", cats_text(sub), True)]
     if sub.get("width"):
         fields.append(("Größe", f'{sub["width"]}×{sub["height"]}', True))
     if sub.get("tags"):
@@ -942,7 +982,8 @@ def update_meta(sub, by):
     entry = json.loads(base64.b64decode(cur["content"]).decode("utf-8"))
     details = canonical_details(sub["details"], existing_answers()) if sub.get("details") else {}
     entry.update(title=sub["title"], description=sub.get("description", ""), tags=sub.get("tags", []))
-    for k, v in (("category", sub.get("category", "")), ("details", details)):
+    cats = cats_of(sub)
+    for k, v in (("category", cats[0] if cats else ""), ("categories", cats), ("details", details)):
         if v:
             entry[k] = v
         else:
@@ -1192,17 +1233,20 @@ function editForm() {
   const form = document.querySelector("form.edit");
   if (!form) return;
   const data = JSON.parse(document.getElementById("answers").textContent || "{}");
-  const cat = form.querySelector("select[data-cat]");
+  const cat = form.querySelector("[data-cat]");
   const order = JSON.parse(cat.dataset.q || "{}");
   const sync = () => {
+    const chosen = [...cat.querySelectorAll("input:checked")].map(i => i.name.slice(4));
     for (const f of form.querySelectorAll(".tagf[data-cats]")) {
       const cats = f.dataset.cats.split(" ");
-      f.hidden = !(cats.includes("*") || cats.includes(cat.value));
+      f.hidden = !(cats.includes("*") || chosen.some(c => cats.includes(c)));
     }
-    // Fragen in der Reihenfolge der Kategorie (wie in der App), Farben danach
+    // Fragen in der Reihenfolge der Kategorien (wie in der App), Farben danach
     const color = form.querySelector('.tagf[data-key="color"]');
-    for (const k of order[cat.value] || [])
-      color.before(form.querySelector(`.tagf[data-key="${k}"]`));
+    const seen = new Set();
+    for (const c of chosen)
+      for (const k of order[c] || [])
+        if (!seen.has(k)) { seen.add(k); color.before(form.querySelector(`.tagf[data-key="${k}"]`)); }
   };
   cat.addEventListener("change", sync);
   sync();
@@ -1453,7 +1497,7 @@ def done_table(done, tools):
                f'<span class="muted small"><b id="n">{len(done)}</b> Einträge</span></div>')
     rows = ""
     for x in done:
-        words = [x["title"], x["login"], x.get("theme_id", ""), CATEGORY_LABELS.get(x.get("category", ""), ""),
+        words = [x["title"], x["login"], x.get("theme_id", ""), cats_text(x, ""),
                  x.get("reason", ""), x.get("decided_by", ""), status_text(x["status"]), " ".join(x.get("tags", [])),
                  *(show_values(k, v) for k, v in x.get("details", {}).items())]
         when = x.get("decided_at") or x["created"]
@@ -1463,7 +1507,7 @@ def done_table(done, tools):
                  f'<td class="t"><a href="/admin/s/{x["id"]}">{esc(x["title"])}</a>'
                  + (f'<span class="id">{esc(x["theme_id"])}</span>' if x.get("theme_id") else "") + '</td>'
                  f'<td>{esc(x["login"])}</td>'
-                 f'<td class="muted">{esc(CATEGORY_LABELS.get(x.get("category", ""), "–"))}</td>'
+                 f'<td class="muted">{esc(cats_text(x, "–"))}</td>'
                  f'<td data-v="{esc(x["status"])}"><span class="pill {x["status"]}">{status_text(x["status"])}</span></td>'
                  f'<td class="muted" data-v="{esc(when)}">{esc(when[:10])} <span class="small">({ago(when)})</span></td>'
                  f'<td class="muted">{esc(x.get("decided_by", ""))}</td>'
@@ -1573,10 +1617,11 @@ def edit_box(sub, sid, c):
     gewählte Kategorie blendet die passenden ein (admin.js). Antworten und Stichwörter wählt man
     wie in der App aus einer Liste (mit Anzahl Themes und Likes) oder legt sie neu an."""
     entries = published_entries()
-    cat = sub.get("category", "")
-    opts = "".join(f'<option value="{k}"{" selected" if k == cat else ""}>{esc(l)}</option>'
+    chosen = cats_of(sub)
+    # Mehrere Kategorien: Kästchen zum Ankreuzen (keins = automatisch).
+    opts = "".join(f'<label class="small"><input type="checkbox" name="cat_{k}" value="1"'
+                   f'{" checked" if k in chosen else ""}> {esc(l)}</label> '
                    for k, l in CATEGORY_LABELS.items())
-    opts = f'<option value=""{" selected" if not cat else ""}>automatisch</option>' + opts
     details = sub.get("details", {})
     keys = []
     for q in QUESTIONS.values():
@@ -1584,7 +1629,7 @@ def edit_box(sub, sid, c):
     fields = ""
     for k in keys + ["color", "accent"]:
         cats = " ".join(c for c, q in QUESTIONS.items() if k in q) if k not in ("color", "accent") else "*"
-        shown = k in ("color", "accent") or cat in cats.split()
+        shown = k in ("color", "accent") or any(c in cats.split() for c in chosen)
         fields += (f'<div class="tagf" data-key="{k}" data-max="{MAX_VALUES}" data-cats="{cats}"{"" if shown else " hidden"}>'
                    f'<label class="small muted">{esc(DETAIL_LABELS.get(k, k))}</label>'
                    f'<input type="text" class="tagval" name="d_{k}" maxlength="400" '
@@ -1595,8 +1640,8 @@ def edit_box(sub, sid, c):
             f'<script type="application/json" id="answers">{data}</script>'
             '<label class="small muted">Titel</label>'
             f'<input type="text" name="title" maxlength="80" required value="{esc(sub["title"])}">'
-            '<label class="small muted">Kategorie</label>'
-            f'<select name="category" data-cat="1" data-q="{esc(json.dumps(QUESTIONS))}">{opts}</select>'
+            '<label class="small muted">Kategorien (mehrere möglich, keine = automatisch)</label>'
+            f'<div class="cats" data-cat="1" data-q="{esc(json.dumps(QUESTIONS))}">{opts}</div>'
             + fields +
             '<div class="tagf" data-key="tags" data-max="12"><label class="small muted">Stichwörter</label>'
             f'<input type="text" class="tagval" name="tags" maxlength="400" value="{esc(", ".join(sub.get("tags", [])))}"></div>'
@@ -2095,10 +2140,12 @@ class Handler(BaseHTTPRequestHandler):
         desc = clean(h("X-DE-Description"), 1000, lines=True)
         tags = [clean(t, 30) for t in re.split(r"[,;]", h("X-DE-Tags")) if t.strip()][:12]
         details = clean_details(h("X-DE-Details"))
-        # Kategorie wie in der App (store.rs, CATEGORIES); leer = App leitet sie aus den Tags ab.
-        category = h("X-DE-Category")
-        if category not in CATEGORIES:
-            category = ""
+        # Kategorien wie in der App (store.rs, CATEGORIES); leer = App leitet sie aus den Tags ab.
+        # Ältere Apps schicken nur eine („X-DE-Category“).
+        categories = clean_categories(h("X-DE-Categories").split(",") or [])
+        if not categories:
+            categories = clean_categories([h("X-DE-Category")])
+        category = categories[0] if categories else ""
         lic = h("X-DE-License")
         if not title:
             return self.error(400, "title")
@@ -2126,6 +2173,7 @@ class Handler(BaseHTTPRequestHandler):
             "description": desc,
             "tags": tags,
             "category": category,
+            "categories": categories,
             "details": details,
             "license": lic,
             "ported_from": origin,
@@ -2141,7 +2189,7 @@ class Handler(BaseHTTPRequestHandler):
         STORE.add(info, data)
         log("eingereicht:", info["id"], user["login"], repr(title), r.size, "Bytes")
         discord(CFG.discord_themes, f"Neue Einreichung: {title}", desc,
-                [("Von", user["login"], True), ("Kategorie", CATEGORY_LABELS.get(category, "automatisch"), True),
+                [("Von", user["login"], True), ("Kategorie", cats_text(info), True),
                  ("Wartend", str(sum(x["status"] == "pending" for x in subs) + 1), True)],
                 link=(f"{CFG.public_url}/admin/s/{info['id']}" if CFG.public_url else ""), color=0x5865F2)
         self.json(201, {"id": info["id"], "status": "pending"})
@@ -2352,7 +2400,7 @@ class Handler(BaseHTTPRequestHandler):
                 *([("Umgewandelt aus", esc(sub["ported_from"])),
                    ("Original von", esc(sub.get("original_author", "")))] if sub.get("ported_from") else []),
                 ("Stichwörter", esc(", ".join(sub.get("tags", []))) or "<span class='muted'>–</span>"),
-                ("Kategorie", esc(sub.get("category", "")) or "<span class='muted'>automatisch</span>"),
+                ("Kategorie", esc(cats_text(sub, "")) or "<span class='muted'>automatisch</span>"),
                 *[(esc(DETAIL_LABELS.get(k, k)), esc(show_values(k, v))) for k, v in sub.get("details", {}).items()],
                 ("SHA-256", f"<code>{esc(sub['sha256'][:16])}…</code>")]
         if sub.get("theme_id"):
@@ -2475,9 +2523,10 @@ class Handler(BaseHTTPRequestHandler):
             sub["title"] = title
         sub["description"] = clean(f.get("description", ""), 1000, lines=True)
         sub["tags"] = [clean(t, 30) for t in re.split(r"[,;]", f.get("tags", "")) if t.strip()][:12]
-        cat = f.get("category", "")
-        sub["category"] = cat if cat in CATEGORIES else ""
-        keys = QUESTIONS.get(sub["category"], []) + ["color", "accent"]
+        cats = clean_categories([k for k in CATEGORY_LABELS if f.get("cat_" + k)])
+        sub["categories"] = cats
+        sub["category"] = cats[0] if cats else ""
+        keys = questions_of(cats) + ["color", "accent"]
         sub["details"] = clean_details(json.dumps({k: f.get("d_" + k, "") for k in keys}))
         if live:
             try:
