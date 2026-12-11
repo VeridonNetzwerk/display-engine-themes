@@ -1,0 +1,32 @@
+{
+  "id": "stechnology-x",
+  "title": "sTechnology X",
+  "author": "VeridonNetzwerk",
+  "description": "A sharp techwear-style theme with a glitchy red-and-cyan TURZX logo at its center. Industrial panels and bold typography show your CPU temperature, CPU and GPU load and the date with a raw, futuristic edge.",
+  "display": "",
+  "width": 1920,
+  "height": 480,
+  "tags": [
+    "turzx"
+  ],
+  "category": "monitor",
+  "categories": [
+    "monitor"
+  ],
+  "details": {
+    "accent": "red, cyan, white",
+    "color": "black",
+    "hardware": "TURZX"
+  },
+  "file": "themes/stechnology-x.detheme",
+  "preview": "previews/stechnology-x.png",
+  "anim": "previews/stechnology-x.gif",
+  "size": 245152,
+  "sha256": "48e067fc0d13e8ddc32e29a3fcbd772f543031425b8096130d274316572a23f3",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "TURZX",
+  "added": "2026-12-11",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "af046ec8858417ba"
+}
