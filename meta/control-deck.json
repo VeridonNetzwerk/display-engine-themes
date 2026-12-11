@@ -1,0 +1,29 @@
+{
+  "id": "control-deck",
+  "title": "CONTROL DECK",
+  "author": "VeridonNetzwerk",
+  "description": "A sleek dark neumorphic interface with soft 3D dials, toggle switches and magenta highlights. Built for vertical displays, it feels like a high-end control panel for your PC.",
+  "display": "",
+  "width": 480,
+  "height": 1920,
+  "tags": [
+    "turzx"
+  ],
+  "category": "minimal",
+  "details": {
+    "accent": "magenta, white",
+    "color": "Dunkelgrau",
+    "style": "Neumorphismus"
+  },
+  "file": "themes/control-deck.detheme",
+  "preview": "previews/control-deck.png",
+  "anim": "previews/control-deck.gif",
+  "size": 5485759,
+  "sha256": "c2409308f808354e291b38153b9ca05a9dd0125efd30798f02a6e337fb60a065",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "TURZX",
+  "added": "2026-12-11",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "d6d20e700c5a45eb"
+}
