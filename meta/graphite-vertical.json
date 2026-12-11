@@ -1,0 +1,32 @@
+{
+  "id": "graphite-vertical",
+  "title": "GRAPHITE // VERTICAL",
+  "author": "VeridonNetzwerk",
+  "description": "The clean dark-grey tile dashboard in portrait format for vertical displays. CPU, GPU, RAM, system, power, network and time are stacked in clear, easy-to-read panels.",
+  "display": "",
+  "width": 480,
+  "height": 1920,
+  "tags": [
+    "turzx"
+  ],
+  "category": "monitor",
+  "categories": [
+    "monitor"
+  ],
+  "details": {
+    "accent": "gray, white",
+    "color": "Dunkelgrau",
+    "hardware": "Intel, ROG (ASUS), AMD"
+  },
+  "file": "themes/graphite-vertical.detheme",
+  "preview": "previews/graphite-vertical.png",
+  "anim": "previews/graphite-vertical.gif",
+  "size": 324679,
+  "sha256": "af8748cee8c1da307ab9943d62f882b39dffab03fb0cc3c7824e9bc4e4c12487",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "TURZX",
+  "added": "2026-12-11",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "5ec7ca0329ab0df7"
+}
