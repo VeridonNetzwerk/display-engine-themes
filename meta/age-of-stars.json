@@ -1,0 +1,30 @@
+{
+  "id": "age-of-stars",
+  "title": "AGE OF STARS",
+  "author": "VeridonNetzwerk",
+  "description": "A haunting moonlit theme featuring Ranni the Witch from Elden Ring. Deep blue tones and elegant script typography wrap your CPU and GPU stats in the cold glow of the Dark Moon.",
+  "display": "",
+  "width": 1920,
+  "height": 480,
+  "tags": [
+    "turzx"
+  ],
+  "category": "gaming",
+  "details": {
+    "accent": "blue, white",
+    "character": "Ranni",
+    "color": "Dunkelblau",
+    "game": "Elden Ring"
+  },
+  "file": "themes/age-of-stars.detheme",
+  "preview": "previews/age-of-stars.png",
+  "anim": "previews/age-of-stars.gif",
+  "size": 8207748,
+  "sha256": "9cdb9df23112876371cbe2c988e92a2fc83a7453c7619931086b134ffa3e2ceb",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "TURZX",
+  "added": "2026-12-11",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "98f15b9a22de412f"
+}
