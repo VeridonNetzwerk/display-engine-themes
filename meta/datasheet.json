@@ -1,0 +1,29 @@
+{
+  "id": "datasheet",
+  "title": "DATASHEET",
+  "author": "VeridonNetzwerk",
+  "description": "A clean black-and-white vertical theme that looks like a technical spec sheet. It packs CPU, GPU, RAM, network, time and weather into one sharp, high-contrast layout.",
+  "display": "",
+  "width": 480,
+  "height": 1920,
+  "tags": [
+    "turzx"
+  ],
+  "category": "monitor",
+  "details": {
+    "accent": "black",
+    "color": "white",
+    "hardware": "none"
+  },
+  "file": "themes/datasheet.detheme",
+  "preview": "previews/datasheet.png",
+  "anim": "previews/datasheet.gif",
+  "size": 5418861,
+  "sha256": "644aeaf7f91ab9252ac2912626eca4fd1081f48bb64daee6571bab9c8b520cb0",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "TURZX",
+  "added": "2026-12-11",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "bcd156df9f26b10b"
+}
