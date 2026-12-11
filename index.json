@@ -73,6 +73,48 @@
       }
     },
     {
+      "id": "operation-strix",
+      "title": "OPERATION STRIX",
+      "author": "VeridonNetzwerk",
+      "description": "A bright pink theme starring Anya from Spy × Family, peanuts in hand and ready for her next mission. It keeps things simple with a clock and date wrapped in bold Spy × Family style.",
+      "display": "",
+      "width": 1920,
+      "height": 480,
+      "tags": [
+        "turzx"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "accent": "black, white",
+        "anime": "Spy x Family",
+        "character": "Anya",
+        "color": "pink"
+      },
+      "file": "themes/operation-strix.detheme",
+      "preview": "previews/operation-strix.png",
+      "anim": "previews/operation-strix.gif",
+      "size": 13090042,
+      "sha256": "532de6542a1bb258328044b9e9f11710a722d1bb22fe6e63c762c162ee278c21",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "TURZX",
+      "added": "2026-12-11",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "7f9f3ac22367a58b",
+      "preview_size": [
+        1920,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/operation-strix-320.jpg",
+        "640": "previews/sized/operation-strix-640.jpg",
+        "1280": "previews/sized/operation-strix-1280.jpg"
+      }
+    },
+    {
       "id": "monochrome-tide",
       "title": "MONOCHROME TIDE",
       "author": "VeridonNetzwerk",
@@ -108,6 +150,45 @@
         "320": "previews/sized/monochrome-tide-320.jpg",
         "640": "previews/sized/monochrome-tide-640.jpg",
         "1280": "previews/sized/monochrome-tide-1280.jpg"
+      }
+    },
+    {
+      "id": "graphite-vertical",
+      "title": "GRAPHITE // VERTICAL",
+      "author": "VeridonNetzwerk",
+      "description": "The clean dark-grey tile dashboard in portrait format for vertical displays. CPU, GPU, RAM, system, power, network and time are stacked in clear, easy-to-read panels.",
+      "display": "",
+      "width": 480,
+      "height": 1920,
+      "tags": [
+        "turzx"
+      ],
+      "category": "monitor",
+      "categories": [
+        "monitor"
+      ],
+      "details": {
+        "accent": "gray, white",
+        "color": "Dunkelgrau",
+        "hardware": "Intel, ROG (ASUS), AMD"
+      },
+      "file": "themes/graphite-vertical.detheme",
+      "preview": "previews/graphite-vertical.png",
+      "anim": "previews/graphite-vertical.gif",
+      "size": 324679,
+      "sha256": "af8748cee8c1da307ab9943d62f882b39dffab03fb0cc3c7824e9bc4e4c12487",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "TURZX",
+      "added": "2026-12-11",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "5ec7ca0329ab0df7",
+      "preview_size": [
+        480,
+        1920
+      ],
+      "sized": {
+        "320": "previews/sized/graphite-vertical-320.jpg"
       }
     },
     {
