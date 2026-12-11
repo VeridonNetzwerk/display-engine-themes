@@ -73,6 +73,82 @@
       }
     },
     {
+      "id": "monochrome-tide",
+      "title": "MONOCHROME TIDE",
+      "author": "VeridonNetzwerk",
+      "description": "A stark black-and-white theme with grainy wave photography and bold editorial typography. It shows your CPU, GPU and RAM in three clean columns, with no color and no distractions.",
+      "display": "",
+      "width": 1920,
+      "height": 480,
+      "tags": [
+        "turzx"
+      ],
+      "category": "minimal",
+      "details": {
+        "accent": "white, gray",
+        "color": "black",
+        "style": "Monochrom"
+      },
+      "file": "themes/monochrome-tide.detheme",
+      "preview": "previews/monochrome-tide.png",
+      "anim": "previews/monochrome-tide.gif",
+      "size": 667894,
+      "sha256": "81bf2c424314ebe380d3ae5cbffd0526391d11f5ea592daf985aa12c19bb3ec4",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "TURZX",
+      "added": "2026-12-11",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "33909edd9000b526",
+      "preview_size": [
+        1920,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/monochrome-tide-320.jpg",
+        "640": "previews/sized/monochrome-tide-640.jpg",
+        "1280": "previews/sized/monochrome-tide-1280.jpg"
+      }
+    },
+    {
+      "id": "emerald-core",
+      "title": "EMERALD CORE",
+      "author": "VeridonNetzwerk",
+      "description": "A dark, aggressive interface built around NVIDIA's iconic green claw. Glowing neon-green readouts show your GPU, CPU, VRAM and RAM with full GeForce RTX energy.",
+      "display": "",
+      "width": 1920,
+      "height": 480,
+      "tags": [
+        "turzx"
+      ],
+      "category": "monitor",
+      "details": {
+        "accent": "green, white",
+        "color": "black",
+        "hardware": "NVIDIA, GeForce, RTX"
+      },
+      "file": "themes/emerald-core.detheme",
+      "preview": "previews/emerald-core.png",
+      "anim": "previews/emerald-core.gif",
+      "size": 6226319,
+      "sha256": "50ca143434df4a4332141df01fc4d9ff1c0811f3cf904c5b009a32985aab6f49",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "TURZX",
+      "added": "2026-12-11",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "ec89bb436a8aee21",
+      "preview_size": [
+        1920,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/emerald-core-320.jpg",
+        "640": "previews/sized/emerald-core-640.jpg",
+        "1280": "previews/sized/emerald-core-1280.jpg"
+      }
+    },
+    {
       "id": "dream-land",
       "title": "DREAM LAND",
       "author": "VeridonNetzwerk",
@@ -107,6 +183,42 @@
       ],
       "sized": {
         "320": "previews/sized/dream-land-320.jpg"
+      }
+    },
+    {
+      "id": "control-deck",
+      "title": "CONTROL DECK",
+      "author": "VeridonNetzwerk",
+      "description": "A sleek dark neumorphic interface with soft 3D dials, toggle switches and magenta highlights. Built for vertical displays, it feels like a high-end control panel for your PC.",
+      "display": "",
+      "width": 480,
+      "height": 1920,
+      "tags": [
+        "turzx"
+      ],
+      "category": "minimal",
+      "details": {
+        "accent": "magenta, white",
+        "color": "Dunkelgrau",
+        "style": "Neumorphismus"
+      },
+      "file": "themes/control-deck.detheme",
+      "preview": "previews/control-deck.png",
+      "anim": "previews/control-deck.gif",
+      "size": 5485759,
+      "sha256": "c2409308f808354e291b38153b9ca05a9dd0125efd30798f02a6e337fb60a065",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "TURZX",
+      "added": "2026-12-11",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "d6d20e700c5a45eb",
+      "preview_size": [
+        480,
+        1920
+      ],
+      "sized": {
+        "320": "previews/sized/control-deck-320.jpg"
       }
     },
     {
