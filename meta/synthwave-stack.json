@@ -1,0 +1,28 @@
+{
+  "id": "synthwave-stack",
+  "title": "SYNTHWAVE STACK",
+  "author": "VeridonNetzwerk",
+  "description": "Four clean gauges with a purple-to-pink gradient, made for vertical displays. It shows CPU, GPU, VRAM and RAM at a glance and keeps everything else out of the way.",
+  "display": "",
+  "width": 480,
+  "height": 1920,
+  "tags": [
+    "turzx"
+  ],
+  "category": "minimal",
+  "details": {
+    "color": "black, purple, pink",
+    "style": "clean"
+  },
+  "file": "themes/synthwave-stack.detheme",
+  "preview": "previews/synthwave-stack.png",
+  "anim": "previews/synthwave-stack.gif",
+  "size": 166906,
+  "sha256": "e6b3b46db14360702201d41faf2a1cc1515a84a2158f559f02c11affc6df0242",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "TURZX",
+  "added": "2026-12-11",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "a22d4a2e49ed0ab9"
+}
