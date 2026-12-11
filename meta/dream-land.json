@@ -1,0 +1,30 @@
+{
+  "id": "dream-land",
+  "title": "DREAM LAND",
+  "author": "VeridonNetzwerk",
+  "description": "A sweet pastel vertical theme starring Kirby. Soft pink tones, sparkling stars and a cute clock bring the cozy feel of Dream Land to your display.",
+  "display": "",
+  "width": 480,
+  "height": 1920,
+  "tags": [
+    "turzx"
+  ],
+  "category": "gaming",
+  "details": {
+    "accent": "purple, yellow, white",
+    "character": "Kirby",
+    "color": "pink",
+    "game": "Kirby"
+  },
+  "file": "themes/dream-land.detheme",
+  "preview": "previews/dream-land.png",
+  "anim": "previews/dream-land.gif",
+  "size": 825226,
+  "sha256": "d14be357afe301cf5e7e9f41c1bd7da6e0a6a1aa6a94dfd8c74fac6f939df711",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "TURZX",
+  "added": "2026-12-11",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "65374625d51dd77b"
+}
