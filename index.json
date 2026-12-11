@@ -111,6 +111,44 @@
       }
     },
     {
+      "id": "graphite",
+      "title": "GRAPHITE",
+      "author": "VeridonNetzwerk",
+      "description": "A clean dark-grey dashboard with a tile layout and subtle purple accents. CPU, GPU, RAM, power, system and network each get their own panel, so everything stays clear and easy to read.",
+      "display": "",
+      "width": 1920,
+      "height": 480,
+      "tags": [
+        "turzx"
+      ],
+      "category": "monitor",
+      "details": {
+        "accent": "purple, gray, white",
+        "color": "Dunkelgrau",
+        "hardware": "Intel, ROG (ASUS)"
+      },
+      "file": "themes/graphite.detheme",
+      "preview": "previews/graphite.png",
+      "anim": "previews/graphite.gif",
+      "size": 244534,
+      "sha256": "46dcbafeee2d8945748e2431af9dc6def3cd89f40be7bce364644c2dbdcf875c",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "TURZX",
+      "added": "2026-12-11",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "f7c791e90a6b9411",
+      "preview_size": [
+        1920,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/graphite-320.jpg",
+        "640": "previews/sized/graphite-640.jpg",
+        "1280": "previews/sized/graphite-1280.jpg"
+      }
+    },
+    {
       "id": "emerald-core",
       "title": "EMERALD CORE",
       "author": "VeridonNetzwerk",
@@ -186,6 +224,42 @@
       }
     },
     {
+      "id": "datasheet",
+      "title": "DATASHEET",
+      "author": "VeridonNetzwerk",
+      "description": "A clean black-and-white vertical theme that looks like a technical spec sheet. It packs CPU, GPU, RAM, network, time and weather into one sharp, high-contrast layout.",
+      "display": "",
+      "width": 480,
+      "height": 1920,
+      "tags": [
+        "turzx"
+      ],
+      "category": "monitor",
+      "details": {
+        "accent": "black",
+        "color": "white",
+        "hardware": "none"
+      },
+      "file": "themes/datasheet.detheme",
+      "preview": "previews/datasheet.png",
+      "anim": "previews/datasheet.gif",
+      "size": 5418861,
+      "sha256": "644aeaf7f91ab9252ac2912626eca4fd1081f48bb64daee6571bab9c8b520cb0",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "TURZX",
+      "added": "2026-12-11",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "bcd156df9f26b10b",
+      "preview_size": [
+        480,
+        1920
+      ],
+      "sized": {
+        "320": "previews/sized/datasheet-320.jpg"
+      }
+    },
+    {
       "id": "control-deck",
       "title": "CONTROL DECK",
       "author": "VeridonNetzwerk",
@@ -219,6 +293,45 @@
       ],
       "sized": {
         "320": "previews/sized/control-deck-320.jpg"
+      }
+    },
+    {
+      "id": "age-of-stars",
+      "title": "AGE OF STARS",
+      "author": "VeridonNetzwerk",
+      "description": "A haunting moonlit theme featuring Ranni the Witch from Elden Ring. Deep blue tones and elegant script typography wrap your CPU and GPU stats in the cold glow of the Dark Moon.",
+      "display": "",
+      "width": 1920,
+      "height": 480,
+      "tags": [
+        "turzx"
+      ],
+      "category": "gaming",
+      "details": {
+        "accent": "blue, white",
+        "character": "Ranni",
+        "color": "Dunkelblau",
+        "game": "Elden Ring"
+      },
+      "file": "themes/age-of-stars.detheme",
+      "preview": "previews/age-of-stars.png",
+      "anim": "previews/age-of-stars.gif",
+      "size": 8207748,
+      "sha256": "9cdb9df23112876371cbe2c988e92a2fc83a7453c7619931086b134ffa3e2ceb",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "TURZX",
+      "added": "2026-12-11",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "98f15b9a22de412f",
+      "preview_size": [
+        1920,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/age-of-stars-320.jpg",
+        "640": "previews/sized/age-of-stars-640.jpg",
+        "1280": "previews/sized/age-of-stars-1280.jpg"
       }
     },
     {
