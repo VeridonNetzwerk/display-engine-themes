@@ -763,6 +763,69 @@ def news_of(sub, entries):
     return out
 
 
+def theme_fingerprint(data):
+    """Inhalt eines Themes ohne Vorschaubilder und ohne „meta“ (Name, Autor): gleich, wenn
+    jemand dasselbe Theme nur umbenannt oder neu gepackt noch einmal einreicht. None: kaputt."""
+    try:
+        h = hashlib.sha256()
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            for name in sorted(z.namelist()):
+                if name in ("preview.png", "preview.gif") or name.endswith("/"):
+                    continue
+                raw = z.read(name)
+                if name == "theme.json":
+                    t = json.loads(raw.decode("utf-8"))
+                    t.pop("meta", None)
+                    raw = json.dumps(t, sort_keys=True, separators=(",", ":")).encode()
+                h.update(name.encode() + b"\0" + hashlib.sha256(raw).digest())
+        return h.hexdigest()
+    except (zipfile.BadZipFile, OSError, ValueError, KeyError, UnicodeDecodeError):
+        return None
+
+
+_FP_CACHE = {}
+
+
+def file_fingerprint(path):
+    """theme_fingerprint einer Datei, zwischengespeichert nach Pfad und Änderungszeit."""
+    try:
+        key = (path, os.path.getmtime(path))
+    except OSError:
+        return None
+    if key not in _FP_CACHE:
+        if len(_FP_CACHE) > 5000:
+            _FP_CACHE.clear()
+        with open(path, "rb") as f:
+            _FP_CACHE[key] = theme_fingerprint(f.read())
+    return _FP_CACHE[key]
+
+
+def duplicates_of(sub, subs):
+    """Gleiche Themes: veröffentlichte (themes/ im Checkout) und andere Einreichungen, die
+    noch eine Datei haben. [(Text, Link)]"""
+    fp = file_fingerprint(STORE.theme_path(sub["id"]))
+    if not fp:
+        return []
+    out = []
+    tdir = os.path.join(ROOT, "themes")
+    if os.path.isdir(tdir):
+        for n in sorted(os.listdir(tdir)):
+            if n.endswith(".detheme") and file_fingerprint(os.path.join(tdir, n)) == fp:
+                out.append((f"veröffentlicht als „{n[:-8]}“", ""))
+    for x in subs:
+        if x["id"] != sub["id"] and x["status"] in ("pending", "approved", "publishing") \
+                and file_fingerprint(STORE.theme_path(x["id"])) == fp:
+            # Schon über themes/ gefunden? Dann nicht doppelt nennen.
+            if x.get("theme_id") and any(x["theme_id"] in t for t, _ in out):
+                continue
+            out.append((f"„{x['title']}“ von {x['login']} ({status_text(x['status'])})", f"/admin/s/{x['id']}"))
+    return out
+
+
+def dup_chips(dups):
+    return "".join(f'<span class="chip dup" title="{esc(t)}">⧉ Duplikat</span>' for t, _ in dups[:1])
+
+
 def news_chips(news):
     return "".join(f'<span class="chip new" title="Gibt es noch bei keinem veröffentlichten Theme">'
                    f'★ {esc(a)}: {esc(t)}</span>' for a, t in news)
@@ -1093,6 +1156,8 @@ background:linear-gradient(180deg,#0000,#000000d0)}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
 .chip{background:transparent;border:1px solid var(--line);color:var(--text2);border-radius:11px;padding:0 8px;font-size:11.5px}
 .chip.new{background:var(--warn);border-color:var(--warn);color:#111;font-weight:600}
+.chip.dup{background:var(--bad);border-color:var(--bad);color:#fff;font-weight:600}
+.callout.dup{border-color:var(--bad)}
 .callout.new{border-color:var(--warn)}
 .pill{display:inline-block;border-radius:11px;padding:1px 9px;font-size:12px;font-weight:600;color:#fff;background:#4e5058;
 vertical-align:middle}
@@ -1839,7 +1904,7 @@ def week_chart(subs, weeks=12):
     return '<div class="box chart">' + legend + "".join(out) + tab + "</div>"
 
 
-def sub_card(s, news=()):
+def sub_card(s, news=(), dups=()):
     chips = [esc(s["license"]), size_text(s.get("size", 0))]
     if s.get("ported_from"):
         chips.insert(0, "Portiert")
@@ -1850,7 +1915,7 @@ def sub_card(s, news=()):
             f'<img loading="lazy" src="/admin/s/{s["id"]}/file?name=preview.png" alt="">'
             f'<div class="name"><div class="ctitle">{esc(s["title"])}</div>'
             f'<div class="by">{esc(s["login"])} · {ago(s["created"])}</div></div></div>'
-            '<div class="cbody"><div class="chips">' + news_chips(news)
+            '<div class="cbody"><div class="chips">' + dup_chips(dups) + news_chips(news)
             + "".join(f'<span class="chip">{c}</span>' for c in chips)
             + '</div></div></a>')
 
@@ -2357,7 +2422,8 @@ class Handler(BaseHTTPRequestHandler):
         if view != "entschieden":
             body += f'<h2>Wartet auf Prüfung <span class="count">{len(pending)}</span></h2>'
             pub = published_cached() if pending else []
-            body += ('<div class="grid">' + "".join(sub_card(x, news_of(x, pub)) for x in pending)
+            body += ('<div class="grid">' + "".join(sub_card(x, news_of(x, pub), duplicates_of(x, subs))
+                                                    for x in pending)
                      + "</div>") if pending else \
                 '<div class="empty"><i>✓</i><b>Alles geprüft</b>Neue Einreichungen erscheinen hier.</div>'
         full = view == "entschieden"
@@ -2499,6 +2565,12 @@ class Handler(BaseHTTPRequestHandler):
                      "gehören meist nicht dem Theme-Autor.</div>")
         side += "".join(f"<div class='callout'>{esc(n)}</div>" for n in sub.get("notes", []))
         if sub["status"] == "pending":
+            dups = duplicates_of(sub, STORE.all())
+            if dups:
+                side += ("<div class='callout dup'><b>Duplikat.</b> Genau dieses Theme gibt es schon "
+                         "(gleicher Inhalt, nur Name oder Vorschaubild können anders sein):<ul>"
+                         + "".join(f"<li><a href='{esc(u)}'>{esc(t)}</a></li>" if u else f"<li>{esc(t)}</li>"
+                                   for t, u in dups) + "</ul></div>")
             news = news_of(sub, published_cached())
             if news:
                 side += ("<div class='callout new'><b>Neu im Katalog.</b> Diese Einreichung führt etwas ein, "
