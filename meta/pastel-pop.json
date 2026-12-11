@@ -1,0 +1,27 @@
+{
+  "id": "pastel-pop",
+  "title": "PASTEL POP",
+  "author": "VeridonNetzwerk",
+  "description": "A dreamy pink-and-blue interface featuring Jyanme. Soft pastel panels show your CPU, GPU, RAM, SSD and network stats with a playful, glossy idol look.",
+  "display": "",
+  "width": 1920,
+  "height": 480,
+  "tags": [
+    "turzx"
+  ],
+  "details": {
+    "accent": "Hellblau, purple, white",
+    "color": "pink"
+  },
+  "file": "themes/pastel-pop.detheme",
+  "preview": "previews/pastel-pop.png",
+  "anim": "previews/pastel-pop.gif",
+  "size": 6297502,
+  "sha256": "ee39d89173241122c34b7974ed61c634a26a4ee3a268f6233e5ef06b0c3c4125",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "TURZX",
+  "added": "2026-12-11",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "e3431307d6746d79"
+}
