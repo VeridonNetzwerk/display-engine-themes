@@ -763,7 +763,29 @@ def answer_stats(entries):
     for c in COLOR_DE.values():
         for k in ("color", "accent"):
             acc.setdefault(k, {}).setdefault(fold(c), [c, 0, 0])
-    return {k: list(v.values()) for k, v in acc.items()}
+    out = {k: list(v.values()) for k, v in acc.items()}
+    out["_rel"] = answer_parents(entries)
+    return out
+
+
+def answer_parents(entries):
+    """Zu welchen übergeordneten Antworten eine Antwort gehört: {"character": {"kirby":
+    ["game:kirbyplanetrobobot"]}}. So schlägt die Prüfseite (wie die App) zu einem Spiel oder
+    Anime nur dessen Figuren vor."""
+    firsts = {q[0] for q in QUESTIONS.values() if q}
+    rel = {}
+    for e in entries:
+        d = {k: v for k, v in (e.get("details") or {}).items() if isinstance(v, str)}
+        parents = [f"{p}:{fold(x)}" for p in firsts if p in d for x in detail_values(d[p])]
+        if not parents:
+            continue
+        for k, v in d.items():
+            if k in firsts or k in ("color", "accent"):
+                continue
+            for x in detail_values(v):
+                s = rel.setdefault(k, {}).setdefault(fold(x), [])
+                s += [p for p in parents if p not in s]
+    return rel
 
 
 def canonical_details(details, known):
@@ -1250,7 +1272,24 @@ function editForm() {
   };
   cat.addEventListener("change", sync);
   sync();
-  const pickers = [...form.querySelectorAll(".tagf")].map(f => tagPicker(f, data[f.dataset.key] || []));
+  // Figur nur aus dem gewählten Spiel/Anime (wie in der App): erlaubte Antworten oder null = alle.
+  const rel = data._rel || {};
+  const limit = key => () => {
+    const chosen = [...cat.querySelectorAll("input:checked")].map(i => i.name.slice(4));
+    const want = [];
+    for (const c of chosen) {
+      const q = order[c] || [];
+      if (q.length > 1 && q[0] !== key && q.includes(key)) {
+        const inp = form.querySelector(`input[name="d_${q[0]}"]`);
+        for (const v of (inp ? inp.value : "").split(",").map(x => fold(x)).filter(Boolean))
+          want.push(`${q[0]}:${v}`);
+      }
+    }
+    if (!want.length) return null;
+    return answer => (rel[key]?.[fold(answer)] || []).some(p => want.includes(p));
+  };
+  const pickers = [...form.querySelectorAll(".tagf")]
+    .map(f => tagPicker(f, data[f.dataset.key] || [], limit(f.dataset.key)));
   const err = form.querySelector(".ferr");
   form.addEventListener("submit", ev => {
     const open = pickers.find(p => !p.field.hidden && p.pending());
@@ -1264,7 +1303,7 @@ function editForm() {
   });
 }
 
-function tagPicker(field, known) {
+function tagPicker(field, known, limit) {
   const input = field.querySelector("input.tagval");
   const label = field.querySelector("label").textContent;
   const max = +field.dataset.max || 6;
@@ -1308,7 +1347,8 @@ function tagPicker(field, known) {
     const t = q.value.trim().replace(/,/g, " ");
     const tf = fold(t);
     const chosen = new Set(vals.map(fold));
-    const rest = known.filter(k => !chosen.has(fold(k[0])));
+    const only = limit ? limit() : null;
+    const rest = known.filter(k => !chosen.has(fold(k[0])) && (!only || only(k[0])));
     if (!tf) return [...rest].sort((a, b) => b[1] - a[1] || b[2] - a[2]).slice(0, 12);
     const hits = rest.filter(k => fold(k[0]).includes(tf))
       .sort((a, b) => fold(b[0]).startsWith(tf) - fold(a[0]).startsWith(tf) || b[1] - a[1] || b[2] - a[2])
