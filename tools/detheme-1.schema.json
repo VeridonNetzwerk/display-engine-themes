@@ -468,7 +468,9 @@
                 "month",
                 "day",
                 "hour",
-                "minute"
+                "minute",
+                "hour12",
+                "second"
               ],
               "default": "time"
             },
@@ -694,6 +696,43 @@
         "opacity_from": {
           "type": "string",
           "description": "id einer eigenen Eigenschaft"
+        },
+        "segments": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 200,
+          "default": 0,
+          "description": "Balken und Ringe in Abschnitten (0 = durchgehend)"
+        },
+        "reverse": {
+          "type": "boolean",
+          "default": false,
+          "description": "Balken füllt von rechts bzw. oben"
+        },
+        "square": {
+          "type": "boolean",
+          "default": false,
+          "description": "Ringe mit geraden Enden"
+        },
+        "fill": {
+          "$ref": "#/$defs/color",
+          "description": "Verlauf: Farbe der Fläche"
+        },
+        "border": {
+          "$ref": "#/$defs/color",
+          "description": "Verlauf: Rahmenfarbe"
+        },
+        "border_width": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.2,
+          "default": 0
+        },
+        "line_width": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.2,
+          "default": 0
         }
       }
     }
