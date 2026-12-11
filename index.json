@@ -2,6 +2,114 @@
   "format": 1,
   "themes": [
     {
+      "id": "synthwave-stack",
+      "title": "SYNTHWAVE STACK",
+      "author": "VeridonNetzwerk",
+      "description": "Four clean gauges with a purple-to-pink gradient, made for vertical displays. It shows CPU, GPU, VRAM and RAM at a glance and keeps everything else out of the way.",
+      "display": "",
+      "width": 480,
+      "height": 1920,
+      "tags": [
+        "turzx"
+      ],
+      "category": "minimal",
+      "details": {
+        "color": "black, purple, pink",
+        "style": "clean"
+      },
+      "file": "themes/synthwave-stack.detheme",
+      "preview": "previews/synthwave-stack.png",
+      "anim": "previews/synthwave-stack.gif",
+      "size": 166906,
+      "sha256": "e6b3b46db14360702201d41faf2a1cc1515a84a2158f559f02c11affc6df0242",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "TURZX",
+      "added": "2026-12-11",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "a22d4a2e49ed0ab9",
+      "preview_size": [
+        480,
+        1920
+      ],
+      "sized": {
+        "320": "previews/sized/synthwave-stack-320.jpg"
+      }
+    },
+    {
+      "id": "pastel-pop",
+      "title": "PASTEL POP",
+      "author": "VeridonNetzwerk",
+      "description": "A dreamy pink-and-blue interface featuring Jyanme. Soft pastel panels show your CPU, GPU, RAM, SSD and network stats with a playful, glossy idol look.",
+      "display": "",
+      "width": 1920,
+      "height": 480,
+      "tags": [
+        "turzx"
+      ],
+      "details": {
+        "accent": "Hellblau, purple, white",
+        "color": "pink"
+      },
+      "file": "themes/pastel-pop.detheme",
+      "preview": "previews/pastel-pop.png",
+      "anim": "previews/pastel-pop.gif",
+      "size": 6297502,
+      "sha256": "ee39d89173241122c34b7974ed61c634a26a4ee3a268f6233e5ef06b0c3c4125",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "TURZX",
+      "added": "2026-12-11",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "e3431307d6746d79",
+      "preview_size": [
+        1920,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/pastel-pop-320.jpg",
+        "640": "previews/sized/pastel-pop-640.jpg",
+        "1280": "previews/sized/pastel-pop-1280.jpg"
+      }
+    },
+    {
+      "id": "dream-land",
+      "title": "DREAM LAND",
+      "author": "VeridonNetzwerk",
+      "description": "A sweet pastel vertical theme starring Kirby. Soft pink tones, sparkling stars and a cute clock bring the cozy feel of Dream Land to your display.",
+      "display": "",
+      "width": 480,
+      "height": 1920,
+      "tags": [
+        "turzx"
+      ],
+      "category": "gaming",
+      "details": {
+        "accent": "purple, yellow, white",
+        "character": "Kirby",
+        "color": "pink",
+        "game": "Kirby"
+      },
+      "file": "themes/dream-land.detheme",
+      "preview": "previews/dream-land.png",
+      "anim": "previews/dream-land.gif",
+      "size": 825226,
+      "sha256": "d14be357afe301cf5e7e9f41c1bd7da6e0a6a1aa6a94dfd8c74fac6f939df711",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "TURZX",
+      "added": "2026-12-11",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "65374625d51dd77b",
+      "preview_size": [
+        480,
+        1920
+      ],
+      "sized": {
+        "320": "previews/sized/dream-land-320.jpg"
+      }
+    },
+    {
       "id": "task-force-141",
       "title": "TASK FORCE 141",
       "author": "VeridonNetzwerk",
