@@ -735,6 +735,39 @@ def published_entries():
     return list(entries.values())
 
 
+_PUBLISHED = {"t": 0.0, "v": []}
+
+
+def published_cached(max_age=120):
+    """published_entries(), höchstens alle zwei Minuten neu (die Übersicht lädt oft)."""
+    if time.time() - _PUBLISHED["t"] > max_age:
+        _PUBLISHED["v"] = published_entries()
+        _PUBLISHED["t"] = time.time()
+    return _PUBLISHED["v"]
+
+
+def news_of(sub, entries):
+    """Was die Einreichung neu einführt: Kategorien ohne veröffentlichtes Theme und Antworten,
+    die es noch bei keinem Theme gibt (z. B. ein neues Spiel). [(Art, Text)]"""
+    used = set()
+    for e in entries:
+        used.update(cats_of(e))
+    out = [("Neue Kategorie", CATEGORY_LABELS[c]) for c in cats_of(sub) if c not in used]
+    known = existing_answers(entries)
+    for k, v in (sub.get("details") or {}).items():
+        if k in ("color", "accent") or not isinstance(v, str):
+            continue
+        for x in detail_values(v):
+            if fold(x) not in known.get(k, {}):
+                out.append((f"Neu: {DETAIL_LABELS.get(k, k)}", x))
+    return out
+
+
+def news_chips(news):
+    return "".join(f'<span class="chip new" title="Gibt es noch bei keinem veröffentlichten Theme">'
+                   f'★ {esc(a)}: {esc(t)}</span>' for a, t in news)
+
+
 def existing_answers(entries=None):
     """Antworten veröffentlichter Themes je Frage: {Schlüssel: {fold(Antwort): Antwort}}."""
     out = {}
@@ -1059,6 +1092,8 @@ background:linear-gradient(180deg,#0000,#000000d0)}
 .cbody{padding:8px 10px 10px}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
 .chip{background:transparent;border:1px solid var(--line);color:var(--text2);border-radius:11px;padding:0 8px;font-size:11.5px}
+.chip.new{background:var(--warn);border-color:var(--warn);color:#111;font-weight:600}
+.callout.new{border-color:var(--warn)}
 .pill{display:inline-block;border-radius:11px;padding:1px 9px;font-size:12px;font-weight:600;color:#fff;background:#4e5058;
 vertical-align:middle}
 .pill.pending{background:var(--acc)}.pill.approved{background:var(--ok)}.pill.rejected{background:var(--bad)}
@@ -1804,7 +1839,7 @@ def week_chart(subs, weeks=12):
     return '<div class="box chart">' + legend + "".join(out) + tab + "</div>"
 
 
-def sub_card(s):
+def sub_card(s, news=()):
     chips = [esc(s["license"]), size_text(s.get("size", 0))]
     if s.get("ported_from"):
         chips.insert(0, "Portiert")
@@ -1815,7 +1850,8 @@ def sub_card(s):
             f'<img loading="lazy" src="/admin/s/{s["id"]}/file?name=preview.png" alt="">'
             f'<div class="name"><div class="ctitle">{esc(s["title"])}</div>'
             f'<div class="by">{esc(s["login"])} · {ago(s["created"])}</div></div></div>'
-            '<div class="cbody"><div class="chips">' + "".join(f'<span class="chip">{c}</span>' for c in chips)
+            '<div class="cbody"><div class="chips">' + news_chips(news)
+            + "".join(f'<span class="chip">{c}</span>' for c in chips)
             + '</div></div></a>')
 
 
@@ -2167,13 +2203,15 @@ class Handler(BaseHTTPRequestHandler):
             return self.error(403, "young", CFG.min_account_days)
         subs = STORE.all()
         mine = [s for s in subs if s["user_id"] == user["id"]]
-        if sum(s["status"] == "pending" for s in mine) >= CFG.max_pending_user:
-            return self.error(429, "pending", CFG.max_pending_user)
-        day = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=1)).isoformat()
-        if sum(s["created"] > day for s in mine) >= CFG.max_per_day:
-            return self.error(429, "daily", CFG.max_per_day)
-        if sum(s["status"] == "pending" for s in subs) >= CFG.max_pending_total:
-            return self.error(429, "full")
+        # Wer ins Panel darf (ADMINS), prüft ohnehin selbst: keine Mengen-Limits.
+        if user["login"].lower() not in CFG.admins:
+            if sum(s["status"] == "pending" for s in mine) >= CFG.max_pending_user:
+                return self.error(429, "pending", CFG.max_pending_user)
+            day = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=1)).isoformat()
+            if sum(s["created"] > day for s in mine) >= CFG.max_per_day:
+                return self.error(429, "daily", CFG.max_per_day)
+            if sum(s["status"] == "pending" for s in subs) >= CFG.max_pending_total:
+                return self.error(429, "full")
 
         h = lambda k: urllib.parse.unquote(self.headers.get(k, ""))  # noqa: E731
         title = clean(h("X-DE-Title"), 80)
@@ -2318,7 +2356,9 @@ class Handler(BaseHTTPRequestHandler):
                      'wird im Hintergrund veröffentlicht. Du kannst direkt weitermachen.</span></div>')
         if view != "entschieden":
             body += f'<h2>Wartet auf Prüfung <span class="count">{len(pending)}</span></h2>'
-            body += ('<div class="grid">' + "".join(sub_card(x) for x in pending) + "</div>") if pending else \
+            pub = published_cached() if pending else []
+            body += ('<div class="grid">' + "".join(sub_card(x, news_of(x, pub)) for x in pending)
+                     + "</div>") if pending else \
                 '<div class="empty"><i>✓</i><b>Alles geprüft</b>Neue Einreichungen erscheinen hier.</div>'
         full = view == "entschieden"
         done.sort(key=lambda x: x.get("decided_at") or x["created"], reverse=True)
@@ -2459,6 +2499,12 @@ class Handler(BaseHTTPRequestHandler):
                      "gehören meist nicht dem Theme-Autor.</div>")
         side += "".join(f"<div class='callout'>{esc(n)}</div>" for n in sub.get("notes", []))
         if sub["status"] == "pending":
+            news = news_of(sub, published_cached())
+            if news:
+                side += ("<div class='callout new'><b>Neu im Katalog.</b> Diese Einreichung führt etwas ein, "
+                         "das es noch bei keinem Theme gibt. Bitte Schreibweise prüfen, sonst entstehen "
+                         "doppelte Filter in „Entdecken“.<div class='chips' style='margin-top:6px'>"
+                         + news_chips(news) + "</div></div>")
             c = f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">'
             side += edit_box(sub, sid, c)
             side += ('<div class="box"><h3>Entscheidung</h3><div class="acts">'
