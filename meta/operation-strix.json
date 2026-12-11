@@ -1,0 +1,33 @@
+{
+  "id": "operation-strix",
+  "title": "OPERATION STRIX",
+  "author": "VeridonNetzwerk",
+  "description": "A bright pink theme starring Anya from Spy × Family, peanuts in hand and ready for her next mission. It keeps things simple with a clock and date wrapped in bold Spy × Family style.",
+  "display": "",
+  "width": 1920,
+  "height": 480,
+  "tags": [
+    "turzx"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "accent": "black, white",
+    "anime": "Spy x Family",
+    "character": "Anya",
+    "color": "pink"
+  },
+  "file": "themes/operation-strix.detheme",
+  "preview": "previews/operation-strix.png",
+  "anim": "previews/operation-strix.gif",
+  "size": 13090042,
+  "sha256": "532de6542a1bb258328044b9e9f11710a722d1bb22fe6e63c762c162ee278c21",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "TURZX",
+  "added": "2026-12-11",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "7f9f3ac22367a58b"
+}
