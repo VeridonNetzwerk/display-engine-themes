@@ -1,0 +1,29 @@
+{
+  "id": "graphite",
+  "title": "GRAPHITE",
+  "author": "VeridonNetzwerk",
+  "description": "A clean dark-grey dashboard with a tile layout and subtle purple accents. CPU, GPU, RAM, power, system and network each get their own panel, so everything stays clear and easy to read.",
+  "display": "",
+  "width": 1920,
+  "height": 480,
+  "tags": [
+    "turzx"
+  ],
+  "category": "monitor",
+  "details": {
+    "accent": "purple, gray, white",
+    "color": "Dunkelgrau",
+    "hardware": "Intel, ROG (ASUS)"
+  },
+  "file": "themes/graphite.detheme",
+  "preview": "previews/graphite.png",
+  "anim": "previews/graphite.gif",
+  "size": 244534,
+  "sha256": "46dcbafeee2d8945748e2431af9dc6def3cd89f40be7bce364644c2dbdcf875c",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "TURZX",
+  "added": "2026-12-11",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "f7c791e90a6b9411"
+}
