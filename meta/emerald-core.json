@@ -1,0 +1,29 @@
+{
+  "id": "emerald-core",
+  "title": "EMERALD CORE",
+  "author": "VeridonNetzwerk",
+  "description": "A dark, aggressive interface built around NVIDIA's iconic green claw. Glowing neon-green readouts show your GPU, CPU, VRAM and RAM with full GeForce RTX energy.",
+  "display": "",
+  "width": 1920,
+  "height": 480,
+  "tags": [
+    "turzx"
+  ],
+  "category": "monitor",
+  "details": {
+    "accent": "green, white",
+    "color": "black",
+    "hardware": "NVIDIA, GeForce, RTX"
+  },
+  "file": "themes/emerald-core.detheme",
+  "preview": "previews/emerald-core.png",
+  "anim": "previews/emerald-core.gif",
+  "size": 6226319,
+  "sha256": "50ca143434df4a4332141df01fc4d9ff1c0811f3cf904c5b009a32985aab6f49",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "TURZX",
+  "added": "2026-12-11",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "ec89bb436a8aee21"
+}
