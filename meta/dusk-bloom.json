@@ -1,0 +1,32 @@
+{
+  "id": "dusk-bloom",
+  "title": "DUSK BLOOM",
+  "author": "VeridonNetzwerk",
+  "description": "A dark, elegant vertical theme with flowing navy waves and a warm sunset glow. Golden text and ring gauges show your CPU and GPU at the bottom.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "turzx"
+  ],
+  "category": "abstract",
+  "categories": [
+    "abstract"
+  ],
+  "details": {
+    "style": "wellen, elegant",
+    "color": "Dunkelblau, black",
+    "accent": "gold, purple"
+  },
+  "file": "themes/dusk-bloom.detheme",
+  "preview": "previews/dusk-bloom.png",
+  "anim": "previews/dusk-bloom.gif",
+  "size": 353863,
+  "sha256": "1ed2445340fb7c5462cb236bbb2472db033380c4e306c23222b8a39416a94ade",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX 3,5″ (.data)",
+  "original_author": "twilightnougat",
+  "added": "2026-12-12",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "4599a8b87bb459c4"
+}
