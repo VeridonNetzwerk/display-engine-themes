@@ -149,7 +149,7 @@
     "sensor": {
       "type": "string",
       "description": "Standardname wie in Display Engine (de-sensors): audio.volume, cpu.load|clock|power|temp|voltage|fan, cpu.core.<n>.load, game.fps, gpu.load|clock|temp|fan|fan.rpm|power|voltage, gpu.vram.load|used|total, mem.load|used|free|total, net.down|up, uptime, weather.temp|feels|humidity|wind, drive.<n>.temp, board.fan.<1-7>, disk.<Laufwerk>.load|used|free|total",
-      "pattern": "^(audio\\.volume|cpu\\.(clock|fan|load|power|temp|voltage|core\\.[0-9]+\\.load)|game\\.fps|gpu\\.(clock|fan|fan\\.rpm|load|power|temp|voltage|vram\\.(load|total|used))|mem\\.(free|load|total|used)|net\\.(down|up)|uptime|weather\\.(feels|humidity|temp|wind)|drive\\.[0-9]+\\.temp|board\\.fan\\.[1-7]|disk\\.[A-Z]\\.(load|used|free|total))$"
+      "pattern": "^(audio\\.volume|cpu\\.(clock|fan|load|power|temp|voltage|core\\.[0-9]+\\.load)|game\\.fps|input\\.apm|gpu\\.(clock|fan|fan\\.rpm|load|power|temp|voltage|vram\\.(load|total|used))|mem\\.(free|load|total|used)|net\\.(down|up)|uptime|weather\\.(feels|humidity|temp|wind)|drive\\.[0-9]+\\.temp|board\\.fan\\.[1-7]|disk\\.[A-Z]\\.(load|used|free|total))$"
     },
     "style": {
       "type": "object",
