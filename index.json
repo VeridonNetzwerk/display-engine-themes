@@ -42,6 +42,43 @@
       }
     },
     {
+      "id": "lilac-gpu",
+      "title": "LILAC // GPU",
+      "author": "VeridonNetzwerk",
+      "description": "A soft pastel-lilac theme for vertical displays with rounded cards and a clean, friendly layout. It covers CPU, GPU, RAM, storage, clocks, fans and network, topped with a gpu icon.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "turzx"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "accent": "white",
+        "color": "purple, pink",
+        "style": "pastell, clean"
+      },
+      "file": "themes/lilac-gpu.detheme",
+      "preview": "previews/lilac-gpu.png",
+      "anim": "previews/lilac-gpu.gif",
+      "size": 40535,
+      "sha256": "88f7bd16930f511d18c56fdd51b3c9b73e754e9af61c49eb2829e12561ca6faf",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX 3,5″ (.data)",
+      "original_author": "twilightnougat",
+      "added": "2026-12-12",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "3781bdfe572dda40",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
       "id": "lilac-gauge",
       "title": "LILAC // GAUGE",
       "author": "VeridonNetzwerk",
@@ -72,6 +109,43 @@
       "added": "2026-12-12",
       "submitted_by": "VeridonNetzwerk",
       "submission": "59b9f559b2acd3a4",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "lilac-desktop",
+      "title": "LILAC // DESKTOP",
+      "author": "VeridonNetzwerk",
+      "description": "A soft pastel-lilac theme for vertical displays with rounded cards and a clean, friendly layout. It covers CPU, GPU, RAM, storage, clocks, fans and network, topped with a desktop PC icon.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "turzx"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "accent": "white",
+        "color": "purple, pink",
+        "style": "pastell, clean"
+      },
+      "file": "themes/lilac-desktop.detheme",
+      "preview": "previews/lilac-desktop.png",
+      "anim": "previews/lilac-desktop.gif",
+      "size": 35814,
+      "sha256": "8733328059dbfa87c6ffe6b9e10246c9769ba2551e6897876b2d6c5e4eb1f834",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX 3,5″ (.data)",
+      "original_author": "twilightnougat",
+      "added": "2026-12-12",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "0216a871df98c726",
       "preview_size": [
         320,
         480
@@ -153,6 +227,43 @@
       "sized": {}
     },
     {
+      "id": "dusk-bloom",
+      "title": "DUSK BLOOM",
+      "author": "VeridonNetzwerk",
+      "description": "A dark, elegant vertical theme with flowing navy waves and a warm sunset glow. Golden text and ring gauges show your CPU and GPU at the bottom.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "turzx"
+      ],
+      "category": "abstract",
+      "categories": [
+        "abstract"
+      ],
+      "details": {
+        "style": "wellen, elegant",
+        "color": "Dunkelblau, black",
+        "accent": "gold, purple"
+      },
+      "file": "themes/dusk-bloom.detheme",
+      "preview": "previews/dusk-bloom.png",
+      "anim": "previews/dusk-bloom.gif",
+      "size": 353863,
+      "sha256": "1ed2445340fb7c5462cb236bbb2472db033380c4e306c23222b8a39416a94ade",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX 3,5″ (.data)",
+      "original_author": "twilightnougat",
+      "added": "2026-12-12",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "4599a8b87bb459c4",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
       "id": "dragon-forge",
       "title": "DRAGON FORGE",
       "author": "VeridonNetzwerk",
@@ -227,6 +338,80 @@
       "sized": {
         "320": "previews/sized/aurora-glass-320.jpg"
       }
+    },
+    {
+      "id": "aquarell-tide",
+      "title": "AQUARELL // TIDE",
+      "author": "VeridonNetzwerk",
+      "description": "A vertical theme with frosted tiles on a cool turquoise-and-pink watercolor background. Windows, NVIDIA, AMD and Intel logos sit below a full set of system readouts.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "turzx"
+      ],
+      "category": "abstract",
+      "categories": [
+        "abstract"
+      ],
+      "details": {
+        "accent": "white, blue",
+        "color": "cyan, pink",
+        "style": "Aquarell, Glassmorphism"
+      },
+      "file": "themes/aquarell-tide.detheme",
+      "preview": "previews/aquarell-tide.png",
+      "anim": "previews/aquarell-tide.gif",
+      "size": 616969,
+      "sha256": "22e93747c1a9ed1aa5f5f6ac9b442ef8c50341f8bac898ef32c504e5dc06940b",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX 3,5″ (.data)",
+      "original_author": "twilightnougat",
+      "added": "2026-12-12",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "b0a67c1e766e132e",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "aquarell-ember",
+      "title": "AQUARELL // EMBER",
+      "author": "VeridonNetzwerk",
+      "description": "A vertical theme with frosted tiles on a warm red watercolor background. Windows, NVIDIA, AMD and Intel logos sit below a full set of system readouts.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "turzx"
+      ],
+      "category": "abstract",
+      "categories": [
+        "abstract"
+      ],
+      "details": {
+        "accent": "white",
+        "color": "red, orange",
+        "style": "aquarell, Glassmorphism"
+      },
+      "file": "themes/aquarell-ember.detheme",
+      "preview": "previews/aquarell-ember.png",
+      "anim": "previews/aquarell-ember.gif",
+      "size": 548119,
+      "sha256": "fc2058b22ca7a2d1145cbfc127358b6e32572f97720a86658cba6a6ae28bf683",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX 3,5″ (.data)",
+      "original_author": "twilightnougat",
+      "added": "2026-12-12",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "b11ea4a458b28a85",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
     },
     {
       "id": "synthwave-stack",
