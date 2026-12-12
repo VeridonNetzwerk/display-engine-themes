@@ -5,7 +5,7 @@ name: Liste aktualisieren
 on:
   push:
     branches: [main]
-    paths: ["meta/**", "themes/**", "previews/**", "tools/**"]
+    paths: ["meta/**", "themes/**", "previews/**", "tools/**", "terms.json"]
   workflow_dispatch:
 
 permissions:

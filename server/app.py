@@ -40,6 +40,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import detheme  # noqa: E402
+import terms as termslib  # noqa: E402
 
 SCHEMA = os.path.join(ROOT, "tools", "detheme-1.schema.json")
 VERSION = "1"
@@ -893,6 +894,69 @@ def canonical_details(details, known):
     return out
 
 
+# ---------------------------------------------------------------------------------- Begriffe
+
+_TERMS = {"t": 0.0, "v": None}
+TERMS_LOCK = threading.Lock()
+
+
+def terms_groups(max_age=60):
+    """Begriffsgruppen aus terms.json im Repository (über die API, nicht den Cache von raw.)."""
+    if _TERMS["v"] is not None and time.time() - _TERMS["t"] < max_age:
+        return _TERMS["v"]
+    groups = []
+    try:
+        _, data = http_json("GET", f"{CFG.github_api}/repos/{CFG.repo}/contents/terms.json?ref={CFG.branch}",
+                            token=CFG.bot_token or None, timeout=20)
+        parsed = json.loads(base64.b64decode(data.get("content", "")).decode("utf-8"))
+        groups = parsed.get("groups", []) if parsed.get("format") == 1 else []
+    except GitHubError as e:
+        if e.status != 404:
+            log("terms.json nicht lesbar:", e)
+            if _TERMS["v"] is not None:
+                return _TERMS["v"]
+    except (OSError, ValueError, AttributeError) as e:
+        log("terms.json nicht lesbar:", e)
+    _TERMS.update(t=time.time(), v=termslib.clean(groups)[0])
+    return _TERMS["v"]
+
+
+def save_terms(groups, msg):
+    """Gruppen prüfen und als terms.json committen. Gibt die Probleme (leer: gespeichert)."""
+    groups, problems = termslib.clean(groups)
+    if problems:
+        return problems
+    commit_files([("terms.json", termslib.dump(groups))], msg)
+    _TERMS.update(t=time.time(), v=groups)
+    return []
+
+
+def group_title(g):
+    n = g.get("names", {})
+    return n.get("de") or n.get("en") or next(iter(n.values()), "") or (g.get("aliases") or [g["id"]])[0]
+
+
+def unassigned_answers(entries, groups):
+    """Antworten und Stichwörter veröffentlichter Themes ohne Begriffsgruppe:
+    [(Text, Anzahl Themes, Fragen)], häufigste zuerst. Bekannte Farben fehlen (die kennt die App)."""
+    owned = {termslib.fold(w) for g in groups for w in list(g["names"].values()) + g["aliases"]}
+    known_colors = {termslib.fold(c) for c in list(COLOR_DE.values()) + list(COLORS)}
+    acc = {}
+    for e in entries:
+        vals = [(k, x) for k, v in (e.get("details") or {}).items() if isinstance(v, str) for x in detail_values(v)]
+        vals += [("tags", t) for t in e.get("tags", []) if isinstance(t, str)]
+        for k, x in vals:
+            f = termslib.fold(x)
+            if not f or f in owned or (k in ("color", "accent") and f in known_colors):
+                continue
+            row = acc.setdefault(f, [x, set(), set()])
+            row[1].add(e.get("id", ""))
+            row[2].add(k)
+    out = [(x, len(ids), keys) for x, ids, keys in acc.values()]
+    out.sort(key=lambda r: (-r[1], r[0].lower()))
+    return out
+
+
 # ----------------------------------------------------------------------------------- Freigabe
 
 def split_anim(data):
@@ -1203,6 +1267,13 @@ button.ok{background:var(--acc)}button.ok:hover{background:var(--acc-h)}
 button.bad{background:var(--bad)}button.bad:hover{background:#a12d2f}button.acc{background:var(--acc)}
 button.ghost{background:var(--btn);color:var(--text);padding:6px 12px}
 button.ghost:hover{background:var(--btn-h)}button.wide{width:100%}
+.err{background:#da373c22;border-left:3px solid var(--bad);padding:10px 14px;border-radius:4px;margin:10px 0}
+.tgrp{background:var(--panel);border-radius:6px;margin:6px 0;padding:0 14px}
+.tgrp summary{cursor:pointer;padding:10px 0}.tgrp form{padding-bottom:12px}
+.tgrp .dbtn{margin:8px 0 0;background:none;padding:0}
+.tnames{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 12px;margin-bottom:8px}
+.tnames label{display:block;margin:4px 0 2px}
+.tassign{display:flex;gap:6px;align-items:center}.tassign select{min-width:180px}
 select,input[type=text],textarea{width:100%;background:var(--input);color:var(--text);border:1px solid transparent;
 border-radius:4px;padding:8px 10px;font:inherit;resize:vertical}
 select:focus,input[type=text]:focus,textarea:focus{outline:0;border-color:var(--acc)}
@@ -1682,7 +1753,8 @@ def size_text(n):
 
 
 ICONS = {"grid": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", "check": "M5 12l5 5 9-10",
-         "search": "M10.5 4a6.5 6.5 0 1 0 .01 0M15.5 15.5L20 20", "flag": "M5 21V4M5 4h12l-2.5 4.5L17 13H5"}
+         "search": "M10.5 4a6.5 6.5 0 1 0 .01 0M15.5 15.5L20 20", "flag": "M5 21V4M5 4h12l-2.5 4.5L17 13H5",
+         "globe": "M12 3a9 9 0 1 0 .01 0M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"}
 
 
 def report_badge():
@@ -1708,7 +1780,8 @@ def page(title, body, session=None, nav=""):
             f'<a href="{h}"{" class=on" if nav == k else ""}>{icon(i)}{t}</a>'
             for k, h, t, i in (("list", "/admin", "Übersicht", "grid"),
                                ("done", "/admin?ansicht=entschieden", "Entschieden", "check"),
-                               ("reports", "/admin/meldungen", "Meldungen" + report_badge(), "flag"))) + "</nav>"
+                               ("reports", "/admin/meldungen", "Meldungen" + report_badge(), "flag"),
+                               ("terms", "/admin/begriffe", "Begriffe", "globe"))) + "</nav>"
         content = f"<main>{body}</main>"
     else:
         content = f'<div class="hello"><div class="box"><img src="/static/icon.png" alt="">{body}</div></div>'
@@ -2075,6 +2148,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.admin_list(s, q)
             if p == "/admin/meldungen":
                 return self.admin_reports(s)
+            if p == "/admin/begriffe":
+                return self.admin_terms(s, q)
             m = re.match(r"^/admin/s/([a-f0-9]{16})(/file|/status)?$", p)
             if m and m.group(2) == "/status":
                 x = STORE.get(m.group(1)) or {}
@@ -2114,6 +2189,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.admin_action(s, m.group(1), m.group(2), f)
             if p in ("/admin/meldungen/erledigt", "/admin/meldungen/entfernen"):
                 return self.admin_report_action(s, p.rsplit("/", 1)[1], f)
+            if p in ("/admin/begriffe/zuordnen", "/admin/begriffe/speichern", "/admin/begriffe/loeschen"):
+                return self.admin_terms_action(s, p.rsplit("/", 1)[1], f)
             if p == "/admin/entsperren":
                 b = STORE.unban(f.get("uid", ""))
                 if b:
@@ -2508,6 +2585,102 @@ class Handler(BaseHTTPRequestHandler):
         else:
             body += '<p class="muted">Noch nichts.</p>'
         self.html(200, page("Meldungen", body, s, "reports"))
+
+    def admin_terms(self, s, q, problems=()):
+        groups = terms_groups()
+        loose = unassigned_answers(published_cached(), groups)
+        c = f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">'
+        opts = '<option value="">Neue Gruppe</option>' + "".join(
+            f'<option value="{esc(g["id"])}">{esc(group_title(g))}</option>'
+            for g in sorted(groups, key=lambda g: group_title(g).lower()))
+
+        def group_form(g, open_=False):
+            gid = g.get("id", "")
+            names = g.get("names", {})
+            fields = "".join(
+                f'<div><label class="small muted">{esc(termslib.LANG_NAMES[l])} <code>{l}</code></label>'
+                f'<input type="text" name="name_{l}" maxlength="60" value="{esc(names.get(l, ""))}"></div>'
+                for l in termslib.LANGS)
+            head = (f'<b>{esc(group_title(g))}</b> <span class="muted small">'
+                    f'{esc(", ".join(list(names.values())[1:] + g.get("aliases", []))[:140])}</span>'
+                    if gid else "<b>Neue Gruppe anlegen</b>")
+            dele = (f'<button type="submit" class="bad" formaction="/admin/begriffe/loeschen">Gruppe löschen</button>'
+                    if gid else "")
+            return (f'<details class="tgrp"{" open" if open_ else ""}><summary>{head}</summary>'
+                    f'<form method="post" action="/admin/begriffe/speichern">{c}<input type="hidden" name="id" value="{esc(gid)}">'
+                    f'<div class="tnames">{fields}</div>'
+                    '<label class="small muted">Weitere Schreibweisen (Komma oder neue Zeile; auch Denglisch, Tippvarianten)</label>'
+                    f'<textarea name="aliases" rows="2" maxlength="2400">{esc(", ".join(g.get("aliases", [])))}</textarea>'
+                    f'<div class="dbtn">{dele}<button>Speichern</button></div></form></details>')
+
+        body = ('<h2>Begriffe</h2><p class="muted">Dieselbe Sache in mehreren Sprachen und Schreibweisen '
+                '(„Dunkelblau“, „dark blue“, „navy“). In „Entdecken“ findet die Suche dann jede davon, '
+                'Filter zählen sie zusammen und angezeigt wird der Name in der Sprache des Nutzers '
+                '(sonst Englisch, sonst wie getippt). Was Nutzer eintragen, bleibt unverändert; Eigennamen '
+                '(Spiele, Figuren) brauchen meist keine Gruppe. Änderungen erscheinen nach dem nächsten '
+                'Katalog-Bau (wenige Minuten).</p>')
+        if problems:
+            body += '<div class="err">' + "<br>".join(esc(x) for x in problems) + "</div>"
+        body += f'<h2>Ohne Gruppe <span class="count">{len(loose)}</span></h2>'
+        if loose:
+            body += ('<table class="list"><tr><th>Antwort / Stichwort</th><th>Frage</th><th>Themes</th><th>Zuordnen</th></tr>'
+                     + "".join(
+                         f'<tr><td>{esc(x)}</td><td class="muted">'
+                         f'{esc(", ".join(DETAIL_LABELS.get(k, "Stichwort") for k in sorted(keys)))}</td><td>{n}</td>'
+                         f'<td><form method="post" action="/admin/begriffe/zuordnen" class="tassign">{c}'
+                         f'<input type="hidden" name="value" value="{esc(x)}"><select name="group">{opts}</select>'
+                         '<button class="ghost">Zuordnen</button></form></td></tr>' for x, n, keys in loose[:300])
+                     + "</table>")
+        else:
+            body += '<p class="muted">Alles zugeordnet.</p>'
+        body += f'<h2>Gruppen <span class="count">{len(groups)}</span></h2>'
+        body += group_form({}, open_=not groups)
+        focus = (q.get("g") or [""])[0]
+        body += "".join(group_form(g, g["id"] == focus) for g in sorted(groups, key=lambda g: group_title(g).lower()))
+        self.html(200, page("Begriffe", body, s, "terms"))
+
+    def admin_terms_action(self, s, action, f):
+        with TERMS_LOCK:
+            groups = [dict(g) for g in terms_groups(max_age=0)]
+            gid = f.get("id", "") or f.get("group", "")
+            if action == "zuordnen":
+                value = termslib.text(f.get("value", ""))
+                if not value:
+                    return self.redirect("/admin/begriffe")
+                g = next((g for g in groups if g["id"] == gid), None)
+                if g:
+                    g["aliases"] = list(g.get("aliases", [])) + [value]
+                    what = f"„{value}“ zu {gid}"
+                else:
+                    gid = termslib.make_id(value, {g["id"] for g in groups})
+                    groups.append({"id": gid, "names": {}, "aliases": [value]})
+                    what = f"neue Gruppe {gid}"
+            elif action == "loeschen":
+                groups = [g for g in groups if g["id"] != gid]
+                what = f"{gid} gelöscht"
+                gid = ""
+            else:
+                names = {l: termslib.text(f.get("name_" + l, "")) for l in termslib.LANGS}
+                names = {k: v for k, v in names.items() if v}
+                aliases = [termslib.text(a) for a in re.split(r"[,\n]", f.get("aliases", "")) if termslib.text(a)]
+                if not gid:
+                    first = next(iter(names.values()), "") or (aliases or [""])[0]
+                    if not first:
+                        return self.redirect("/admin/begriffe")
+                    gid = termslib.make_id(names.get("en") or first, {g["id"] for g in groups})
+                    groups.append({"id": gid})
+                for g in groups:
+                    if g["id"] == gid:
+                        g.update(names=names, aliases=aliases)
+                what = f"{gid} gespeichert"
+            try:
+                problems = save_terms(groups, f"Begriffe: {what} ({s['login']})")
+            except (GitHubError, OSError) as e:
+                problems = [f"Speichern ging nicht: {e}"]
+        if problems:
+            return self.admin_terms(s, {"g": [gid]}, problems)
+        log("Begriffe:", what, "von", s["login"])
+        self.redirect(f"/admin/begriffe?g={urllib.parse.quote(gid)}" if gid else "/admin/begriffe")
 
     def admin_report_action(self, s, action, f):
         tid = f.get("theme", "")

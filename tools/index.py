@@ -19,6 +19,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import detheme  # noqa: E402
+import terms as terms_mod  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA = os.path.join(ROOT, "tools", "detheme-1.schema.json")
@@ -111,7 +112,16 @@ def main():
             if n not in wanted:
                 os.remove(os.path.join(SIZED, n))
     themes.sort(key=lambda t: (t.get("added", ""), t["id"]), reverse=True)
+    # Begriffsgruppen (terms.json): Fehler darin halten den Katalog nicht auf.
+    try:
+        groups, bad = terms_mod.clean(terms_mod.load(ROOT))
+    except (OSError, ValueError) as e:
+        groups, bad = [], [str(e)]
+    for b in bad:
+        print("terms.json:", b)
     index = {"format": 1, "themes": themes}
+    if groups:
+        index["terms"] = groups
     text = json.dumps(index, indent=2, ensure_ascii=False) + "\n"
     if check_only:
         print(f"{len(themes)} Themes in Ordnung.")
