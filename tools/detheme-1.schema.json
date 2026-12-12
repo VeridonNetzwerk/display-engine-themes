@@ -733,6 +733,26 @@
           "minimum": 0,
           "maximum": 0.2,
           "default": 0
+        },
+        "rotate_from": {
+          "description": "Zeiger: zusätzliche Drehung aus diesem Sensor (um die Mitte der Ebene)",
+          "type": "string",
+          "default": ""
+        },
+        "rotate_min": {
+          "type": "number",
+          "default": 0
+        },
+        "rotate_max": {
+          "type": "number",
+          "default": 100
+        },
+        "rotate_sweep": {
+          "description": "Grad im Uhrzeigersinn zwischen rotate_min und rotate_max",
+          "type": "number",
+          "minimum": -720,
+          "maximum": 720,
+          "default": 0
         }
       }
     }
