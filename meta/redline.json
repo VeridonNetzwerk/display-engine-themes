@@ -1,0 +1,32 @@
+{
+  "id": "redline",
+  "title": "REDLINE",
+  "author": "VeridonNetzwerk",
+  "description": "A racing-inspired ROG theme styled like a sports car's instrument cluster. Analog-style tachometer gauges, red needles and digital segment readouts show your CPU, GPU, fans and SSDs as if your PC were revving at full speed.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "turzx"
+  ],
+  "category": "monitor",
+  "categories": [
+    "monitor"
+  ],
+  "details": {
+    "accent": "white, green",
+    "color": "Dunkelgrau, red",
+    "hardware": "ROG (ASUS)"
+  },
+  "file": "themes/redline.detheme",
+  "preview": "previews/redline.png",
+  "anim": "previews/redline.gif",
+  "size": 293457,
+  "sha256": "26685d480bf96ccc4d68998399baac3400d69037bd7e7cb7a67e7716a4bb0b8f",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "varaci",
+  "added": "2026-12-12",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "1d4a8aba39802309"
+}
