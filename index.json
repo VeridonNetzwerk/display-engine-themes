@@ -2,6 +2,45 @@
   "format": 1,
   "themes": [
     {
+      "id": "aurora-glass",
+      "title": "AURORA GLASS",
+      "author": "VeridonNetzwerk",
+      "description": "A calm theme with the northern lights glowing over a quiet lake. Frosted glass panels show the time, date and your CPU and GPU stats without hiding the view.",
+      "display": "",
+      "width": 480,
+      "height": 320,
+      "tags": [
+        "turzx"
+      ],
+      "category": "nature",
+      "categories": [
+        "nature"
+      ],
+      "details": {
+        "accent": "white, gray",
+        "color": "green, Dunkelblau",
+        "motif": "Nordlicht, See, Sternenhimmel"
+      },
+      "file": "themes/aurora-glass.detheme",
+      "preview": "previews/aurora-glass.png",
+      "anim": "previews/aurora-glass.gif",
+      "size": 597615,
+      "sha256": "183b9bcd9ae32776c591538965dd9b903ab506da46f70ae8a7abebb29336d0d7",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX 3,5″ (.data)",
+      "original_author": "zwerg05",
+      "added": "2026-12-12",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "aade8a7e6f7615d5",
+      "preview_size": [
+        480,
+        320
+      ],
+      "sized": {
+        "320": "previews/sized/aurora-glass-320.jpg"
+      }
+    },
+    {
       "id": "synthwave-stack",
       "title": "SYNTHWAVE STACK",
       "author": "VeridonNetzwerk",
