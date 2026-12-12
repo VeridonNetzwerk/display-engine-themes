@@ -188,6 +188,18 @@
           "type": "boolean",
           "default": false,
           "description": "Unter Windows mit GDI+ zeichnen wie die TURZX-App (oben am Rechteck verankert)"
+        },
+        "gradient": {
+          "description": "Farbverlauf von color nach dieser Farbe über den Textkasten (leer = einfarbig)",
+          "type": "string",
+          "default": ""
+        },
+        "gradient_dir": {
+          "description": "0 waagerecht, 1 senkrecht, 2 diagonal (links oben nach rechts unten), 3 diagonal (rechts oben nach links unten)",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "default": 0
         }
       }
     },
