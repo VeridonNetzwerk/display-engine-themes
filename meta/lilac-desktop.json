@@ -1,0 +1,32 @@
+{
+  "id": "lilac-desktop",
+  "title": "LILAC // DESKTOP",
+  "author": "VeridonNetzwerk",
+  "description": "A soft pastel-lilac theme for vertical displays with rounded cards and a clean, friendly layout. It covers CPU, GPU, RAM, storage, clocks, fans and network, topped with a desktop PC icon.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "turzx"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "accent": "white",
+    "color": "purple, pink",
+    "style": "pastell, clean"
+  },
+  "file": "themes/lilac-desktop.detheme",
+  "preview": "previews/lilac-desktop.png",
+  "anim": "previews/lilac-desktop.gif",
+  "size": 35814,
+  "sha256": "8733328059dbfa87c6ffe6b9e10246c9769ba2551e6897876b2d6c5e4eb1f834",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX 3,5″ (.data)",
+  "original_author": "twilightnougat",
+  "added": "2026-12-12",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "0216a871df98c726"
+}
