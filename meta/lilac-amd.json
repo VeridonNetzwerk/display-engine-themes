@@ -1,0 +1,32 @@
+{
+  "id": "lilac-amd",
+  "title": "LILAC // AMD",
+  "author": "VeridonNetzwerk",
+  "description": "A soft pastel-lilac theme for vertical displays with rounded cards and a clean, friendly layout. It covers CPU, GPU, RAM, storage, clocks, fans and network, topped with a AMD logo icon.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "turzx"
+  ],
+  "category": "monitor",
+  "categories": [
+    "monitor"
+  ],
+  "details": {
+    "accent": "white",
+    "color": "purple, pink",
+    "hardware": "pastell, clean"
+  },
+  "file": "themes/lilac-amd.detheme",
+  "preview": "previews/lilac-amd.png",
+  "anim": "previews/lilac-amd.gif",
+  "size": 36981,
+  "sha256": "e74d3e1b084a662705cd323e4bbc170cf320f39a096a6a903995224110b022dc",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX 3,5″ (.data)",
+  "original_author": "twilightnougat",
+  "added": "2026-12-12",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "b714ef73f2768805"
+}
