@@ -1,0 +1,32 @@
+{
+  "id": "aquarell-ember",
+  "title": "AQUARELL // EMBER",
+  "author": "VeridonNetzwerk",
+  "description": "A vertical theme with frosted tiles on a warm red watercolor background. Windows, NVIDIA, AMD and Intel logos sit below a full set of system readouts.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "turzx"
+  ],
+  "category": "abstract",
+  "categories": [
+    "abstract"
+  ],
+  "details": {
+    "accent": "white",
+    "color": "red, orange",
+    "style": "aquarell, Glassmorphism"
+  },
+  "file": "themes/aquarell-ember.detheme",
+  "preview": "previews/aquarell-ember.png",
+  "anim": "previews/aquarell-ember.gif",
+  "size": 548119,
+  "sha256": "fc2058b22ca7a2d1145cbfc127358b6e32572f97720a86658cba6a6ae28bf683",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX 3,5″ (.data)",
+  "original_author": "twilightnougat",
+  "added": "2026-12-12",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "b11ea4a458b28a85"
+}
