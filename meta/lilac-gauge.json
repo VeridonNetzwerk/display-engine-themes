@@ -1,0 +1,32 @@
+{
+  "id": "lilac-gauge",
+  "title": "LILAC // GAUGE",
+  "author": "VeridonNetzwerk",
+  "description": "A soft pastel-lilac theme for vertical displays with rounded cards and a clean, friendly layout. It covers CPU, GPU, RAM, storage, clocks, fans and network, topped with a speedometer icon.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "turzx"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "accent": "white",
+    "color": "purple, pink",
+    "style": "pastell, clean"
+  },
+  "file": "themes/lilac-gauge.detheme",
+  "preview": "previews/lilac-gauge.png",
+  "anim": "previews/lilac-gauge.gif",
+  "size": 37419,
+  "sha256": "b813a3928e5ef9ac421bdd176235f2c8e3aed6c6d464e69ed79815ae9775fef0",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX 3,5″ (.data)",
+  "original_author": "twilightnougat",
+  "added": "2026-12-12",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "59b9f559b2acd3a4"
+}
