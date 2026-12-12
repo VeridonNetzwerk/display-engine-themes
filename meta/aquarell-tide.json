@@ -1,0 +1,32 @@
+{
+  "id": "aquarell-tide",
+  "title": "AQUARELL // TIDE",
+  "author": "VeridonNetzwerk",
+  "description": "A vertical theme with frosted tiles on a cool turquoise-and-pink watercolor background. Windows, NVIDIA, AMD and Intel logos sit below a full set of system readouts.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "turzx"
+  ],
+  "category": "abstract",
+  "categories": [
+    "abstract"
+  ],
+  "details": {
+    "accent": "white, blue",
+    "color": "cyan, pink",
+    "style": "Aquarell, Glassmorphism"
+  },
+  "file": "themes/aquarell-tide.detheme",
+  "preview": "previews/aquarell-tide.png",
+  "anim": "previews/aquarell-tide.gif",
+  "size": 616969,
+  "sha256": "22e93747c1a9ed1aa5f5f6ac9b442ef8c50341f8bac898ef32c504e5dc06940b",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX 3,5″ (.data)",
+  "original_author": "twilightnougat",
+  "added": "2026-12-12",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "b0a67c1e766e132e"
+}
