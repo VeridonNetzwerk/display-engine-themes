@@ -1,0 +1,32 @@
+{
+  "id": "dragon-forge",
+  "title": "DRAGON FORGE",
+  "author": "VeridonNetzwerk",
+  "description": "A fiery red-and-black vertical theme built around MSI's gaming dragon. Bold red readouts show your CPU, GPU and RAM, with the time and date glowing below.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "turzx"
+  ],
+  "category": "monitor",
+  "categories": [
+    "monitor"
+  ],
+  "details": {
+    "accent": "white",
+    "color": "black, red",
+    "hardware": "MSI"
+  },
+  "file": "themes/dragon-forge.detheme",
+  "preview": "previews/dragon-forge.png",
+  "anim": "previews/dragon-forge.gif",
+  "size": 384636,
+  "sha256": "8c79e3f88645ccee3ee4a086ad9c1f40829f135bad45bef24aeaf5bb8f645d86",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX 3,5″ (.data)",
+  "original_author": "yako",
+  "added": "2026-12-12",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "b09bc7b126dd5e7e"
+}
