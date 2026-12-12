@@ -1,0 +1,32 @@
+{
+  "id": "lilac-gpu",
+  "title": "LILAC // GPU",
+  "author": "VeridonNetzwerk",
+  "description": "A soft pastel-lilac theme for vertical displays with rounded cards and a clean, friendly layout. It covers CPU, GPU, RAM, storage, clocks, fans and network, topped with a gpu icon.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "turzx"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "accent": "white",
+    "color": "purple, pink",
+    "style": "pastell, clean"
+  },
+  "file": "themes/lilac-gpu.detheme",
+  "preview": "previews/lilac-gpu.png",
+  "anim": "previews/lilac-gpu.gif",
+  "size": 40535,
+  "sha256": "88f7bd16930f511d18c56fdd51b3c9b73e754e9af61c49eb2829e12561ca6faf",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX 3,5″ (.data)",
+  "original_author": "twilightnougat",
+  "added": "2026-12-12",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "3781bdfe572dda40"
+}
