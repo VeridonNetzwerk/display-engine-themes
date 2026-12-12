@@ -1,0 +1,32 @@
+{
+  "id": "lilac-chart",
+  "title": "LILAC // CHART",
+  "author": "VeridonNetzwerk",
+  "description": "A soft pastel-lilac theme for vertical displays with rounded cards and a clean, friendly layout. It covers CPU, GPU, RAM, storage, clocks, fans and network, topped with a pie chart icon.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "turzx"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "accent": "white",
+    "color": "purple, pink",
+    "style": "pastell, clean"
+  },
+  "file": "themes/lilac-chart.detheme",
+  "preview": "previews/lilac-chart.png",
+  "anim": "previews/lilac-chart.gif",
+  "size": 36482,
+  "sha256": "bc0c19359721fb7132d0e29ee7fb70c1f6ac6be38ccacd69315eda06c14e94c1",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX 3,5″ (.data)",
+  "original_author": "twilightnougat",
+  "added": "2026-12-12",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "e17d685387a8ff92"
+}
