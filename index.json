@@ -2,6 +2,194 @@
   "format": 1,
   "themes": [
     {
+      "id": "redline",
+      "title": "REDLINE",
+      "author": "VeridonNetzwerk",
+      "description": "A racing-inspired ROG theme styled like a sports car's instrument cluster. Analog-style tachometer gauges, red needles and digital segment readouts show your CPU, GPU, fans and SSDs as if your PC were revving at full speed.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "turzx"
+      ],
+      "category": "monitor",
+      "categories": [
+        "monitor"
+      ],
+      "details": {
+        "accent": "white, green",
+        "color": "Dunkelgrau, red",
+        "hardware": "ROG (ASUS)"
+      },
+      "file": "themes/redline.detheme",
+      "preview": "previews/redline.png",
+      "anim": "previews/redline.gif",
+      "size": 293457,
+      "sha256": "26685d480bf96ccc4d68998399baac3400d69037bd7e7cb7a67e7716a4bb0b8f",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "varaci",
+      "added": "2026-12-12",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "1d4a8aba39802309",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/redline-320.jpg",
+        "640": "previews/sized/redline-640.jpg"
+      }
+    },
+    {
+      "id": "lilac-gauge",
+      "title": "LILAC // GAUGE",
+      "author": "VeridonNetzwerk",
+      "description": "A soft pastel-lilac theme for vertical displays with rounded cards and a clean, friendly layout. It covers CPU, GPU, RAM, storage, clocks, fans and network, topped with a speedometer icon.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "turzx"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "accent": "white",
+        "color": "purple, pink",
+        "style": "pastell, clean"
+      },
+      "file": "themes/lilac-gauge.detheme",
+      "preview": "previews/lilac-gauge.png",
+      "anim": "previews/lilac-gauge.gif",
+      "size": 37419,
+      "sha256": "b813a3928e5ef9ac421bdd176235f2c8e3aed6c6d464e69ed79815ae9775fef0",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX 3,5″ (.data)",
+      "original_author": "twilightnougat",
+      "added": "2026-12-12",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "59b9f559b2acd3a4",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "lilac-chart",
+      "title": "LILAC // CHART",
+      "author": "VeridonNetzwerk",
+      "description": "A soft pastel-lilac theme for vertical displays with rounded cards and a clean, friendly layout. It covers CPU, GPU, RAM, storage, clocks, fans and network, topped with a pie chart icon.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "turzx"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "accent": "white",
+        "color": "purple, pink",
+        "style": "pastell, clean"
+      },
+      "file": "themes/lilac-chart.detheme",
+      "preview": "previews/lilac-chart.png",
+      "anim": "previews/lilac-chart.gif",
+      "size": 36482,
+      "sha256": "bc0c19359721fb7132d0e29ee7fb70c1f6ac6be38ccacd69315eda06c14e94c1",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX 3,5″ (.data)",
+      "original_author": "twilightnougat",
+      "added": "2026-12-12",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "e17d685387a8ff92",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "lilac-amd",
+      "title": "LILAC // AMD",
+      "author": "VeridonNetzwerk",
+      "description": "A soft pastel-lilac theme for vertical displays with rounded cards and a clean, friendly layout. It covers CPU, GPU, RAM, storage, clocks, fans and network, topped with a AMD logo icon.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "turzx"
+      ],
+      "category": "monitor",
+      "categories": [
+        "monitor"
+      ],
+      "details": {
+        "accent": "white",
+        "color": "purple, pink",
+        "hardware": "pastell, clean"
+      },
+      "file": "themes/lilac-amd.detheme",
+      "preview": "previews/lilac-amd.png",
+      "anim": "previews/lilac-amd.gif",
+      "size": 36981,
+      "sha256": "e74d3e1b084a662705cd323e4bbc170cf320f39a096a6a903995224110b022dc",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX 3,5″ (.data)",
+      "original_author": "twilightnougat",
+      "added": "2026-12-12",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "b714ef73f2768805",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "dragon-forge",
+      "title": "DRAGON FORGE",
+      "author": "VeridonNetzwerk",
+      "description": "A fiery red-and-black vertical theme built around MSI's gaming dragon. Bold red readouts show your CPU, GPU and RAM, with the time and date glowing below.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "turzx"
+      ],
+      "category": "monitor",
+      "categories": [
+        "monitor"
+      ],
+      "details": {
+        "accent": "white",
+        "color": "black, red",
+        "hardware": "MSI"
+      },
+      "file": "themes/dragon-forge.detheme",
+      "preview": "previews/dragon-forge.png",
+      "anim": "previews/dragon-forge.gif",
+      "size": 384636,
+      "sha256": "8c79e3f88645ccee3ee4a086ad9c1f40829f135bad45bef24aeaf5bb8f645d86",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX 3,5″ (.data)",
+      "original_author": "yako",
+      "added": "2026-12-12",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "b09bc7b126dd5e7e",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
       "id": "aurora-glass",
       "title": "AURORA GLASS",
       "author": "VeridonNetzwerk",
