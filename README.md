@@ -80,4 +80,6 @@ alle, damit niemand Lizenzen vergleichen muss.
 
 Umgewandelte Themes (z. B. aus TURZX) tragen zusätzlich `ported_from` (Herkunftsformat) und
 `original_author` (ursprünglicher Urheber) in `meta/<id>.json` und `index.json`. Beim Einreichen
-bestätigt man, dass man das Original selbst gemacht hat oder dessen Urheber das Teilen erlaubt. Die Werkzeuge in `tools/` und `server/` stehen unter GPL-3.0-or-later.
+bestätigt man, dass man das Original selbst gemacht hat oder dessen Urheber das Teilen erlaubt.
+Forks (eigene Versionen eines Themes aus „Entdecken“) tragen `fork_of` (`id`, `title`, `author`
+des Vorbilds); der Server nimmt Titel und Urheber aus „Entdecken“, nicht aus dem Theme. Die Werkzeuge in `tools/` und `server/` stehen unter GPL-3.0-or-later.

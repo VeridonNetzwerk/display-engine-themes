@@ -25,6 +25,8 @@ Nur Themes für **Display Engine** (`.detheme`). Dateien für Hersteller-Apps we
      verändern und weitergeben, solange dein Name genannt wird.
    - **Umgewandelte Themes** (aus TURZX, Turing usw.): Trag ein, wer das Original gemacht hat,
      und bestätige, dass du es teilen darfst (eigenes Werk oder Erlaubnis des Urhebers).
+   - **Forks** (mit **Forken** in der Bibliothek oder in „Entdecken“ angelegt): Das Vorbild steht
+     schon im Theme. „Entdecken“ zeigt deine Version als „Fork von …“ mit dem Original.
    - Häkchen bei den **Rechten** setzen.
 4. **Hochladen.** Der Server prüft die Datei sofort. Klappt etwas nicht, steht der Grund im
    Fenster.

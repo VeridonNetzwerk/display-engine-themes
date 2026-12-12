@@ -747,6 +747,21 @@ def published_cached(max_age=120):
     return _PUBLISHED["v"]
 
 
+def fork_of(meta, entries):
+    """Vorbild eines Forks aus meta.fork_of. Gibt es die Kennung in „Entdecken“, zählen Titel
+    und Urheber von dort (nicht die Angaben im Theme); sonst bleibt nur der genannte Name."""
+    f = meta.get("fork_of") if isinstance(meta, dict) else None
+    if not isinstance(f, dict):
+        return None
+    tid = f.get("id") if isinstance(f.get("id"), str) else ""
+    e = next((x for x in entries if tid and x.get("id") == tid), None)
+    if e:
+        return {"id": tid, "title": clean(e.get("title", ""), 200), "author": clean(e.get("author", ""), 100)}
+    name = clean(f.get("name", ""), 200) if isinstance(f.get("name"), str) else ""
+    author = clean(f.get("author", ""), 100) if isinstance(f.get("author"), str) else ""
+    return {"id": "", "title": name, "author": author} if name else None
+
+
 def news_of(sub, entries):
     """Was die Einreichung neu einführt: Kategorien ohne veröffentlichtes Theme und Antworten,
     die es noch bei keinem Theme gibt (z. B. ein neues Spiel). [(Art, Text)]"""
@@ -1015,6 +1030,7 @@ def publish(sub, data, by):
         "license": sub["license"],
         **({"ported_from": sub["ported_from"], "original_author": sub.get("original_author", "")}
            if sub.get("ported_from") else {}),
+        **({"fork_of": sub["fork_of"]} if sub.get("fork_of") else {}),
         "added": datetime.date.today().isoformat(),
         "submitted_by": sub["login"],
         "submission": sub["id"],
@@ -1977,10 +1993,22 @@ def week_chart(subs, weeks=12):
     return '<div class="box chart">' + legend + "".join(out) + tab + "</div>"
 
 
+def fork_html(f):
+    """„Fork von“ im Dashboard: Titel (mit Verweis, falls geteilt) und Urheber."""
+    t = esc(f.get("title", "")) or "<span class='muted'>?</span>"
+    if f.get("id"):
+        t = f"<a href='{esc(meta_link(f['id']))}' rel='noreferrer' target='_blank'>{t}</a>"
+    else:
+        t += " <span class='muted'>(nicht in Entdecken)</span>"
+    return t + (f" · {esc(f['author'])}" if f.get("author") else "")
+
+
 def sub_card(s, news=(), dups=()):
     chips = [esc(s["license"]), size_text(s.get("size", 0))]
     if s.get("ported_from"):
         chips.insert(0, "Portiert")
+    if s.get("fork_of"):
+        chips.insert(0, "Fork")
     if s.get("width"):
         chips.append(f'{s["width"]}×{s["height"]}')
     chips += [esc(t) for t in s.get("tags", [])[:3]]
@@ -2382,6 +2410,7 @@ class Handler(BaseHTTPRequestHandler):
         original = clean(h("X-DE-Original-Author"), 100)
         if origin and not original:
             return self.error(400, "original")
+        fork = fork_of(meta, published_cached())
         info = {
             "id": secrets.token_hex(8),
             "status": "pending",
@@ -2398,6 +2427,7 @@ class Handler(BaseHTTPRequestHandler):
             "license": lic,
             "ported_from": origin,
             "original_author": original if origin else "",
+            **({"fork_of": fork} if fork else {}),
             "display": meta.get("display", "") if isinstance(meta.get("display"), str) else "",
             "width": canvas.get("width", 0),
             "height": canvas.get("height", 0),
@@ -2718,6 +2748,7 @@ class Handler(BaseHTTPRequestHandler):
                 ("Lizenz", esc(sub["license"])), ("Größe", size_text(sub["size"])),
                 *([("Umgewandelt aus", esc(sub["ported_from"])),
                    ("Original von", esc(sub.get("original_author", "")))] if sub.get("ported_from") else []),
+                *([("Fork von", fork_html(sub["fork_of"]))] if sub.get("fork_of") else []),
                 ("Stichwörter", esc(", ".join(sub.get("tags", []))) or "<span class='muted'>–</span>"),
                 ("Kategorie", esc(cats_text(sub, "")) or "<span class='muted'>automatisch</span>"),
                 *[(esc(DETAIL_LABELS.get(k, k)), esc(show_values(k, v))) for k, v in sub.get("details", {}).items()],

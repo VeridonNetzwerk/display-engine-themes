@@ -48,6 +48,26 @@
           "type": "string",
           "maxLength": 100,
           "description": "Fremdes Format, aus dem das Theme umgewandelt wurde (leer: eigenes Theme)"
+        },
+        "fork_of": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Eigene Version (Fork) eines Themes aus Entdecken: das Vorbild",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{0,64}$",
+              "description": "Kennung in Entdecken (leer: Vorbild war nicht geteilt)"
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "author": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
         }
       }
     },
