@@ -746,6 +746,13 @@
           "default": false,
           "description": "Ringe mit geraden Enden"
         },
+        "pad": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32,
+          "default": 0,
+          "description": "Sensorwert links mit Leerzeichen auf so viele Zeichen auffüllen"
+        },
         "fill": {
           "$ref": "#/$defs/color",
           "description": "Verlauf: Farbe der Fläche"
