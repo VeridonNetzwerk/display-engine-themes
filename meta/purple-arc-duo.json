@@ -1,0 +1,36 @@
+{
+  "id": "purple-arc-duo",
+  "title": "Purple Arc Duo",
+  "author": "VeridonNetzwerk",
+  "description": "A bold purple arc wraps around a black background, framing large white temperature numbers and crisp text labels. It displays CPU load, CPU temperature, and GPU temperature in a clean, high-contrast layout.",
+  "display": "",
+  "width": 480,
+  "height": 480,
+  "tags": [
+    "English",
+    "minimal",
+    "bold"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "monitor"
+  ],
+  "details": {
+    "hardware": "TURZX",
+    "style": "minimal, bold",
+    "color": "purple, black",
+    "accent": "white"
+  },
+  "file": "themes/purple-arc-duo.detheme",
+  "preview": "previews/purple-arc-duo.png",
+  "anim": "previews/purple-arc-duo.gif",
+  "size": 16992,
+  "sha256": "eecf42a56cc500131e9a8791120147822e3097c6906364b63ba49eaca1030a4d",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "ITABoy",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "9be4d2c9ecc91d9c"
+}
