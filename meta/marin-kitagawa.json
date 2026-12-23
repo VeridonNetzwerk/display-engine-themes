@@ -1,0 +1,34 @@
+{
+  "id": "marin-kitagawa",
+  "title": "Marin Kitagawa",
+  "author": "VeridonNetzwerk",
+  "description": "Marin Kitagawa from My Dress-Up Darling poses cheerfully with pink hair against a white background, surrounded by cyan progress bars and magenta labels. It shows CPU and GPU load, temperatures, clock speed, memory and disk usage, volume, and network speed.",
+  "display": "",
+  "width": 480,
+  "height": 320,
+  "tags": [
+    "English",
+    "cute"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "My Dress-Up Darling",
+    "character": "Marin Kitagawa",
+    "color": "white",
+    "accent": "magenta, pink"
+  },
+  "file": "themes/marin-kitagawa.detheme",
+  "preview": "previews/marin-kitagawa.png",
+  "anim": "previews/marin-kitagawa.gif",
+  "size": 184359,
+  "sha256": "248f5b384f8521682ad490548c9a52579e5e26d35062142b6cc9663638433d1a",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX 3,5″ (.data)",
+  "original_author": "Mangbu_Ting",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "37affdaa22cd75c9"
+}
