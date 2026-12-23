@@ -459,6 +459,47 @@
       "sized": {}
     },
     {
+      "id": "crimson-pulse",
+      "title": "Crimson Pulse",
+      "author": "VeridonNetzwerk",
+      "description": "A striking monochromatic layout features glowing red typography and icons against a deep black background, anchored by a large window logo. This configuration displays CPU and GPU temperatures alongside load percentages, RAM usage, and the current date and time.",
+      "display": "",
+      "width": 480,
+      "height": 320,
+      "tags": [
+        "English",
+        "monochrome",
+        "technical"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "style": "monochrome, technical",
+        "color": "black",
+        "accent": "red"
+      },
+      "file": "themes/crimson-pulse.detheme",
+      "preview": "previews/crimson-pulse.png",
+      "anim": "previews/crimson-pulse.gif",
+      "size": 64755,
+      "sha256": "b234ba2c88372b92e4017e986c97c6e86f913c22396ed26e75fc90f2cc79a63a",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX 3,5″ (.data)",
+      "original_author": "gigiamma",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "cf3ce897842d9415",
+      "preview_size": [
+        480,
+        320
+      ],
+      "sized": {
+        "320": "previews/sized/crimson-pulse-320.jpg"
+      }
+    },
+    {
       "id": "color-tiles-white-case",
       "title": "Color Tiles White Case",
       "author": "VeridonNetzwerk",
