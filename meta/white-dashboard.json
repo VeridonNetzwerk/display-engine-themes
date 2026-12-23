@@ -1,0 +1,34 @@
+{
+  "id": "white-dashboard",
+  "title": "White Dashboard",
+  "author": "VeridonNetzwerk",
+  "description": "A clean white layout with rounded panels, rainbow gauge arcs, and purple text for a crisp, modern look. It shows CPU and GPU load, clock, fan, temperature, power, RAM and VRAM usage, volume, network rates, and FPS.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "English",
+    "clean"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "monitor"
+  ],
+  "details": {
+    "style": "clean",
+    "color": "white",
+    "accent": "purple, colorful"
+  },
+  "file": "themes/white-dashboard.detheme",
+  "preview": "previews/white-dashboard.png",
+  "anim": "previews/white-dashboard.gif",
+  "size": 452423,
+  "sha256": "d18c1340d28d721c844d11add0c301ebbe31cee83133a5b76231b3181a8818f5",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "msarpaym",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "37c64260f29bfe51"
+}
