@@ -770,6 +770,49 @@
       }
     },
     {
+      "id": "nzxt",
+      "title": "NZXT",
+      "author": "VeridonNetzwerk",
+      "description": "A dark circular dashboard with a silver rim and glowing cyan, red, and orange gauges. It displays CPU and GPU load and temperatures, RAM usage, frame rate, time, and date.",
+      "display": "",
+      "width": 480,
+      "height": 480,
+      "tags": [
+        "English",
+        "dark",
+        "technical"
+      ],
+      "category": "monitor",
+      "categories": [
+        "monitor",
+        "minimal"
+      ],
+      "details": {
+        "hardware": "NZXT",
+        "style": "dark, technical",
+        "color": "black, gray",
+        "accent": "cyan, red"
+      },
+      "file": "themes/nzxt.detheme",
+      "preview": "previews/nzxt.png",
+      "anim": "previews/nzxt.gif",
+      "size": 334344,
+      "sha256": "5eb15153db359b355c686846fbb2cfc28b1cab2fc15da7e58a02371d99b4ed9b",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "Kee",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "5e07c685faf875d1",
+      "preview_size": [
+        480,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/nzxt-320.jpg"
+      }
+    },
+    {
       "id": "neverness-to-everness",
       "title": "Neverness To Everness",
       "author": "VeridonNetzwerk",
