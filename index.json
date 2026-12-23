@@ -44,6 +44,47 @@
       }
     },
     {
+      "id": "tuf-energy-ring",
+      "title": "TUF Energy Ring",
+      "author": "VeridonNetzwerk",
+      "description": "A dark circular layout framed by glowing blue energy lines, with bold white readouts and orange progress bars arranged symmetrically around central icons. Shows CPU and GPU temperatures, power draw, fan speeds, load percentages, RAM and VRAM usage, and disk space.",
+      "display": "",
+      "width": 480,
+      "height": 480,
+      "tags": [
+        "English",
+        "futuristic",
+        "neon"
+      ],
+      "category": "scifi",
+      "categories": [
+        "scifi",
+        "minimal"
+      ],
+      "details": {
+        "style": "futuristic, neon",
+        "color": "black, cyan",
+        "accent": "orange, white"
+      },
+      "file": "themes/tuf-energy-ring.detheme",
+      "preview": "previews/tuf-energy-ring.png",
+      "size": 554744,
+      "sha256": "ad2e3f863540ed832ad4d29db7c29069d2ca628a0a5ab4768c12af52c454e70e",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "pro2ooo",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "e1a2198f2fe3cfe1",
+      "preview_size": [
+        480,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/tuf-energy-ring-320.jpg"
+      }
+    },
+    {
       "id": "system-status",
       "title": "System Status",
       "author": "VeridonNetzwerk",
@@ -810,6 +851,45 @@
       }
     },
     {
+      "id": "minimalist-data",
+      "title": "Minimalist Data",
+      "author": "VeridonNetzwerk",
+      "description": "A clean light blue layout with dark text and thin red separator lines, showing simple icons for CPU, GPU, RAM, and network. It displays CPU clock, load, temperature, GPU load and temperature, RAM usage, and download and upload speeds.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "English",
+        "clean",
+        "minimal"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "style": "clean, minimal",
+        "color": "cyan",
+        "accent": "black, red"
+      },
+      "file": "themes/minimalist-data.detheme",
+      "preview": "previews/minimalist-data.png",
+      "anim": "previews/minimalist-data.gif",
+      "size": 117160,
+      "sha256": "81995d95c5810d08e3bbb94a47899161ddb97a6a29c272519708ad95abde25d0",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX 3,5″ (.data)",
+      "original_author": "papachun",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "3907bfef5882f324",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
       "id": "miku-room",
       "title": "Miku Room",
       "author": "VeridonNetzwerk",
@@ -1140,6 +1220,47 @@
       "sized": {
         "320": "previews/sized/hex-circuit-320.jpg",
         "640": "previews/sized/hex-circuit-640.jpg"
+      }
+    },
+    {
+      "id": "digitalduo",
+      "title": "DigitalDuo",
+      "author": "VeridonNetzwerk",
+      "description": "Bold seven-segment digits glow in yellow and green against a black background, with matching load bars and a clock at the top. The layout shows CPU and GPU temperature and load, plus the current time.",
+      "display": "",
+      "width": 480,
+      "height": 320,
+      "tags": [
+        "English",
+        "retro",
+        "technical"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "style": "retro, technical",
+        "color": "black",
+        "accent": "yellow, green"
+      },
+      "file": "themes/digitalduo.detheme",
+      "preview": "previews/digitalduo.png",
+      "anim": "previews/digitalduo.gif",
+      "size": 57833,
+      "sha256": "2d745f039accc9d4743b5059d5513f9808667780bbc147ab2138bcbd990d5a79",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "nexpid",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "0fa9f9232e569b88",
+      "preview_size": [
+        480,
+        320
+      ],
+      "sized": {
+        "320": "previews/sized/digitalduo-320.jpg"
       }
     },
     {
