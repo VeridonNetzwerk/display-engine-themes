@@ -1,0 +1,36 @@
+{
+  "id": "circuit-grid",
+  "title": "Circuit Grid",
+  "author": "VeridonNetzwerk",
+  "description": "A dark dashboard layout with yellow text and colorful arc gauges, framed by a subtle circuit-board pattern background. It shows CPU and GPU clocks, fans, loads, temperatures, RAM and VRAM usage, network speed, frame rate, and power draw.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "English",
+    "technical",
+    "circuit board"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "scifi"
+  ],
+  "details": {
+    "style": "technical",
+    "motif": "circuit board",
+    "color": "black",
+    "accent": "yellow, colorful"
+  },
+  "file": "themes/circuit-grid.detheme",
+  "preview": "previews/circuit-grid.png",
+  "anim": "previews/circuit-grid.gif",
+  "size": 571432,
+  "sha256": "772f869bd856a1e56e7c7ed1edc3246d6e32dad00a85a0cee65f37333fe65587",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "msarpaym",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "1f13ca0179d4f2ff"
+}
