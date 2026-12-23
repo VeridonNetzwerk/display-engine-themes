@@ -1,0 +1,34 @@
+{
+  "id": "reimu-hakurei",
+  "title": "Reimu Hakurei",
+  "author": "VeridonNetzwerk",
+  "description": "Reimu Hakurei from Touhou Project floats through a dark starry cosmos in a pink dress, surrounded by glowing petals and soft light. The display shows the current time, date, and weather text over an animated cosmic background.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "starry sky",
+    "Touhou Project"
+  ],
+  "category": "gaming",
+  "categories": [
+    "gaming",
+    "anime"
+  ],
+  "details": {
+    "game": "Touhou Project",
+    "character": "Reimu Hakurei",
+    "color": "black, red",
+    "accent": "white, magenta, pink"
+  },
+  "file": "themes/reimu-hakurei.detheme",
+  "preview": "previews/reimu-hakurei.png",
+  "size": 3776255,
+  "sha256": "f46f0b98a2f2170b5d0168d34cba1e3531998f509e8d7f28c0ec5f2c6e463510",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "ANGeLe",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "2109d260550c0a61"
+}
