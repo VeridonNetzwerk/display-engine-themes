@@ -2,6 +2,51 @@
   "format": 1,
   "themes": [
     {
+      "id": "system-status",
+      "title": "System Status",
+      "author": "VeridonNetzwerk",
+      "description": "This NieR: Automata themed display features the silver-haired android 2B in dark clothing beside a beige system status panel. It shows CPU and GPU load, memory usage, volume level, and network throughput values.",
+      "display": "",
+      "width": 480,
+      "height": 320,
+      "tags": [
+        "English",
+        "retro",
+        "technical",
+        "NieR: Automata"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming",
+        "anime"
+      ],
+      "details": {
+        "style": "retro, technical",
+        "game": "NieR: Automata",
+        "character": "2B",
+        "color": "beige, gray",
+        "accent": "black"
+      },
+      "file": "themes/system-status.detheme",
+      "preview": "previews/system-status.png",
+      "anim": "previews/system-status.gif",
+      "size": 785354,
+      "sha256": "dfd1a4d4553f9bad19ddb5a06b1fe86506c31573aa1a39256372e44cb175091b",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX 3,5″ (.data)",
+      "original_author": "bonk",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "9946908e5a4a9299",
+      "preview_size": [
+        480,
+        320
+      ],
+      "sized": {
+        "320": "previews/sized/system-status-320.jpg"
+      }
+    },
+    {
       "id": "sakura-twins",
       "title": "Sakura Twins",
       "author": "VeridonNetzwerk",
