@@ -1,0 +1,33 @@
+{
+  "id": "miku-room",
+  "title": "Miku Room",
+  "author": "VeridonNetzwerk",
+  "description": "A cozy anime-style room scene with a desk, speakers, chair, and Hatsune Miku artwork from the Vocaloid franchise in soft pastel tones. It shows CPU and GPU temperatures, clocks, load, voltage, fan speed, power, FPS, RAM usage, disk activity, upload and download speeds, volume, and time.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "English"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "music"
+  ],
+  "details": {
+    "character": "Hatsune Miku",
+    "franchise": "Vocaloid",
+    "color": "gray, white",
+    "accent": "cyan, pink"
+  },
+  "file": "themes/miku-room.detheme",
+  "preview": "previews/miku-room.png",
+  "size": 750821,
+  "sha256": "8221dd35b4042d8c5a01d47867a1f2be39e9b20466b1c23161c13a11a51a58fb",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "Kee",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "0e423ca8c53db026"
+}
