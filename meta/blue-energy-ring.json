@@ -1,0 +1,34 @@
+{
+  "id": "blue-energy-ring",
+  "title": "Blue Energy Ring",
+  "author": "VeridonNetzwerk",
+  "description": "A dark blue circular interface framed by glowing, swirling neon lines. It presents a clean four-quadrant layout displaying CPU load, GPU load, RAM usage, and disk space in crisp white text.",
+  "display": "",
+  "width": 480,
+  "height": 480,
+  "tags": [
+    "English",
+    "futuristic",
+    "clean"
+  ],
+  "category": "scifi",
+  "categories": [
+    "scifi",
+    "minimal"
+  ],
+  "details": {
+    "style": "futuristic, clean",
+    "color": "blue, cyan",
+    "accent": "white"
+  },
+  "file": "themes/blue-energy-ring.detheme",
+  "preview": "previews/blue-energy-ring.png",
+  "size": 569814,
+  "sha256": "04d10b539cffe555fe1cb20df34c827f154586a85a5b805612ae67a2c4f333ef",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "mathoudebine",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "0a6fde225cbb50e7"
+}
