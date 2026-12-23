@@ -1,0 +1,32 @@
+{
+  "id": "balcony-twilight",
+  "title": "Balcony Twilight",
+  "author": "VeridonNetzwerk",
+  "description": "An anime girl stands on a rooftop balcony overlooking a sprawling city skyline beneath a dramatic, colorful twilight sky filled with clouds. Semi-transparent panels display CPU load, power, temperature, network upload and download speeds, and RAM usage alongside free memory.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "English",
+    "city"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "motif": "city",
+    "color": "white, gray",
+    "accent": "pink, orange"
+  },
+  "file": "themes/balcony-twilight.detheme",
+  "preview": "previews/balcony-twilight.png",
+  "size": 20068003,
+  "sha256": "26778e4d7f626f5ab89323d2cdb2aaabb28bf64a9e55ec32f2489b39a876496e",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "Expliyh",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "3a72dd102d9015dc"
+}
