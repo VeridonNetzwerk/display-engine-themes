@@ -174,6 +174,51 @@
       }
     },
     {
+      "id": "samurai-circuit",
+      "title": "Samurai Circuit",
+      "author": "VeridonNetzwerk",
+      "description": "This Samurai Circuit theme shows a red demon samurai mask on a dark circuit-board layout for Cyberpunk 2077, with bold gauges and glitchy typography. It displays CPU and GPU temperature, load, clock, fan, power, RAM usage, disk space, volume and FPS.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "English",
+        "cyberpunk",
+        "circuit board",
+        "Cyberpunk 2077"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming",
+        "scifi"
+      ],
+      "details": {
+        "style": "cyberpunk",
+        "motif": "circuit board",
+        "game": "Cyberpunk 2077",
+        "color": "black, red",
+        "accent": "white, red"
+      },
+      "file": "themes/samurai-circuit.detheme",
+      "preview": "previews/samurai-circuit.png",
+      "size": 24986443,
+      "sha256": "b7d08b7f0d550e0ce9e774e4df1122c4f612b96ff55c7065db41a1187eb39461",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "ich12345",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "ce1f1df76a82740a",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/samurai-circuit-320.jpg",
+        "640": "previews/sized/samurai-circuit-640.jpg"
+      }
+    },
+    {
       "id": "sakura-twins",
       "title": "Sakura Twins",
       "author": "VeridonNetzwerk",
