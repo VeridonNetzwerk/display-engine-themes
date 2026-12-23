@@ -2,6 +2,48 @@
   "format": 1,
   "themes": [
     {
+      "id": "turing-ring",
+      "title": "Turing Ring",
+      "author": "VeridonNetzwerk",
+      "description": "A dark circular interface with glowing cyan rings, tick marks, and bold digital text against a black background. It displays CPU temperature and the current time in a clean, futuristic layout.",
+      "display": "",
+      "width": 480,
+      "height": 480,
+      "tags": [
+        "English",
+        "futuristic",
+        "technical"
+      ],
+      "category": "scifi",
+      "categories": [
+        "scifi",
+        "minimal"
+      ],
+      "details": {
+        "style": "futuristic, technical",
+        "color": "black, cyan",
+        "accent": "cyan"
+      },
+      "file": "themes/turing-ring.detheme",
+      "preview": "previews/turing-ring.png",
+      "anim": "previews/turing-ring.gif",
+      "size": 1658366,
+      "sha256": "76d1a975e1e498f40414622b8455b590638ad77b58d5f24f4694c21f329bf5a1",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "SSUPER",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "1df3d61fc6edf633",
+      "preview_size": [
+        480,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/turing-ring-320.jpg"
+      }
+    },
+    {
       "id": "system-status",
       "title": "System Status",
       "author": "VeridonNetzwerk",
@@ -85,6 +127,50 @@
       ],
       "sized": {
         "320": "previews/sized/stormtrooper-watch-320.jpg"
+      }
+    },
+    {
+      "id": "shattered-titan",
+      "title": "Shattered Titan",
+      "author": "VeridonNetzwerk",
+      "description": "A monochrome manga illustration shows the Colossal Titan bursting through a cracked wall, alongside gothic text and chibi figures from Attack on Titan. It displays CPU and GPU load and temperature, VRAM and RAM usage, and network download and upload speeds.",
+      "display": "",
+      "width": 480,
+      "height": 320,
+      "tags": [
+        "English",
+        "monochrome",
+        "Attack on Titan"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "gaming"
+      ],
+      "details": {
+        "style": "monochrome",
+        "anime": "Attack on Titan",
+        "character": "Colossal Titan, Eren Yeager, Mikasa Ackerman, Armin Arlert",
+        "color": "black, white",
+        "accent": "gray"
+      },
+      "file": "themes/shattered-titan.detheme",
+      "preview": "previews/shattered-titan.png",
+      "anim": "previews/shattered-titan.gif",
+      "size": 254017,
+      "sha256": "f5664312896ae417685e80c80515f9044629977a9583b791a5c4fb9b3dab52b5",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX 3,5″ (.data)",
+      "original_author": "guimaraes",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "72bf42bdffae2712",
+      "preview_size": [
+        480,
+        320
+      ],
+      "sized": {
+        "320": "previews/sized/shattered-titan-320.jpg"
       }
     },
     {
@@ -209,6 +295,50 @@
       "sized": {
         "320": "previews/sized/old-fashioned-320.jpg",
         "640": "previews/sized/old-fashioned-640.jpg"
+      }
+    },
+    {
+      "id": "neverness-to-everness",
+      "title": "Neverness To Everness",
+      "author": "VeridonNetzwerk",
+      "description": "A cyberpunk night city skyline glows in blue and pink tones, with the anime character Nanally floating in the foreground of Neverness to Everness. It shows system load, temperatures, memory usage, disk activity, volume level, frame rate, and the current time and date.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "English",
+        "cyberpunk",
+        "Neverness to Everness"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming",
+        "anime"
+      ],
+      "details": {
+        "style": "cyberpunk",
+        "game": "Neverness to Everness",
+        "character": "Nanally",
+        "color": "blue, purple",
+        "accent": "cyan, pink"
+      },
+      "file": "themes/neverness-to-everness.detheme",
+      "preview": "previews/neverness-to-everness.png",
+      "size": 2753347,
+      "sha256": "317852287ffe7a6fb2971dc26241d764ef0f910af727f8eb2ca4dffc8f4ae09b",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "Kee",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "6cc46f24fb83bb63",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/neverness-to-everness-320.jpg",
+        "640": "previews/sized/neverness-to-everness-640.jpg"
       }
     },
     {
