@@ -1,0 +1,35 @@
+{
+  "id": "crimson-vitals",
+  "title": "Crimson Vitals",
+  "author": "VeridonNetzwerk",
+  "description": "Dark circular gauges with glowing crimson rings and bold white numerals create a sleek, high-tech dashboard mood on black. It displays CPU and GPU load and temperature, RAM usage, SSD space and temperature, network upload and download speeds, plus the current time and date.",
+  "display": "",
+  "width": 480,
+  "height": 320,
+  "tags": [
+    "English",
+    "dark",
+    "neon"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "scifi"
+  ],
+  "details": {
+    "style": "dark, neon",
+    "color": "black, red",
+    "accent": "white, magenta"
+  },
+  "file": "themes/crimson-vitals.detheme",
+  "preview": "previews/crimson-vitals.png",
+  "anim": "previews/crimson-vitals.gif",
+  "size": 177286,
+  "sha256": "9375bce2e9968816d7b554e52b72097137a44884937f8941633b1d29c966e2a0",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX 3,5″ (.data)",
+  "original_author": "tobik",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "638ace5478bef6ff"
+}
