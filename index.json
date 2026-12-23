@@ -429,6 +429,48 @@
       }
     },
     {
+      "id": "pip-boy-desktop",
+      "title": "Pip Boy Desktop",
+      "author": "VeridonNetzwerk",
+      "description": "This picture shows a Pip Boy Desktop sensor display from the Fallout franchise, styled as a retro-futuristic terminal with glowing green pixelated text on a dark background. It displays CPU and GPU temperatures, loads, clocks, fans, power, RAM and VRAM usage, disk temperature and space, volume, and network activity.",
+      "display": "",
+      "width": 480,
+      "height": 320,
+      "tags": [
+        "English",
+        "retro",
+        "Fallout"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming",
+        "scifi"
+      ],
+      "details": {
+        "game": "Fallout",
+        "color": "green, black",
+        "accent": "gray"
+      },
+      "file": "themes/pip-boy-desktop.detheme",
+      "preview": "previews/pip-boy-desktop.png",
+      "anim": "previews/pip-boy-desktop.gif",
+      "size": 201399,
+      "sha256": "0a1d5e2a5965ec518c6598daaf50f287e130c77d583b5ad073c1af008ccf33b9",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX 3,5″ (.data)",
+      "original_author": "huberus",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "207d92e01cd60699",
+      "preview_size": [
+        480,
+        320
+      ],
+      "sized": {
+        "320": "previews/sized/pip-boy-desktop-320.jpg"
+      }
+    },
+    {
       "id": "old-fashioned",
       "title": "Old Fashioned",
       "author": "VeridonNetzwerk",
