@@ -814,6 +814,48 @@
       }
     },
     {
+      "id": "nero",
+      "title": "Nero",
+      "author": "VeridonNetzwerk",
+      "description": "A high-contrast monochrome dashboard layout on a black background, featuring bold white typography and circular gauge motifs. It displays CPU and GPU load, clock, fan speed, temperature, RAM usage, SSD temperature and space, VRAM usage, and the current time and date.",
+      "display": "",
+      "width": 480,
+      "height": 320,
+      "tags": [
+        "English",
+        "clean",
+        "monochrome"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "hardware": "ROG (ASUS)",
+        "style": "clean, monochrome",
+        "color": "black, white",
+        "accent": "gray"
+      },
+      "file": "themes/nero.detheme",
+      "preview": "previews/nero.png",
+      "anim": "previews/nero.gif",
+      "size": 53577,
+      "sha256": "792a488c796e58c666c180e439ee81fbcff60675d1f9187d4ff29a07ff01a361",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX 3,5″ (.data)",
+      "original_author": "Kava",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "224741f8e7afe588",
+      "preview_size": [
+        480,
+        320
+      ],
+      "sized": {
+        "320": "previews/sized/nero-320.jpg"
+      }
+    },
+    {
       "id": "mono-white",
       "title": "Mono White",
       "author": "VeridonNetzwerk",
@@ -1433,6 +1475,50 @@
       }
     },
     {
+      "id": "circuit-grid",
+      "title": "Circuit Grid",
+      "author": "VeridonNetzwerk",
+      "description": "A dark dashboard layout with yellow text and colorful arc gauges, framed by a subtle circuit-board pattern background. It shows CPU and GPU clocks, fans, loads, temperatures, RAM and VRAM usage, network speed, frame rate, and power draw.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "English",
+        "technical",
+        "circuit board"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "scifi"
+      ],
+      "details": {
+        "style": "technical",
+        "motif": "circuit board",
+        "color": "black",
+        "accent": "yellow, colorful"
+      },
+      "file": "themes/circuit-grid.detheme",
+      "preview": "previews/circuit-grid.png",
+      "anim": "previews/circuit-grid.gif",
+      "size": 571432,
+      "sha256": "772f869bd856a1e56e7c7ed1edc3246d6e32dad00a85a0cee65f37333fe65587",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "msarpaym",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "1f13ca0179d4f2ff",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/circuit-grid-320.jpg",
+        "640": "previews/sized/circuit-grid-640.jpg"
+      }
+    },
+    {
       "id": "cinnamon-soft",
       "title": "Cinnamon Soft",
       "author": "VeridonNetzwerk",
@@ -1475,6 +1561,48 @@
         "320": "previews/sized/cinnamon-soft-320.jpg",
         "640": "previews/sized/cinnamon-soft-640.jpg",
         "1280": "previews/sized/cinnamon-soft-1280.jpg"
+      }
+    },
+    {
+      "id": "black-myth",
+      "title": "Black Myth",
+      "author": "VeridonNetzwerk",
+      "description": "A dark fantasy warrior in golden armor, The Destined One from Black Myth: Wukong, stands beside a vertical red seal on a shadowy background. The layout displays CPU and GPU temperatures, CPU and GPU load with cyan progress bars, and the current time and date.",
+      "display": "",
+      "width": 480,
+      "height": 320,
+      "tags": [
+        "English",
+        "dark",
+        "Black Myth: Wukong"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming"
+      ],
+      "details": {
+        "style": "dark",
+        "game": "Black Myth: Wukong",
+        "character": "The Destined One",
+        "color": "black, gold",
+        "accent": "cyan, red"
+      },
+      "file": "themes/black-myth.detheme",
+      "preview": "previews/black-myth.png",
+      "size": 582939,
+      "sha256": "9f4b085d81fa84a98e81a40cf73c9c9503dd1b780b309e65b13573ab56a0ba3f",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX 3,5″ (.data)",
+      "original_author": "songminjie",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "33d15f739bb583c8",
+      "preview_size": [
+        480,
+        320
+      ],
+      "sized": {
+        "320": "previews/sized/black-myth-320.jpg"
       }
     },
     {
@@ -1690,6 +1818,49 @@
       "sized": {
         "320": "previews/sized/balcony-twilight-320.jpg",
         "640": "previews/sized/balcony-twilight-640.jpg"
+      }
+    },
+    {
+      "id": "ang-tech-hud-308c42",
+      "title": "ANG Tech HUD",
+      "author": "VeridonNetzwerk",
+      "description": "A dark sci-fi interface featuring cyan circular gauges, glowing waveform graphics, and digital data blocks on a black background. It displays CPU and GPU temperatures, power usage, upload speed, and current time and date.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "English",
+        "futuristic",
+        "technical"
+      ],
+      "category": "scifi",
+      "categories": [
+        "scifi",
+        "monitor"
+      ],
+      "details": {
+        "style": "futuristic, technical",
+        "color": "black, cyan",
+        "accent": "white, blue"
+      },
+      "file": "themes/ang-tech-hud-308c42.detheme",
+      "preview": "previews/ang-tech-hud-308c42.png",
+      "anim": "previews/ang-tech-hud-308c42.gif",
+      "size": 3140382,
+      "sha256": "fbcc035931b8192ce688eb3548e68a6b123da0a3186aa1d964e870298b05bfa3",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "ANGeLe",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "308c42880a3d0ca6",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/ang-tech-hud-308c42-320.jpg",
+        "640": "previews/sized/ang-tech-hud-308c42-640.jpg"
       }
     },
     {
