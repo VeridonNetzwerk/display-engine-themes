@@ -1,0 +1,35 @@
+{
+  "id": "info-matrix-horizontal",
+  "title": "Info Matrix Horizontal",
+  "author": "VeridonNetzwerk",
+  "description": "A dark sci-fi interface with glowing cyan text, circular gauges, and horizontal bars against a moody background. It displays CPU and GPU temperatures, usage, RAM, disk, volume, and the current time and date.",
+  "display": "",
+  "width": 480,
+  "height": 320,
+  "tags": [
+    "English",
+    "futuristic",
+    "technical"
+  ],
+  "category": "scifi",
+  "categories": [
+    "scifi",
+    "monitor"
+  ],
+  "details": {
+    "style": "futuristic, technical",
+    "color": "black, cyan",
+    "accent": "white"
+  },
+  "file": "themes/info-matrix-horizontal.detheme",
+  "preview": "previews/info-matrix-horizontal.png",
+  "anim": "previews/info-matrix-horizontal.gif",
+  "size": 356698,
+  "sha256": "84464fa0d3661ad61a0e9a3de747fb5d34e297470340590e60c0f4dba1077b9d",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX 3,5″ (.data)",
+  "original_author": "mix",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "79e3f3a64fa48bf2"
+}
