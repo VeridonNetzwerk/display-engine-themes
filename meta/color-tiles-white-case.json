@@ -1,0 +1,36 @@
+{
+  "id": "color-tiles-white-case",
+  "title": "Color Tiles White Case",
+  "author": "VeridonNetzwerk",
+  "description": "A dark-themed layout featuring six rounded panels with colorful headers for CPU, GPU, memory, SSD, and network stats, alongside a white PC case image. It displays temperatures, fan speeds, load percentages, disk usage, and network throughput.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "English",
+    "clean",
+    "dark"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "monitor"
+  ],
+  "details": {
+    "hardware": "TURZX",
+    "style": "clean, dark",
+    "color": "black, white",
+    "accent": "blue, green"
+  },
+  "file": "themes/color-tiles-white-case.detheme",
+  "preview": "previews/color-tiles-white-case.png",
+  "anim": "previews/color-tiles-white-case.gif",
+  "size": 325692,
+  "sha256": "9379a5342491c263be1319b01a2ae5a64a6f10dab278c2b620267c15e42d8606",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "blackholes",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "8ddfe0f90726336f"
+}
