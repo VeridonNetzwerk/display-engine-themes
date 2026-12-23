@@ -130,6 +130,53 @@
       }
     },
     {
+      "id": "spiderverse",
+      "title": "Spiderverse",
+      "author": "VeridonNetzwerk",
+      "description": "A purple-hued cityscape with silhouetted skyscrapers, a clock tower, and two small figures perched on a ledge. It shows CPU and GPU load, frequency, power, voltage, fan speeds, RAM usage, and the current time and date.",
+      "display": "",
+      "width": 1920,
+      "height": 480,
+      "tags": [
+        "urban",
+        "cinematic",
+        "city skyline",
+        "clock tower"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "film"
+      ],
+      "details": {
+        "franchise": "Spiderverse",
+        "style": "urban, cinematic",
+        "motif": "city skyline, clock tower",
+        "color": "purple, gray",
+        "accent": "white, cyan"
+      },
+      "file": "themes/spiderverse.detheme",
+      "preview": "previews/spiderverse.png",
+      "anim": "previews/spiderverse.gif",
+      "size": 3707797,
+      "sha256": "42cfd7644a2ce4295de66c26d4b84c0895a63be209afb90f8540dda5ea301f21",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "BananasOnFire",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "421fdad4b5ad2634",
+      "preview_size": [
+        1920,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/spiderverse-320.jpg",
+        "640": "previews/sized/spiderverse-640.jpg",
+        "1280": "previews/sized/spiderverse-1280.jpg"
+      }
+    },
+    {
       "id": "shattered-titan",
       "title": "Shattered Titan",
       "author": "VeridonNetzwerk",
