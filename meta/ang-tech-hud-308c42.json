@@ -1,0 +1,35 @@
+{
+  "id": "ang-tech-hud-308c42",
+  "title": "ANG Tech HUD",
+  "author": "VeridonNetzwerk",
+  "description": "A dark sci-fi interface featuring cyan circular gauges, glowing waveform graphics, and digital data blocks on a black background. It displays CPU and GPU temperatures, power usage, upload speed, and current time and date.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "English",
+    "futuristic",
+    "technical"
+  ],
+  "category": "scifi",
+  "categories": [
+    "scifi",
+    "monitor"
+  ],
+  "details": {
+    "style": "futuristic, technical",
+    "color": "black, cyan",
+    "accent": "white, blue"
+  },
+  "file": "themes/ang-tech-hud-308c42.detheme",
+  "preview": "previews/ang-tech-hud-308c42.png",
+  "anim": "previews/ang-tech-hud-308c42.gif",
+  "size": 3140382,
+  "sha256": "fbcc035931b8192ce688eb3548e68a6b123da0a3186aa1d964e870298b05bfa3",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "ANGeLe",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "308c42880a3d0ca6"
+}
