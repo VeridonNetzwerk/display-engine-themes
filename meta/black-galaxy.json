@@ -1,0 +1,36 @@
+{
+  "id": "black-galaxy",
+  "title": "Black Galaxy",
+  "author": "VeridonNetzwerk",
+  "description": "A dark sci-fi dashboard with glowing cyan, green, red, pink and yellow ring gauges around a central hexagonal core diagram. Shows CPU and GPU load, temperature and clock, RAM usage, disk space, drive temperature, FPS, volume, download and upload speeds, plus time and date.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "English",
+    "futuristic",
+    "neon",
+    "hexagons"
+  ],
+  "category": "scifi",
+  "categories": [
+    "scifi",
+    "monitor"
+  ],
+  "details": {
+    "style": "futuristic, neon",
+    "motif": "hexagons",
+    "color": "black, cyan",
+    "accent": "green, red"
+  },
+  "file": "themes/black-galaxy.detheme",
+  "preview": "previews/black-galaxy.png",
+  "size": 1257234,
+  "sha256": "e981dd5941eb2693290c98505da9194e1a9f26d9d52fe8d6a8dd8fba3c025dac",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "Kee",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "146d0e1f2a646016"
+}
