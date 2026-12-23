@@ -1,0 +1,33 @@
+{
+  "id": "white-sensor",
+  "title": "White Sensor",
+  "author": "VeridonNetzwerk",
+  "description": "A clean white layout with circular gauges and silver rings, accented by orange and purple arcs on a dark background. It shows CPU and GPU clocks, loads, temperatures, RAM usage, disk space, drive temperature, FPS, download and upload speeds, and time and date.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "English",
+    "clean"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "style": "clean",
+    "color": "white, gray",
+    "accent": "orange, purple"
+  },
+  "file": "themes/white-sensor.detheme",
+  "preview": "previews/white-sensor.png",
+  "anim": "previews/white-sensor.gif",
+  "size": 1880603,
+  "sha256": "4b8e3a1ab6bfe30bcfe18cabca7ff956df4a8e1c8eff8db5539777246c094337",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "Kee",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "82af1ccdf4e0a9df"
+}
