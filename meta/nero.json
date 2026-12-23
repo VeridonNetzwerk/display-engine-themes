@@ -1,0 +1,35 @@
+{
+  "id": "nero",
+  "title": "Nero",
+  "author": "VeridonNetzwerk",
+  "description": "A high-contrast monochrome dashboard layout on a black background, featuring bold white typography and circular gauge motifs. It displays CPU and GPU load, clock, fan speed, temperature, RAM usage, SSD temperature and space, VRAM usage, and the current time and date.",
+  "display": "",
+  "width": 480,
+  "height": 320,
+  "tags": [
+    "English",
+    "clean",
+    "monochrome"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "hardware": "ROG (ASUS)",
+    "style": "clean, monochrome",
+    "color": "black, white",
+    "accent": "gray"
+  },
+  "file": "themes/nero.detheme",
+  "preview": "previews/nero.png",
+  "anim": "previews/nero.gif",
+  "size": 53577,
+  "sha256": "792a488c796e58c666c180e439ee81fbcff60675d1f9187d4ff29a07ff01a361",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX 3,5″ (.data)",
+  "original_author": "Kava",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "224741f8e7afe588"
+}
