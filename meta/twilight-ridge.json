@@ -1,0 +1,34 @@
+{
+  "id": "twilight-ridge",
+  "title": "Twilight Ridge",
+  "author": "VeridonNetzwerk",
+  "description": "A serene mountain landscape at sunset with warm pink skies, pine trees, and a wolf watching over a quiet lake. The display shows the current time and CPU usage percentage.",
+  "display": "",
+  "width": 480,
+  "height": 480,
+  "tags": [
+    "English",
+    "sunset"
+  ],
+  "category": "nature",
+  "categories": [
+    "nature",
+    "minimal"
+  ],
+  "details": {
+    "motif": "sunset",
+    "color": "orange, pink",
+    "accent": "white"
+  },
+  "file": "themes/twilight-ridge.detheme",
+  "preview": "previews/twilight-ridge.png",
+  "anim": "previews/twilight-ridge.gif",
+  "size": 641510,
+  "sha256": "752ade4cdcf9fba796f8b1f3b2ed539133f2a2ab418d8fb0adf2b41583bb1d75",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "mathoudebine",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "61dc364f68249180"
+}
