@@ -85,6 +85,47 @@
       }
     },
     {
+      "id": "twilight-ridge",
+      "title": "Twilight Ridge",
+      "author": "VeridonNetzwerk",
+      "description": "A serene mountain landscape at sunset with warm pink skies, pine trees, and a wolf watching over a quiet lake. The display shows the current time and CPU usage percentage.",
+      "display": "",
+      "width": 480,
+      "height": 480,
+      "tags": [
+        "English",
+        "sunset"
+      ],
+      "category": "nature",
+      "categories": [
+        "nature",
+        "minimal"
+      ],
+      "details": {
+        "motif": "sunset",
+        "color": "orange, pink",
+        "accent": "white"
+      },
+      "file": "themes/twilight-ridge.detheme",
+      "preview": "previews/twilight-ridge.png",
+      "anim": "previews/twilight-ridge.gif",
+      "size": 641510,
+      "sha256": "752ade4cdcf9fba796f8b1f3b2ed539133f2a2ab418d8fb0adf2b41583bb1d75",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "mathoudebine",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "61dc364f68249180",
+      "preview_size": [
+        480,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/twilight-ridge-320.jpg"
+      }
+    },
+    {
       "id": "turing-ring",
       "title": "Turing Ring",
       "author": "VeridonNetzwerk",
@@ -252,6 +293,46 @@
       "sized": {
         "320": "previews/sized/stormtrooper-watch-320.jpg"
       }
+    },
+    {
+      "id": "steel-gauge",
+      "title": "Steel Gauge",
+      "author": "VeridonNetzwerk",
+      "description": "A cool gray-blue dashboard with rounded panels, flat hardware icons and bold white digits. It shows CPU clock, load and temperature, GPU load and temperature, VRAM, RAM usage, disk space totals and the current time and date.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "English",
+        "minimal",
+        "clean"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "monitor"
+      ],
+      "details": {
+        "style": "minimal, clean",
+        "color": "gray, blue",
+        "accent": "white, black"
+      },
+      "file": "themes/steel-gauge.detheme",
+      "preview": "previews/steel-gauge.png",
+      "anim": "previews/steel-gauge.gif",
+      "size": 199531,
+      "sha256": "1bda2af0bd67f8e114fa062c53768e8ae264a7652f66a40555c89e499d634e47",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "mathoudebine",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "c5de00470e4fed03",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
     },
     {
       "id": "spiderverse",
@@ -1521,6 +1602,48 @@
       }
     },
     {
+      "id": "crimson-vitals",
+      "title": "Crimson Vitals",
+      "author": "VeridonNetzwerk",
+      "description": "Dark circular gauges with glowing crimson rings and bold white numerals create a sleek, high-tech dashboard mood on black. It displays CPU and GPU load and temperature, RAM usage, SSD space and temperature, network upload and download speeds, plus the current time and date.",
+      "display": "",
+      "width": 480,
+      "height": 320,
+      "tags": [
+        "English",
+        "dark",
+        "neon"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "scifi"
+      ],
+      "details": {
+        "style": "dark, neon",
+        "color": "black, red",
+        "accent": "white, magenta"
+      },
+      "file": "themes/crimson-vitals.detheme",
+      "preview": "previews/crimson-vitals.png",
+      "anim": "previews/crimson-vitals.gif",
+      "size": 177286,
+      "sha256": "9375bce2e9968816d7b554e52b72097137a44884937f8941633b1d29c966e2a0",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX 3,5″ (.data)",
+      "original_author": "tobik",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "638ace5478bef6ff",
+      "preview_size": [
+        480,
+        320
+      ],
+      "sized": {
+        "320": "previews/sized/crimson-vitals-320.jpg"
+      }
+    },
+    {
       "id": "crimson-pulse",
       "title": "Crimson Pulse",
       "author": "VeridonNetzwerk",
@@ -1692,6 +1815,47 @@
         "320": "previews/sized/cinnamon-soft-320.jpg",
         "640": "previews/sized/cinnamon-soft-640.jpg",
         "1280": "previews/sized/cinnamon-soft-1280.jpg"
+      }
+    },
+    {
+      "id": "blue-energy-ring",
+      "title": "Blue Energy Ring",
+      "author": "VeridonNetzwerk",
+      "description": "A dark blue circular interface framed by glowing, swirling neon lines. It presents a clean four-quadrant layout displaying CPU load, GPU load, RAM usage, and disk space in crisp white text.",
+      "display": "",
+      "width": 480,
+      "height": 480,
+      "tags": [
+        "English",
+        "futuristic",
+        "clean"
+      ],
+      "category": "scifi",
+      "categories": [
+        "scifi",
+        "minimal"
+      ],
+      "details": {
+        "style": "futuristic, clean",
+        "color": "blue, cyan",
+        "accent": "white"
+      },
+      "file": "themes/blue-energy-ring.detheme",
+      "preview": "previews/blue-energy-ring.png",
+      "size": 569814,
+      "sha256": "04d10b539cffe555fe1cb20df34c827f154586a85a5b805612ae67a2c4f333ef",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "mathoudebine",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "0a6fde225cbb50e7",
+      "preview_size": [
+        480,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/blue-energy-ring-320.jpg"
       }
     },
     {
