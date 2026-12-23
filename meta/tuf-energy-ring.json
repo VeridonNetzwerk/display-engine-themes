@@ -1,0 +1,34 @@
+{
+  "id": "tuf-energy-ring",
+  "title": "TUF Energy Ring",
+  "author": "VeridonNetzwerk",
+  "description": "A dark circular layout framed by glowing blue energy lines, with bold white readouts and orange progress bars arranged symmetrically around central icons. Shows CPU and GPU temperatures, power draw, fan speeds, load percentages, RAM and VRAM usage, and disk space.",
+  "display": "",
+  "width": 480,
+  "height": 480,
+  "tags": [
+    "English",
+    "futuristic",
+    "neon"
+  ],
+  "category": "scifi",
+  "categories": [
+    "scifi",
+    "minimal"
+  ],
+  "details": {
+    "style": "futuristic, neon",
+    "color": "black, cyan",
+    "accent": "orange, white"
+  },
+  "file": "themes/tuf-energy-ring.detheme",
+  "preview": "previews/tuf-energy-ring.png",
+  "size": 554744,
+  "sha256": "ad2e3f863540ed832ad4d29db7c29069d2ca628a0a5ab4768c12af52c454e70e",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "pro2ooo",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "e1a2198f2fe3cfe1"
+}
