@@ -1,0 +1,33 @@
+{
+  "id": "mono-white",
+  "title": "Mono White",
+  "author": "VeridonNetzwerk",
+  "description": "A clean monochrome layout with black borders, white backgrounds, and simple line graphs on a portrait screen. It shows CPU and GPU temperature, load, clock, power consumption, fan speed, FPS, VRAM, RAM usage, disk space, drive temperature, network speed, and time and date.",
+  "display": "",
+  "width": 480,
+  "height": 1920,
+  "tags": [
+    "English",
+    "clean"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "style": "clean, monochrome",
+    "color": "black, white",
+    "accent": "gray"
+  },
+  "file": "themes/mono-white.detheme",
+  "preview": "previews/mono-white.png",
+  "anim": "previews/mono-white.gif",
+  "size": 257163,
+  "sha256": "45ea5f449c5a858fa2dfa3a1a5f97b5eab4997a33a05cdec3b0d35ea4f19fbfd",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "MarlomRodrigues",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "8579f5cec5693ab1"
+}
