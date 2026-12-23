@@ -1,0 +1,32 @@
+{
+  "id": "mono-black",
+  "title": "Mono Black",
+  "author": "VeridonNetzwerk",
+  "description": "A clean black-and-white layout with bold sans-serif text, simple bars, circular gauges and subtle wave graphs. Shows CPU and GPU temperature, load, clock, power, fan speed, RAM and VRAM usage, disk space, drive temperature, network speed, time and date.",
+  "display": "",
+  "width": 480,
+  "height": 1920,
+  "tags": [
+    "English"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "style": "clean, monochrome",
+    "color": "black, white",
+    "accent": "gray"
+  },
+  "file": "themes/mono-black.detheme",
+  "preview": "previews/mono-black.png",
+  "anim": "previews/mono-black.gif",
+  "size": 258627,
+  "sha256": "d100d6adf9c815599800188d54d8c9249eef74c77ee65ae59d46a9ca95f645cc",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "MarlomRodrigues",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "8eb86408499c3bd0"
+}
