@@ -558,6 +558,51 @@
       }
     },
     {
+      "id": "pixel-dark-grid",
+      "title": "Pixel Dark Grid",
+      "author": "VeridonNetzwerk",
+      "description": "A dark pixelated layout with gray panels, blue and red circular gauges, and small hardware icons on a black background. Shows CPU and GPU load, temperature, power and voltage, RAM usage, network traffic, weather, and the current time and date.",
+      "display": "",
+      "width": 1920,
+      "height": 480,
+      "tags": [
+        "pixelated",
+        "dark",
+        "blocky",
+        "grid of dark panels"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "style": "pixelated, dark, blocky",
+        "motif": "grid of dark panels",
+        "color": "black, gray",
+        "accent": "blue, red"
+      },
+      "file": "themes/pixel-dark-grid.detheme",
+      "preview": "previews/pixel-dark-grid.png",
+      "anim": "previews/pixel-dark-grid.gif",
+      "size": 212650,
+      "sha256": "56b4b27bd3fdba745c1cbc72732df2569fdc93e3461cc4419467a8c40e42e50b",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "BananasOnFire",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "ec5dfe22865a3708",
+      "preview_size": [
+        1920,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/pixel-dark-grid-320.jpg",
+        "640": "previews/sized/pixel-dark-grid-640.jpg",
+        "1280": "previews/sized/pixel-dark-grid-1280.jpg"
+      }
+    },
+    {
       "id": "pip-boy-desktop",
       "title": "Pip Boy Desktop",
       "author": "VeridonNetzwerk",
