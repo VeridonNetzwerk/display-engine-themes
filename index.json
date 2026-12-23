@@ -248,6 +248,46 @@
       }
     },
     {
+      "id": "info-matrix-vertical",
+      "title": "Info Matrix Vertical",
+      "author": "VeridonNetzwerk",
+      "description": "A dark cyberpunk interface features bold cyan typography, digital gauges, and data visualization bars against a black background. It displays system metrics including CPU and GPU temperatures, usage percentages, RAM volume, disk space, and the current date and time.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "English",
+        "cyberpunk",
+        "technical"
+      ],
+      "category": "scifi",
+      "categories": [
+        "scifi",
+        "monitor"
+      ],
+      "details": {
+        "style": "cyberpunk, technical",
+        "color": "cyan, black",
+        "accent": "white"
+      },
+      "file": "themes/info-matrix-vertical.detheme",
+      "preview": "previews/info-matrix-vertical.png",
+      "anim": "previews/info-matrix-vertical.gif",
+      "size": 434638,
+      "sha256": "3f00aa673b61b761d81e9081b52fdcfc8c7c725f2000d33c0e617587c1d6944f",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX 3,5″ (.data)",
+      "original_author": "Mix",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "60015dfacbf96e98",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
       "id": "cinnamon-soft",
       "title": "Cinnamon Soft",
       "author": "VeridonNetzwerk",
