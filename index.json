@@ -219,6 +219,46 @@
       }
     },
     {
+      "id": "sakura-twins-162965",
+      "title": "Sakura Twins",
+      "author": "VeridonNetzwerk",
+      "description": "Two anime girls in pink and green dresses sit in a bright room with cherry blossoms outside. The layout shows CPU and GPU temperatures, usage percentages, frame rate, and the current time and date.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "English",
+        "cherry blossoms"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "motif": "cherry blossoms",
+        "color": "pink, white",
+        "accent": "green, magenta"
+      },
+      "file": "themes/sakura-twins-162965.detheme",
+      "preview": "previews/sakura-twins-162965.png",
+      "size": 4522224,
+      "sha256": "433e67f06d2fbf18aaf3c21d78bfd30bbcfe4dd12fd27b49efcddccf45f34e8d",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "666",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "16296517a1b7a5f6",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/sakura-twins-162965-320.jpg",
+        "640": "previews/sized/sakura-twins-162965-640.jpg"
+      }
+    },
+    {
       "id": "sakura-twins",
       "title": "Sakura Twins",
       "author": "VeridonNetzwerk",
