@@ -163,6 +163,50 @@
       }
     },
     {
+      "id": "miku-flying",
+      "title": "Miku Flying",
+      "author": "VeridonNetzwerk",
+      "description": "A cool blue interface featuring Hatsune Miku from the Vocaloid franchise against an animated background, framed by futuristic gauges and digital readouts. It displays CPU and GPU metrics, RAM usage, drive space, network traffic, and the current time.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "English",
+        "futuristic"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "music"
+      ],
+      "details": {
+        "style": "futuristic",
+        "character": "Hatsune Miku",
+        "franchise": "Vocaloid",
+        "color": "cyan, blue",
+        "accent": "green, white"
+      },
+      "file": "themes/miku-flying.detheme",
+      "preview": "previews/miku-flying.png",
+      "anim": "previews/miku-flying.gif",
+      "size": 5129918,
+      "sha256": "7c2c8669ab29c3bb040fa05408799073d5e0f9d8715393c3b4bb3ee047d10afd",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "Kee",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "1ccc7d9fb297252c",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/miku-flying-320.jpg",
+        "640": "previews/sized/miku-flying-640.jpg"
+      }
+    },
+    {
       "id": "marin-kitagawa",
       "title": "Marin Kitagawa",
       "author": "VeridonNetzwerk",
