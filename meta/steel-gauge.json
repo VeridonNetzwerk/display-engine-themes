@@ -1,0 +1,35 @@
+{
+  "id": "steel-gauge",
+  "title": "Steel Gauge",
+  "author": "VeridonNetzwerk",
+  "description": "A cool gray-blue dashboard with rounded panels, flat hardware icons and bold white digits. It shows CPU clock, load and temperature, GPU load and temperature, VRAM, RAM usage, disk space totals and the current time and date.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "English",
+    "minimal",
+    "clean"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "monitor"
+  ],
+  "details": {
+    "style": "minimal, clean",
+    "color": "gray, blue",
+    "accent": "white, black"
+  },
+  "file": "themes/steel-gauge.detheme",
+  "preview": "previews/steel-gauge.png",
+  "anim": "previews/steel-gauge.gif",
+  "size": 199531,
+  "sha256": "1bda2af0bd67f8e114fa062c53768e8ae264a7652f66a40555c89e499d634e47",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "mathoudebine",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "c5de00470e4fed03"
+}
