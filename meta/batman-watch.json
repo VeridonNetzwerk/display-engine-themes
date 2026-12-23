@@ -1,0 +1,38 @@
+{
+  "id": "batman-watch",
+  "title": "Batman Watch",
+  "author": "VeridonNetzwerk",
+  "description": "A Batman watch theme shows a bold comic-style silhouette of the caped vigilante with sharp white eyes against a deep red skyline of city towers. CPU and GPU temperatures appear on either side, with the current time centered below the emblem.",
+  "display": "",
+  "width": 480,
+  "height": 480,
+  "tags": [
+    "English",
+    "dark",
+    "bold",
+    "city"
+  ],
+  "category": "film",
+  "categories": [
+    "film"
+  ],
+  "details": {
+    "style": "dark, bold",
+    "motif": "city",
+    "franchise": "Batman",
+    "character": "Batman",
+    "color": "black, red",
+    "accent": "white, gray"
+  },
+  "file": "themes/batman-watch.detheme",
+  "preview": "previews/batman-watch.png",
+  "anim": "previews/batman-watch.gif",
+  "size": 128652,
+  "sha256": "b33f6807e5a51f9b19132314638d6290cf40619c60526d18b87e47f4a66504bc",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "MarckBranco",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "5d8939c0b9d3d93f"
+}
