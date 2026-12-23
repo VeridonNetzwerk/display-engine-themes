@@ -2143,7 +2143,8 @@ class Handler(BaseHTTPRequestHandler):
         self.do_GET()
 
     def do_GET(self):
-        if not API_RATE.ok(self.client_ip()):
+        # Wer im Panel angemeldet ist, lädt pro Seite viele Vorschaubilder: kein Mengen-Limit.
+        if not self.session() and not API_RATE.ok(self.client_ip()):
             return self.error(429, "rate")
         u = urllib.parse.urlsplit(self.path)
         p, q = u.path, urllib.parse.parse_qs(u.query)
