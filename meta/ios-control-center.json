@@ -1,0 +1,33 @@
+{
+  "id": "ios-control-center",
+  "title": "iOS Control Center",
+  "author": "VeridonNetzwerk",
+  "description": "A clean iOS-style interface with rounded cards, colorful icons, and a light background. It shows CPU and GPU temperature and load, RAM and VRAM usage, disk space and drive temperature, volume, upload and download speeds, and the current time and date.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "English",
+    "clean"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "style": "clean",
+    "color": "white",
+    "accent": "cyan, green"
+  },
+  "file": "themes/ios-control-center.detheme",
+  "preview": "previews/ios-control-center.png",
+  "anim": "previews/ios-control-center.gif",
+  "size": 275117,
+  "sha256": "4e06751bf6ffe5f5d4ef514ce3e9a3e6eece0d68c687473d1d97150141d7e1bb",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX 3,5″ (.data)",
+  "original_author": "Kee",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "6dfd541b68e5144c"
+}
