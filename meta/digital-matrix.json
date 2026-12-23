@@ -1,0 +1,34 @@
+{
+  "id": "digital-matrix",
+  "title": "Digital Matrix",
+  "author": "VeridonNetzwerk",
+  "description": "This layout features a dark background with four distinct quadrants in yellow, blue, red, and green, presenting data in a bold digital font style. It displays CPU and GPU temperatures, RAM usage, drive temperature, and volume levels alongside the current time and date.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "English",
+    "technical"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "scifi"
+  ],
+  "details": {
+    "style": "technical",
+    "color": "black",
+    "accent": "yellow, blue"
+  },
+  "file": "themes/digital-matrix.detheme",
+  "preview": "previews/digital-matrix.png",
+  "anim": "previews/digital-matrix.gif",
+  "size": 107983,
+  "sha256": "87000e9963290084b583a854e53b22aa685c4871e9a40efcc98f2b07ff4cc09c",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "Kee",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "7aeee72b530854a9"
+}
