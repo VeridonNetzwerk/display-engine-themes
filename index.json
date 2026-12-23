@@ -1530,6 +1530,51 @@
       }
     },
     {
+      "id": "ang-tech-hud",
+      "title": "ANG Tech HUD",
+      "author": "VeridonNetzwerk",
+      "description": "A dark sci-fi interface featuring cyan circular gauges, glowing waveform graphics, and digital data blocks on a black background. It displays CPU and GPU temperatures, power usage, upload speed, and current time and date.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "futuristic",
+        "technical",
+        "HUD",
+        "data visualization"
+      ],
+      "category": "scifi",
+      "categories": [
+        "scifi",
+        "monitor"
+      ],
+      "details": {
+        "style": "futuristic, technical",
+        "motif": "HUD, data visualization",
+        "color": "black, cyan",
+        "accent": "white, blue"
+      },
+      "file": "themes/ang-tech-hud.detheme",
+      "preview": "previews/ang-tech-hud.png",
+      "anim": "previews/ang-tech-hud.gif",
+      "size": 3141329,
+      "sha256": "61dda6010a38468482c137bb32ff8ead75bc69b97ccc81c59c660f4f12c91fe3",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "ANGeLe",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "af117f8363ff36f0",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/ang-tech-hud-320.jpg",
+        "640": "previews/sized/ang-tech-hud-640.jpg"
+      }
+    },
+    {
       "id": "redline",
       "title": "REDLINE",
       "author": "VeridonNetzwerk",
