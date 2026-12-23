@@ -927,6 +927,50 @@
       }
     },
     {
+      "id": "hex-circuit",
+      "title": "Hex Circuit",
+      "author": "VeridonNetzwerk",
+      "description": "A dark hexagonal honeycomb background with glowing circuit lines, bold red headers, and yellow circular gauges. It displays CPU and GPU temperature, load, power, frame rate, RAM usage, and VRAM usage.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "English",
+        "technical",
+        "bold",
+        "hexagons"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming",
+        "scifi"
+      ],
+      "details": {
+        "style": "technical, bold",
+        "motif": "hexagons",
+        "color": "black, gray",
+        "accent": "yellow, red"
+      },
+      "file": "themes/hex-circuit.detheme",
+      "preview": "previews/hex-circuit.png",
+      "size": 667362,
+      "sha256": "206ac545fd715fa8465cc51850f28bf7c8b5b604285d017da0d08c904f98746d",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "msarpaym",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "d5f3f1487b722e72",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/hex-circuit-320.jpg",
+        "640": "previews/sized/hex-circuit-640.jpg"
+      }
+    },
+    {
       "id": "digital-matrix",
       "title": "Digital Matrix",
       "author": "VeridonNetzwerk",
