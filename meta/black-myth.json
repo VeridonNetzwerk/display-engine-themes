@@ -1,0 +1,35 @@
+{
+  "id": "black-myth",
+  "title": "Black Myth",
+  "author": "VeridonNetzwerk",
+  "description": "A dark fantasy warrior in golden armor, The Destined One from Black Myth: Wukong, stands beside a vertical red seal on a shadowy background. The layout displays CPU and GPU temperatures, CPU and GPU load with cyan progress bars, and the current time and date.",
+  "display": "",
+  "width": 480,
+  "height": 320,
+  "tags": [
+    "English",
+    "dark",
+    "Black Myth: Wukong"
+  ],
+  "category": "gaming",
+  "categories": [
+    "gaming"
+  ],
+  "details": {
+    "style": "dark",
+    "game": "Black Myth: Wukong",
+    "character": "The Destined One",
+    "color": "black, gold",
+    "accent": "cyan, red"
+  },
+  "file": "themes/black-myth.detheme",
+  "preview": "previews/black-myth.png",
+  "size": 582939,
+  "sha256": "9f4b085d81fa84a98e81a40cf73c9c9503dd1b780b309e65b13573ab56a0ba3f",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX 3,5″ (.data)",
+  "original_author": "songminjie",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "33d15f739bb583c8"
+}
