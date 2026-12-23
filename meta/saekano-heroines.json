@@ -1,0 +1,34 @@
+{
+  "id": "saekano-heroines",
+  "title": "Saekano Heroines",
+  "author": "VeridonNetzwerk",
+  "description": "This landscape layout features Saekano heroines Megumi Kato, Eriri Spencer Sawamura, and Utaha Kasumigaoka in diamond frames against a striped blue background. It displays GPU and CPU temperatures, usage rates, clock speeds, RAM and VRAM usage, disk metrics, volume, and network activity.",
+  "display": "",
+  "width": 480,
+  "height": 320,
+  "tags": [
+    "English",
+    "clean"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "Saekano",
+    "character": "Megumi Kato, Eriri Spencer Sawamura, Utaha Kasumigaoka",
+    "color": "blue, white",
+    "accent": "green, orange"
+  },
+  "file": "themes/saekano-heroines.detheme",
+  "preview": "previews/saekano-heroines.png",
+  "anim": "previews/saekano-heroines.gif",
+  "size": 457222,
+  "sha256": "71188634e8754eb2b9dc73c62f428f7a9a64020e3ddc979c69c680da8ec8b114",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX 3,5″ (.data)",
+  "original_author": "Mangbu_Ting",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "f8aaa823dbd01b66"
+}
