@@ -1,0 +1,37 @@
+{
+  "id": "shattered-titan",
+  "title": "Shattered Titan",
+  "author": "VeridonNetzwerk",
+  "description": "A monochrome manga illustration shows the Colossal Titan bursting through a cracked wall, alongside gothic text and chibi figures from Attack on Titan. It displays CPU and GPU load and temperature, VRAM and RAM usage, and network download and upload speeds.",
+  "display": "",
+  "width": 480,
+  "height": 320,
+  "tags": [
+    "English",
+    "monochrome",
+    "Attack on Titan"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "gaming"
+  ],
+  "details": {
+    "style": "monochrome",
+    "anime": "Attack on Titan",
+    "character": "Colossal Titan, Eren Yeager, Mikasa Ackerman, Armin Arlert",
+    "color": "black, white",
+    "accent": "gray"
+  },
+  "file": "themes/shattered-titan.detheme",
+  "preview": "previews/shattered-titan.png",
+  "anim": "previews/shattered-titan.gif",
+  "size": 254017,
+  "sha256": "f5664312896ae417685e80c80515f9044629977a9583b791a5c4fb9b3dab52b5",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX 3,5″ (.data)",
+  "original_author": "guimaraes",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "72bf42bdffae2712"
+}
