@@ -1,0 +1,36 @@
+{
+  "id": "neverness-to-everness",
+  "title": "Neverness To Everness",
+  "author": "VeridonNetzwerk",
+  "description": "A cyberpunk night city skyline glows in blue and pink tones, with the anime character Nanally floating in the foreground of Neverness to Everness. It shows system load, temperatures, memory usage, disk activity, volume level, frame rate, and the current time and date.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "English",
+    "cyberpunk",
+    "Neverness to Everness"
+  ],
+  "category": "gaming",
+  "categories": [
+    "gaming",
+    "anime"
+  ],
+  "details": {
+    "style": "cyberpunk",
+    "game": "Neverness to Everness",
+    "character": "Nanally",
+    "color": "blue, purple",
+    "accent": "cyan, pink"
+  },
+  "file": "themes/neverness-to-everness.detheme",
+  "preview": "previews/neverness-to-everness.png",
+  "size": 2753347,
+  "sha256": "317852287ffe7a6fb2971dc26241d764ef0f910af727f8eb2ca4dffc8f4ae09b",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "Kee",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "6cc46f24fb83bb63"
+}
