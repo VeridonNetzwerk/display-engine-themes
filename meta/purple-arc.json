@@ -1,0 +1,36 @@
+{
+  "id": "purple-arc",
+  "title": "Purple Arc",
+  "author": "VeridonNetzwerk",
+  "description": "A bold purple arc curves across a black background, framing large white temperature digits and a small label. The layout shows CPU load and CPU temperature in a clean, minimal arrangement.",
+  "display": "",
+  "width": 480,
+  "height": 480,
+  "tags": [
+    "English",
+    "minimal",
+    "bold"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "monitor"
+  ],
+  "details": {
+    "hardware": "TURZX",
+    "style": "minimal, bold",
+    "color": "black, purple",
+    "accent": "white"
+  },
+  "file": "themes/purple-arc.detheme",
+  "preview": "previews/purple-arc.png",
+  "anim": "previews/purple-arc.gif",
+  "size": 14872,
+  "sha256": "82f110b6ceda6283ba689a92f4e9759dd0f5dc2cce5d8c758c7138d0a3e22f9d",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "ITABoy",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "426178e44d9aa095"
+}
