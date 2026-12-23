@@ -1,0 +1,34 @@
+{
+  "id": "digitalduo",
+  "title": "DigitalDuo",
+  "author": "VeridonNetzwerk",
+  "description": "Bold seven-segment digits glow in yellow and green against a black background, with matching load bars and a clock at the top. The layout shows CPU and GPU temperature and load, plus the current time.",
+  "display": "",
+  "width": 480,
+  "height": 320,
+  "tags": [
+    "English",
+    "retro",
+    "technical"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "style": "retro, technical",
+    "color": "black",
+    "accent": "yellow, green"
+  },
+  "file": "themes/digitalduo.detheme",
+  "preview": "previews/digitalduo.png",
+  "anim": "previews/digitalduo.gif",
+  "size": 57833,
+  "sha256": "2d745f039accc9d4743b5059d5513f9808667780bbc147ab2138bcbd990d5a79",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "nexpid",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "0fa9f9232e569b88"
+}
