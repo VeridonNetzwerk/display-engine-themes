@@ -1474,6 +1474,53 @@
       }
     },
     {
+      "id": "cyber-pulse",
+      "title": "Cyber Pulse",
+      "author": "VeridonNetzwerk",
+      "description": "Cyber Pulse displays a neon cyberpunk layout with teal circular gauges, yellow borders and dark blue background, featuring V from Cyberpunk 2077 on the right. It shows CPU and GPU load, clock, power and temperature, RAM usage and frame rate.",
+      "display": "",
+      "width": 1920,
+      "height": 480,
+      "tags": [
+        "English",
+        "cyberpunk",
+        "neon",
+        "Cyberpunk 2077"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming",
+        "scifi"
+      ],
+      "details": {
+        "style": "cyberpunk, neon",
+        "game": "Cyberpunk 2077",
+        "character": "V",
+        "color": "cyan, yellow",
+        "accent": "cyan, yellow"
+      },
+      "file": "themes/cyber-pulse.detheme",
+      "preview": "previews/cyber-pulse.png",
+      "anim": "previews/cyber-pulse.gif",
+      "size": 719260,
+      "sha256": "8f5114993e190aa94cfdcedefe7d35659d2ea368381817fe4047a45b74e213d1",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "siulsierreis",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "7e3761f25818b463",
+      "preview_size": [
+        1920,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/cyber-pulse-320.jpg",
+        "640": "previews/sized/cyber-pulse-640.jpg",
+        "1280": "previews/sized/cyber-pulse-1280.jpg"
+      }
+    },
+    {
       "id": "crimson-pulse",
       "title": "Crimson Pulse",
       "author": "VeridonNetzwerk",
