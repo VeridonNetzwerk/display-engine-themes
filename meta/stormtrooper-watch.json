@@ -1,0 +1,34 @@
+{
+  "id": "stormtrooper-watch",
+  "title": "Stormtrooper Watch",
+  "author": "VeridonNetzwerk",
+  "description": "A glossy white Star Wars stormtrooper helmet rises against a black background, with red-ringed gauges showing temperatures and load. The circular readouts report CPU clock, CPU load, CPU temperature, GPU temperature, VRAM used and the time.",
+  "display": "",
+  "width": 480,
+  "height": 320,
+  "tags": [
+    "English"
+  ],
+  "category": "film",
+  "categories": [
+    "film",
+    "scifi"
+  ],
+  "details": {
+    "franchise": "Star Wars",
+    "character": "Stormtrooper",
+    "color": "black, white",
+    "accent": "red, blue"
+  },
+  "file": "themes/stormtrooper-watch.detheme",
+  "preview": "previews/stormtrooper-watch.png",
+  "anim": "previews/stormtrooper-watch.gif",
+  "size": 277229,
+  "sha256": "6ad84459c534ffc4434f0d9abd334cc68c8470fc469785872e159a76cfe78043",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX 3,5″ (.data)",
+  "original_author": "cloud85",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "7e8dd02ad7d09584"
+}
