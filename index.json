@@ -165,6 +165,51 @@
       }
     },
     {
+      "id": "cinnamon-soft",
+      "title": "Cinnamon Soft",
+      "author": "VeridonNetzwerk",
+      "description": "A pastel blue landscape layout features the Sanrio character Cinnamoroll with a little bear on his head, surrounded by soft rounded panels and circular gauges. It displays CPU and GPU load, temperature, clock, voltage, power, RAM usage, network speed, FPS, volume, and drive temperatures.",
+      "display": "",
+      "width": 1920,
+      "height": 480,
+      "tags": [
+        "English",
+        "cute",
+        "pastel"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "style": "cute, pastel",
+        "character": "Cinnamoroll",
+        "franchise": "Sanrio",
+        "color": "blue, white",
+        "accent": "cyan, pink"
+      },
+      "file": "themes/cinnamon-soft.detheme",
+      "preview": "previews/cinnamon-soft.png",
+      "anim": "previews/cinnamon-soft.gif",
+      "size": 8640682,
+      "sha256": "cefd7eca504915dd46c73e00e017a33ce532cc11444bb983a25e2c9cb10a2057",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "Luo",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "fb3796f44dfe6081",
+      "preview_size": [
+        1920,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/cinnamon-soft-320.jpg",
+        "640": "previews/sized/cinnamon-soft-640.jpg",
+        "1280": "previews/sized/cinnamon-soft-1280.jpg"
+      }
+    },
+    {
       "id": "batman-watch",
       "title": "Batman Watch",
       "author": "VeridonNetzwerk",
