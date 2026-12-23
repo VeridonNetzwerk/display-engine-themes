@@ -1,0 +1,33 @@
+{
+  "id": "black-chevron",
+  "title": "Black Chevron",
+  "author": "VeridonNetzwerk",
+  "description": "A dark geometric layout with gold diamond frames, white chevrons, and orange labels on a black background. It shows CPU, GPU, and RAM metrics, temperatures, disk space, FPS, and network activity.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "English",
+    "dark"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "abstract"
+  ],
+  "details": {
+    "style": "dark",
+    "color": "black",
+    "accent": "gold, orange"
+  },
+  "file": "themes/black-chevron.detheme",
+  "preview": "previews/black-chevron.png",
+  "size": 825787,
+  "sha256": "b35dbee52381b7625e48985a764cf183b8e3f0fa5d432063ac15dc88603de23b",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "Kee",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "0c766a5a5e50fcf5"
+}
