@@ -1,0 +1,34 @@
+{
+  "id": "old-fashioned",
+  "title": "Old Fashioned",
+  "author": "VeridonNetzwerk",
+  "description": "A retro green-on-black terminal layout with gear icons and monospaced text, evoking an old computer console. It shows CPU and GPU load, temperature, clock, fan speed, voltage, power, RAM usage and free space, storage usage and temperature, and network upload and download speeds.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "English",
+    "retro",
+    "monochrome"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "style": "retro, monochrome",
+    "color": "green",
+    "accent": "black"
+  },
+  "file": "themes/old-fashioned.detheme",
+  "preview": "previews/old-fashioned.png",
+  "anim": "previews/old-fashioned.gif",
+  "size": 210576,
+  "sha256": "99591f6a4b86bf714e9b3ce81b5af3f41d4247c777d5e11d19f1fc517de31b4a",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "NF119",
+  "added": "2026-12-23",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "578df138c755719c"
+}
