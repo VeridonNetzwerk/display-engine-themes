@@ -376,6 +376,49 @@
       }
     },
     {
+      "id": "lian-li",
+      "title": "LIAN LI",
+      "author": "VeridonNetzwerk",
+      "description": "Bold red and black circular gauges with white centers sit on a dark background, giving a clean industrial look. It shows CPU, GPU and RAM load, temperatures and fan speeds.",
+      "display": "",
+      "width": 480,
+      "height": 320,
+      "tags": [
+        "English",
+        "clean",
+        "bold"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "monitor"
+      ],
+      "details": {
+        "hardware": "Lian Li",
+        "style": "clean, bold",
+        "color": "black, red",
+        "accent": "white"
+      },
+      "file": "themes/lian-li.detheme",
+      "preview": "previews/lian-li.png",
+      "anim": "previews/lian-li.gif",
+      "size": 56632,
+      "sha256": "d86424f5fea0786970bcc4ff04de3301d3b71bd19c092d29219019457776dcfa",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX 3,5″ (.data)",
+      "original_author": "freddap",
+      "added": "2026-12-23",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "f6a01fe3cd56114a",
+      "preview_size": [
+        480,
+        320
+      ],
+      "sized": {
+        "320": "previews/sized/lian-li-320.jpg"
+      }
+    },
+    {
       "id": "info-matrix-vertical",
       "title": "Info Matrix Vertical",
       "author": "VeridonNetzwerk",
