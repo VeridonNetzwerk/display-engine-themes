@@ -236,6 +236,11 @@ class Server(unittest.TestCase):
             app.publish_bg = old
         self.assertEqual(sorted(done), sorted([ids[0], ids[2]]))
 
+    def test_apply_edit(self):
+        sub = {"title": "Alt", "tags": ["x"]}
+        app.apply_edit(sub, {"title": "Neu", "tags": "a, b", "description": "d"})
+        self.assertEqual((sub["title"], sub["tags"], sub["description"]), ("Neu", ["a", "b"], "d"))
+
     def test_false_origin(self):
         st, body, _ = self.submit(package([]), X_DE_Origin="Fan%20art%2C%20own%20theme%20layout",
                                   X_DE_Original_Author="Unknown")

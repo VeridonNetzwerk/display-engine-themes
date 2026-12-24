@@ -1914,6 +1914,16 @@ document.addEventListener("DOMContentLoaded", () => {
     d.addEventListener("click", e => { if (e.target === d) d.close(); });
     for (const c of d.querySelectorAll("[data-close]")) c.addEventListener("click", () => d.close());
     d.querySelector("form")?.addEventListener("submit", e => {
+      // Freigeben, Ablehnen und Sperren speichern die Angaben gleich mit.
+      const edit = document.querySelector("form.edit");
+      if (edit && /\/(approve|reject|ban)$/.test(e.target.getAttribute("action"))) {
+        for (const [k, v] of new FormData(edit)) {
+          if (e.target.elements.namedItem(k)) continue;
+          const i = document.createElement("input");
+          i.type = "hidden"; i.name = k; i.value = v;
+          e.target.append(i);
+        }
+      }
       const btn = e.target.querySelector("button:not([type=button])");
       if (btn) { btn.disabled = true; btn.textContent = "Einen Moment …"; }
     });
@@ -2176,6 +2186,20 @@ def decide_dialogs(sub, sid, c):
            '<div class="dbtn"><button type="button" class="ghost" data-close>Abbrechen</button>'
            '<button class="bad">Ablehnen und sperren</button></div></form></dialog>')
     return ok + no + ban
+
+
+def apply_edit(sub, f):
+    """Die Felder aus „Angaben bearbeiten“ in die Einreichung übernehmen."""
+    title = clean(f.get("title", ""), 80)
+    if title:
+        sub["title"] = title
+    sub["description"] = clean(f.get("description", ""), 1000, lines=True)
+    sub["tags"] = [clean(t, 30) for t in re.split(r"[,;]", f.get("tags", "")) if t.strip()][:12]
+    cats = clean_categories([k for k in CATEGORY_LABELS if f.get("cat_" + k)])
+    sub["categories"] = cats
+    sub["category"] = cats[0] if cats else ""
+    keys = questions_of(cats) + ["color", "accent"]
+    sub["details"] = clean_details(json.dumps({k: f.get("d_" + k, "") for k in keys}))
 
 
 def week_chart(subs, weeks=12):
@@ -3288,7 +3312,8 @@ class Handler(BaseHTTPRequestHandler):
                          + news_chips(news) + "</div></div>")
             c = f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">'
             side += edit_box(sub, sid, c)
-            side += ('<div class="box"><h3>Entscheidung</h3><div class="acts">'
+            side += ('<div class="box"><h3>Entscheidung</h3><p class="muted small">Änderungen oben werden dabei '
+                     'mitgespeichert.</p><div class="acts">'
                      '<button type="button" class="ok wide" data-dlg="dlg-ok">Freigeben …</button>'
                      '<button type="button" class="bad wide" data-dlg="dlg-no">Ablehnen …</button>'
                      '<button type="button" class="ghost wide" data-dlg="dlg-ban">Ablehnen und Konto sperren …</button>'
@@ -3385,16 +3410,7 @@ class Handler(BaseHTTPRequestHandler):
         if not sub or (sub["status"] != "pending" and not live):
             return self.redirect(f"/admin/s/{sid}")
         sub = dict(sub)
-        title = clean(f.get("title", ""), 80)
-        if title:
-            sub["title"] = title
-        sub["description"] = clean(f.get("description", ""), 1000, lines=True)
-        sub["tags"] = [clean(t, 30) for t in re.split(r"[,;]", f.get("tags", "")) if t.strip()][:12]
-        cats = clean_categories([k for k in CATEGORY_LABELS if f.get("cat_" + k)])
-        sub["categories"] = cats
-        sub["category"] = cats[0] if cats else ""
-        keys = questions_of(cats) + ["color", "accent"]
-        sub["details"] = clean_details(json.dumps({k: f.get("d_" + k, "") for k in keys}))
+        apply_edit(sub, f)
         if live:
             try:
                 update_meta(sub, s["login"])
@@ -3412,6 +3428,10 @@ class Handler(BaseHTTPRequestHandler):
         if not sub or sub["status"] != "pending":
             return self.redirect(f"/admin/s/{sid}")
         reason = clean(f.get("reason", ""), 300)
+        # Die Entscheidung schickt die Angaben mit: ungespeicherte Änderungen gehen nicht verloren.
+        if "title" in f:
+            apply_edit(sub, f)
+            STORE.save(sub)
         if action == "approve":
             # Sofort zurück zur Übersicht; GitHub braucht oft einige Sekunden.
             sub.update(status="publishing", decided_by=s["login"], decided_at=now_iso())
