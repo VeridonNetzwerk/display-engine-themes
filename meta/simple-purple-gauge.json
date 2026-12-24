@@ -1,0 +1,35 @@
+{
+  "id": "simple-purple-gauge",
+  "title": "Simple Purple Gauge",
+  "author": "VeridonNetzwerk",
+  "description": "A bold neon purple layout on black features a large central pie gauge and quadrant panels with bright magenta accents. It displays CPU temperature, clock and load, GPU clock and load, RAM usage and free space, and network download and upload speeds.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "English",
+    "clean",
+    "neon"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "monitor"
+  ],
+  "details": {
+    "style": "clean, neon",
+    "color": "black, purple",
+    "accent": "magenta, white"
+  },
+  "file": "themes/simple-purple-gauge.detheme",
+  "preview": "previews/simple-purple-gauge.png",
+  "anim": "previews/simple-purple-gauge.gif",
+  "size": 44092,
+  "sha256": "bd1c8aa972c5426108da1fcc5d947752d173bf6d324134c418d2fe54380336e7",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "takattila",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "79c5fe15c1c32543"
+}
