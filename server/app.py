@@ -1048,15 +1048,18 @@ def verdict(found):
     """(CSS-Klasse, Text) der Gesamteinschätzung."""
     if any(f["level"] == ruleslib.PROBLEM for f in found):
         return "rejected", "Problem"
-    return ("warn", "unsicher") if found else ("approved", "Regeln: passt")
+    return ("warn", "Warnung") if found else ("approved", "Regeln: passt")
 
 
 def verdict_pill(found):
+    """Probleme (rot) und Warnungen (gelb) getrennt gezählt; ohne Befund grün."""
     if found is None:
         return ""
-    cls, text = verdict(found)
-    tip = "\n".join(f["text"] for f in found)
-    return f'<span class="pill {cls}" title="{esc(tip)}">{text}{f" ({len(found)})" if found else ""}</span>'
+    groups = [("rejected", "Problem", [f for f in found if f["level"] == ruleslib.PROBLEM]),
+              ("warn", "Warnung", [f for f in found if f["level"] != ruleslib.PROBLEM])]
+    tip = lambda fs: esc("\n".join(f["text"] for f in fs))
+    return "".join(f'<span class="pill {cls}" title="{tip(fs)}">{text} ({len(fs)})</span>'
+                   for cls, text, fs in groups if fs) or '<span class="pill approved" title="">Regeln: passt</span>'
 
 
 def ai_box(job, sha):
@@ -1075,7 +1078,7 @@ def ai_box(job, sha):
 
 def findings_list(found):
     return '<ul class="finds">' + "".join(
-        f'<li class="{f["level"]}"><b>{"Problem" if f["level"] == ruleslib.PROBLEM else "Unsicher"}</b> {esc(f["text"])}</li>'
+        f'<li class="{f["level"]}"><b>{"Problem" if f["level"] == ruleslib.PROBLEM else "Warnung"}</b> {esc(f["text"])}</li>'
         for f in found) + "</ul>"
 
 
@@ -2271,7 +2274,7 @@ def sub_card(s, news=(), dups=()):
             f'<div class="name"><div class="ctitle">{esc(s["title"])}</div>'
             f'<div class="by">{esc(s["login"])} · {ago(s["created"])}</div></div></div>'
             '<div class="cbody"><div class="chips">' + verdict_pill(rule_findings(STORE.theme_path(s["id"]), s))
-            + (verdict_pill(ai["findings"]).replace('">', '">KI: ', 1) if ai and ai["findings"] else "") + dup_chips(dups) + news_chips(news)
+            + (verdict_pill(ai["findings"]).replace('">', '">KI: ') if ai and ai["findings"] else "") + dup_chips(dups) + news_chips(news)
             + "".join(f'<span class="chip">{c}</span>' for c in chips)
             + '</div></div></a>')
 
@@ -3087,7 +3090,7 @@ class Handler(BaseHTTPRequestHandler):
         rows.sort(key=lambda r: (verdict(r[1])[0] != "rejected", -len(r[1]), r[0].get("title", "").lower()))
         body = ('<div class="stats">'
                 f'<div class="stat bad"><b>{n["rejected"]}</b><span>mit Problem</span></div>'
-                f'<div class="stat warn"><b>{n["warn"]}</b><span>unsicher</span></div>'
+                f'<div class="stat warn"><b>{n["warn"]}</b><span>mit Warnung</span></div>'
                 f'<div class="stat ok"><b>{n["approved"]}</b><span>passt</span></div></div>'
                 '<p class="muted">Feste Regeln über alle veröffentlichten Themes. Hier wird nichts von selbst geändert '
                 'oder entfernt.</p>')

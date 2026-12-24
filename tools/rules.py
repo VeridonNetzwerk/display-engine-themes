@@ -296,8 +296,8 @@ def main():
             res.append(finding(UNSURE, "title", f"Gleicher Titel wie {', '.join(twins[tid])}"))
         n[res[0]["level"] if res else "ok"] += 1
         for x in res:
-            print(f"{tid}: {'PROBLEM' if x['level'] == PROBLEM else 'unsicher'} [{x['code']}] {x['text']}")
-    print(f"{len(ids)} geprüft: {n['ok']} ohne Befund, {n[UNSURE]} unsicher, {n[PROBLEM]} mit Problem.")
+            print(f"{tid}: {'PROBLEM' if x['level'] == PROBLEM else 'Warnung'} [{x['code']}] {x['text']}")
+    print(f"{len(ids)} geprüft: {n['ok']} ohne Befund, {n[UNSURE]} mit Warnung, {n[PROBLEM]} mit Problem.")
 
 
 if __name__ == "__main__":
