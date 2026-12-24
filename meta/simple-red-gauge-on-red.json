@@ -1,0 +1,34 @@
+{
+  "id": "simple-red-gauge-on-red",
+  "title": "Simple Red Gauge On Red",
+  "author": "VeridonNetzwerk",
+  "description": "A bold red layout features a central circular gauge surrounded by four rectangular blocks with clean white typography. It displays CPU temperature, clock, and load alongside GPU frequency, RAM usage, and SSD read and write speeds.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "English",
+    "clean",
+    "bold"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "style": "clean, bold",
+    "color": "red",
+    "accent": "white"
+  },
+  "file": "themes/simple-red-gauge-on-red.detheme",
+  "preview": "previews/simple-red-gauge-on-red.png",
+  "anim": "previews/simple-red-gauge-on-red.gif",
+  "size": 45528,
+  "sha256": "4702837d497dce5f98f76c8b77bfd6a5abdfd1181767352e187f684832ed0406",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "takattila",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "b00a450b0f68680a"
+}
