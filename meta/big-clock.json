@@ -1,0 +1,35 @@
+{
+  "id": "big-clock",
+  "title": "Big Clock",
+  "author": "VeridonNetzwerk",
+  "description": "A dark landscape layout with large light gray digits on black, separated by a deep red horizontal band. It shows the current date and time in bold, high-contrast numerals.",
+  "display": "",
+  "width": 480,
+  "height": 320,
+  "tags": [
+    "English",
+    "minimal",
+    "clock"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "style": "minimal",
+    "motif": "clock",
+    "color": "black, gray",
+    "accent": "red, white"
+  },
+  "file": "themes/big-clock.detheme",
+  "preview": "previews/big-clock.png",
+  "anim": "previews/big-clock.gif",
+  "size": 109710,
+  "sha256": "4676060918b4addb929bf13d2c6625bd853d8da311890c48f85a3b869f79ec23",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "RussNelson",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "b16fb1c5f0f0fb3a"
+}
