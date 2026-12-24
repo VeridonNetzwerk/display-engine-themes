@@ -158,6 +158,23 @@ class Server(unittest.TestCase):
         self.assertIn("Feste Hardware", self.go("GET", "/admin/katalog", Cookie="de_admin=" + "c" * 24)[1])
         self.assertIsNone(app.EXTRACTS.get(dict(e, sha256="2" * 64)), "neue Fassung")
 
+    def test_edit_published(self):
+        e = dict(GOOD, id="a", title="Alt", sha256="1" * 64, preview="previews/a.png")
+        saved = []
+        old = app.published_entries, app.update_meta, app.CFG.bot_token
+        app.published_entries, app.update_meta, app.CFG.bot_token = lambda: [e], lambda sub, by: saved.append(sub), ""
+        self.addCleanup(lambda: (setattr(app, "published_entries", old[0]), setattr(app, "update_meta", old[1]),
+                                 setattr(app.CFG, "bot_token", old[2])))
+        cookie = "de_admin=" + "c" * 24
+        st, page, _ = self.go("GET", "/admin/theme/a", Cookie=cookie)
+        self.assertEqual(st, 200)
+        self.assertIn('action="/admin/theme/a/edit"', page)
+        csrf = page.split('name="csrf" value="')[1].split('"')[0]
+        st, _, _ = self.go("POST", "/admin/theme/a/edit", f"csrf={csrf}&title=Neu&tags=x%2C+y", Cookie=cookie,
+                           Content_Type="application/x-www-form-urlencoded")
+        self.assertEqual(st, 303)
+        self.assertEqual((saved[0]["title"], saved[0]["tags"]), ("Neu", ["x", "y"]))
+
     def test_csrf(self):
         for token in ("", "falsch", "%C3%A4"):
             self.assertEqual(self.go("POST", "/admin/entsperren", f"csrf={token}&uid=1", Cookie="de_admin=" + "c" * 24)[0], 403)

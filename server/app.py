@@ -2106,7 +2106,7 @@ def show_values(k, v):
     return ", ".join(COLOR_DE.get(x, x) for x in vals) if k in ("color", "accent") else ", ".join(vals)
 
 
-def edit_box(sub, sid, c):
+def edit_box(sub, sid, c, action=""):
     """Formular „Angaben bearbeiten“ auf der Prüfseite. Alle Fragen stehen im Formular; die
     gewählte Kategorie blendet die passenden ein (admin.js). Antworten und Stichwörter wählt man
     wie in der App aus einer Liste (mit Anzahl Themes und Likes) oder legt sie neu an."""
@@ -2130,7 +2130,7 @@ def edit_box(sub, sid, c):
                    f'value="{esc(show_values(k, details.get(k, "")))}"></div>')
     data = json.dumps(answer_stats(entries), ensure_ascii=False).replace("</", "<\\/")
     return ('<div class="box"><h3>Angaben bearbeiten</h3>'
-            f'<form class="stack edit" method="post" action="/admin/s/{sid}/edit">{c}'
+            f'<form class="stack edit" method="post" action="{action or f"/admin/s/{sid}/edit"}">{c}'
             f'<script type="application/json" id="answers">{data}</script>'
             '<label class="small muted">Titel</label>'
             f'<input type="text" name="title" maxlength="80" required value="{esc(sub["title"])}">'
@@ -2536,6 +2536,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self.admin_terms(s, q)
             if p == "/admin/katalog":
                 return self.admin_catalog(s)
+            m = re.match(r"^/admin/theme/([A-Za-z0-9._-]{1,80})$", p)
+            if m:
+                return self.admin_theme(s, m.group(1), q)
             m = re.match(r"^/admin/album/([a-f0-9]{16})$", p)
             if m:
                 return self.admin_album(s, m.group(1), q)
@@ -2575,6 +2578,9 @@ class Handler(BaseHTTPRequestHandler):
             m = re.match(r"^/admin/album/([a-f0-9]{16})/(approve|reject)$", p)
             if m:
                 return self.admin_album_action(s, m.group(1), m.group(2), f)
+            m = re.match(r"^/admin/theme/([A-Za-z0-9._-]{1,80})/edit$", p)
+            if m:
+                return self.admin_theme_edit(s, m.group(1), f)
             m = re.match(r"^/admin/s/([a-f0-9]{16})/edit$", p)
             if m:
                 return self.admin_edit(s, m.group(1), f)
@@ -3099,10 +3105,53 @@ class Handler(BaseHTTPRequestHandler):
             body += '<p class="muted">Noch nichts.</p>'
         self.html(200, page("Meldungen", body, s, "reports"))
 
+    def catalog_sub(self, tid):
+        """Ein veröffentlichtes Theme in der Form einer Einreichung (für „Angaben bearbeiten“).
+        Die Angaben kommen frisch aus meta/, damit gerade Gespeichertes gleich dasteht."""
+        entry = next((e for e in published_entries() if e.get("id") == tid), None)
+        if not entry or not THEME_ID.match(tid):
+            return None
+        if CFG.bot_token:
+            try:
+                _, cur = http_json("GET", f"{CFG.github_api}/repos/{CFG.repo}/contents/meta/{tid}.json"
+                                          f"?ref={CFG.branch}", token=CFG.bot_token)
+                entry = dict(entry, **json.loads(base64.b64decode(cur["content"]).decode("utf-8")))
+            except (GitHubError, OSError, KeyError, ValueError) as e:
+                log("meta nicht lesbar:", tid, e)
+        return {"theme_id": tid, "status": "approved", "title": entry.get("title", ""),
+                "description": entry.get("description", ""), "tags": entry.get("tags", []),
+                "category": entry.get("category", ""), "categories": entry.get("categories", []),
+                "details": entry.get("details", {}), "preview": entry.get("preview", "")}
+
+    def admin_theme(self, s, tid, q):
+        sub = self.catalog_sub(tid)
+        if not sub:
+            return self.send(404, "Nicht gefunden")
+        c = f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">'
+        note = ('<div class="callout new">Gespeichert. Der Katalog baut sich in ein, zwei Minuten neu.</div>'
+                if "gespeichert" in q else "")
+        body = (f'<a class="back" href="/admin/katalog">← Katalog</a><div class="titlebar"><h1>{esc(sub["title"])}</h1></div>'
+                f'{note}<div class="layout"><div><div class="hero"><img src="{esc(raw_url(sub["preview"]))}" alt="Vorschau">'
+                f'</div></div><aside class="side">{edit_box(sub, "", c, f"/admin/theme/{tid}/edit")}</aside></div>')
+        self.html(200, page(sub["title"], body, s, "catalog"))
+
+    def admin_theme_edit(self, s, tid, f):
+        sub = self.catalog_sub(tid)
+        if not sub:
+            return self.send(404, "Nicht gefunden")
+        apply_edit(sub, f)
+        try:
+            update_meta(sub, s["login"])
+        except (GitHubError, OSError, KeyError, ValueError) as e:
+            log("Katalog-Änderung fehlgeschlagen:", tid, e)
+            return self.html(409, page("Fehler", f"<p>Ändern im Katalog ging nicht: {esc(e)}</p>"
+                                                 f"<p><a href='/admin/theme/{esc(tid)}'>Zurück</a></p>", s))
+        log("Angaben geändert:", tid, "von", s["login"])
+        self.redirect(f"/admin/theme/{tid}?gespeichert=1")
+
     def admin_catalog(self, s):
         """Feste Regeln über alle veröffentlichten Themes. Geändert wird hier nichts."""
         entries = [e for e in published_entries() if THEME_ID.match(e.get("id", ""))]
-        subs = {x["theme_id"]: x["id"] for x in STORE.all() if x.get("theme_id") and x["status"] == "approved"}
         twins = ruleslib.same_titles(entries)
         rows, missing, n = [], 0, {"rejected": 0, "warn": 0, "approved": 0}
         for e in entries:
@@ -3119,9 +3168,8 @@ class Handler(BaseHTTPRequestHandler):
             if tid in twins:
                 found = found + [ruleslib.finding(ruleslib.UNSURE, "title", f"Gleicher Titel wie {', '.join(twins[tid])}")]
             n[verdict(found)[0]] += 1
-            if found:
-                rows.append((e, found))
-        rows.sort(key=lambda r: (verdict(r[1])[0] != "rejected", -len(r[1]), r[0].get("title", "").lower()))
+            rows.append((e, found))
+        rows.sort(key=lambda r: (verdict(r[1])[0] != "rejected", -len(r[1]), str(r[0].get("title", "")).lower()))
         body = ('<div class="stats">'
                 f'<div class="stat bad"><b>{n["rejected"]}</b><span>mit Problem</span></div>'
                 f'<div class="stat warn"><b>{n["warn"]}</b><span>mit Warnung</span></div>'
@@ -3134,7 +3182,7 @@ class Handler(BaseHTTPRequestHandler):
             body += '<table class="list"><tr><th></th><th>Theme</th><th>Befunde</th></tr>' + "".join(
                 f'<tr><td><img loading="lazy" width="110" src="{esc(raw_url(e.get("preview") or ""))}" alt=""></td>'
                 f'<td><b>{esc(e.get("title", ""))}</b><br><code>{esc(e["id"])}</code><br>{verdict_pill(f)}'
-                + (f'<br><a class="small" href="/admin/s/{subs[e["id"]]}">Angaben ändern</a>' if e["id"] in subs else "")
+                + f'<br><a class="small" href="/admin/theme/{esc(e["id"])}">Angaben ändern</a>'
                 + f'</td><td>{findings_list(f)}</td></tr>' for e, f in rows) + "</table>"
         self.html(200, page("Katalog", body, s, "catalog"))
 
