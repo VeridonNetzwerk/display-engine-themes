@@ -1,0 +1,39 @@
+{
+  "id": "bocchi-mixtape-462x1920",
+  "title": "Bocchi – Mixtape (462x1920)",
+  "author": "VeridonNetzwerk",
+  "description": "A cassette with turning reels and handwritten values, in front of a scribbled wall.",
+  "display": "",
+  "width": 462,
+  "height": 1920,
+  "tags": [
+    "anime",
+    "Bocchi the Rock!",
+    "Hitori Gotoh",
+    "cassette",
+    "light",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "portrait"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "color": "light gray",
+    "accent": "pink",
+    "anime": "Bocchi the Rock!",
+    "character": "Hitori Gotoh"
+  },
+  "file": "themes/bocchi-mixtape-462x1920.detheme",
+  "preview": "previews/bocchi-mixtape-462x1920.png",
+  "size": 774374,
+  "sha256": "228188278b646f702dbb335744ae335139f50fe41e42366b0f2737eedd9f78ff",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "d040311275550740"
+}
