@@ -1,0 +1,35 @@
+{
+  "id": "starry-night-grid-large",
+  "title": "Starry Night Grid Large",
+  "author": "VeridonNetzwerk",
+  "description": "A starry night sky with a house and field scenery behind white-bordered data boxes. Shows CPU and GPU load, temperature, clock, RAM usage and free space, disk load and free space, network download and upload speeds, and the current time and date.",
+  "display": "",
+  "width": 1280,
+  "height": 800,
+  "tags": [
+    "English",
+    "clean",
+    "starry sky"
+  ],
+  "category": "nature",
+  "categories": [
+    "nature",
+    "minimal"
+  ],
+  "details": {
+    "style": "clean",
+    "motif": "starry sky",
+    "color": "blue, white",
+    "accent": "white"
+  },
+  "file": "themes/starry-night-grid-large.detheme",
+  "preview": "previews/starry-night-grid-large.png",
+  "size": 3756000,
+  "sha256": "de0e0623177590b6174ea54e415ba5b4c8e47b878c3a3e79a21c4c7e684d7ce3",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "mathoudebine",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "943b86f5431866a6"
+}
