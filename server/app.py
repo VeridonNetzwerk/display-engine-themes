@@ -1467,6 +1467,10 @@ display:flex;align-items:center;gap:8px}
 .card{background:var(--panel);border-radius:16px;overflow:hidden;color:inherit;display:block;outline:2px solid transparent;
 outline-offset:-2px;transition:outline-color .1s}
 a.card:hover{text-decoration:none;outline-color:#ffffff70}
+a.card.album{box-shadow:6px 6px 0 var(--line)}
+.albumbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.albumbar input[type=text]{flex:1;min-width:180px}
+.pick{display:flex;gap:6px;align-items:center;margin:0 0 4px;font-size:13px}
 .thumb{position:relative;aspect-ratio:4/3;background:var(--black);overflow:hidden;margin:7px 7px 0;border-radius:14px}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb .name{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 8px;text-align:center;
@@ -2272,6 +2276,50 @@ def sub_card(s, news=(), dups=()):
             + '</div></div></a>')
 
 
+SIZE_WORDS = {"vertical", "horizontal", "portrait", "landscape", "large", "small", "compact", "wide",
+              "hochkant", "quer"}
+
+
+def album_name(title):
+    """Titel ohne Größenangaben am Ende: „Night Owl (800x480)“ → „Night Owl“."""
+    words = str(title).split()
+    while len(words) > 1:
+        w = words[-1].lower().strip("()[]_-–·")
+        if not (w == "" or w in SIZE_WORDS or re.fullmatch(r"\d+[x×]\d+", w)):
+            break
+        words.pop()
+    return " ".join(words)
+
+
+def albums(subs):
+    """Einreichungen nach Album: gleicher Name vom selben Konto (und selben Urheber), wie in
+    „Entdecken“. Reihenfolge der ersten Einreichung, größte Fassung zuerst."""
+    out = {}
+    for s in subs:
+        key = (album_name(s["title"]).lower(), s["login"].lower(), s.get("original_author", "").strip().lower())
+        out.setdefault(key, []).append(s)
+    return [sorted(g, key=lambda s: (-s.get("width", 0) * s.get("height", 0), -s.get("width", 0)))
+            for g in out.values()]
+
+
+def album_count(group):
+    sizes = {(s.get("width"), s.get("height")) for s in group}
+    return f"{len(sizes)} Größen" if len(sizes) > 1 else f"{len(group)} Versionen"
+
+
+def album_card(group):
+    """Eine Karte für alle Fassungen; führt zur Albumseite."""
+    s = group[0]
+    found = [f for x in group for f in (rule_findings(STORE.theme_path(x["id"]), x) or [])]
+    sizes = "".join(f'<span class="chip">{x["width"]}×{x["height"]}</span>' for x in group if x.get("width"))
+    return (f'<a class="card album" href="/admin/album/{s["id"]}"><div class="thumb">'
+            f'<img loading="lazy" src="/admin/s/{s["id"]}/file?name=preview.png" alt="">'
+            f'<div class="name"><div class="ctitle">{esc(album_name(s["title"]))}</div>'
+            f'<div class="by">{esc(s["login"])} · {ago(s["created"])}</div></div></div>'
+            f'<div class="cbody"><div class="chips"><span class="pill pending">{album_count(group)}</span>'
+            + verdict_pill(list({f["text"]: f for f in found}.values())) + sizes + "</div></div></a>")
+
+
 def ban_until(b):
     if not b.get("until"):
         return '<span class="pill rejected">dauerhaft</span>'
@@ -2451,6 +2499,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self.admin_terms(s, q)
             if p == "/admin/katalog":
                 return self.admin_catalog(s)
+            m = re.match(r"^/admin/album/([a-f0-9]{16})$", p)
+            if m:
+                return self.admin_album(s, m.group(1), q)
             m = re.match(r"^/admin/s/([a-f0-9]{16})(/file|/status)?$", p)
             if m and m.group(2) == "/status":
                 x = STORE.get(m.group(1)) or {}
@@ -2484,6 +2535,9 @@ class Handler(BaseHTTPRequestHandler):
                 with SESS_LOCK:
                     SESSIONS.pop(s["sid"], None)
                 return self.redirect("/", {"Set-Cookie": "de_admin=; Max-Age=0; Path=/; HttpOnly; Secure; SameSite=Lax"})
+            m = re.match(r"^/admin/album/([a-f0-9]{16})/(approve|reject)$", p)
+            if m:
+                return self.admin_album_action(s, m.group(1), m.group(2), f)
             m = re.match(r"^/admin/s/([a-f0-9]{16})/edit$", p)
             if m:
                 return self.admin_edit(s, m.group(1), f)
@@ -2870,10 +2924,14 @@ class Handler(BaseHTTPRequestHandler):
             body += (f'<div class="flash" data-poll="{frei["id"]}"><span class="spin"></span><span class="ft">„{esc(frei["title"])}“ '
                      'wird im Hintergrund veröffentlicht. Du kannst direkt weitermachen.</span></div>')
         if view != "entschieden":
-            body += f'<h2>Wartet auf Prüfung <span class="count">{len(pending)}</span></h2>'
+            groups = albums(pending)
+            body += (f'<h2>Wartet auf Prüfung <span class="count">{len(pending)}</span>'
+                     + (f' <span class="muted small">in {len(groups)} Gruppen</span>' if len(groups) < len(pending) else "")
+                     + "</h2>")
             pub = published_cached() if pending else []
-            body += ('<div class="grid">' + "".join(sub_card(x, news_of(x, pub), duplicates_of(x, subs))
-                                                    for x in pending)
+            body += ('<div class="grid">' + "".join(
+                sub_card(g[0], news_of(g[0], pub), duplicates_of(g[0], subs)) if len(g) == 1 else album_card(g)
+                for g in groups)
                      + "</div>") if pending else \
                 '<div class="empty"><i>✓</i><b>Alles geprüft</b>Neue Einreichungen erscheinen hier.</div>'
         full = view == "entschieden"
@@ -2898,6 +2956,51 @@ class Handler(BaseHTTPRequestHandler):
                          f'{c}<input type="hidden" name="uid" value="{esc(uid)}"><button class="ghost">Entsperren</button></form></td></tr>'
                          for uid, b in bans) + "</table>")
         self.html(200, page("Theme-Prüfung", body, s, "done" if view == "entschieden" else "list"))
+
+    def album_of(self, sid):
+        """Wartende Einreichungen aus dem Album von `sid` (leer: gibt es nicht mehr)."""
+        pending = [x for x in STORE.all() if x["status"] == "pending"]
+        return next((g for g in albums(pending) if any(x["id"] == sid for x in g)), [])
+
+    def admin_album(self, s, sid, q):
+        group = self.album_of(sid)
+        if not group:
+            return self.redirect("/admin")
+        c = f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">'
+        pub, subs = published_cached(), STORE.all()
+        cards = "".join(
+            f'<div><label class="pick"><input type="checkbox" form="album" name="s_{x["id"]}" value="1" checked> '
+            f'{x.get("width", "?")}×{x.get("height", "?")}</label>'
+            + sub_card(x, news_of(x, pub), duplicates_of(x, subs)) + "</div>" for x in group)
+        error = '<div class="flash">Zum Ablehnen bitte einen Grund angeben.</div>' if q.get("fehler") else ""
+        body = (f'<p><a href="/admin">← Zurück</a></p><h2>{esc(album_name(group[0]["title"]))} '
+                f'<span class="count">{album_count(group)}</span></h2>{error}'
+                f'<form id="album" class="albumbar" method="post" action="/admin/album/{sid}/approve">{c}'
+                f'<button>Ausgewählte freigeben</button>'
+                f'<input type="text" name="reason" maxlength="300" placeholder="Grund zum Ablehnen">'
+                f'<button class="ghost" formaction="/admin/album/{sid}/reject">Ausgewählte ablehnen</button></form>'
+                f'<div class="grid">{cards}</div>')
+        self.html(200, page("Album prüfen", body, s, "list"))
+
+    def admin_album_action(self, s, sid, action, f):
+        chosen = [x for x in self.album_of(sid) if f.get(f"s_{x['id']}")]
+        reason = clean(f.get("reason", ""), 300)
+        if action == "reject" and not reason:
+            return self.redirect(f"/admin/album/{sid}?fehler=grund")
+        for sub in chosen:
+            sub.update(decided_by=s["login"], decided_at=now_iso())
+            if action == "approve":
+                sub["status"] = "publishing"
+                STORE.save(sub)
+            else:
+                sub.update(status="rejected", reason=reason)
+                STORE.save(sub)
+                STORE.drop_file(sub["id"])
+                log("abgelehnt:", sub["id"], sub["login"], "von", s["login"])
+        if action == "approve" and chosen:
+            # Nacheinander: gleichzeitige Commits ins Repository würden sich gegenseitig stören.
+            threading.Thread(target=lambda: [publish_bg(x["id"], s["login"]) for x in chosen], daemon=True).start()
+        self.redirect("/admin")
 
     def admin_reports(self, s):
         reps = REPORTS.all()

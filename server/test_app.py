@@ -4,6 +4,7 @@
 import http.client
 import io
 import json
+import re
 import os
 import sys
 import tempfile
@@ -195,6 +196,45 @@ class Server(unittest.TestCase):
             st, page, _ = self.go("GET", p, Cookie="de_admin=" + "c" * 24)
             self.assertEqual(st, 200)
             self.assertIn("Feste Hardware", page)
+
+    def test_album(self):
+        names = [app.album_name(t) for t in ("Night Owl (800x480)", "Night Owl (462x1920)", "Slate Hardware Large",
+                                             "Large")]
+        self.assertEqual(names, ["Night Owl", "Night Owl", "Slate Hardware", "Large"])
+        ids = []
+        for size in ("800x480", "480x480", "720x1280"):
+            st, body, _ = self.submit(package([]), X_DE_Title=f"Owl ({size})")
+            self.assertEqual(st, 201, body)
+            ids.append(json.loads(body)["id"])
+        cookie = "de_admin=" + "c" * 24
+        page = self.go("GET", "/admin", Cookie=cookie)[1]
+        link = re.search(r'href="/admin/album/([a-f0-9]{16})"', page)
+        self.assertIsNotNone(link)
+        self.assertIn(link[1], ids)
+        st, page, _ = self.go("GET", "/admin/album/" + link[1], Cookie=cookie)
+        self.assertEqual(st, 200)
+        for i in ids:
+            self.assertIn(f"s_{i}", page)
+
+        def post(action, body):
+            return self.go("POST", f"/admin/album/{link[1]}/{action}", "csrf=geheim&" + body, Cookie=cookie,
+                           Content_Type="application/x-www-form-urlencoded")
+
+        post("reject", f"s_{ids[0]}=1")
+        self.assertEqual(app.STORE.get(ids[0])["status"], "pending", "ohne Grund nichts")
+        post("reject", f"s_{ids[1]}=1&reason=nein")
+        self.assertEqual([app.STORE.get(i)["status"] for i in ids], ["pending", "rejected", "pending"])
+        done = []
+        old, app.publish_bg = app.publish_bg, lambda sid, by: done.append(sid)
+        try:
+            post("approve", f"s_{ids[0]}=1&s_{ids[2]}=1")
+            for _ in range(100):
+                if len(done) == 2:
+                    break
+                time.sleep(0.02)
+        finally:
+            app.publish_bg = old
+        self.assertEqual(sorted(done), sorted([ids[0], ids[2]]))
 
     def test_worker(self):
         self.assertEqual(self.go("GET", "/api/worker/next", Authorization="Bearer x")[0], 404, "ohne WORKER_KEY aus")
