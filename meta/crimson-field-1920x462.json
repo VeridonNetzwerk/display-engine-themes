@@ -1,0 +1,37 @@
+{
+  "id": "crimson-field-1920x462",
+  "title": "Crimson Field (1920x462)",
+  "author": "VeridonNetzwerk",
+  "description": "A widescreen film frame of a red flower field with drifting petals and a thin clock.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "mecha",
+    "cinematic",
+    "scenery",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "scifi"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "red"
+  },
+  "file": "themes/crimson-field-1920x462.detheme",
+  "preview": "previews/crimson-field-1920x462.png",
+  "size": 546979,
+  "sha256": "b26ea0cae469508edd58b07dcf90bca502cdaa4272cbcbb516cc95c220a21399",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "566390d593ff66a5"
+}
