@@ -19,10 +19,11 @@
   ],
   "category": "anime",
   "categories": [
-    "anime",
-    "scifi"
+    "anime"
   ],
   "details": {
+    "anime": "86: Eighty Six",
+    "character": "Shinei Nouzen",
     "color": "black",
     "accent": "red"
   },
