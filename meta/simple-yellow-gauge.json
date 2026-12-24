@@ -1,0 +1,35 @@
+{
+  "id": "simple-yellow-gauge",
+  "title": "Simple Yellow Gauge",
+  "author": "VeridonNetzwerk",
+  "description": "A bold black layout with yellow accents, featuring a central pie gauge and four quadrant blocks showing system metrics. It displays CPU temperature, clock, and load, GPU load and clock, RAM usage and free space, and network download and upload speeds.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "English",
+    "clean",
+    "bold"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "monitor"
+  ],
+  "details": {
+    "style": "clean, bold",
+    "color": "black, yellow",
+    "accent": "white, beige"
+  },
+  "file": "themes/simple-yellow-gauge.detheme",
+  "preview": "previews/simple-yellow-gauge.png",
+  "anim": "previews/simple-yellow-gauge.gif",
+  "size": 43718,
+  "sha256": "fcaaf8ea6c11ca405856f36b2a4c9e956f6be3a9902bfeb8c23b23b1c9fb089d",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "takattila",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "53123b30198820a6"
+}
