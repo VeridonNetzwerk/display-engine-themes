@@ -1,0 +1,36 @@
+{
+  "id": "beach-umbrella-vertical",
+  "title": "Beach Umbrella Vertical",
+  "author": "VeridonNetzwerk",
+  "description": "A cheerful beach umbrella motif with red and white stripes, set against a warm sunset sky and sandy shore. It displays CPU and GPU load and temperature, RAM usage, download and upload speeds, and the current time.",
+  "display": "",
+  "width": 80,
+  "height": 160,
+  "tags": [
+    "English",
+    "clean",
+    "beach"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "seasonal"
+  ],
+  "details": {
+    "style": "clean",
+    "motif": "beach",
+    "color": "black",
+    "accent": "red, orange"
+  },
+  "file": "themes/beach-umbrella-vertical.detheme",
+  "preview": "previews/beach-umbrella-vertical.png",
+  "anim": "previews/beach-umbrella-vertical.gif",
+  "size": 1596287,
+  "sha256": "e0367aa9a17d29442bb75aa023ad23df7e8ae818d15e3d1cb95416d787279b87",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "WeActStudio",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "dc6019b7269477de"
+}
