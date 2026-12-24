@@ -2360,8 +2360,11 @@ def drop_false_origin(store):
 def drop_size_suffixes(store):
     """Wartende Einreichungen von Größenzusätzen im Namen befreien."""
     for x in store.all():
-        if x["status"] == "pending" and x.get("title") != album_name(x.get("title", "")):
-            x["title"] = album_name(x["title"])
+        title = x.get("title", "")
+        # Anderes Motiv als das Album „Gabimaru – Flames“: eigener Name, sonst verschmelzen beide.
+        new = "Gabimaru – Hell's Fire" if title == "Gabimaru – Flames (1920x462)" else album_name(title)
+        if x["status"] == "pending" and new != title:
+            x["title"] = new
             store.save(x)
 
 
