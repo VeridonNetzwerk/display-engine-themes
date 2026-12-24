@@ -1,0 +1,35 @@
+{
+  "id": "simple-neon-gauge",
+  "title": "Simple Neon Gauge",
+  "author": "VeridonNetzwerk",
+  "description": "A bold neon layout with magenta borders on black, showing a large pink circular gauge and four boxed sections. It displays CPU temperature, clock and load, GPU clock and load, RAM usage and free space, and download and upload speeds.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "English",
+    "neon",
+    "bold"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "abstract"
+  ],
+  "details": {
+    "style": "neon, bold",
+    "color": "black, purple",
+    "accent": "pink, magenta"
+  },
+  "file": "themes/simple-neon-gauge.detheme",
+  "preview": "previews/simple-neon-gauge.png",
+  "anim": "previews/simple-neon-gauge.gif",
+  "size": 46406,
+  "sha256": "9cc00a9842a4b5c07df4cd4fcf0f1c4324b27a0d49f71ad1b98de8dd69a7174c",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "takattila",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "5e02257a08668e69"
+}
