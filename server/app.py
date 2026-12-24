@@ -2400,6 +2400,9 @@ class Handler(BaseHTTPRequestHandler):
     def api_worker_get(self, p, q):
         if not self.worker_ok():
             return
+        if p == "/api/worker/list":
+            return self.json(200, {"jobs": [{"job": j, "sha256": e.get("sha256", ""), "title": e.get("title", "")}
+                                            for j, e, _ in worker_jobs()]})
         if p == "/api/worker/next":
             skip = set((q.get("skip") or [""])[0].split(","))
             for job, entry, path in worker_jobs():

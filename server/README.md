@@ -199,7 +199,8 @@ gekürzter Hash davon in `stats.json`. `GET /api/votes` liefert die Zahlen als
 Ohne Server: `python tools/rules.py`.
 
 **Bildprüfung** (`tools/worker.py`, freiwillig) läuft auf dem eigenen PC mit einer lokalen KI (Magnitude) und sucht
-Hardware-Namen, Texte und Figuren, die im Bild stecken.
+Hardware-Namen, Texte und Figuren, die im Bild stecken. Figuren bestimmt er in drei Versuchen mit
+Gegenprobe; was er nicht kennt, meldet er als unsicher. Dazu vergleicht er die Bilder aller Themes und meldet Duplikate.
 
 1. Auf dem PC: `python tools/worker.py --einrichten`. Das legt den Schlüssel in den Windows-Tresor und zeigt eine
    Zeile `WORKER_KEY=…`.

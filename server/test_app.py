@@ -76,6 +76,36 @@ class Rules(unittest.TestCase):
         self.assertEqual(rules.QUESTIONS, app.QUESTIONS)
 
 
+class Duplicates(unittest.TestCase):
+    def test_same_variant_other(self):
+        import worker
+        full = (1 << 128) - 1
+        one = {"title": "Eins", "preview": f"{full:x}", "pics": [f"{full:x}"], "color": [10] * 48, "shape": 1.5}
+        index = {"p-1": one, "p-2": dict(one, title="Rot", color=[90] * 48),
+                 "p-3": dict(one, title="Fremd", preview="f0f0", pics=["0"])}
+        out = worker.duplicates("s-9", one, index)
+        self.assertEqual([(f["code"], "Eins" in f["text"], "Rot" in f["text"], "Fremd" in f["text"]) for f in out],
+                         [("ai-duplicate", True, False, False), ("ai-similar", False, True, False)])
+        self.assertEqual(worker.duplicates("p-1", one, {"p-1": one}), [])
+
+    def test_related(self):
+        import worker
+        self.assertTrue(worker.related("2B (YoRHa)", "2bnierautomata"))
+        self.assertTrue(worker.related("Kirby series", "kirbygame"))
+        self.assertFalse(worker.related("The Destined One", "themeatheme"))
+
+    def test_identify_needs_agreement(self):
+        import worker
+
+        def fake(names, correct):
+            it = iter(names)
+            return lambda prompt, png, effort: ({"character": next(it), "work": "", "sure": 90} if prompt == worker.WHO
+                                                else {"correct": correct, "sure": 90})
+        self.assertEqual(worker.identify([b""], fake(["Miku", "Miku", "Miku"], True))[2], 90)
+        self.assertEqual(worker.identify([b""], fake(["Miku", "", ""], True))[2], 54)
+        self.assertEqual(worker.identify([b""], fake(["Miku", "Miku", "Miku"], False)), ("", "", 0))
+
+
 class Server(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -176,6 +206,9 @@ class Server(unittest.TestCase):
         self.assertEqual(set(job["entry"]), set(app.WORKER_FIELDS), "keine Kontodaten")
         self.assertEqual(self.go("GET", "/api/worker/theme?job=" + job["job"], **a)[0], 200)
         self.assertEqual(self.go("GET", "/api/worker/theme?job=../server.env", **a)[0], 404)
+        jobs = json.loads(self.go("GET", "/api/worker/list", **a)[1])["jobs"]
+        self.assertIn(job["job"], [j["job"] for j in jobs])
+        self.assertEqual(set(jobs[0]), {"job", "sha256", "title"})
         for bad in ("x", [{"level": "ok", "text": "a"}], [{"level": "problem"}]):
             self.assertEqual(self.report(a, job, bad), 400)
         self.assertEqual(self.report(a, dict(job, sha256="0"), []), 400)
