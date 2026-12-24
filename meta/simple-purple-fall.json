@@ -1,0 +1,33 @@
+{
+  "id": "simple-purple-fall",
+  "title": "Simple Purple Fall",
+  "author": "VeridonNetzwerk",
+  "description": "A bold, high-contrast layout featuring large black numerals on vibrant magenta blocks against a black background. It displays CPU load, CPU temperature, GPU load, and RAM usage in a vertical arrangement.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "English",
+    "bold"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "style": "bold",
+    "color": "magenta",
+    "accent": "black"
+  },
+  "file": "themes/simple-purple-fall.detheme",
+  "preview": "previews/simple-purple-fall.png",
+  "anim": "previews/simple-purple-fall.gif",
+  "size": 28748,
+  "sha256": "31002d72f487751ad8bb008e8f14e8e832b8a8078762910112d44766de12c60d",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "takattila",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "28095b000150ec33"
+}
