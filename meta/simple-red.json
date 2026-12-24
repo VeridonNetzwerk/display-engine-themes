@@ -1,0 +1,35 @@
+{
+  "id": "simple-red",
+  "title": "Simple Red",
+  "author": "VeridonNetzwerk",
+  "description": "A bold red and black layout with large numeric readouts and hardware labels in a clean grid. It shows CPU load, CPU temperature, GPU load, and RAM usage.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "English",
+    "bold",
+    "clean"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "monitor"
+  ],
+  "details": {
+    "style": "bold, clean",
+    "color": "red, black",
+    "accent": "white"
+  },
+  "file": "themes/simple-red.detheme",
+  "preview": "previews/simple-red.png",
+  "anim": "previews/simple-red.gif",
+  "size": 27237,
+  "sha256": "566163613bf0ae5488ac0ac3dbe4aeb26da8031f52b1447e24622d92b0d3670d",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "takattila",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "52ffd294940d4ad1"
+}
