@@ -1,0 +1,36 @@
+{
+  "id": "misty-peaks",
+  "title": "Misty Peaks",
+  "author": "VeridonNetzwerk",
+  "description": "A serene winter landscape with snow-capped mountains, pine forests, and a soft blue sky dotted with glowing particles. Displays CPU temperature, CPU load, and GPU load with clean progress bars.",
+  "display": "",
+  "width": 480,
+  "height": 480,
+  "tags": [
+    "English",
+    "clean",
+    "landscape"
+  ],
+  "category": "nature",
+  "categories": [
+    "nature",
+    "minimal"
+  ],
+  "details": {
+    "style": "clean",
+    "motif": "landscape",
+    "color": "blue, white",
+    "accent": "gray"
+  },
+  "file": "themes/misty-peaks.detheme",
+  "preview": "previews/misty-peaks.png",
+  "anim": "previews/misty-peaks.gif",
+  "size": 567063,
+  "sha256": "55a7aa40bf7bf8c687a07daaf2a9dc87a7a6630a0a0a6b9b242c07cdb962aded",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "mathoudebine",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "9b48cc9b204e0602"
+}
