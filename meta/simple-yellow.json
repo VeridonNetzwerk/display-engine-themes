@@ -1,0 +1,33 @@
+{
+  "id": "simple-yellow",
+  "title": "Simple Yellow",
+  "author": "VeridonNetzwerk",
+  "description": "Bold yellow blocks on black background with large black numbers and gray labels. Shows CPU load, CPU temperature, GPU load, and RAM usage in a clean grid layout.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "English",
+    "bold"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "style": "bold",
+    "color": "yellow, black",
+    "accent": "gray"
+  },
+  "file": "themes/simple-yellow.detheme",
+  "preview": "previews/simple-yellow.png",
+  "anim": "previews/simple-yellow.gif",
+  "size": 26952,
+  "sha256": "c7b96c7003eda38dcb0d7efe687458a264bbd6e15902231db21c33e2596aa54d",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "takattila",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "4d116bf2532f2161"
+}
