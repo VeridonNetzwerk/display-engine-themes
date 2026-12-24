@@ -1,0 +1,35 @@
+{
+  "id": "slate-hardware-large",
+  "title": "Slate Hardware Large",
+  "author": "VeridonNetzwerk",
+  "description": "A cool steel-blue layout with flat gray hardware icons and bold white text, giving a clean technical look. It shows CPU and GPU temperatures, clock speeds, load bars, RAM and VRAM usage, disk space, weather and date-time.",
+  "display": "",
+  "width": 800,
+  "height": 1280,
+  "tags": [
+    "English",
+    "minimal",
+    "clean"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "monitor"
+  ],
+  "details": {
+    "style": "minimal, clean",
+    "color": "gray, blue",
+    "accent": "white, blue"
+  },
+  "file": "themes/slate-hardware-large.detheme",
+  "preview": "previews/slate-hardware-large.png",
+  "anim": "previews/slate-hardware-large.gif",
+  "size": 478040,
+  "sha256": "3dadaa91b29c3ee54aa5187fc0a7cf620d2ed4a85372176f7fe357682d2265a9",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "alexwbaule",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "741b8f4945fbd6d5"
+}
