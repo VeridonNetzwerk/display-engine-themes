@@ -1,0 +1,34 @@
+{
+  "id": "dragon-ball-split",
+  "title": "Dragon Ball Split",
+  "author": "VeridonNetzwerk",
+  "description": "This Dragon Ball Split design features vibrant geometric layout with bold diagonal color blocks in orange, green, blue, and pink. It showcases Dragon Ball Super Saiyan Goku artwork alongside system monitoring data including CPU, GPU, RAM, and hard disk values.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "English",
+    "Dragon Ball"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "Dragon Ball",
+    "character": "Goku",
+    "color": "orange, green",
+    "accent": "white, black"
+  },
+  "file": "themes/dragon-ball-split.detheme",
+  "preview": "previews/dragon-ball-split.png",
+  "anim": "previews/dragon-ball-split.gif",
+  "size": 932761,
+  "sha256": "59f62eafa4fba8b9ace5db2cb62a9b6c44a499c81ae6c293b136c9fe27cbe935",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "mathoudebine",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "173296541cde7f6f"
+}
