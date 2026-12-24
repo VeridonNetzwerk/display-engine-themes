@@ -1,0 +1,37 @@
+{
+  "id": "simple-cyberpunk-gauge",
+  "title": "Simple Cyberpunk Gauge",
+  "author": "VeridonNetzwerk",
+  "description": "A bold cyberpunk layout with yellow borders on black, showing cyan and lime data blocks. It displays CPU temperature, clock and load, GPU clock and load, RAM usage and free space, and SSD download and upload speeds.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "English",
+    "cyberpunk",
+    "bold",
+    "circuit board"
+  ],
+  "category": "scifi",
+  "categories": [
+    "scifi",
+    "minimal"
+  ],
+  "details": {
+    "style": "cyberpunk, bold",
+    "motif": "circuit board",
+    "color": "black",
+    "accent": "yellow, cyan"
+  },
+  "file": "themes/simple-cyberpunk-gauge.detheme",
+  "preview": "previews/simple-cyberpunk-gauge.png",
+  "anim": "previews/simple-cyberpunk-gauge.gif",
+  "size": 45494,
+  "sha256": "0a208d66260f64522aa336b3d01e2b36dc90cfacdd76c197a304298726f80b61",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "takattila",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "8615e9740f456b2e"
+}
