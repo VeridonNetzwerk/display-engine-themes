@@ -1,0 +1,33 @@
+{
+  "id": "neon-telemetry",
+  "title": "Neon Telemetry",
+  "author": "VeridonNetzwerk",
+  "description": "A dark sci-fi dashboard with glowing cyan and magenta rings, gauges, and a central circular readout against a deep blue background. It shows CPU and GPU load, clock, and temperature, RAM and VRAM usage, disk space, network speed, and date/time.",
+  "display": "",
+  "width": 480,
+  "height": 320,
+  "tags": [
+    "English",
+    "futuristic"
+  ],
+  "category": "scifi",
+  "categories": [
+    "scifi"
+  ],
+  "details": {
+    "style": "futuristic",
+    "color": "blue, cyan",
+    "accent": "magenta, pink"
+  },
+  "file": "themes/neon-telemetry.detheme",
+  "preview": "previews/neon-telemetry.png",
+  "anim": "previews/neon-telemetry.gif",
+  "size": 573217,
+  "sha256": "85b4489c5661f3dd7e70c4f393e087c3113a45afc12d5108d1f5646633834fd6",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "mathoudebine",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "060d1ebc652e64cc"
+}
