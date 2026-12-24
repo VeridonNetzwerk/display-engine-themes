@@ -1,0 +1,34 @@
+{
+  "id": "simple-purple",
+  "title": "Simple Purple",
+  "author": "VeridonNetzwerk",
+  "description": "Bold magenta blocks against a black background create a striking, high-contrast layout. It displays CPU load, CPU temperature, GPU load, and RAM usage in large, readable numbers.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "English",
+    "bold"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "monitor"
+  ],
+  "details": {
+    "style": "bold",
+    "color": "black, magenta",
+    "accent": "white"
+  },
+  "file": "themes/simple-purple.detheme",
+  "preview": "previews/simple-purple.png",
+  "anim": "previews/simple-purple.gif",
+  "size": 26922,
+  "sha256": "bde33dd28991b78ebb34a76796492bd1857c9e1dee06abd2d9f86f1a8ff68d5a",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "takattila",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "f6628d72b197ea20"
+}
