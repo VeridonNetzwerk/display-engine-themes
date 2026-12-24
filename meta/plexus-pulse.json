@@ -1,0 +1,37 @@
+{
+  "id": "plexus-pulse",
+  "title": "Plexus Pulse",
+  "author": "VeridonNetzwerk",
+  "description": "A dark purple interface features glowing geometric wireframe structures floating against a deep violet background. The layout displays system metrics including processor and graphics load alongside memory usage in circular gauges.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "English",
+    "futuristic",
+    "neon",
+    "network"
+  ],
+  "category": "scifi",
+  "categories": [
+    "scifi",
+    "abstract"
+  ],
+  "details": {
+    "style": "futuristic, neon",
+    "motif": "network",
+    "color": "purple, black",
+    "accent": "white, pink"
+  },
+  "file": "themes/plexus-pulse.detheme",
+  "preview": "previews/plexus-pulse.png",
+  "anim": "previews/plexus-pulse.gif",
+  "size": 1531890,
+  "sha256": "e87f109859db9c7f8c4a2f7435d52fb248f8f3dd620d9409cf159328670bd4ed",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "upir",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "3169ae9f2fbba98d"
+}
