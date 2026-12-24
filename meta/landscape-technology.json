@@ -1,0 +1,34 @@
+{
+  "id": "landscape-technology",
+  "title": "Landscape Technology",
+  "author": "VeridonNetzwerk",
+  "description": "Dark gray panels with purple rings and blue bars show system stats over subtle tech textures. It displays CPU and GPU load, temperature, clock, RAM usage, disk space, network speed, and date/time.",
+  "display": "",
+  "width": 480,
+  "height": 320,
+  "tags": [
+    "English",
+    "clean"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "scifi"
+  ],
+  "details": {
+    "style": "clean",
+    "color": "gray, black",
+    "accent": "purple, blue"
+  },
+  "file": "themes/landscape-technology.detheme",
+  "preview": "previews/landscape-technology.png",
+  "anim": "previews/landscape-technology.gif",
+  "size": 323209,
+  "sha256": "4a80e5b1c1a6dc026b1fc9650ea7a1af24addb7365bfa38721aad33cc64824e8",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "A Blade Of Grass",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "4a0d3a3435014cf5"
+}
