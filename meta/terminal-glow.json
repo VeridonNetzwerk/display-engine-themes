@@ -1,0 +1,35 @@
+{
+  "id": "terminal-glow",
+  "title": "Terminal Glow",
+  "author": "VeridonNetzwerk",
+  "description": "A dark terminal-style layout with glowing green gauges, hexagonal frames, and monospaced text over a faint command-line background. It shows CPU clock, load, temperature, RAM usage and free space, disk space, network download and upload speeds, and date and time.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "English",
+    "retro",
+    "technical"
+  ],
+  "category": "scifi",
+  "categories": [
+    "scifi",
+    "minimal"
+  ],
+  "details": {
+    "style": "retro, technical",
+    "color": "green, black",
+    "accent": "green"
+  },
+  "file": "themes/terminal-glow.detheme",
+  "preview": "previews/terminal-glow.png",
+  "anim": "previews/terminal-glow.gif",
+  "size": 360660,
+  "sha256": "302f3b8a42741a9b070d137242cdd8e473404794dea22ec5b6c3d94f4bfe2b3e",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "turing-smart-screen-python",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "fe5d2ffc34080ef1"
+}
