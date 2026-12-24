@@ -1,0 +1,35 @@
+{
+  "id": "slate-hardware",
+  "title": "Slate Hardware",
+  "author": "VeridonNetzwerk",
+  "description": "A clean, flat-design layout on a muted slate-blue background with simple icons and progress bars. It displays CPU and GPU temperature, load, clock, RAM usage, disk space, weather, and date/time.",
+  "display": "",
+  "width": 480,
+  "height": 800,
+  "tags": [
+    "English",
+    "minimal",
+    "clean"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "monitor"
+  ],
+  "details": {
+    "style": "minimal, clean",
+    "color": "gray, blue",
+    "accent": "white, blue"
+  },
+  "file": "themes/slate-hardware.detheme",
+  "preview": "previews/slate-hardware.png",
+  "anim": "previews/slate-hardware.gif",
+  "size": 272555,
+  "sha256": "4381415ae45c7ecceb34a12de06a87c85411b56248192d8e1479dc6d2fe0e434",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "alexwbaule",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "a0e4ce8db3f51df3"
+}
