@@ -1,0 +1,35 @@
+{
+  "id": "simple-fire-gauge",
+  "title": "Simple Fire Gauge",
+  "author": "VeridonNetzwerk",
+  "description": "Bold black panels with red borders and yellow-orange gauges create a fiery, industrial mood. It shows CPU temperature, clock, and load, GPU clock and load, RAM used and free, and SSD/network download and upload speeds.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "English",
+    "bold",
+    "technical"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "monitor"
+  ],
+  "details": {
+    "style": "bold, technical",
+    "color": "black, orange",
+    "accent": "red, white"
+  },
+  "file": "themes/simple-fire-gauge.detheme",
+  "preview": "previews/simple-fire-gauge.png",
+  "anim": "previews/simple-fire-gauge.gif",
+  "size": 44009,
+  "sha256": "d99cce1aefc71a783f168b49639d16ca5ed884d7142d3897e29134300f8809e8",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "takattila",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "5c90fdf0a835b333"
+}
