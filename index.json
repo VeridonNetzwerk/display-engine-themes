@@ -10,19 +10,15 @@
       "width": 320,
       "height": 480,
       "tags": [
-        "English",
-        "retro",
-        "technical"
+        "English"
       ],
       "category": "scifi",
       "categories": [
-        "scifi",
-        "minimal"
+        "scifi"
       ],
       "details": {
-        "style": "retro, technical",
-        "color": "green, black",
-        "accent": "green"
+        "accent": "green",
+        "color": "green, black"
       },
       "file": "themes/terminal-glow.detheme",
       "preview": "previews/terminal-glow.png",
@@ -49,19 +45,15 @@
       "display": "",
       "width": 480,
       "height": 480,
-      "tags": [
-        "English",
-        "clean"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
-        "minimal",
-        "monitor"
+        "minimal"
       ],
       "details": {
-        "style": "clean",
+        "accent": "white",
         "color": "black, cyan",
-        "accent": "white"
+        "style": "clean"
       },
       "file": "themes/teal-pulse.detheme",
       "preview": "previews/teal-pulse.png",
@@ -91,21 +83,16 @@
       "width": 480,
       "height": 480,
       "tags": [
-        "English",
-        "monochrome",
-        "clean",
-        "mountains"
+        "English"
       ],
       "category": "nature",
       "categories": [
-        "nature",
-        "minimal"
+        "nature"
       ],
       "details": {
-        "style": "monochrome, clean",
-        "motif": "mountains",
+        "accent": "black",
         "color": "gray, white",
-        "accent": "black"
+        "motif": "mountains"
       },
       "file": "themes/summit-frost.detheme",
       "preview": "previews/summit-frost.png",
@@ -135,20 +122,16 @@
       "width": 1280,
       "height": 800,
       "tags": [
-        "English",
-        "clean",
-        "starry sky"
+        "English"
       ],
       "category": "nature",
       "categories": [
-        "nature",
-        "minimal"
+        "nature"
       ],
       "details": {
-        "style": "clean",
-        "motif": "starry sky",
+        "accent": "white",
         "color": "blue, white",
-        "accent": "white"
+        "motif": "starry sky"
       },
       "file": "themes/starry-night-grid-large.detheme",
       "preview": "previews/starry-night-grid-large.png",
@@ -178,20 +161,16 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "English",
-        "dark",
-        "starry sky"
+        "English"
       ],
       "category": "nature",
       "categories": [
-        "nature",
-        "minimal"
+        "nature"
       ],
       "details": {
-        "style": "dark",
-        "motif": "starry sky",
+        "accent": "white",
         "color": "blue, black",
-        "accent": "white"
+        "motif": "starry sky"
       },
       "file": "themes/starry-night-grid.detheme",
       "preview": "previews/starry-night-grid.png",
@@ -221,20 +200,16 @@
       "width": 480,
       "height": 320,
       "tags": [
-        "English",
-        "clean",
-        "starry sky"
+        "English"
       ],
       "category": "nature",
       "categories": [
-        "nature",
-        "minimal"
+        "nature"
       ],
       "details": {
-        "style": "clean",
-        "motif": "starry sky",
+        "accent": "white",
         "color": "blue, white",
-        "accent": "white"
+        "motif": "starry sky"
       },
       "file": "themes/starry-night-fields.detheme",
       "preview": "previews/starry-night-fields.png",
@@ -264,18 +239,15 @@
       "width": 480,
       "height": 800,
       "tags": [
-        "English",
-        "pixel art",
-        "clean"
+        "English"
       ],
-      "category": "minimal",
+      "category": "monitor",
       "categories": [
-        "minimal"
+        "monitor"
       ],
       "details": {
-        "style": "pixel art, clean",
-        "color": "gray",
-        "accent": "blue, white"
+        "accent": "blue, white",
+        "color": "gray"
       },
       "file": "themes/slate-hardware-radial.detheme",
       "preview": "previews/slate-hardware-radial.png",
@@ -305,19 +277,15 @@
       "width": 800,
       "height": 1280,
       "tags": [
-        "English",
-        "minimal",
-        "clean"
+        "English"
       ],
-      "category": "minimal",
+      "category": "monitor",
       "categories": [
-        "minimal",
         "monitor"
       ],
       "details": {
-        "style": "minimal, clean",
-        "color": "gray, blue",
-        "accent": "white, blue"
+        "accent": "white, blue",
+        "color": "gray, blue"
       },
       "file": "themes/slate-hardware-large.detheme",
       "preview": "previews/slate-hardware-large.png",
@@ -348,19 +316,15 @@
       "width": 480,
       "height": 800,
       "tags": [
-        "English",
-        "minimal",
-        "clean"
+        "English"
       ],
-      "category": "minimal",
+      "category": "monitor",
       "categories": [
-        "minimal",
         "monitor"
       ],
       "details": {
-        "style": "minimal, clean",
-        "color": "gray, blue",
-        "accent": "white, blue"
+        "accent": "white, blue",
+        "color": "gray, blue"
       },
       "file": "themes/slate-hardware.detheme",
       "preview": "previews/slate-hardware.png",
@@ -390,19 +354,16 @@
       "width": 320,
       "height": 480,
       "tags": [
-        "English",
-        "clean",
-        "bold"
+        "English"
       ],
       "category": "minimal",
       "categories": [
-        "minimal",
-        "monitor"
+        "minimal"
       ],
       "details": {
-        "style": "clean, bold",
+        "accent": "white, beige",
         "color": "black, yellow",
-        "accent": "white, beige"
+        "style": "clean, bold"
       },
       "file": "themes/simple-yellow-gauge.detheme",
       "preview": "previews/simple-yellow-gauge.png",
@@ -429,19 +390,15 @@
       "display": "",
       "width": 320,
       "height": 480,
-      "tags": [
-        "English",
-        "bold",
-        "minimal"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
       ],
       "details": {
-        "style": "bold, minimal",
+        "accent": "black",
         "color": "yellow, black",
-        "accent": "black"
+        "style": "bold"
       },
       "file": "themes/simple-yellow-fall.detheme",
       "preview": "previews/simple-yellow-fall.png",
@@ -468,18 +425,15 @@
       "display": "",
       "width": 320,
       "height": 480,
-      "tags": [
-        "English",
-        "bold"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
       ],
       "details": {
-        "style": "bold",
+        "accent": "gray",
         "color": "yellow, black",
-        "accent": "gray"
+        "style": "bold"
       },
       "file": "themes/simple-yellow.detheme",
       "preview": "previews/simple-yellow.png",
@@ -507,18 +461,16 @@
       "width": 320,
       "height": 480,
       "tags": [
-        "English",
-        "clean",
-        "bold"
+        "English"
       ],
       "category": "minimal",
       "categories": [
         "minimal"
       ],
       "details": {
-        "style": "clean, bold",
+        "accent": "white",
         "color": "red",
-        "accent": "white"
+        "style": "clean, bold"
       },
       "file": "themes/simple-red-gauge-on-red.detheme",
       "preview": "previews/simple-red-gauge-on-red.png",
@@ -546,19 +498,16 @@
       "width": 320,
       "height": 480,
       "tags": [
-        "English",
-        "clean",
-        "bold"
+        "English"
       ],
       "category": "minimal",
       "categories": [
-        "minimal",
-        "monitor"
+        "minimal"
       ],
       "details": {
-        "style": "clean, bold",
+        "accent": "white, pink",
         "color": "black, red",
-        "accent": "white, pink"
+        "style": "clean, bold"
       },
       "file": "themes/simple-red-gauge.detheme",
       "preview": "previews/simple-red-gauge.png",
@@ -585,18 +534,15 @@
       "display": "",
       "width": 320,
       "height": 480,
-      "tags": [
-        "English",
-        "bold"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
       ],
       "details": {
-        "style": "bold",
+        "accent": "black, white",
         "color": "red, orange",
-        "accent": "black, white"
+        "style": "bold"
       },
       "file": "themes/simple-red-fall.detheme",
       "preview": "previews/simple-red-fall.png",
@@ -623,20 +569,15 @@
       "display": "",
       "width": 320,
       "height": 480,
-      "tags": [
-        "English",
-        "bold",
-        "clean"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
-        "minimal",
-        "monitor"
+        "minimal"
       ],
       "details": {
-        "style": "bold, clean",
+        "accent": "white",
         "color": "red, black",
-        "accent": "white"
+        "style": "bold, clean"
       },
       "file": "themes/simple-red.detheme",
       "preview": "previews/simple-red.png",
@@ -664,19 +605,16 @@
       "width": 320,
       "height": 480,
       "tags": [
-        "English",
-        "clean",
-        "neon"
+        "English"
       ],
       "category": "minimal",
       "categories": [
-        "minimal",
-        "monitor"
+        "minimal"
       ],
       "details": {
-        "style": "clean, neon",
+        "accent": "magenta, white",
         "color": "black, purple",
-        "accent": "magenta, white"
+        "style": "clean, neon"
       },
       "file": "themes/simple-purple-gauge.detheme",
       "preview": "previews/simple-purple-gauge.png",
@@ -703,18 +641,15 @@
       "display": "",
       "width": 320,
       "height": 480,
-      "tags": [
-        "English",
-        "bold"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
       ],
       "details": {
-        "style": "bold",
+        "accent": "black",
         "color": "magenta",
-        "accent": "black"
+        "style": "bold"
       },
       "file": "themes/simple-purple-fall.detheme",
       "preview": "previews/simple-purple-fall.png",
@@ -741,19 +676,15 @@
       "display": "",
       "width": 320,
       "height": 480,
-      "tags": [
-        "English",
-        "bold"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
-        "minimal",
-        "monitor"
+        "minimal"
       ],
       "details": {
-        "style": "bold",
+        "accent": "white",
         "color": "black, magenta",
-        "accent": "white"
+        "style": "bold"
       },
       "file": "themes/simple-purple.detheme",
       "preview": "previews/simple-purple.png",
@@ -781,19 +712,16 @@
       "width": 320,
       "height": 480,
       "tags": [
-        "English",
-        "clean",
-        "bold"
+        "English"
       ],
       "category": "minimal",
       "categories": [
-        "minimal",
-        "monitor"
+        "minimal"
       ],
       "details": {
-        "style": "clean, bold",
+        "accent": "white, orange",
         "color": "black, orange",
-        "accent": "white, orange"
+        "style": "clean, bold"
       },
       "file": "themes/simple-orange-gauge.detheme",
       "preview": "previews/simple-orange-gauge.png",
@@ -821,19 +749,16 @@
       "width": 320,
       "height": 480,
       "tags": [
-        "English",
-        "neon",
-        "bold"
+        "English"
       ],
       "category": "minimal",
       "categories": [
-        "minimal",
-        "abstract"
+        "minimal"
       ],
       "details": {
-        "style": "neon, bold",
+        "accent": "pink, magenta",
         "color": "black, purple",
-        "accent": "pink, magenta"
+        "style": "neon, bold"
       },
       "file": "themes/simple-neon-gauge.detheme",
       "preview": "previews/simple-neon-gauge.png",
@@ -861,19 +786,16 @@
       "width": 320,
       "height": 480,
       "tags": [
-        "English",
-        "clean",
-        "bold"
+        "English"
       ],
       "category": "minimal",
       "categories": [
-        "minimal",
-        "monitor"
+        "minimal"
       ],
       "details": {
-        "style": "clean, bold",
+        "accent": "white",
         "color": "black, green",
-        "accent": "white"
+        "style": "clean, bold"
       },
       "file": "themes/simple-green-gauge.detheme",
       "preview": "previews/simple-green-gauge.png",
@@ -901,19 +823,16 @@
       "width": 320,
       "height": 480,
       "tags": [
-        "English",
-        "bold",
-        "technical"
+        "English"
       ],
       "category": "minimal",
       "categories": [
-        "minimal",
-        "monitor"
+        "minimal"
       ],
       "details": {
-        "style": "bold, technical",
+        "accent": "red, white",
         "color": "black, orange",
-        "accent": "red, white"
+        "style": "bold"
       },
       "file": "themes/simple-fire-gauge.detheme",
       "preview": "previews/simple-fire-gauge.png",
@@ -942,20 +861,16 @@
       "height": 480,
       "tags": [
         "English",
-        "cyberpunk",
-        "bold",
         "circuit board"
       ],
-      "category": "scifi",
+      "category": "minimal",
       "categories": [
-        "scifi",
         "minimal"
       ],
       "details": {
-        "style": "cyberpunk, bold",
-        "motif": "circuit board",
+        "accent": "yellow, cyan",
         "color": "black",
-        "accent": "yellow, cyan"
+        "style": "bold"
       },
       "file": "themes/simple-cyberpunk-gauge.detheme",
       "preview": "previews/simple-cyberpunk-gauge.png",
@@ -983,18 +898,16 @@
       "width": 320,
       "height": 480,
       "tags": [
-        "English",
-        "clean",
-        "bold"
+        "English"
       ],
       "category": "minimal",
       "categories": [
         "minimal"
       ],
       "details": {
-        "style": "clean, bold",
+        "accent": "white, blue",
         "color": "black, blue",
-        "accent": "white, blue"
+        "style": "clean"
       },
       "file": "themes/simple-blue-gauge.detheme",
       "preview": "previews/simple-blue-gauge.png",
@@ -1022,18 +935,16 @@
       "width": 160,
       "height": 80,
       "tags": [
-        "English",
-        "retro",
-        "technical"
+        "English"
       ],
       "category": "minimal",
       "categories": [
         "minimal"
       ],
       "details": {
-        "style": "retro, technical",
+        "accent": "yellow, green",
         "color": "black",
-        "accent": "yellow, green"
+        "style": "retro"
       },
       "file": "themes/retro-gauge.detheme",
       "preview": "previews/retro-gauge.png",
@@ -1061,19 +972,16 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "English",
-        "clean",
-        "dark"
+        "English"
       ],
       "category": "minimal",
       "categories": [
-        "minimal",
-        "abstract"
+        "minimal"
       ],
       "details": {
-        "style": "clean, dark",
+        "accent": "blue, white",
         "color": "black, purple",
-        "accent": "blue, white"
+        "style": "clean, dark"
       },
       "file": "themes/purple-nebula.detheme",
       "preview": "previews/purple-nebula.png",
@@ -1104,10 +1012,7 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "English",
-        "futuristic",
-        "neon",
-        "network"
+        "English"
       ],
       "category": "scifi",
       "categories": [
@@ -1115,10 +1020,9 @@
         "abstract"
       ],
       "details": {
-        "style": "futuristic, neon",
-        "motif": "network",
+        "accent": "white, pink",
         "color": "purple, black",
-        "accent": "white, pink"
+        "style": "neon"
       },
       "file": "themes/plexus-pulse.detheme",
       "preview": "previews/plexus-pulse.png",
@@ -1149,20 +1053,15 @@
       "width": 480,
       "height": 320,
       "tags": [
-        "English",
-        "clean",
-        "space"
+        "English"
       ],
       "category": "scifi",
       "categories": [
-        "scifi",
-        "minimal"
+        "scifi"
       ],
       "details": {
-        "style": "clean",
-        "motif": "space",
-        "color": "black, white",
-        "accent": "cyan"
+        "accent": "cyan",
+        "color": "black, white"
       },
       "file": "themes/orbital-status.detheme",
       "preview": "previews/orbital-status.png",
@@ -1192,17 +1091,15 @@
       "width": 480,
       "height": 320,
       "tags": [
-        "English",
-        "futuristic"
+        "English"
       ],
       "category": "scifi",
       "categories": [
         "scifi"
       ],
       "details": {
-        "style": "futuristic",
-        "color": "blue, cyan",
-        "accent": "magenta, pink"
+        "accent": "magenta, pink",
+        "color": "blue, cyan"
       },
       "file": "themes/neon-telemetry.detheme",
       "preview": "previews/neon-telemetry.png",
@@ -1231,20 +1128,15 @@
       "display": "",
       "width": 480,
       "height": 320,
-      "tags": [
-        "English",
-        "neon",
-        "bold"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
-        "minimal",
-        "abstract"
+        "minimal"
       ],
       "details": {
-        "style": "neon, bold",
+        "accent": "green, red",
         "color": "black",
-        "accent": "green, red"
+        "style": "neon, bold"
       },
       "file": "themes/neon-radials.detheme",
       "preview": "previews/neon-radials.png",
@@ -1275,20 +1167,15 @@
       "height": 320,
       "tags": [
         "English",
-        "retro",
-        "neon",
         "circuit board"
       ],
-      "category": "scifi",
+      "category": "monitor",
       "categories": [
-        "scifi",
         "monitor"
       ],
       "details": {
-        "style": "retro, neon",
-        "motif": "circuit board",
-        "color": "black, cyan",
-        "accent": "orange, red"
+        "accent": "orange, red",
+        "color": "black, cyan"
       },
       "file": "themes/modern-device.detheme",
       "preview": "previews/modern-device.png",
@@ -1318,20 +1205,16 @@
       "width": 480,
       "height": 480,
       "tags": [
-        "English",
-        "clean",
-        "landscape"
+        "English"
       ],
       "category": "nature",
       "categories": [
-        "nature",
-        "minimal"
+        "nature"
       ],
       "details": {
-        "style": "clean",
-        "motif": "landscape",
+        "accent": "gray",
         "color": "blue, white",
-        "accent": "gray"
+        "motif": "mountains, forest"
       },
       "file": "themes/misty-peaks.detheme",
       "preview": "previews/misty-peaks.png",
@@ -1361,8 +1244,7 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "English",
-        "neon"
+        "English"
       ],
       "category": "anime",
       "categories": [
@@ -1370,11 +1252,10 @@
         "music"
       ],
       "details": {
-        "style": "neon",
+        "accent": "cyan, pink",
+        "artist": "Hatsune Miku",
         "character": "Hatsune Miku",
-        "franchise": "Vocaloid",
-        "color": "purple, orange",
-        "accent": "cyan, pink"
+        "color": "purple, orange"
       },
       "file": "themes/miku-neon-case.detheme",
       "preview": "previews/miku-neon-case.png",
@@ -1404,18 +1285,15 @@
       "width": 320,
       "height": 480,
       "tags": [
-        "English",
-        "retro"
+        "English"
       ],
       "category": "scifi",
       "categories": [
-        "scifi",
-        "minimal"
+        "scifi"
       ],
       "details": {
-        "style": "retro",
-        "color": "green, black",
-        "accent": "green"
+        "accent": "green",
+        "color": "green, black"
       },
       "file": "themes/matrix-terminal.detheme",
       "preview": "previews/matrix-terminal.png",
@@ -1443,18 +1321,16 @@
       "width": 480,
       "height": 320,
       "tags": [
-        "English",
-        "clean"
+        "English"
       ],
-      "category": "minimal",
+      "category": "monitor",
       "categories": [
-        "minimal",
-        "scifi"
+        "monitor"
       ],
       "details": {
-        "style": "clean",
+        "accent": "purple, blue",
         "color": "gray, black",
-        "accent": "purple, blue"
+        "hardware": "Intel, ROG (ASUS)"
       },
       "file": "themes/landscape-technology.detheme",
       "preview": "previews/landscape-technology.png",
@@ -1483,20 +1359,15 @@
       "display": "",
       "width": 320,
       "height": 960,
-      "tags": [
-        "English",
-        "gradient",
-        "clean"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
-        "minimal",
-        "abstract"
+        "minimal"
       ],
       "details": {
-        "style": "gradient, clean",
+        "accent": "white",
         "color": "black, purple",
-        "accent": "white"
+        "style": "gradient, clean"
       },
       "file": "themes/gradient-rings-compact.detheme",
       "preview": "previews/gradient-rings-compact.png",
@@ -1532,10 +1403,10 @@
         "anime"
       ],
       "details": {
+        "accent": "white, black",
         "anime": "Dragon Ball",
         "character": "Goku",
-        "color": "orange, green",
-        "accent": "white, black"
+        "color": "orange, green"
       },
       "file": "themes/dragon-ball-split.detheme",
       "preview": "previews/dragon-ball-split.png",
@@ -1566,9 +1437,6 @@
       "width": 480,
       "height": 1920,
       "tags": [
-        "English",
-        "cyberpunk",
-        "technical",
         "city",
         "Cyberpunk 2077"
       ],
@@ -1578,12 +1446,10 @@
         "scifi"
       ],
       "details": {
-        "style": "cyberpunk, technical",
-        "motif": "city",
-        "game": "Cyberpunk 2077",
+        "accent": "cyan, red",
         "character": "V",
         "color": "black, yellow",
-        "accent": "cyan, red"
+        "game": "Cyberpunk 2077"
       },
       "file": "themes/cyberpunk-2077-tall.detheme",
       "preview": "previews/cyberpunk-2077-tall.png",
@@ -1613,19 +1479,15 @@
       "width": 480,
       "height": 320,
       "tags": [
-        "English",
-        "retro",
-        "futuristic"
+        "English"
       ],
       "category": "scifi",
       "categories": [
-        "scifi",
-        "monitor"
+        "scifi"
       ],
       "details": {
-        "style": "retro, futuristic",
-        "color": "blue, orange",
-        "accent": "cyan, red"
+        "accent": "cyan, red",
+        "color": "blue, orange"
       },
       "file": "themes/cyberdeck.detheme",
       "preview": "previews/cyberdeck.png",
@@ -1654,20 +1516,15 @@
       "display": "",
       "width": 480,
       "height": 320,
-      "tags": [
-        "English",
-        "minimal",
-        "clock"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
       ],
       "details": {
-        "style": "minimal",
-        "motif": "clock",
+        "accent": "red, white",
         "color": "black, gray",
-        "accent": "red, white"
+        "style": "clean"
       },
       "file": "themes/big-clock.detheme",
       "preview": "previews/big-clock.png",
@@ -1696,21 +1553,15 @@
       "display": "",
       "width": 80,
       "height": 160,
-      "tags": [
-        "English",
-        "clean",
-        "beach"
-      ],
-      "category": "minimal",
+      "tags": [],
+      "category": "seasonal",
       "categories": [
-        "minimal",
         "seasonal"
       ],
       "details": {
-        "style": "clean",
-        "motif": "beach",
+        "accent": "red, orange",
         "color": "black",
-        "accent": "red, orange"
+        "occasion": "summer"
       },
       "file": "themes/beach-umbrella-vertical.detheme",
       "preview": "previews/beach-umbrella-vertical.png",
@@ -1737,19 +1588,15 @@
       "display": "",
       "width": 160,
       "height": 80,
-      "tags": [
-        "English",
-        "beach"
-      ],
+      "tags": [],
       "category": "seasonal",
       "categories": [
-        "seasonal",
-        "nature"
+        "seasonal"
       ],
       "details": {
-        "motif": "beach",
+        "accent": "red, orange",
         "color": "black",
-        "accent": "red, orange"
+        "occasion": "summer"
       },
       "file": "themes/beach-umbrella.detheme",
       "preview": "previews/beach-umbrella.png",
@@ -1776,22 +1623,15 @@
       "display": "",
       "width": 480,
       "height": 480,
-      "tags": [
-        "English",
-        "clean",
-        "dark",
-        "clock"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
-        "minimal",
-        "scifi"
+        "minimal"
       ],
       "details": {
-        "style": "clean, dark",
-        "motif": "clock",
+        "accent": "purple, white",
         "color": "black, blue",
-        "accent": "purple, white"
+        "style": "clean"
       },
       "file": "themes/aurora-dial.detheme",
       "preview": "previews/aurora-dial.png",
@@ -1821,17 +1661,15 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "English",
-        "clean"
+        "English"
       ],
-      "category": "minimal",
+      "category": "monitor",
       "categories": [
-        "minimal"
+        "monitor"
       ],
       "details": {
-        "style": "clean",
-        "color": "white, gray",
-        "accent": "orange, purple"
+        "accent": "orange, purple",
+        "color": "white, gray"
       },
       "file": "themes/white-sensor.detheme",
       "preview": "previews/white-sensor.png",
@@ -1862,18 +1700,15 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "English",
-        "clean"
+        "English"
       ],
-      "category": "minimal",
+      "category": "monitor",
       "categories": [
-        "minimal",
         "monitor"
       ],
       "details": {
-        "style": "clean",
-        "color": "white",
-        "accent": "purple, colorful"
+        "accent": "purple, colorful",
+        "color": "white"
       },
       "file": "themes/white-dashboard.detheme",
       "preview": "previews/white-dashboard.png",
@@ -1904,18 +1739,16 @@
       "width": 480,
       "height": 480,
       "tags": [
-        "English",
-        "sunset"
+        "English"
       ],
       "category": "nature",
       "categories": [
-        "nature",
-        "minimal"
+        "nature"
       ],
       "details": {
-        "motif": "sunset",
+        "accent": "white",
         "color": "orange, pink",
-        "accent": "white"
+        "motif": "mountains, sunset"
       },
       "file": "themes/twilight-ridge.detheme",
       "preview": "previews/twilight-ridge.png",
@@ -1944,20 +1777,14 @@
       "display": "",
       "width": 480,
       "height": 480,
-      "tags": [
-        "English",
-        "futuristic",
-        "technical"
-      ],
+      "tags": [],
       "category": "scifi",
       "categories": [
-        "scifi",
-        "minimal"
+        "scifi"
       ],
       "details": {
-        "style": "futuristic, technical",
-        "color": "black, cyan",
-        "accent": "cyan"
+        "accent": "cyan",
+        "color": "black, cyan"
       },
       "file": "themes/turing-ring.detheme",
       "preview": "previews/turing-ring.png",
@@ -1986,20 +1813,16 @@
       "display": "",
       "width": 480,
       "height": 480,
-      "tags": [
-        "English",
-        "futuristic",
-        "neon"
-      ],
+      "tags": [],
       "category": "scifi",
       "categories": [
         "scifi",
-        "minimal"
+        "monitor"
       ],
       "details": {
-        "style": "futuristic, neon",
+        "accent": "orange, white",
         "color": "black, cyan",
-        "accent": "orange, white"
+        "hardware": "TUF (ASUS)"
       },
       "file": "themes/tuf-energy-ring.detheme",
       "preview": "previews/tuf-energy-ring.png",
@@ -2029,21 +1852,17 @@
       "height": 320,
       "tags": [
         "English",
-        "retro",
-        "technical",
         "NieR: Automata"
       ],
       "category": "gaming",
       "categories": [
-        "gaming",
-        "anime"
+        "gaming"
       ],
       "details": {
-        "style": "retro, technical",
-        "game": "NieR: Automata",
+        "accent": "black",
         "character": "2B",
         "color": "beige, gray",
-        "accent": "black"
+        "game": "NieR: Automata"
       },
       "file": "themes/system-status.detheme",
       "preview": "previews/system-status.png",
@@ -2072,19 +1891,17 @@
       "display": "",
       "width": 480,
       "height": 320,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "film",
       "categories": [
         "film",
         "scifi"
       ],
       "details": {
-        "franchise": "Star Wars",
+        "accent": "red, blue",
         "character": "Stormtrooper",
         "color": "black, white",
-        "accent": "red, blue"
+        "franchise": "Star Wars"
       },
       "file": "themes/stormtrooper-watch.detheme",
       "preview": "previews/stormtrooper-watch.png",
@@ -2114,19 +1931,15 @@
       "width": 320,
       "height": 480,
       "tags": [
-        "English",
-        "minimal",
-        "clean"
+        "English"
       ],
-      "category": "minimal",
+      "category": "monitor",
       "categories": [
-        "minimal",
         "monitor"
       ],
       "details": {
-        "style": "minimal, clean",
-        "color": "gray, blue",
-        "accent": "white, black"
+        "accent": "white, black",
+        "color": "gray, blue"
       },
       "file": "themes/steel-gauge.detheme",
       "preview": "previews/steel-gauge.png",
@@ -2154,22 +1967,16 @@
       "width": 1920,
       "height": 480,
       "tags": [
-        "urban",
-        "cinematic",
-        "city skyline",
-        "clock tower"
+        "English"
       ],
-      "category": "anime",
+      "category": "film",
       "categories": [
-        "anime",
         "film"
       ],
       "details": {
-        "franchise": "Spiderverse",
-        "style": "urban, cinematic",
-        "motif": "city skyline, clock tower",
+        "accent": "white, cyan",
         "color": "purple, gray",
-        "accent": "white, cyan"
+        "franchise": "Spider-Man"
       },
       "file": "themes/spiderverse.detheme",
       "preview": "previews/spiderverse.png",
@@ -2202,20 +2009,17 @@
       "height": 320,
       "tags": [
         "English",
-        "monochrome",
         "Attack on Titan"
       ],
       "category": "anime",
       "categories": [
-        "anime",
-        "gaming"
+        "anime"
       ],
       "details": {
-        "style": "monochrome",
+        "accent": "gray",
         "anime": "Attack on Titan",
         "character": "Colossal Titan, Eren Yeager, Mikasa Ackerman, Armin Arlert",
-        "color": "black, white",
-        "accent": "gray"
+        "color": "black, white"
       },
       "file": "themes/shattered-titan.detheme",
       "preview": "previews/shattered-titan.png",
@@ -2246,7 +2050,6 @@
       "height": 480,
       "tags": [
         "English",
-        "bold",
         "Naruto"
       ],
       "category": "anime",
@@ -2254,10 +2057,9 @@
         "anime"
       ],
       "details": {
-        "style": "bold",
+        "accent": "white",
         "anime": "Naruto",
-        "color": "red, black",
-        "accent": "white"
+        "color": "red, black"
       },
       "file": "themes/sharingan.detheme",
       "preview": "previews/sharingan.png",
@@ -2288,7 +2090,6 @@
       "height": 480,
       "tags": [
         "English",
-        "cyberpunk",
         "circuit board",
         "Cyberpunk 2077"
       ],
@@ -2298,11 +2099,9 @@
         "scifi"
       ],
       "details": {
-        "style": "cyberpunk",
-        "motif": "circuit board",
-        "game": "Cyberpunk 2077",
+        "accent": "white, red",
         "color": "black, red",
-        "accent": "white, red"
+        "game": "Cyberpunk 2077"
       },
       "file": "themes/samurai-circuit.detheme",
       "preview": "previews/samurai-circuit.png",
@@ -2340,9 +2139,8 @@
         "anime"
       ],
       "details": {
-        "motif": "cherry blossoms",
-        "color": "pink, white",
-        "accent": "green, magenta"
+        "accent": "green, magenta",
+        "color": "pink, white"
       },
       "file": "themes/sakura-twins-162965.detheme",
       "preview": "previews/sakura-twins-162965.png",
@@ -2372,7 +2170,6 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "anime",
         "cherry blossoms"
       ],
       "category": "anime",
@@ -2380,10 +2177,8 @@
         "anime"
       ],
       "details": {
-        "style": "anime",
-        "motif": "cherry blossoms",
-        "color": "pink, white",
-        "accent": "green, magenta"
+        "accent": "green, magenta",
+        "color": "pink, white"
       },
       "file": "themes/sakura-twins.detheme",
       "preview": "previews/sakura-twins.png",
@@ -2413,18 +2208,17 @@
       "width": 480,
       "height": 320,
       "tags": [
-        "English",
-        "clean"
+        "English"
       ],
       "category": "anime",
       "categories": [
         "anime"
       ],
       "details": {
+        "accent": "green, orange",
         "anime": "Saekano",
         "character": "Megumi Kato, Eriri Spencer Sawamura, Utaha Kasumigaoka",
-        "color": "blue, white",
-        "accent": "green, orange"
+        "color": "blue, white"
       },
       "file": "themes/saekano-heroines.detheme",
       "preview": "previews/saekano-heroines.png",
@@ -2454,7 +2248,6 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "starry sky",
         "Touhou Project"
       ],
       "category": "gaming",
@@ -2463,10 +2256,10 @@
         "anime"
       ],
       "details": {
-        "game": "Touhou Project",
+        "accent": "white, magenta, pink",
         "character": "Reimu Hakurei",
         "color": "black, red",
-        "accent": "white, magenta, pink"
+        "game": "Touhou Project"
       },
       "file": "themes/reimu-hakurei.detheme",
       "preview": "previews/reimu-hakurei.png",
@@ -2496,20 +2289,16 @@
       "width": 480,
       "height": 480,
       "tags": [
-        "English",
-        "minimal",
-        "bold"
+        "English"
       ],
       "category": "minimal",
       "categories": [
-        "minimal",
-        "monitor"
+        "minimal"
       ],
       "details": {
-        "hardware": "TURZX",
-        "style": "minimal, bold",
+        "accent": "white",
         "color": "purple, black",
-        "accent": "white"
+        "style": "bold"
       },
       "file": "themes/purple-arc-duo.detheme",
       "preview": "previews/purple-arc-duo.png",
@@ -2539,20 +2328,16 @@
       "width": 480,
       "height": 480,
       "tags": [
-        "English",
-        "minimal",
-        "bold"
+        "English"
       ],
       "category": "minimal",
       "categories": [
-        "minimal",
-        "monitor"
+        "minimal"
       ],
       "details": {
-        "hardware": "TURZX",
-        "style": "minimal, bold",
+        "accent": "white",
         "color": "black, purple",
-        "accent": "white"
+        "style": "bold"
       },
       "file": "themes/purple-arc.detheme",
       "preview": "previews/purple-arc.png",
@@ -2582,20 +2367,16 @@
       "width": 1920,
       "height": 480,
       "tags": [
-        "pixelated",
-        "dark",
-        "blocky",
-        "grid of dark panels"
+        "English"
       ],
       "category": "minimal",
       "categories": [
         "minimal"
       ],
       "details": {
-        "style": "pixelated, dark, blocky",
-        "motif": "grid of dark panels",
+        "accent": "blue, red",
         "color": "black, gray",
-        "accent": "blue, red"
+        "style": "dark"
       },
       "file": "themes/pixel-dark-grid.detheme",
       "preview": "previews/pixel-dark-grid.png",
@@ -2628,18 +2409,16 @@
       "height": 320,
       "tags": [
         "English",
-        "retro",
         "Fallout"
       ],
       "category": "gaming",
       "categories": [
-        "gaming",
-        "scifi"
+        "gaming"
       ],
       "details": {
-        "game": "Fallout",
+        "accent": "gray",
         "color": "green, black",
-        "accent": "gray"
+        "game": "Fallout"
       },
       "file": "themes/pip-boy-desktop.detheme",
       "preview": "previews/pip-boy-desktop.png",
@@ -2669,18 +2448,15 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "English",
-        "retro",
-        "monochrome"
+        "English"
       ],
-      "category": "minimal",
+      "category": "monitor",
       "categories": [
-        "minimal"
+        "monitor"
       ],
       "details": {
-        "style": "retro, monochrome",
-        "color": "green",
-        "accent": "black"
+        "accent": "black",
+        "color": "green"
       },
       "file": "themes/old-fashioned.detheme",
       "preview": "previews/old-fashioned.png",
@@ -2711,20 +2487,16 @@
       "width": 480,
       "height": 480,
       "tags": [
-        "English",
-        "dark",
-        "technical"
+        "English"
       ],
       "category": "monitor",
       "categories": [
-        "monitor",
-        "minimal"
+        "monitor"
       ],
       "details": {
-        "hardware": "NZXT",
-        "style": "dark, technical",
+        "accent": "cyan, red",
         "color": "black, gray",
-        "accent": "cyan, red"
+        "hardware": "NZXT"
       },
       "file": "themes/nzxt.detheme",
       "preview": "previews/nzxt.png",
@@ -2755,7 +2527,6 @@
       "height": 480,
       "tags": [
         "English",
-        "cyberpunk",
         "Neverness to Everness"
       ],
       "category": "gaming",
@@ -2764,11 +2535,10 @@
         "anime"
       ],
       "details": {
-        "style": "cyberpunk",
-        "game": "Neverness to Everness",
+        "accent": "cyan, pink",
         "character": "Nanally",
         "color": "blue, purple",
-        "accent": "cyan, pink"
+        "game": "Neverness to Everness"
       },
       "file": "themes/neverness-to-everness.detheme",
       "preview": "previews/neverness-to-everness.png",
@@ -2798,19 +2568,16 @@
       "width": 480,
       "height": 320,
       "tags": [
-        "English",
-        "clean",
-        "monochrome"
+        "English"
       ],
-      "category": "minimal",
+      "category": "monitor",
       "categories": [
-        "minimal"
+        "monitor"
       ],
       "details": {
-        "hardware": "ROG (ASUS)",
-        "style": "clean, monochrome",
+        "accent": "gray",
         "color": "black, white",
-        "accent": "gray"
+        "hardware": "ROG (ASUS)"
       },
       "file": "themes/nero.detheme",
       "preview": "previews/nero.png",
@@ -2840,17 +2607,16 @@
       "width": 480,
       "height": 1920,
       "tags": [
-        "English",
-        "clean"
+        "English"
       ],
       "category": "minimal",
       "categories": [
         "minimal"
       ],
       "details": {
-        "style": "clean, monochrome",
+        "accent": "gray",
         "color": "black, white",
-        "accent": "gray"
+        "style": "clean, monochrome"
       },
       "file": "themes/mono-white.detheme",
       "preview": "previews/mono-white.png",
@@ -2887,9 +2653,9 @@
         "minimal"
       ],
       "details": {
-        "style": "clean, monochrome",
+        "accent": "gray",
         "color": "black, white",
-        "accent": "gray"
+        "style": "clean, monochrome"
       },
       "file": "themes/mono-black.detheme",
       "preview": "previews/mono-black.png",
@@ -2919,18 +2685,16 @@
       "width": 320,
       "height": 480,
       "tags": [
-        "English",
-        "clean",
-        "minimal"
+        "English"
       ],
       "category": "minimal",
       "categories": [
         "minimal"
       ],
       "details": {
-        "style": "clean, minimal",
+        "accent": "black, red",
         "color": "cyan",
-        "accent": "black, red"
+        "style": "clean"
       },
       "file": "themes/minimalist-data.detheme",
       "preview": "previews/minimalist-data.png",
@@ -2966,10 +2730,10 @@
         "music"
       ],
       "details": {
+        "accent": "cyan, pink",
+        "artist": "Hatsune Miku",
         "character": "Hatsune Miku",
-        "franchise": "Vocaloid",
-        "color": "gray, white",
-        "accent": "cyan, pink"
+        "color": "gray, white"
       },
       "file": "themes/miku-room.detheme",
       "preview": "previews/miku-room.png",
@@ -2999,8 +2763,7 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "English",
-        "futuristic"
+        "English"
       ],
       "category": "anime",
       "categories": [
@@ -3008,11 +2771,10 @@
         "music"
       ],
       "details": {
-        "style": "futuristic",
+        "accent": "green, white",
+        "artist": "Hatsune Miku",
         "character": "Hatsune Miku",
-        "franchise": "Vocaloid",
-        "color": "cyan, blue",
-        "accent": "green, white"
+        "color": "cyan, blue"
       },
       "file": "themes/miku-flying.detheme",
       "preview": "previews/miku-flying.png",
@@ -3051,10 +2813,10 @@
         "anime"
       ],
       "details": {
+        "accent": "magenta, pink",
         "anime": "My Dress-Up Darling",
         "character": "Marin Kitagawa",
-        "color": "white",
-        "accent": "magenta, pink"
+        "color": "white"
       },
       "file": "themes/marin-kitagawa.detheme",
       "preview": "previews/marin-kitagawa.png",
@@ -3083,21 +2845,15 @@
       "display": "",
       "width": 480,
       "height": 320,
-      "tags": [
-        "English",
-        "clean",
-        "bold"
-      ],
-      "category": "minimal",
+      "tags": [],
+      "category": "monitor",
       "categories": [
-        "minimal",
         "monitor"
       ],
       "details": {
-        "hardware": "Lian Li",
-        "style": "clean, bold",
+        "accent": "white",
         "color": "black, red",
-        "accent": "white"
+        "hardware": "Lian Li"
       },
       "file": "themes/lian-li.detheme",
       "preview": "previews/lian-li.png",
@@ -3127,17 +2883,16 @@
       "width": 320,
       "height": 480,
       "tags": [
-        "English",
-        "clean"
+        "English"
       ],
       "category": "minimal",
       "categories": [
         "minimal"
       ],
       "details": {
-        "style": "clean",
+        "accent": "cyan, green",
         "color": "white",
-        "accent": "cyan, green"
+        "style": "clean"
       },
       "file": "themes/ios-control-center.detheme",
       "preview": "previews/ios-control-center.png",
@@ -3165,19 +2920,15 @@
       "width": 320,
       "height": 480,
       "tags": [
-        "English",
-        "cyberpunk",
-        "technical"
+        "English"
       ],
       "category": "scifi",
       "categories": [
-        "scifi",
-        "monitor"
+        "scifi"
       ],
       "details": {
-        "style": "cyberpunk, technical",
-        "color": "cyan, black",
-        "accent": "white"
+        "accent": "white",
+        "color": "cyan, black"
       },
       "file": "themes/info-matrix-vertical.detheme",
       "preview": "previews/info-matrix-vertical.png",
@@ -3205,19 +2956,15 @@
       "width": 480,
       "height": 320,
       "tags": [
-        "English",
-        "futuristic",
-        "technical"
+        "English"
       ],
       "category": "scifi",
       "categories": [
-        "scifi",
-        "monitor"
+        "scifi"
       ],
       "details": {
-        "style": "futuristic, technical",
-        "color": "black, cyan",
-        "accent": "white"
+        "accent": "white",
+        "color": "black, cyan"
       },
       "file": "themes/info-matrix-horizontal.detheme",
       "preview": "previews/info-matrix-horizontal.png",
@@ -3248,20 +2995,15 @@
       "height": 480,
       "tags": [
         "English",
-        "technical",
-        "bold",
         "hexagons"
       ],
-      "category": "gaming",
+      "category": "scifi",
       "categories": [
-        "gaming",
         "scifi"
       ],
       "details": {
-        "style": "technical, bold",
-        "motif": "hexagons",
-        "color": "black, gray",
-        "accent": "yellow, red"
+        "accent": "yellow, red",
+        "color": "black, gray"
       },
       "file": "themes/hex-circuit.detheme",
       "preview": "previews/hex-circuit.png",
@@ -3291,18 +3033,16 @@
       "width": 480,
       "height": 320,
       "tags": [
-        "English",
-        "retro",
-        "technical"
+        "English"
       ],
       "category": "minimal",
       "categories": [
         "minimal"
       ],
       "details": {
-        "style": "retro, technical",
+        "accent": "yellow, green",
         "color": "black",
-        "accent": "yellow, green"
+        "style": "retro"
       },
       "file": "themes/digitalduo.detheme",
       "preview": "previews/digitalduo.png",
@@ -3332,18 +3072,15 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "English",
-        "technical"
+        "English"
       ],
-      "category": "minimal",
+      "category": "monitor",
       "categories": [
-        "minimal",
-        "scifi"
+        "monitor"
       ],
       "details": {
-        "style": "technical",
-        "color": "black",
-        "accent": "yellow, blue"
+        "accent": "yellow, blue",
+        "color": "black"
       },
       "file": "themes/digital-matrix.detheme",
       "preview": "previews/digital-matrix.png",
@@ -3375,8 +3112,6 @@
       "height": 480,
       "tags": [
         "English",
-        "cyberpunk",
-        "neon",
         "Cyberpunk 2077"
       ],
       "category": "gaming",
@@ -3385,11 +3120,10 @@
         "scifi"
       ],
       "details": {
-        "style": "cyberpunk, neon",
-        "game": "Cyberpunk 2077",
+        "accent": "cyan, yellow",
         "character": "V",
         "color": "cyan, yellow",
-        "accent": "cyan, yellow"
+        "game": "Cyberpunk 2077"
       },
       "file": "themes/cyber-pulse.detheme",
       "preview": "previews/cyber-pulse.png",
@@ -3420,20 +3154,15 @@
       "display": "",
       "width": 480,
       "height": 320,
-      "tags": [
-        "English",
-        "dark",
-        "neon"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
-        "minimal",
-        "scifi"
+        "minimal"
       ],
       "details": {
-        "style": "dark, neon",
+        "accent": "white, magenta",
         "color": "black, red",
-        "accent": "white, magenta"
+        "style": "dark, neon"
       },
       "file": "themes/crimson-vitals.detheme",
       "preview": "previews/crimson-vitals.png",
@@ -3463,18 +3192,15 @@
       "width": 480,
       "height": 320,
       "tags": [
-        "English",
-        "monochrome",
-        "technical"
+        "English"
       ],
-      "category": "minimal",
+      "category": "monitor",
       "categories": [
-        "minimal"
+        "monitor"
       ],
       "details": {
-        "style": "monochrome, technical",
-        "color": "black",
-        "accent": "red"
+        "accent": "red",
+        "color": "black"
       },
       "file": "themes/crimson-pulse.detheme",
       "preview": "previews/crimson-pulse.png",
@@ -3504,20 +3230,16 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "English",
-        "clean",
-        "dark"
+        "English"
       ],
-      "category": "minimal",
+      "category": "monitor",
       "categories": [
-        "minimal",
         "monitor"
       ],
       "details": {
-        "hardware": "TURZX",
-        "style": "clean, dark",
+        "accent": "blue, green",
         "color": "black, white",
-        "accent": "blue, green"
+        "hardware": "TURZX"
       },
       "file": "themes/color-tiles-white-case.detheme",
       "preview": "previews/color-tiles-white-case.png",
@@ -3549,19 +3271,15 @@
       "height": 480,
       "tags": [
         "English",
-        "technical",
         "circuit board"
       ],
-      "category": "minimal",
+      "category": "monitor",
       "categories": [
-        "minimal",
-        "scifi"
+        "monitor"
       ],
       "details": {
-        "style": "technical",
-        "motif": "circuit board",
-        "color": "black",
-        "accent": "yellow, colorful"
+        "accent": "yellow, colorful",
+        "color": "black"
       },
       "file": "themes/circuit-grid.detheme",
       "preview": "previews/circuit-grid.png",
@@ -3593,19 +3311,16 @@
       "height": 480,
       "tags": [
         "English",
-        "cute",
-        "pastel"
+        "cute"
       ],
       "category": "anime",
       "categories": [
         "anime"
       ],
       "details": {
-        "style": "cute, pastel",
+        "accent": "cyan, pink",
         "character": "Cinnamoroll",
-        "franchise": "Sanrio",
-        "color": "blue, white",
-        "accent": "cyan, pink"
+        "color": "blue, white"
       },
       "file": "themes/cinnamon-soft.detheme",
       "preview": "previews/cinnamon-soft.png",
@@ -3636,20 +3351,14 @@
       "display": "",
       "width": 480,
       "height": 480,
-      "tags": [
-        "English",
-        "futuristic",
-        "clean"
-      ],
+      "tags": [],
       "category": "scifi",
       "categories": [
-        "scifi",
-        "minimal"
+        "scifi"
       ],
       "details": {
-        "style": "futuristic, clean",
-        "color": "blue, cyan",
-        "accent": "white"
+        "accent": "white",
+        "color": "blue, cyan"
       },
       "file": "themes/blue-energy-ring.detheme",
       "preview": "previews/blue-energy-ring.png",
@@ -3679,7 +3388,6 @@
       "height": 320,
       "tags": [
         "English",
-        "dark",
         "Black Myth: Wukong"
       ],
       "category": "gaming",
@@ -3687,11 +3395,10 @@
         "gaming"
       ],
       "details": {
-        "style": "dark",
-        "game": "Black Myth: Wukong",
+        "accent": "cyan, red",
         "character": "The Destined One",
         "color": "black, gold",
-        "accent": "cyan, red"
+        "game": "Black Myth: Wukong"
       },
       "file": "themes/black-myth.detheme",
       "preview": "previews/black-myth.png",
@@ -3721,20 +3428,15 @@
       "height": 480,
       "tags": [
         "English",
-        "futuristic",
-        "neon",
         "hexagons"
       ],
       "category": "scifi",
       "categories": [
-        "scifi",
-        "monitor"
+        "scifi"
       ],
       "details": {
-        "style": "futuristic, neon",
-        "motif": "hexagons",
-        "color": "black, cyan",
-        "accent": "green, red"
+        "accent": "green, red",
+        "color": "black, cyan"
       },
       "file": "themes/black-galaxy.detheme",
       "preview": "previews/black-galaxy.png",
@@ -3764,18 +3466,16 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "English",
-        "dark"
+        "English"
       ],
-      "category": "minimal",
+      "category": "abstract",
       "categories": [
-        "minimal",
         "abstract"
       ],
       "details": {
-        "style": "dark",
+        "accent": "gold, orange",
         "color": "black",
-        "accent": "gold, orange"
+        "style": "dark"
       },
       "file": "themes/black-chevron.detheme",
       "preview": "previews/black-chevron.png",
@@ -3805,9 +3505,6 @@
       "width": 480,
       "height": 480,
       "tags": [
-        "English",
-        "dark",
-        "bold",
         "city"
       ],
       "category": "film",
@@ -3815,12 +3512,10 @@
         "film"
       ],
       "details": {
-        "style": "dark, bold",
-        "motif": "city",
-        "franchise": "Batman",
+        "accent": "white, gray",
         "character": "Batman",
         "color": "black, red",
-        "accent": "white, gray"
+        "franchise": "Batman"
       },
       "file": "themes/batman-watch.detheme",
       "preview": "previews/batman-watch.png",
@@ -3849,23 +3544,14 @@
       "display": "",
       "width": 800,
       "height": 480,
-      "tags": [
-        "anime",
-        "twilight",
-        "urban skyline",
-        "balcony",
-        "cityscape",
-        "dusk sky"
-      ],
+      "tags": [],
       "category": "anime",
       "categories": [
         "anime"
       ],
       "details": {
-        "style": "anime, twilight, urban skyline",
-        "motif": "balcony, cityscape, dusk sky",
-        "color": "white, gray",
-        "accent": "pink, orange"
+        "accent": "pink, orange",
+        "color": "white, gray"
       },
       "file": "themes/balcony-twilight-266507.detheme",
       "preview": "previews/balcony-twilight-266507.png",
@@ -3903,9 +3589,8 @@
         "anime"
       ],
       "details": {
-        "motif": "city",
-        "color": "white, gray",
-        "accent": "pink, orange"
+        "accent": "pink, orange",
+        "color": "white, gray"
       },
       "file": "themes/balcony-twilight.detheme",
       "preview": "previews/balcony-twilight.png",
@@ -3935,19 +3620,15 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "English",
-        "futuristic",
-        "technical"
+        "English"
       ],
       "category": "scifi",
       "categories": [
-        "scifi",
-        "monitor"
+        "scifi"
       ],
       "details": {
-        "style": "futuristic, technical",
-        "color": "black, cyan",
-        "accent": "white, blue"
+        "accent": "white, blue",
+        "color": "black, cyan"
       },
       "file": "themes/ang-tech-hud-308c42.detheme",
       "preview": "previews/ang-tech-hud-308c42.png",
@@ -3977,22 +3658,14 @@
       "display": "",
       "width": 800,
       "height": 480,
-      "tags": [
-        "futuristic",
-        "technical",
-        "HUD",
-        "data visualization"
-      ],
+      "tags": [],
       "category": "scifi",
       "categories": [
-        "scifi",
-        "monitor"
+        "scifi"
       ],
       "details": {
-        "style": "futuristic, technical",
-        "motif": "HUD, data visualization",
-        "color": "black, cyan",
-        "accent": "white, blue"
+        "accent": "white, blue",
+        "color": "black, cyan"
       },
       "file": "themes/ang-tech-hud.detheme",
       "preview": "previews/ang-tech-hud.png",
@@ -4072,7 +3745,7 @@
       "details": {
         "accent": "white",
         "color": "purple, pink",
-        "style": "pastell, clean"
+        "style": "pastel, clean"
       },
       "file": "themes/lilac-gpu.detheme",
       "preview": "previews/lilac-gpu.png",
@@ -4109,7 +3782,7 @@
       "details": {
         "accent": "white",
         "color": "purple, pink",
-        "style": "pastell, clean"
+        "style": "pastel, clean"
       },
       "file": "themes/lilac-gauge.detheme",
       "preview": "previews/lilac-gauge.png",
@@ -4146,7 +3819,7 @@
       "details": {
         "accent": "white",
         "color": "purple, pink",
-        "style": "pastell, clean"
+        "style": "pastel, clean"
       },
       "file": "themes/lilac-desktop.detheme",
       "preview": "previews/lilac-desktop.png",
@@ -4183,7 +3856,7 @@
       "details": {
         "accent": "white",
         "color": "purple, pink",
-        "style": "pastell, clean"
+        "style": "pastel, clean"
       },
       "file": "themes/lilac-chart.detheme",
       "preview": "previews/lilac-chart.png",
@@ -4213,14 +3886,16 @@
       "tags": [
         "turzx"
       ],
-      "category": "monitor",
+      "category": "minimal",
       "categories": [
+        "minimal",
         "monitor"
       ],
       "details": {
         "accent": "white",
         "color": "purple, pink",
-        "hardware": "pastell, clean"
+        "hardware": "AMD",
+        "style": "pastel, clean"
       },
       "file": "themes/lilac-amd.detheme",
       "preview": "previews/lilac-amd.png",
@@ -4255,9 +3930,9 @@
         "abstract"
       ],
       "details": {
-        "style": "wellen, elegant",
+        "accent": "gold, purple",
         "color": "Dunkelblau, black",
-        "accent": "gold, purple"
+        "style": "waves, elegant"
       },
       "file": "themes/dusk-bloom.detheme",
       "preview": "previews/dusk-bloom.png",
@@ -4285,6 +3960,7 @@
       "width": 320,
       "height": 480,
       "tags": [
+        "English",
         "turzx"
       ],
       "category": "monitor",
@@ -4331,7 +4007,7 @@
       "details": {
         "accent": "white, gray",
         "color": "green, Dunkelblau",
-        "motif": "Nordlicht, See, Sternenhimmel"
+        "motif": "northern lights, lake, starry sky"
       },
       "file": "themes/aurora-glass.detheme",
       "preview": "previews/aurora-glass.png",
@@ -4370,7 +4046,7 @@
       "details": {
         "accent": "white, blue",
         "color": "cyan, pink",
-        "style": "Aquarell, Glassmorphism"
+        "style": "watercolor, glassmorphism"
       },
       "file": "themes/aquarell-tide.detheme",
       "preview": "previews/aquarell-tide.png",
@@ -4407,7 +4083,7 @@
       "details": {
         "accent": "white",
         "color": "red, orange",
-        "style": "aquarell, Glassmorphism"
+        "style": "watercolor, glassmorphism"
       },
       "file": "themes/aquarell-ember.detheme",
       "preview": "previews/aquarell-ember.png",
@@ -4453,6 +4129,9 @@
       "added": "2026-12-11",
       "submitted_by": "VeridonNetzwerk",
       "submission": "a22d4a2e49ed0ab9",
+      "categories": [
+        "minimal"
+      ],
       "preview_size": [
         480,
         1920
@@ -4477,9 +4156,9 @@
         "monitor"
       ],
       "details": {
-        "hardware": "TURZX",
+        "accent": "red, cyan, white",
         "color": "black",
-        "accent": "red, cyan, white"
+        "hardware": "TURZX"
       },
       "file": "themes/stechnology-x.detheme",
       "preview": "previews/stechnology-x.png",
@@ -4528,6 +4207,10 @@
       "added": "2026-12-11",
       "submitted_by": "VeridonNetzwerk",
       "submission": "e3431307d6746d79",
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
       "preview_size": [
         1920,
         480
@@ -4595,7 +4278,7 @@
       "details": {
         "accent": "white, gray",
         "color": "black",
-        "style": "Monochrom"
+        "style": "monochrome"
       },
       "file": "themes/monochrome-tide.detheme",
       "preview": "previews/monochrome-tide.png",
@@ -4608,6 +4291,9 @@
       "added": "2026-12-11",
       "submitted_by": "VeridonNetzwerk",
       "submission": "33909edd9000b526",
+      "categories": [
+        "minimal"
+      ],
       "preview_size": [
         1920,
         480
@@ -4627,6 +4313,7 @@
       "width": 480,
       "height": 1920,
       "tags": [
+        "English",
         "turzx"
       ],
       "category": "monitor",
@@ -4685,6 +4372,9 @@
       "added": "2026-12-11",
       "submitted_by": "VeridonNetzwerk",
       "submission": "f7c791e90a6b9411",
+      "categories": [
+        "monitor"
+      ],
       "preview_size": [
         1920,
         480
@@ -4704,13 +4394,14 @@
       "width": 1920,
       "height": 480,
       "tags": [
+        "English",
         "turzx"
       ],
       "category": "monitor",
       "details": {
         "accent": "green, white",
         "color": "black",
-        "hardware": "NVIDIA, GeForce, RTX"
+        "hardware": "NVIDIA"
       },
       "file": "themes/emerald-core.detheme",
       "preview": "previews/emerald-core.png",
@@ -4723,6 +4414,9 @@
       "added": "2026-12-11",
       "submitted_by": "VeridonNetzwerk",
       "submission": "ec89bb436a8aee21",
+      "categories": [
+        "monitor"
+      ],
       "preview_size": [
         1920,
         480
@@ -4762,6 +4456,9 @@
       "added": "2026-12-11",
       "submitted_by": "VeridonNetzwerk",
       "submission": "65374625d51dd77b",
+      "categories": [
+        "gaming"
+      ],
       "preview_size": [
         480,
         1920
@@ -4779,13 +4476,14 @@
       "width": 480,
       "height": 1920,
       "tags": [
+        "English",
         "turzx"
       ],
-      "category": "monitor",
+      "category": "minimal",
       "details": {
         "accent": "black",
         "color": "white",
-        "hardware": "none"
+        "style": "monochrome, clean"
       },
       "file": "themes/datasheet.detheme",
       "preview": "previews/datasheet.png",
@@ -4798,6 +4496,9 @@
       "added": "2026-12-11",
       "submitted_by": "VeridonNetzwerk",
       "submission": "bcd156df9f26b10b",
+      "categories": [
+        "minimal"
+      ],
       "preview_size": [
         480,
         1920
@@ -4821,7 +4522,7 @@
       "details": {
         "accent": "magenta, white",
         "color": "Dunkelgrau",
-        "style": "Neumorphismus"
+        "style": "neumorphism"
       },
       "file": "themes/control-deck.detheme",
       "preview": "previews/control-deck.png",
@@ -4834,6 +4535,9 @@
       "added": "2026-12-11",
       "submitted_by": "VeridonNetzwerk",
       "submission": "d6d20e700c5a45eb",
+      "categories": [
+        "minimal"
+      ],
       "preview_size": [
         480,
         1920
@@ -4871,6 +4575,9 @@
       "added": "2026-12-11",
       "submitted_by": "VeridonNetzwerk",
       "submission": "98f15b9a22de412f",
+      "categories": [
+        "gaming"
+      ],
       "preview_size": [
         1920,
         480
@@ -4909,6 +4616,9 @@
       "added": "2026-12-08",
       "submitted_by": "VeridonNetzwerk",
       "submission": "dac7b9ac1556b42f",
+      "categories": [
+        "gaming"
+      ],
       "preview_size": [
         1920,
         480
@@ -4930,10 +4640,9 @@
       "tags": [
         "turzx"
       ],
-      "category": "minimal",
+      "category": "scifi",
       "details": {
-        "color": "black, blue, white",
-        "style": "clean, space, modern"
+        "color": "black, blue, white"
       },
       "file": "themes/pale-blue-dot.detheme",
       "preview": "previews/pale-blue-dot.png",
@@ -4946,6 +4655,9 @@
       "added": "2026-12-08",
       "submitted_by": "VeridonNetzwerk",
       "submission": "55c245a528f38d59",
+      "categories": [
+        "scifi"
+      ],
       "preview_size": [
         1920,
         480
@@ -4967,10 +4679,9 @@
       "tags": [
         "turzx"
       ],
-      "category": "monitor",
+      "category": "scifi",
       "details": {
-        "color": "blue",
-        "hardware": "none"
+        "color": "blue"
       },
       "file": "themes/orbital-array.detheme",
       "preview": "previews/orbital-array.png",
@@ -4983,6 +4694,9 @@
       "added": "2026-12-08",
       "submitted_by": "VeridonNetzwerk",
       "submission": "5f2be97ef6948ea8",
+      "categories": [
+        "scifi"
+      ],
       "preview_size": [
         1920,
         480
@@ -5021,6 +4735,10 @@
       "added": "2026-12-08",
       "submitted_by": "VeridonNetzwerk",
       "submission": "b3db1e8b4ae04f13",
+      "categories": [
+        "gaming",
+        "scifi"
+      ],
       "preview_size": [
         1920,
         480
@@ -5059,6 +4777,9 @@
       "added": "2026-12-08",
       "submitted_by": "VeridonNetzwerk",
       "submission": "0c32dd2aa1f2901e",
+      "categories": [
+        "anime"
+      ],
       "preview_size": [
         1920,
         480
@@ -5080,10 +4801,10 @@
       "tags": [
         "turzx"
       ],
-      "category": "monitor",
+      "category": "gaming",
       "details": {
         "color": "black",
-        "hardware": "APEX Legends"
+        "game": "Apex Legends"
       },
       "file": "themes/raven-protocol.detheme",
       "preview": "previews/raven-protocol.png",
@@ -5096,6 +4817,9 @@
       "added": "2026-12-06",
       "submitted_by": "VeridonNetzwerk",
       "submission": "7b648b5f2a936667",
+      "categories": [
+        "gaming"
+      ],
       "preview_size": [
         1920,
         480
@@ -5117,10 +4841,9 @@
       "tags": [
         "turzx"
       ],
-      "category": "monitor",
+      "category": "scifi",
       "details": {
-        "color": "blue",
-        "hardware": "none"
+        "color": "blue"
       },
       "file": "themes/neon-reactor-vertical.detheme",
       "preview": "previews/neon-reactor-vertical.png",
@@ -5133,6 +4856,9 @@
       "added": "2026-12-06",
       "submitted_by": "VeridonNetzwerk",
       "submission": "9ef1eaf9cd6dc436",
+      "categories": [
+        "scifi"
+      ],
       "preview_size": [
         480,
         1920
@@ -5150,9 +4876,10 @@
       "width": 1920,
       "height": 480,
       "tags": [
+        "English",
         "turzx"
       ],
-      "category": "monitor",
+      "category": "scifi",
       "details": {
         "color": "blue",
         "hardware": "Intel, ROG (ASUS)"
@@ -5168,6 +4895,10 @@
       "added": "2026-12-06",
       "submitted_by": "VeridonNetzwerk",
       "submission": "337379155ff1d8d0",
+      "categories": [
+        "scifi",
+        "monitor"
+      ],
       "preview_size": [
         1920,
         480
@@ -5187,6 +4918,7 @@
       "width": 1920,
       "height": 480,
       "tags": [
+        "English",
         "turzx"
       ],
       "category": "monitor",
@@ -5204,6 +4936,9 @@
       "added": "2026-12-06",
       "submitted_by": "VeridonNetzwerk",
       "submission": "a43363436b0cc7c7",
+      "categories": [
+        "monitor"
+      ],
       "preview_size": [
         1920,
         480
@@ -5240,6 +4975,9 @@
       "added": "2026-12-03",
       "submitted_by": "VeridonNetzwerk",
       "submission": "efc3377c6a11391b",
+      "categories": [
+        "anime"
+      ],
       "preview_size": [
         1920,
         480
@@ -5249,6 +4987,678 @@
         "640": "previews/sized/future-gadget-lab-system-monitor-640.jpg",
         "1280": "previews/sized/future-gadget-lab-system-monitor-1280.jpg"
       }
+    }
+  ],
+  "terms": [
+    {
+      "id": "dark-blue",
+      "names": {
+        "de": "Dunkelblau",
+        "en": "Dark blue",
+        "es": "Azul oscuro",
+        "fr": "Bleu foncé",
+        "it": "Blu scuro",
+        "ja": "ダークブルー",
+        "ko": "짙은 파랑",
+        "nl": "Donkerblauw",
+        "pl": "Ciemny niebieski",
+        "pt-BR": "Azul escuro",
+        "ru": "Тёмно-синий",
+        "tr": "Koyu mavi",
+        "zh-CN": "深蓝",
+        "zh-TW": "深藍"
+      },
+      "aliases": [
+        "navy"
+      ]
+    },
+    {
+      "id": "light-blue",
+      "names": {
+        "de": "Hellblau",
+        "en": "Light blue",
+        "es": "Azul claro",
+        "fr": "Bleu clair",
+        "it": "Blu chiaro",
+        "ja": "ライトブルー",
+        "ko": "옅은 파랑",
+        "nl": "Lichtblauw",
+        "pl": "Jasny niebieski",
+        "pt-BR": "Azul claro",
+        "ru": "Голубой",
+        "tr": "Açık mavi",
+        "zh-CN": "浅蓝",
+        "zh-TW": "淺藍"
+      },
+      "aliases": [
+        "sky blue"
+      ]
+    },
+    {
+      "id": "dark-gray",
+      "names": {
+        "de": "Dunkelgrau",
+        "en": "Dark gray",
+        "es": "Gris oscuro",
+        "fr": "Gris foncé",
+        "it": "Grigio scuro",
+        "ja": "ダークグレー",
+        "ko": "짙은 회색",
+        "nl": "Donkergrijs",
+        "pl": "Ciemny szary",
+        "pt-BR": "Cinza escuro",
+        "ru": "Тёмно-серый",
+        "tr": "Koyu gri",
+        "zh-CN": "深灰",
+        "zh-TW": "深灰"
+      },
+      "aliases": [
+        "dark grey",
+        "anthrazit"
+      ]
+    },
+    {
+      "id": "clean",
+      "names": {
+        "de": "Aufgeräumt",
+        "en": "Clean",
+        "es": "Limpio",
+        "fr": "Épuré",
+        "it": "Pulito",
+        "ja": "クリーン",
+        "ko": "깔끔한",
+        "nl": "Strak",
+        "pl": "Czysty",
+        "pt-BR": "Limpo",
+        "ru": "Чистый",
+        "tr": "Sade",
+        "zh-CN": "简洁",
+        "zh-TW": "簡潔"
+      },
+      "aliases": [
+        "schlicht"
+      ]
+    },
+    {
+      "id": "bold",
+      "names": {
+        "de": "Kräftig",
+        "en": "Bold",
+        "es": "Intenso",
+        "fr": "Audacieux",
+        "it": "Deciso",
+        "ja": "力強い",
+        "ko": "강렬한",
+        "nl": "Krachtig",
+        "pl": "Mocny",
+        "pt-BR": "Forte",
+        "ru": "Выразительный",
+        "tr": "Güçlü",
+        "zh-CN": "粗犷",
+        "zh-TW": "大膽"
+      },
+      "aliases": [
+        "fett"
+      ]
+    },
+    {
+      "id": "retro",
+      "names": {
+        "de": "Retro",
+        "en": "Retro",
+        "es": "Retro",
+        "fr": "Rétro",
+        "it": "Retrò",
+        "ja": "レトロ",
+        "ko": "레트로",
+        "nl": "Retro",
+        "pl": "Retro",
+        "pt-BR": "Retrô",
+        "ru": "Ретро",
+        "tr": "Retro",
+        "zh-CN": "复古",
+        "zh-TW": "復古"
+      },
+      "aliases": [
+        "vintage"
+      ]
+    },
+    {
+      "id": "neon",
+      "names": {
+        "de": "Neon",
+        "en": "Neon",
+        "es": "Neón",
+        "fr": "Néon",
+        "it": "Neon",
+        "ja": "ネオン",
+        "ko": "네온",
+        "nl": "Neon",
+        "pl": "Neon",
+        "pt-BR": "Neon",
+        "ru": "Неон",
+        "tr": "Neon",
+        "zh-CN": "霓虹",
+        "zh-TW": "霓虹"
+      },
+      "aliases": []
+    },
+    {
+      "id": "dark",
+      "names": {
+        "de": "Dunkel",
+        "en": "Dark",
+        "es": "Oscuro",
+        "fr": "Sombre",
+        "it": "Scuro",
+        "ja": "ダーク",
+        "ko": "다크",
+        "nl": "Donker",
+        "pl": "Ciemny",
+        "pt-BR": "Escuro",
+        "ru": "Тёмный",
+        "tr": "Koyu",
+        "zh-CN": "暗色",
+        "zh-TW": "暗色"
+      },
+      "aliases": []
+    },
+    {
+      "id": "monochrome",
+      "names": {
+        "de": "Einfarbig",
+        "en": "Monochrome",
+        "es": "Monocromo",
+        "fr": "Monochrome",
+        "it": "Monocromo",
+        "ja": "モノクロ",
+        "ko": "모노크롬",
+        "nl": "Monochroom",
+        "pl": "Monochromatyczny",
+        "pt-BR": "Monocromático",
+        "ru": "Монохром",
+        "tr": "Monokrom",
+        "zh-CN": "单色",
+        "zh-TW": "單色"
+      },
+      "aliases": [
+        "monochrom",
+        "schwarz-weiß"
+      ]
+    },
+    {
+      "id": "pastel",
+      "names": {
+        "de": "Pastell",
+        "en": "Pastel",
+        "es": "Pastel",
+        "fr": "Pastel",
+        "it": "Pastello",
+        "ja": "パステル",
+        "ko": "파스텔",
+        "nl": "Pastel",
+        "pl": "Pastel",
+        "pt-BR": "Pastel",
+        "ru": "Пастель",
+        "tr": "Pastel",
+        "zh-CN": "粉彩",
+        "zh-TW": "粉彩"
+      },
+      "aliases": []
+    },
+    {
+      "id": "gradient",
+      "names": {
+        "de": "Farbverlauf",
+        "en": "Gradient",
+        "es": "Degradado",
+        "fr": "Dégradé",
+        "it": "Sfumatura",
+        "ja": "グラデーション",
+        "ko": "그라데이션",
+        "nl": "Verloop",
+        "pl": "Gradient",
+        "pt-BR": "Degradê",
+        "ru": "Градиент",
+        "tr": "Gradyan",
+        "zh-CN": "渐变",
+        "zh-TW": "漸層"
+      },
+      "aliases": [
+        "verlauf"
+      ]
+    },
+    {
+      "id": "watercolor",
+      "names": {
+        "de": "Aquarell",
+        "en": "Watercolor",
+        "es": "Acuarela",
+        "fr": "Aquarelle",
+        "it": "Acquerello",
+        "ja": "水彩画",
+        "ko": "수채화",
+        "nl": "Aquarel",
+        "pl": "Akwarela",
+        "pt-BR": "Aquarela",
+        "ru": "Акварель",
+        "tr": "Suluboya",
+        "zh-CN": "水彩",
+        "zh-TW": "水彩"
+      },
+      "aliases": [
+        "watercolour"
+      ]
+    },
+    {
+      "id": "glassmorphism",
+      "names": {
+        "de": "Milchglas",
+        "en": "Glassmorphism",
+        "es": "Glassmorphism",
+        "fr": "Glassmorphisme",
+        "it": "Effetto vetro",
+        "ja": "グラスモーフィズム",
+        "ko": "글래스모피즘",
+        "nl": "Glassmorphism",
+        "pl": "Glassmorphism",
+        "pt-BR": "Glassmorphism",
+        "ru": "Стеклянный",
+        "tr": "Cam efekt",
+        "zh-CN": "玻璃拟态",
+        "zh-TW": "玻璃擬態"
+      },
+      "aliases": [
+        "glass",
+        "glas"
+      ]
+    },
+    {
+      "id": "neumorphism",
+      "names": {
+        "de": "Neumorphismus",
+        "en": "Neumorphism",
+        "es": "Neumorphism",
+        "fr": "Néomorphisme",
+        "it": "Neumorfismo",
+        "ja": "ニューモーフィズム",
+        "ko": "뉴모피즘",
+        "nl": "Neumorphism",
+        "pl": "Neumorfizm",
+        "pt-BR": "Neumorphism",
+        "ru": "Неоморфизм",
+        "tr": "Nöomorfizm",
+        "zh-CN": "新拟态",
+        "zh-TW": "新擬態"
+      },
+      "aliases": [
+        "soft ui"
+      ]
+    },
+    {
+      "id": "pixel-art",
+      "names": {
+        "de": "Pixelgrafik",
+        "en": "Pixel art",
+        "es": "Pixel art",
+        "fr": "Pixel art",
+        "it": "Pixel art",
+        "ja": "ピクセルアート",
+        "ko": "픽셀 아트",
+        "nl": "Pixelart",
+        "pl": "Pixel art",
+        "pt-BR": "Pixel art",
+        "ru": "Пиксель-арт",
+        "tr": "Piksel sanat",
+        "zh-CN": "像素风",
+        "zh-TW": "像素風"
+      },
+      "aliases": [
+        "pixelated",
+        "pixel"
+      ]
+    },
+    {
+      "id": "waves",
+      "names": {
+        "de": "Wellen",
+        "en": "Waves",
+        "es": "Olas",
+        "fr": "Vagues",
+        "it": "Onde",
+        "ja": "波",
+        "ko": "물결",
+        "nl": "Golven",
+        "pl": "Fale",
+        "pt-BR": "Ondas",
+        "ru": "Волны",
+        "tr": "Dalga",
+        "zh-CN": "波浪",
+        "zh-TW": "波浪"
+      },
+      "aliases": []
+    },
+    {
+      "id": "elegant",
+      "names": {
+        "de": "Elegant",
+        "en": "Elegant",
+        "es": "Elegante",
+        "fr": "Élégant",
+        "it": "Elegante",
+        "ja": "エレガント",
+        "ko": "우아한",
+        "nl": "Elegant",
+        "pl": "Elegancki",
+        "pt-BR": "Elegante",
+        "ru": "Элегантный",
+        "tr": "Zarif",
+        "zh-CN": "优雅",
+        "zh-TW": "優雅"
+      },
+      "aliases": []
+    },
+    {
+      "id": "starry-sky",
+      "names": {
+        "de": "Sternenhimmel",
+        "en": "Starry sky",
+        "es": "Cielo estrellado",
+        "fr": "Ciel étoilé",
+        "it": "Cielo stellato",
+        "ja": "星空",
+        "ko": "별이 빛나는 하늘",
+        "nl": "Sterrenhemel",
+        "pl": "Gwiaździste niebo",
+        "pt-BR": "Céu estrelado",
+        "ru": "Звёздное небо",
+        "tr": "Yıldızlı gökyüzü",
+        "zh-CN": "星空",
+        "zh-TW": "星空"
+      },
+      "aliases": [
+        "stars",
+        "sterne"
+      ]
+    },
+    {
+      "id": "mountains",
+      "names": {
+        "de": "Berge",
+        "en": "Mountains",
+        "es": "Montañas",
+        "fr": "Montagnes",
+        "it": "Montagna",
+        "ja": "山",
+        "ko": "산",
+        "nl": "Bergen",
+        "pl": "Góry",
+        "pt-BR": "Montanhas",
+        "ru": "Горы",
+        "tr": "Dağlar",
+        "zh-CN": "山脉",
+        "zh-TW": "山巒"
+      },
+      "aliases": [
+        "gebirge"
+      ]
+    },
+    {
+      "id": "forest",
+      "names": {
+        "de": "Wald",
+        "en": "Forest",
+        "es": "Bosque",
+        "fr": "Forêt",
+        "it": "Foresta",
+        "ja": "森",
+        "ko": "숲",
+        "nl": "Bos",
+        "pl": "Las",
+        "pt-BR": "Floresta",
+        "ru": "Лес",
+        "tr": "Orman",
+        "zh-CN": "森林",
+        "zh-TW": "森林"
+      },
+      "aliases": [
+        "woods"
+      ]
+    },
+    {
+      "id": "sunset",
+      "names": {
+        "de": "Sonnenuntergang",
+        "en": "Sunset",
+        "es": "Atardecer",
+        "fr": "Coucher de soleil",
+        "it": "Tramonto",
+        "ja": "夕日",
+        "ko": "노을",
+        "nl": "Zonsondergang",
+        "pl": "Zachód słońca",
+        "pt-BR": "Pôr do sol",
+        "ru": "Закат",
+        "tr": "Gün batımı",
+        "zh-CN": "日落",
+        "zh-TW": "日落"
+      },
+      "aliases": [
+        "dusk"
+      ]
+    },
+    {
+      "id": "northern-lights",
+      "names": {
+        "de": "Nordlicht",
+        "en": "Northern lights",
+        "es": "Aurora boreal",
+        "fr": "Aurores boréales",
+        "it": "Aurora boreale",
+        "ja": "オーロラ",
+        "ko": "오로라",
+        "nl": "Noorderlicht",
+        "pl": "Zorza polarna",
+        "pt-BR": "Aurora boreal",
+        "ru": "Северное сияние",
+        "tr": "Kuzey ışıkları",
+        "zh-CN": "极光",
+        "zh-TW": "極光"
+      },
+      "aliases": [
+        "aurora",
+        "polarlicht"
+      ]
+    },
+    {
+      "id": "lake",
+      "names": {
+        "de": "See",
+        "en": "Lake",
+        "es": "Lago",
+        "fr": "Lac",
+        "it": "Lago",
+        "ja": "湖",
+        "ko": "호수",
+        "nl": "Meer",
+        "pl": "Jezioro",
+        "pt-BR": "Lago",
+        "ru": "Озеро",
+        "tr": "Göl",
+        "zh-CN": "湖泊",
+        "zh-TW": "湖泊"
+      },
+      "aliases": []
+    },
+    {
+      "id": "cherry-blossoms",
+      "names": {
+        "de": "Kirschblüten",
+        "en": "Cherry blossoms",
+        "es": "Flores de cerezo",
+        "fr": "Cerisiers en fleurs",
+        "it": "Fiori di ciliegio",
+        "ja": "桜",
+        "ko": "벚꽃",
+        "nl": "Kersenbloesems",
+        "pl": "Kwiaty wiśni",
+        "pt-BR": "Flor de cerejeira",
+        "ru": "Цветущая вишня",
+        "tr": "Kiraz çiçekleri",
+        "zh-CN": "樱花",
+        "zh-TW": "櫻花"
+      },
+      "aliases": [
+        "sakura"
+      ]
+    },
+    {
+      "id": "circuit-board",
+      "names": {
+        "de": "Platine",
+        "en": "Circuit board",
+        "es": "Placa de circuito",
+        "fr": "Circuit imprimé",
+        "it": "Circuito stampato",
+        "ja": "回路基板",
+        "ko": "회로 기판",
+        "nl": "Printplaat",
+        "pl": "Płytka drukowana",
+        "pt-BR": "Placa de circuito",
+        "ru": "Печатная плата",
+        "tr": "Devre kartı",
+        "zh-CN": "电路板",
+        "zh-TW": "電路板"
+      },
+      "aliases": [
+        "leiterplatte"
+      ]
+    },
+    {
+      "id": "hexagons",
+      "names": {
+        "de": "Sechsecke",
+        "en": "Hexagons",
+        "es": "Hexágonos",
+        "fr": "Hexagones",
+        "it": "Esagoni",
+        "ja": "六角形",
+        "ko": "육각형",
+        "nl": "Zeshoeken",
+        "pl": "Sześciokąty",
+        "pt-BR": "Hexágonos",
+        "ru": "Шестиугольники",
+        "tr": "Altıgenler",
+        "zh-CN": "六边形",
+        "zh-TW": "六角形"
+      },
+      "aliases": [
+        "waben"
+      ]
+    },
+    {
+      "id": "city",
+      "names": {
+        "de": "Stadt",
+        "en": "City",
+        "es": "Ciudad",
+        "fr": "Ville",
+        "it": "Città",
+        "ja": "都市",
+        "ko": "도시",
+        "nl": "Stad",
+        "pl": "Miasto",
+        "pt-BR": "Cidade",
+        "ru": "Город",
+        "tr": "Şehir",
+        "zh-CN": "城市",
+        "zh-TW": "城市"
+      },
+      "aliases": [
+        "skyline"
+      ]
+    },
+    {
+      "id": "summer",
+      "names": {
+        "de": "Sommer",
+        "en": "Summer",
+        "es": "Verano",
+        "fr": "Été",
+        "it": "Estate",
+        "ja": "夏",
+        "ko": "여름",
+        "nl": "Zomer",
+        "pl": "Lato",
+        "pt-BR": "Verão",
+        "ru": "Лето",
+        "tr": "Yaz",
+        "zh-CN": "夏季",
+        "zh-TW": "夏季"
+      },
+      "aliases": []
+    },
+    {
+      "id": "cute",
+      "names": {
+        "de": "Niedlich",
+        "en": "Cute",
+        "es": "Adorable",
+        "fr": "Mignon",
+        "it": "Carino",
+        "ja": "かわいい",
+        "ko": "귀여운",
+        "nl": "Schattig",
+        "pl": "Uroczy",
+        "pt-BR": "Fofo",
+        "ru": "Милый",
+        "tr": "Sevimli",
+        "zh-CN": "可爱",
+        "zh-TW": "可愛"
+      },
+      "aliases": [
+        "kawaii"
+      ]
+    },
+    {
+      "id": "lang-en",
+      "names": {
+        "de": "Englisch",
+        "en": "English",
+        "es": "Inglés",
+        "fr": "Anglais",
+        "it": "Inglese",
+        "ja": "英語",
+        "ko": "영어",
+        "nl": "Engels",
+        "pl": "Angielski",
+        "pt-BR": "Inglês",
+        "ru": "Английский",
+        "tr": "İngilizce",
+        "zh-CN": "英语",
+        "zh-TW": "英文"
+      },
+      "aliases": []
+    },
+    {
+      "id": "lang-de",
+      "names": {
+        "de": "Deutsch",
+        "en": "German",
+        "es": "Alemán",
+        "fr": "Allemand",
+        "it": "Tedesco",
+        "ja": "ドイツ語",
+        "ko": "독일어",
+        "nl": "Duits",
+        "pl": "Niemiecki",
+        "pt-BR": "Alemão",
+        "ru": "Немецкий",
+        "tr": "Almanca",
+        "zh-CN": "德语",
+        "zh-TW": "德文"
+      },
+      "aliases": []
     }
   ]
 }
