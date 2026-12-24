@@ -1,0 +1,35 @@
+{
+  "id": "starry-night-grid",
+  "title": "Starry Night Grid",
+  "author": "VeridonNetzwerk",
+  "description": "A dark starry night sky background with a grid layout showing system metrics in white text boxes. Displays CPU and GPU load, temperature, clock, RAM usage, disk space, network download and upload speeds, and time.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "English",
+    "dark",
+    "starry sky"
+  ],
+  "category": "nature",
+  "categories": [
+    "nature",
+    "minimal"
+  ],
+  "details": {
+    "style": "dark",
+    "motif": "starry sky",
+    "color": "blue, black",
+    "accent": "white"
+  },
+  "file": "themes/starry-night-grid.detheme",
+  "preview": "previews/starry-night-grid.png",
+  "size": 1375836,
+  "sha256": "c9b101e3795d525815e0dd189acd969e243993fb54e867a7d64e37802041b667",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "mathoudebine",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "52a771c4075870a6"
+}
