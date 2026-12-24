@@ -2,6 +2,1100 @@
   "format": 1,
   "themes": [
     {
+      "id": "terminal-glow",
+      "title": "Terminal Glow",
+      "author": "VeridonNetzwerk",
+      "description": "A dark terminal-style layout with glowing green gauges, hexagonal frames, and monospaced text over a faint command-line background. It shows CPU clock, load, temperature, RAM usage and free space, disk space, network download and upload speeds, and date and time.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "English",
+        "retro",
+        "technical"
+      ],
+      "category": "scifi",
+      "categories": [
+        "scifi",
+        "minimal"
+      ],
+      "details": {
+        "style": "retro, technical",
+        "color": "green, black",
+        "accent": "green"
+      },
+      "file": "themes/terminal-glow.detheme",
+      "preview": "previews/terminal-glow.png",
+      "anim": "previews/terminal-glow.gif",
+      "size": 360660,
+      "sha256": "302f3b8a42741a9b070d137242cdd8e473404794dea22ec5b6c3d94f4bfe2b3e",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "turing-smart-screen-python",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "fe5d2ffc34080ef1",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "teal-pulse",
+      "title": "Teal Pulse",
+      "author": "VeridonNetzwerk",
+      "description": "A dark circular interface features a bold teal ring framing white digital numbers and small icons. It displays the current time and date, network upload and download speeds, and CPU and GPU usage percentages.",
+      "display": "",
+      "width": 480,
+      "height": 480,
+      "tags": [
+        "English",
+        "clean"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "monitor"
+      ],
+      "details": {
+        "style": "clean",
+        "color": "black, cyan",
+        "accent": "white"
+      },
+      "file": "themes/teal-pulse.detheme",
+      "preview": "previews/teal-pulse.png",
+      "anim": "previews/teal-pulse.gif",
+      "size": 162923,
+      "sha256": "a9b840b7f0796f53b762a34b48b979503e6678f4a5ea72124587c32ebd7f6602",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "mathoudebine",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "7cb4be9a4722d6f3",
+      "preview_size": [
+        480,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/teal-pulse-320.jpg"
+      }
+    },
+    {
+      "id": "summit-frost",
+      "title": "Summit Frost",
+      "author": "VeridonNetzwerk",
+      "description": "A monochrome mountain landscape fills the lower arc, with jagged peaks and snow rendered in grayscale tones. The display shows CPU clock and CPU usage percentage with a progress bar beneath.",
+      "display": "",
+      "width": 480,
+      "height": 480,
+      "tags": [
+        "English",
+        "monochrome",
+        "clean",
+        "mountains"
+      ],
+      "category": "nature",
+      "categories": [
+        "nature",
+        "minimal"
+      ],
+      "details": {
+        "style": "monochrome, clean",
+        "motif": "mountains",
+        "color": "gray, white",
+        "accent": "black"
+      },
+      "file": "themes/summit-frost.detheme",
+      "preview": "previews/summit-frost.png",
+      "anim": "previews/summit-frost.gif",
+      "size": 386680,
+      "sha256": "2c6c7d8587162705e70eaa6490d38e8e1f82f77ba210989678d7862f3762d849",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "mathoudebine",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "dc332513a727a1d7",
+      "preview_size": [
+        480,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/summit-frost-320.jpg"
+      }
+    },
+    {
+      "id": "starry-night-grid-large",
+      "title": "Starry Night Grid Large",
+      "author": "VeridonNetzwerk",
+      "description": "A starry night sky with a house and field scenery behind white-bordered data boxes. Shows CPU and GPU load, temperature, clock, RAM usage and free space, disk load and free space, network download and upload speeds, and the current time and date.",
+      "display": "",
+      "width": 1280,
+      "height": 800,
+      "tags": [
+        "English",
+        "clean",
+        "starry sky"
+      ],
+      "category": "nature",
+      "categories": [
+        "nature",
+        "minimal"
+      ],
+      "details": {
+        "style": "clean",
+        "motif": "starry sky",
+        "color": "blue, white",
+        "accent": "white"
+      },
+      "file": "themes/starry-night-grid-large.detheme",
+      "preview": "previews/starry-night-grid-large.png",
+      "size": 3756000,
+      "sha256": "de0e0623177590b6174ea54e415ba5b4c8e47b878c3a3e79a21c4c7e684d7ce3",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "mathoudebine",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "943b86f5431866a6",
+      "preview_size": [
+        1280,
+        800
+      ],
+      "sized": {
+        "320": "previews/sized/starry-night-grid-large-320.jpg",
+        "640": "previews/sized/starry-night-grid-large-640.jpg"
+      }
+    },
+    {
+      "id": "starry-night-grid",
+      "title": "Starry Night Grid",
+      "author": "VeridonNetzwerk",
+      "description": "A dark starry night sky background with a grid layout showing system metrics in white text boxes. Displays CPU and GPU load, temperature, clock, RAM usage, disk space, network download and upload speeds, and time.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "English",
+        "dark",
+        "starry sky"
+      ],
+      "category": "nature",
+      "categories": [
+        "nature",
+        "minimal"
+      ],
+      "details": {
+        "style": "dark",
+        "motif": "starry sky",
+        "color": "blue, black",
+        "accent": "white"
+      },
+      "file": "themes/starry-night-grid.detheme",
+      "preview": "previews/starry-night-grid.png",
+      "size": 1375836,
+      "sha256": "c9b101e3795d525815e0dd189acd969e243993fb54e867a7d64e37802041b667",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "mathoudebine",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "52a771c4075870a6",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/starry-night-grid-320.jpg",
+        "640": "previews/sized/starry-night-grid-640.jpg"
+      }
+    },
+    {
+      "id": "starry-night-fields",
+      "title": "Starry Night Fields",
+      "author": "VeridonNetzwerk",
+      "description": "A starry night sky shines above a dark landscape with a stone church and wildflowers in the foreground. The layout displays CPU clock, CPU load, CPU temperature, GPU load, GPU temperature, and RAM usage in six clean white-bordered panels.",
+      "display": "",
+      "width": 480,
+      "height": 320,
+      "tags": [
+        "English",
+        "clean",
+        "starry sky"
+      ],
+      "category": "nature",
+      "categories": [
+        "nature",
+        "minimal"
+      ],
+      "details": {
+        "style": "clean",
+        "motif": "starry sky",
+        "color": "blue, white",
+        "accent": "white"
+      },
+      "file": "themes/starry-night-fields.detheme",
+      "preview": "previews/starry-night-fields.png",
+      "anim": "previews/starry-night-fields.gif",
+      "size": 599374,
+      "sha256": "392fdbca970eeef959313b8e92081469dc74eb050eaf60e13bbbd0f5affc07bb",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "mathoudebine",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "417bae447cbb2bc6",
+      "preview_size": [
+        480,
+        320
+      ],
+      "sized": {
+        "320": "previews/sized/starry-night-fields-320.jpg"
+      }
+    },
+    {
+      "id": "slate-hardware-radial",
+      "title": "Slate Hardware Radial",
+      "author": "VeridonNetzwerk",
+      "description": "A cool slate-gray layout features pixel-art hardware icons and clean white text in stacked sections. It displays CPU and GPU metrics, memory usage, disk space, weather, and the current date and time.",
+      "display": "",
+      "width": 480,
+      "height": 800,
+      "tags": [
+        "English",
+        "pixel art",
+        "clean"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "style": "pixel art, clean",
+        "color": "gray",
+        "accent": "blue, white"
+      },
+      "file": "themes/slate-hardware-radial.detheme",
+      "preview": "previews/slate-hardware-radial.png",
+      "anim": "previews/slate-hardware-radial.gif",
+      "size": 272617,
+      "sha256": "620ee3255de1f9fc9176fde3562d626a0fbbfdccb0b0d79f116b8e52bdc7ac25",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "arthurferrai",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "7e345dbd9332a1ae",
+      "preview_size": [
+        480,
+        800
+      ],
+      "sized": {
+        "320": "previews/sized/slate-hardware-radial-320.jpg"
+      }
+    },
+    {
+      "id": "slate-hardware-large",
+      "title": "Slate Hardware Large",
+      "author": "VeridonNetzwerk",
+      "description": "A cool steel-blue layout with flat gray hardware icons and bold white text, giving a clean technical look. It shows CPU and GPU temperatures, clock speeds, load bars, RAM and VRAM usage, disk space, weather and date-time.",
+      "display": "",
+      "width": 800,
+      "height": 1280,
+      "tags": [
+        "English",
+        "minimal",
+        "clean"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "monitor"
+      ],
+      "details": {
+        "style": "minimal, clean",
+        "color": "gray, blue",
+        "accent": "white, blue"
+      },
+      "file": "themes/slate-hardware-large.detheme",
+      "preview": "previews/slate-hardware-large.png",
+      "anim": "previews/slate-hardware-large.gif",
+      "size": 478040,
+      "sha256": "3dadaa91b29c3ee54aa5187fc0a7cf620d2ed4a85372176f7fe357682d2265a9",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "alexwbaule",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "741b8f4945fbd6d5",
+      "preview_size": [
+        800,
+        1280
+      ],
+      "sized": {
+        "320": "previews/sized/slate-hardware-large-320.jpg",
+        "640": "previews/sized/slate-hardware-large-640.jpg"
+      }
+    },
+    {
+      "id": "slate-hardware",
+      "title": "Slate Hardware",
+      "author": "VeridonNetzwerk",
+      "description": "A clean, flat-design layout on a muted slate-blue background with simple icons and progress bars. It displays CPU and GPU temperature, load, clock, RAM usage, disk space, weather, and date/time.",
+      "display": "",
+      "width": 480,
+      "height": 800,
+      "tags": [
+        "English",
+        "minimal",
+        "clean"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "monitor"
+      ],
+      "details": {
+        "style": "minimal, clean",
+        "color": "gray, blue",
+        "accent": "white, blue"
+      },
+      "file": "themes/slate-hardware.detheme",
+      "preview": "previews/slate-hardware.png",
+      "anim": "previews/slate-hardware.gif",
+      "size": 272555,
+      "sha256": "4381415ae45c7ecceb34a12de06a87c85411b56248192d8e1479dc6d2fe0e434",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "alexwbaule",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "a0e4ce8db3f51df3",
+      "preview_size": [
+        480,
+        800
+      ],
+      "sized": {
+        "320": "previews/sized/slate-hardware-320.jpg"
+      }
+    },
+    {
+      "id": "simple-yellow-gauge",
+      "title": "Simple Yellow Gauge",
+      "author": "VeridonNetzwerk",
+      "description": "A bold black layout with yellow accents, featuring a central pie gauge and four quadrant blocks showing system metrics. It displays CPU temperature, clock, and load, GPU load and clock, RAM usage and free space, and network download and upload speeds.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "English",
+        "clean",
+        "bold"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "monitor"
+      ],
+      "details": {
+        "style": "clean, bold",
+        "color": "black, yellow",
+        "accent": "white, beige"
+      },
+      "file": "themes/simple-yellow-gauge.detheme",
+      "preview": "previews/simple-yellow-gauge.png",
+      "anim": "previews/simple-yellow-gauge.gif",
+      "size": 43718,
+      "sha256": "fcaaf8ea6c11ca405856f36b2a4c9e956f6be3a9902bfeb8c23b23b1c9fb089d",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "takattila",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "53123b30198820a6",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "simple-yellow-fall",
+      "title": "Simple Yellow Fall",
+      "author": "VeridonNetzwerk",
+      "description": "A bold yellow-and-black layout with large numeric blocks and compact hardware labels. It shows CPU load, CPU temperature, GPU load, and RAM usage.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "English",
+        "bold",
+        "minimal"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "style": "bold, minimal",
+        "color": "yellow, black",
+        "accent": "black"
+      },
+      "file": "themes/simple-yellow-fall.detheme",
+      "preview": "previews/simple-yellow-fall.png",
+      "anim": "previews/simple-yellow-fall.gif",
+      "size": 28886,
+      "sha256": "e5d773be59bb93fdbd896eaee45874bb76a26d539110390a93a0697ff800b4da",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "takattila",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "caa16613b9d0a7d2",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "simple-yellow",
+      "title": "Simple Yellow",
+      "author": "VeridonNetzwerk",
+      "description": "Bold yellow blocks on black background with large black numbers and gray labels. Shows CPU load, CPU temperature, GPU load, and RAM usage in a clean grid layout.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "English",
+        "bold"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "style": "bold",
+        "color": "yellow, black",
+        "accent": "gray"
+      },
+      "file": "themes/simple-yellow.detheme",
+      "preview": "previews/simple-yellow.png",
+      "anim": "previews/simple-yellow.gif",
+      "size": 26952,
+      "sha256": "c7b96c7003eda38dcb0d7efe687458a264bbd6e15902231db21c33e2596aa54d",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "takattila",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "4d116bf2532f2161",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "simple-red-gauge-on-red",
+      "title": "Simple Red Gauge On Red",
+      "author": "VeridonNetzwerk",
+      "description": "A bold red layout features a central circular gauge surrounded by four rectangular blocks with clean white typography. It displays CPU temperature, clock, and load alongside GPU frequency, RAM usage, and SSD read and write speeds.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "English",
+        "clean",
+        "bold"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "style": "clean, bold",
+        "color": "red",
+        "accent": "white"
+      },
+      "file": "themes/simple-red-gauge-on-red.detheme",
+      "preview": "previews/simple-red-gauge-on-red.png",
+      "anim": "previews/simple-red-gauge-on-red.gif",
+      "size": 45528,
+      "sha256": "4702837d497dce5f98f76c8b77bfd6a5abdfd1181767352e187f684832ed0406",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "takattila",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "b00a450b0f68680a",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "simple-red-gauge",
+      "title": "Simple Red Gauge",
+      "author": "VeridonNetzwerk",
+      "description": "A bold black layout framed by red borders, featuring a large central pie gauge and quadrant panels with red bars. It shows CPU temperature, clock, and load, GPU clock and load, RAM usage and free space, and network download and upload speeds.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "English",
+        "clean",
+        "bold"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "monitor"
+      ],
+      "details": {
+        "style": "clean, bold",
+        "color": "black, red",
+        "accent": "white, pink"
+      },
+      "file": "themes/simple-red-gauge.detheme",
+      "preview": "previews/simple-red-gauge.png",
+      "anim": "previews/simple-red-gauge.gif",
+      "size": 41848,
+      "sha256": "51859e49096106b5f5a3191a463aeba2324767c2c21914756eedbd4550cb681d",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "takattila",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "31bd583f34388d6b",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "simple-red-fall",
+      "title": "Simple Red Fall",
+      "author": "VeridonNetzwerk",
+      "description": "A bold vertical layout features stacked red and orange blocks against a black background, displaying large black numbers alongside white labels. This design tracks CPU load and temperature, GPU load, and RAM usage.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "English",
+        "bold"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "style": "bold",
+        "color": "red, orange",
+        "accent": "black, white"
+      },
+      "file": "themes/simple-red-fall.detheme",
+      "preview": "previews/simple-red-fall.png",
+      "anim": "previews/simple-red-fall.gif",
+      "size": 28339,
+      "sha256": "9dbc3d9d856e1a2c3a15ab45d3266632f1053b7711e45b968b1aad91d3db52be",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "takattila",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "9a21761c3997e352",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "simple-red",
+      "title": "Simple Red",
+      "author": "VeridonNetzwerk",
+      "description": "A bold red and black layout with large numeric readouts and hardware labels in a clean grid. It shows CPU load, CPU temperature, GPU load, and RAM usage.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "English",
+        "bold",
+        "clean"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "monitor"
+      ],
+      "details": {
+        "style": "bold, clean",
+        "color": "red, black",
+        "accent": "white"
+      },
+      "file": "themes/simple-red.detheme",
+      "preview": "previews/simple-red.png",
+      "anim": "previews/simple-red.gif",
+      "size": 27237,
+      "sha256": "566163613bf0ae5488ac0ac3dbe4aeb26da8031f52b1447e24622d92b0d3670d",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "takattila",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "52ffd294940d4ad1",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "simple-purple-gauge",
+      "title": "Simple Purple Gauge",
+      "author": "VeridonNetzwerk",
+      "description": "A bold neon purple layout on black features a large central pie gauge and quadrant panels with bright magenta accents. It displays CPU temperature, clock and load, GPU clock and load, RAM usage and free space, and network download and upload speeds.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "English",
+        "clean",
+        "neon"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "monitor"
+      ],
+      "details": {
+        "style": "clean, neon",
+        "color": "black, purple",
+        "accent": "magenta, white"
+      },
+      "file": "themes/simple-purple-gauge.detheme",
+      "preview": "previews/simple-purple-gauge.png",
+      "anim": "previews/simple-purple-gauge.gif",
+      "size": 44092,
+      "sha256": "bd1c8aa972c5426108da1fcc5d947752d173bf6d324134c418d2fe54380336e7",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "takattila",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "79c5fe15c1c32543",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "simple-purple-fall",
+      "title": "Simple Purple Fall",
+      "author": "VeridonNetzwerk",
+      "description": "A bold, high-contrast layout featuring large black numerals on vibrant magenta blocks against a black background. It displays CPU load, CPU temperature, GPU load, and RAM usage in a vertical arrangement.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "English",
+        "bold"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "style": "bold",
+        "color": "magenta",
+        "accent": "black"
+      },
+      "file": "themes/simple-purple-fall.detheme",
+      "preview": "previews/simple-purple-fall.png",
+      "anim": "previews/simple-purple-fall.gif",
+      "size": 28748,
+      "sha256": "31002d72f487751ad8bb008e8f14e8e832b8a8078762910112d44766de12c60d",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "takattila",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "28095b000150ec33",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "simple-purple",
+      "title": "Simple Purple",
+      "author": "VeridonNetzwerk",
+      "description": "Bold magenta blocks against a black background create a striking, high-contrast layout. It displays CPU load, CPU temperature, GPU load, and RAM usage in large, readable numbers.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "English",
+        "bold"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "monitor"
+      ],
+      "details": {
+        "style": "bold",
+        "color": "black, magenta",
+        "accent": "white"
+      },
+      "file": "themes/simple-purple.detheme",
+      "preview": "previews/simple-purple.png",
+      "anim": "previews/simple-purple.gif",
+      "size": 26922,
+      "sha256": "bde33dd28991b78ebb34a76796492bd1857c9e1dee06abd2d9f86f1a8ff68d5a",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "takattila",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "f6628d72b197ea20",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "simple-orange-gauge",
+      "title": "Simple Orange Gauge",
+      "author": "VeridonNetzwerk",
+      "description": "A bold black layout with orange accents and a central pie gauge showing system load. It displays CPU temperature, clock, and load, GPU clock and load, RAM usage and free space, and SSD/network speeds.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "English",
+        "clean",
+        "bold"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "monitor"
+      ],
+      "details": {
+        "style": "clean, bold",
+        "color": "black, orange",
+        "accent": "white, orange"
+      },
+      "file": "themes/simple-orange-gauge.detheme",
+      "preview": "previews/simple-orange-gauge.png",
+      "anim": "previews/simple-orange-gauge.gif",
+      "size": 43076,
+      "sha256": "917950433cdbd9463c3785b1fed9995eabb42bc4896e80d2ce9eb45009c352a0",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "takattila",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "222bcaf9918796ba",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "simple-neon-gauge",
+      "title": "Simple Neon Gauge",
+      "author": "VeridonNetzwerk",
+      "description": "A bold neon layout with magenta borders on black, showing a large pink circular gauge and four boxed sections. It displays CPU temperature, clock and load, GPU clock and load, RAM usage and free space, and download and upload speeds.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "English",
+        "neon",
+        "bold"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "abstract"
+      ],
+      "details": {
+        "style": "neon, bold",
+        "color": "black, purple",
+        "accent": "pink, magenta"
+      },
+      "file": "themes/simple-neon-gauge.detheme",
+      "preview": "previews/simple-neon-gauge.png",
+      "anim": "previews/simple-neon-gauge.gif",
+      "size": 46406,
+      "sha256": "9cc00a9842a4b5c07df4cd4fcf0f1c4324b27a0d49f71ad1b98de8dd69a7174c",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "takattila",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "5e02257a08668e69",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "simple-green-gauge",
+      "title": "Simple Green Gauge",
+      "author": "VeridonNetzwerk",
+      "description": "A bold black layout framed by bright green lines, with a large circular gauge at the center and blocky white readouts. It shows CPU temperature, clock and load, GPU clock and load, RAM usage and free space, and download and upload speeds.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "English",
+        "clean",
+        "bold"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "monitor"
+      ],
+      "details": {
+        "style": "clean, bold",
+        "color": "black, green",
+        "accent": "white"
+      },
+      "file": "themes/simple-green-gauge.detheme",
+      "preview": "previews/simple-green-gauge.png",
+      "anim": "previews/simple-green-gauge.gif",
+      "size": 41368,
+      "sha256": "79efee32527b1564657dc49adb1e5dc26f9cf59c70d103bd3e451b43d2340bb7",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "takattila",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "2d6631ad2aa75027",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "simple-fire-gauge",
+      "title": "Simple Fire Gauge",
+      "author": "VeridonNetzwerk",
+      "description": "Bold black panels with red borders and yellow-orange gauges create a fiery, industrial mood. It shows CPU temperature, clock, and load, GPU clock and load, RAM used and free, and SSD/network download and upload speeds.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "English",
+        "bold",
+        "technical"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "monitor"
+      ],
+      "details": {
+        "style": "bold, technical",
+        "color": "black, orange",
+        "accent": "red, white"
+      },
+      "file": "themes/simple-fire-gauge.detheme",
+      "preview": "previews/simple-fire-gauge.png",
+      "anim": "previews/simple-fire-gauge.gif",
+      "size": 44009,
+      "sha256": "d99cce1aefc71a783f168b49639d16ca5ed884d7142d3897e29134300f8809e8",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "takattila",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "5c90fdf0a835b333",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "simple-cyberpunk-gauge",
+      "title": "Simple Cyberpunk Gauge",
+      "author": "VeridonNetzwerk",
+      "description": "A bold cyberpunk layout with yellow borders on black, showing cyan and lime data blocks. It displays CPU temperature, clock and load, GPU clock and load, RAM usage and free space, and SSD download and upload speeds.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "English",
+        "cyberpunk",
+        "bold",
+        "circuit board"
+      ],
+      "category": "scifi",
+      "categories": [
+        "scifi",
+        "minimal"
+      ],
+      "details": {
+        "style": "cyberpunk, bold",
+        "motif": "circuit board",
+        "color": "black",
+        "accent": "yellow, cyan"
+      },
+      "file": "themes/simple-cyberpunk-gauge.detheme",
+      "preview": "previews/simple-cyberpunk-gauge.png",
+      "anim": "previews/simple-cyberpunk-gauge.gif",
+      "size": 45494,
+      "sha256": "0a208d66260f64522aa336b3d01e2b36dc90cfacdd76c197a304298726f80b61",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "takattila",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "8615e9740f456b2e",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "simple-blue-gauge",
+      "title": "Simple Blue Gauge",
+      "author": "VeridonNetzwerk",
+      "description": "A bold blue and black layout with a large central pie gauge, framed by four bordered panels showing temperatures, loads, clocks and storage. It displays CPU temperature, clock and load, GPU clock and load, RAM used and free, disk space, and network download and upload speeds.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "English",
+        "clean",
+        "bold"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "style": "clean, bold",
+        "color": "black, blue",
+        "accent": "white, blue"
+      },
+      "file": "themes/simple-blue-gauge.detheme",
+      "preview": "previews/simple-blue-gauge.png",
+      "anim": "previews/simple-blue-gauge.gif",
+      "size": 42771,
+      "sha256": "40253b9e406c1770641053556c6e770ffb5e24d49bc27c028de17f1fd60f7b0b",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "takattila",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "f238ca726b8bb5ad",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "retro-gauge",
+      "title": "Retro Gauge",
+      "author": "VeridonNetzwerk",
+      "description": "A dark layout features large digital numerals in yellow and green, evoking a classic electronic readout style. It displays CPU temperature and CPU load values in a clear, segmented font.",
+      "display": "",
+      "width": 160,
+      "height": 80,
+      "tags": [
+        "English",
+        "retro",
+        "technical"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "style": "retro, technical",
+        "color": "black",
+        "accent": "yellow, green"
+      },
+      "file": "themes/retro-gauge.detheme",
+      "preview": "previews/retro-gauge.png",
+      "anim": "previews/retro-gauge.gif",
+      "size": 13634,
+      "sha256": "80da1b6f2873e155d11986c797906156c279ba6794a7952e5a0490dc6681a11d",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "WeActStudio",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "7d567a3a6a2a5d57",
+      "preview_size": [
+        160,
+        80
+      ],
+      "sized": {}
+    },
+    {
+      "id": "purple-nebula",
+      "title": "Purple Nebula",
+      "author": "VeridonNetzwerk",
+      "description": "A dark interface features glowing purple and blue orbs displaying temperatures alongside clean progress bars for system usage. It tracks CPU and GPU load, RAM and disk usage, network speed, and the current time.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "English",
+        "clean",
+        "dark"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "abstract"
+      ],
+      "details": {
+        "style": "clean, dark",
+        "color": "black, purple",
+        "accent": "blue, white"
+      },
+      "file": "themes/purple-nebula.detheme",
+      "preview": "previews/purple-nebula.png",
+      "anim": "previews/purple-nebula.gif",
+      "size": 333948,
+      "sha256": "30e1ec28b94b5176b9fb5f9afccb04b4de2cd1af121edfd52150e2db394b056d",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "mathoudebine",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "4cdb311a325d5c4f",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/purple-nebula-320.jpg",
+        "640": "previews/sized/purple-nebula-640.jpg"
+      }
+    },
+    {
       "id": "plexus-pulse",
       "title": "Plexus Pulse",
       "author": "VeridonNetzwerk",
@@ -45,6 +1139,634 @@
         "320": "previews/sized/plexus-pulse-320.jpg",
         "640": "previews/sized/plexus-pulse-640.jpg"
       }
+    },
+    {
+      "id": "orbital-status",
+      "title": "Orbital Status",
+      "author": "VeridonNetzwerk",
+      "description": "A dark space scene features a glowing blue Earth with city lights, paired with a clean white data column on the left. It displays the time and date, CPU temperature, CPU, GPU, and RAM usage with cyan bars, and the CPU clock speed.",
+      "display": "",
+      "width": 480,
+      "height": 320,
+      "tags": [
+        "English",
+        "clean",
+        "space"
+      ],
+      "category": "scifi",
+      "categories": [
+        "scifi",
+        "minimal"
+      ],
+      "details": {
+        "style": "clean",
+        "motif": "space",
+        "color": "black, white",
+        "accent": "cyan"
+      },
+      "file": "themes/orbital-status.detheme",
+      "preview": "previews/orbital-status.png",
+      "anim": "previews/orbital-status.gif",
+      "size": 248824,
+      "sha256": "7a17cb4cb90bfc2ac220ad421e274933c0955f7a0987b98aaa91879fa7c7a28e",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "mathoudebine",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "eb8f9b7965db3e1e",
+      "preview_size": [
+        480,
+        320
+      ],
+      "sized": {
+        "320": "previews/sized/orbital-status-320.jpg"
+      }
+    },
+    {
+      "id": "neon-telemetry",
+      "title": "Neon Telemetry",
+      "author": "VeridonNetzwerk",
+      "description": "A dark sci-fi dashboard with glowing cyan and magenta rings, gauges, and a central circular readout against a deep blue background. It shows CPU and GPU load, clock, and temperature, RAM and VRAM usage, disk space, network speed, and date/time.",
+      "display": "",
+      "width": 480,
+      "height": 320,
+      "tags": [
+        "English",
+        "futuristic"
+      ],
+      "category": "scifi",
+      "categories": [
+        "scifi"
+      ],
+      "details": {
+        "style": "futuristic",
+        "color": "blue, cyan",
+        "accent": "magenta, pink"
+      },
+      "file": "themes/neon-telemetry.detheme",
+      "preview": "previews/neon-telemetry.png",
+      "anim": "previews/neon-telemetry.gif",
+      "size": 573217,
+      "sha256": "85b4489c5661f3dd7e70c4f393e087c3113a45afc12d5108d1f5646633834fd6",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "mathoudebine",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "060d1ebc652e64cc",
+      "preview_size": [
+        480,
+        320
+      ],
+      "sized": {
+        "320": "previews/sized/neon-telemetry-320.jpg"
+      }
+    },
+    {
+      "id": "neon-radials",
+      "title": "Neon Radials",
+      "author": "VeridonNetzwerk",
+      "description": "Bold neon arcs glow against a black background, with green and red radial gauges forming a striking contrast layout. Displays CPU and GPU temperatures, fan speeds, CPU and GPU load, and RAM usage in vivid colored rings.",
+      "display": "",
+      "width": 480,
+      "height": 320,
+      "tags": [
+        "English",
+        "neon",
+        "bold"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "abstract"
+      ],
+      "details": {
+        "style": "neon, bold",
+        "color": "black",
+        "accent": "green, red"
+      },
+      "file": "themes/neon-radials.detheme",
+      "preview": "previews/neon-radials.png",
+      "anim": "previews/neon-radials.gif",
+      "size": 103059,
+      "sha256": "f99803b374133e2d09c2c8e968df07f82ba1b43efc33a636fd96872689afb6cf",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "hicwic",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "293042774625da86",
+      "preview_size": [
+        480,
+        320
+      ],
+      "sized": {
+        "320": "previews/sized/neon-radials-320.jpg"
+      }
+    },
+    {
+      "id": "modern-device",
+      "title": "Modern Device",
+      "author": "VeridonNetzwerk",
+      "description": "Dark metallic background with glowing cyan borders and orange progress bars. Red sine waves animate inside panels. Shows CPU load, temperature, fan speed, network traffic, RAM usage, disk space, uptime, and clock.",
+      "display": "",
+      "width": 480,
+      "height": 320,
+      "tags": [
+        "English",
+        "retro",
+        "neon",
+        "circuit board"
+      ],
+      "category": "scifi",
+      "categories": [
+        "scifi",
+        "monitor"
+      ],
+      "details": {
+        "style": "retro, neon",
+        "motif": "circuit board",
+        "color": "black, cyan",
+        "accent": "orange, red"
+      },
+      "file": "themes/modern-device.detheme",
+      "preview": "previews/modern-device.png",
+      "anim": "previews/modern-device.gif",
+      "size": 258595,
+      "sha256": "fd03d6f4efb7f190e749fce912d851505e06f1d8bc35f36d044c7a5f119a4f4c",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "napobear",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "e57dfd9596e3c9c1",
+      "preview_size": [
+        480,
+        320
+      ],
+      "sized": {
+        "320": "previews/sized/modern-device-320.jpg"
+      }
+    },
+    {
+      "id": "misty-peaks",
+      "title": "Misty Peaks",
+      "author": "VeridonNetzwerk",
+      "description": "A serene winter landscape with snow-capped mountains, pine forests, and a soft blue sky dotted with glowing particles. Displays CPU temperature, CPU load, and GPU load with clean progress bars.",
+      "display": "",
+      "width": 480,
+      "height": 480,
+      "tags": [
+        "English",
+        "clean",
+        "landscape"
+      ],
+      "category": "nature",
+      "categories": [
+        "nature",
+        "minimal"
+      ],
+      "details": {
+        "style": "clean",
+        "motif": "landscape",
+        "color": "blue, white",
+        "accent": "gray"
+      },
+      "file": "themes/misty-peaks.detheme",
+      "preview": "previews/misty-peaks.png",
+      "anim": "previews/misty-peaks.gif",
+      "size": 567063,
+      "sha256": "55a7aa40bf7bf8c687a07daaf2a9dc87a7a6630a0a0a6b9b242c07cdb962aded",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "mathoudebine",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "9b48cc9b204e0602",
+      "preview_size": [
+        480,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/misty-peaks-320.jpg"
+      }
+    },
+    {
+      "id": "miku-neon-case",
+      "title": "Miku Neon Case",
+      "author": "VeridonNetzwerk",
+      "description": "This anime-style PC case interface features Hatsune Miku from the Vocaloid franchise against a glowing orange and purple background. It displays CPU, GPU, and RAM metrics including clock speeds, temperatures, fan speeds, power usage, and network activity.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "English",
+        "neon"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "music"
+      ],
+      "details": {
+        "style": "neon",
+        "character": "Hatsune Miku",
+        "franchise": "Vocaloid",
+        "color": "purple, orange",
+        "accent": "cyan, pink"
+      },
+      "file": "themes/miku-neon-case.detheme",
+      "preview": "previews/miku-neon-case.png",
+      "size": 11263130,
+      "sha256": "0d4eafec0337379bcaebbcb742acd4d77cf1e6182b6265c2a360469a650fd6ab",
+      "license": "CC-BY-4.0",
+      "ported_from": "TURZX (.turtheme)",
+      "original_author": "Kee",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "a44ba147e0080a3a",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/miku-neon-case-320.jpg",
+        "640": "previews/sized/miku-neon-case-640.jpg"
+      }
+    },
+    {
+      "id": "matrix-terminal",
+      "title": "Matrix Terminal",
+      "author": "VeridonNetzwerk",
+      "description": "A dark terminal-style layout with glowing green gauges, arrows, and scrolling code text in the background. It shows CPU and GPU load and temperature, RAM and VRAM usage, disk space, upload and download speeds, and the current time and date.",
+      "display": "",
+      "width": 320,
+      "height": 480,
+      "tags": [
+        "English",
+        "retro"
+      ],
+      "category": "scifi",
+      "categories": [
+        "scifi",
+        "minimal"
+      ],
+      "details": {
+        "style": "retro",
+        "color": "green, black",
+        "accent": "green"
+      },
+      "file": "themes/matrix-terminal.detheme",
+      "preview": "previews/matrix-terminal.png",
+      "anim": "previews/matrix-terminal.gif",
+      "size": 391993,
+      "sha256": "e5af097efcb96b04bb2cab2c95b5d1750937aa50f7d85d206fc7da64c9571436",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "turing-smart-screen-python",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "543fc3dbfbeb6e40",
+      "preview_size": [
+        320,
+        480
+      ],
+      "sized": {}
+    },
+    {
+      "id": "landscape-technology",
+      "title": "Landscape Technology",
+      "author": "VeridonNetzwerk",
+      "description": "Dark gray panels with purple rings and blue bars show system stats over subtle tech textures. It displays CPU and GPU load, temperature, clock, RAM usage, disk space, network speed, and date/time.",
+      "display": "",
+      "width": 480,
+      "height": 320,
+      "tags": [
+        "English",
+        "clean"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "scifi"
+      ],
+      "details": {
+        "style": "clean",
+        "color": "gray, black",
+        "accent": "purple, blue"
+      },
+      "file": "themes/landscape-technology.detheme",
+      "preview": "previews/landscape-technology.png",
+      "anim": "previews/landscape-technology.gif",
+      "size": 323209,
+      "sha256": "4a80e5b1c1a6dc026b1fc9650ea7a1af24addb7365bfa38721aad33cc64824e8",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "A Blade Of Grass",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "4a0d3a3435014cf5",
+      "preview_size": [
+        480,
+        320
+      ],
+      "sized": {
+        "320": "previews/sized/landscape-technology-320.jpg"
+      }
+    },
+    {
+      "id": "gradient-rings-compact",
+      "title": "Gradient Rings Compact",
+      "author": "VeridonNetzwerk",
+      "description": "Three vertical gauges on a black background, each with a purple-to-pink gradient arc and bold white text showing values. Displays CPU load and temperature, GPU load and temperature, and RAM usage with used memory.",
+      "display": "",
+      "width": 320,
+      "height": 960,
+      "tags": [
+        "English",
+        "gradient",
+        "clean"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "abstract"
+      ],
+      "details": {
+        "style": "gradient, clean",
+        "color": "black, purple",
+        "accent": "white"
+      },
+      "file": "themes/gradient-rings-compact.detheme",
+      "preview": "previews/gradient-rings-compact.png",
+      "anim": "previews/gradient-rings-compact.gif",
+      "size": 154432,
+      "sha256": "300b994b19685f69a361c8b1179833fa5a65023b918f45a7ed145ae5d9f48104",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "mathoudebine",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "62f69ec64e82e7d7",
+      "preview_size": [
+        320,
+        960
+      ],
+      "sized": {}
+    },
+    {
+      "id": "dragon-ball-split",
+      "title": "Dragon Ball Split",
+      "author": "VeridonNetzwerk",
+      "description": "This Dragon Ball Split design features vibrant geometric layout with bold diagonal color blocks in orange, green, blue, and pink. It showcases Dragon Ball Super Saiyan Goku artwork alongside system monitoring data including CPU, GPU, RAM, and hard disk values.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "English",
+        "Dragon Ball"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "Dragon Ball",
+        "character": "Goku",
+        "color": "orange, green",
+        "accent": "white, black"
+      },
+      "file": "themes/dragon-ball-split.detheme",
+      "preview": "previews/dragon-ball-split.png",
+      "anim": "previews/dragon-ball-split.gif",
+      "size": 932761,
+      "sha256": "59f62eafa4fba8b9ace5db2cb62a9b6c44a499c81ae6c293b136c9fe27cbe935",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "mathoudebine",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "173296541cde7f6f",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/dragon-ball-split-320.jpg",
+        "640": "previews/sized/dragon-ball-split-640.jpg"
+      }
+    },
+    {
+      "id": "cyberpunk-2077-tall",
+      "title": "Cyberpunk 2077 Tall",
+      "author": "VeridonNetzwerk",
+      "description": "A dark vertical layout with yellow and cyan accents features Cyberpunk 2077 character V holding a pistol against a moody neon-lit cityscape. It displays CPU and GPU clock, load, and temperature alongside RAM usage.",
+      "display": "",
+      "width": 480,
+      "height": 1920,
+      "tags": [
+        "English",
+        "cyberpunk",
+        "technical",
+        "city",
+        "Cyberpunk 2077"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming",
+        "scifi"
+      ],
+      "details": {
+        "style": "cyberpunk, technical",
+        "motif": "city",
+        "game": "Cyberpunk 2077",
+        "character": "V",
+        "color": "black, yellow",
+        "accent": "cyan, red"
+      },
+      "file": "themes/cyberpunk-2077-tall.detheme",
+      "preview": "previews/cyberpunk-2077-tall.png",
+      "anim": "previews/cyberpunk-2077-tall.gif",
+      "size": 2184752,
+      "sha256": "b61fbbd0b68a2667491c6677dc69bd6dfd045d91767826f329413f9a73597617",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "mathoudebine",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "277c9ba62d0ab623",
+      "preview_size": [
+        480,
+        1920
+      ],
+      "sized": {
+        "320": "previews/sized/cyberpunk-2077-tall-320.jpg"
+      }
+    },
+    {
+      "id": "cyberdeck",
+      "title": "Cyberdeck",
+      "author": "VeridonNetzwerk",
+      "description": "A retro-futuristic HUD layout with bold orange borders, cyan gauges, and a dark blue background evoking a sci-fi cockpit interface. It shows CPU and GPU load and temperature, fan speeds, RAM and VRAM usage, FPS, and network download and upload rates.",
+      "display": "",
+      "width": 480,
+      "height": 320,
+      "tags": [
+        "English",
+        "retro",
+        "futuristic"
+      ],
+      "category": "scifi",
+      "categories": [
+        "scifi",
+        "monitor"
+      ],
+      "details": {
+        "style": "retro, futuristic",
+        "color": "blue, orange",
+        "accent": "cyan, red"
+      },
+      "file": "themes/cyberdeck.detheme",
+      "preview": "previews/cyberdeck.png",
+      "anim": "previews/cyberdeck.gif",
+      "size": 278594,
+      "sha256": "632a74b8d8574c2a6364b324e6728220affb76b43e4f7e30d493f30d38eb62ee",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "hicwic",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "af610b37744a5aac",
+      "preview_size": [
+        480,
+        320
+      ],
+      "sized": {
+        "320": "previews/sized/cyberdeck-320.jpg"
+      }
+    },
+    {
+      "id": "big-clock",
+      "title": "Big Clock",
+      "author": "VeridonNetzwerk",
+      "description": "A dark landscape layout with large light gray digits on black, separated by a deep red horizontal band. It shows the current date and time in bold, high-contrast numerals.",
+      "display": "",
+      "width": 480,
+      "height": 320,
+      "tags": [
+        "English",
+        "minimal",
+        "clock"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "style": "minimal",
+        "motif": "clock",
+        "color": "black, gray",
+        "accent": "red, white"
+      },
+      "file": "themes/big-clock.detheme",
+      "preview": "previews/big-clock.png",
+      "anim": "previews/big-clock.gif",
+      "size": 109710,
+      "sha256": "4676060918b4addb929bf13d2c6625bd853d8da311890c48f85a3b869f79ec23",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "RussNelson",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "b16fb1c5f0f0fb3a",
+      "preview_size": [
+        480,
+        320
+      ],
+      "sized": {
+        "320": "previews/sized/big-clock-320.jpg"
+      }
+    },
+    {
+      "id": "beach-umbrella-vertical",
+      "title": "Beach Umbrella Vertical",
+      "author": "VeridonNetzwerk",
+      "description": "A cheerful beach umbrella motif with red and white stripes, set against a warm sunset sky and sandy shore. It displays CPU and GPU load and temperature, RAM usage, download and upload speeds, and the current time.",
+      "display": "",
+      "width": 80,
+      "height": 160,
+      "tags": [
+        "English",
+        "clean",
+        "beach"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "seasonal"
+      ],
+      "details": {
+        "style": "clean",
+        "motif": "beach",
+        "color": "black",
+        "accent": "red, orange"
+      },
+      "file": "themes/beach-umbrella-vertical.detheme",
+      "preview": "previews/beach-umbrella-vertical.png",
+      "anim": "previews/beach-umbrella-vertical.gif",
+      "size": 1596287,
+      "sha256": "e0367aa9a17d29442bb75aa023ad23df7e8ae818d15e3d1cb95416d787279b87",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "WeActStudio",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "dc6019b7269477de",
+      "preview_size": [
+        80,
+        160
+      ],
+      "sized": {}
+    },
+    {
+      "id": "beach-umbrella",
+      "title": "Beach Umbrella",
+      "author": "VeridonNetzwerk",
+      "description": "A cheerful beach scene with a red and white striped umbrella, sandy shore, and blue water. Displays CPU and GPU load with temperatures, RAM usage, and the current time and date.",
+      "display": "",
+      "width": 160,
+      "height": 80,
+      "tags": [
+        "English",
+        "beach"
+      ],
+      "category": "seasonal",
+      "categories": [
+        "seasonal",
+        "nature"
+      ],
+      "details": {
+        "motif": "beach",
+        "color": "black",
+        "accent": "red, orange"
+      },
+      "file": "themes/beach-umbrella.detheme",
+      "preview": "previews/beach-umbrella.png",
+      "anim": "previews/beach-umbrella.gif",
+      "size": 631163,
+      "sha256": "75a005fce4049d873f7e2629ae651d6ef4bbefb41cf5d2900f0c80404cdd16b6",
+      "license": "CC-BY-4.0",
+      "ported_from": "turing-smart-screen (theme.yaml)",
+      "original_author": "WeActStudio",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "fb9a7e9afd2bfb81",
+      "preview_size": [
+        160,
+        80
+      ],
+      "sized": {}
     },
     {
       "id": "aurora-dial",
