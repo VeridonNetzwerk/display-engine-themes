@@ -73,7 +73,7 @@ def finding(level, code, text):
 
 
 def _quote(items, n=4):
-    items = list(dict.fromkeys(" ".join(x.split())[:40] for x in items))
+    items = list(dict.fromkeys(" ".join(x.split())[:60] for x in items))
     return ", ".join(f"„{x}“" for x in items[:n]) + (f" und {len(items) - n} weitere" if len(items) > n else "")
 
 

@@ -236,7 +236,7 @@ def duplicates(job, mine, index):
     for other, o in index.items():
         if other == job:
             continue
-        name = f"{o['title']} ({'veröffentlicht' if other.startswith('p-') else 'wartet'})"
+        name = f"{o['title'][:24]} ({other[2:] if other.startswith('p-') else 'wartet'})"
         pic = any(near(a, b) for a in mine["pics"] for b in o["pics"])
         look = near(mine["preview"], o["preview"])
         # Andere Farbe oder anderes Format ist eine Variante, kein Duplikat.
