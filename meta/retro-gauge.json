@@ -1,0 +1,34 @@
+{
+  "id": "retro-gauge",
+  "title": "Retro Gauge",
+  "author": "VeridonNetzwerk",
+  "description": "A dark layout features large digital numerals in yellow and green, evoking a classic electronic readout style. It displays CPU temperature and CPU load values in a clear, segmented font.",
+  "display": "",
+  "width": 160,
+  "height": 80,
+  "tags": [
+    "English",
+    "retro",
+    "technical"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "style": "retro, technical",
+    "color": "black",
+    "accent": "yellow, green"
+  },
+  "file": "themes/retro-gauge.detheme",
+  "preview": "previews/retro-gauge.png",
+  "anim": "previews/retro-gauge.gif",
+  "size": 13634,
+  "sha256": "80da1b6f2873e155d11986c797906156c279ba6794a7952e5a0490dc6681a11d",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "WeActStudio",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "7d567a3a6a2a5d57"
+}
