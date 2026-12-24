@@ -1,0 +1,35 @@
+{
+  "id": "neon-radials",
+  "title": "Neon Radials",
+  "author": "VeridonNetzwerk",
+  "description": "Bold neon arcs glow against a black background, with green and red radial gauges forming a striking contrast layout. Displays CPU and GPU temperatures, fan speeds, CPU and GPU load, and RAM usage in vivid colored rings.",
+  "display": "",
+  "width": 480,
+  "height": 320,
+  "tags": [
+    "English",
+    "neon",
+    "bold"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "abstract"
+  ],
+  "details": {
+    "style": "neon, bold",
+    "color": "black",
+    "accent": "green, red"
+  },
+  "file": "themes/neon-radials.detheme",
+  "preview": "previews/neon-radials.png",
+  "anim": "previews/neon-radials.gif",
+  "size": 103059,
+  "sha256": "f99803b374133e2d09c2c8e968df07f82ba1b43efc33a636fd96872689afb6cf",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "hicwic",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "293042774625da86"
+}
