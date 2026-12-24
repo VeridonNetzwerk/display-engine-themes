@@ -1,0 +1,35 @@
+{
+  "id": "gradient-rings-compact",
+  "title": "Gradient Rings Compact",
+  "author": "VeridonNetzwerk",
+  "description": "Three vertical gauges on a black background, each with a purple-to-pink gradient arc and bold white text showing values. Displays CPU load and temperature, GPU load and temperature, and RAM usage with used memory.",
+  "display": "",
+  "width": 320,
+  "height": 960,
+  "tags": [
+    "English",
+    "gradient",
+    "clean"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "abstract"
+  ],
+  "details": {
+    "style": "gradient, clean",
+    "color": "black, purple",
+    "accent": "white"
+  },
+  "file": "themes/gradient-rings-compact.detheme",
+  "preview": "previews/gradient-rings-compact.png",
+  "anim": "previews/gradient-rings-compact.gif",
+  "size": 154432,
+  "sha256": "300b994b19685f69a361c8b1179833fa5a65023b918f45a7ed145ae5d9f48104",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "mathoudebine",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "62f69ec64e82e7d7"
+}
