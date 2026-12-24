@@ -1,0 +1,37 @@
+{
+  "id": "crimson-field-480x480",
+  "title": "Crimson Field (480x480)",
+  "author": "VeridonNetzwerk",
+  "description": "A widescreen film frame of a red flower field with drifting petals and a thin clock.",
+  "display": "",
+  "width": 480,
+  "height": 480,
+  "tags": [
+    "anime",
+    "mecha",
+    "cinematic",
+    "scenery",
+    "system monitor",
+    "clock",
+    "English",
+    "round"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "86: Eighty Six",
+    "character": "Shinei Nouzen",
+    "color": "black",
+    "accent": "red"
+  },
+  "file": "themes/crimson-field-480x480.detheme",
+  "preview": "previews/crimson-field-480x480.png",
+  "size": 286791,
+  "sha256": "54c7179cf66100c41a680f977aacd6e27be7bff8f67441631c9bae9524ac9779",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "39020d59783555ed"
+}
