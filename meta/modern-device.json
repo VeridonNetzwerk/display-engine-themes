@@ -1,0 +1,37 @@
+{
+  "id": "modern-device",
+  "title": "Modern Device",
+  "author": "VeridonNetzwerk",
+  "description": "Dark metallic background with glowing cyan borders and orange progress bars. Red sine waves animate inside panels. Shows CPU load, temperature, fan speed, network traffic, RAM usage, disk space, uptime, and clock.",
+  "display": "",
+  "width": 480,
+  "height": 320,
+  "tags": [
+    "English",
+    "retro",
+    "neon",
+    "circuit board"
+  ],
+  "category": "scifi",
+  "categories": [
+    "scifi",
+    "monitor"
+  ],
+  "details": {
+    "style": "retro, neon",
+    "motif": "circuit board",
+    "color": "black, cyan",
+    "accent": "orange, red"
+  },
+  "file": "themes/modern-device.detheme",
+  "preview": "previews/modern-device.png",
+  "anim": "previews/modern-device.gif",
+  "size": 258595,
+  "sha256": "fd03d6f4efb7f190e749fce912d851505e06f1d8bc35f36d044c7a5f119a4f4c",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "napobear",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "e57dfd9596e3c9c1"
+}
