@@ -1,0 +1,35 @@
+{
+  "id": "simple-orange-gauge",
+  "title": "Simple Orange Gauge",
+  "author": "VeridonNetzwerk",
+  "description": "A bold black layout with orange accents and a central pie gauge showing system load. It displays CPU temperature, clock, and load, GPU clock and load, RAM usage and free space, and SSD/network speeds.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "English",
+    "clean",
+    "bold"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "monitor"
+  ],
+  "details": {
+    "style": "clean, bold",
+    "color": "black, orange",
+    "accent": "white, orange"
+  },
+  "file": "themes/simple-orange-gauge.detheme",
+  "preview": "previews/simple-orange-gauge.png",
+  "anim": "previews/simple-orange-gauge.gif",
+  "size": 43076,
+  "sha256": "917950433cdbd9463c3785b1fed9995eabb42bc4896e80d2ce9eb45009c352a0",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "takattila",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "222bcaf9918796ba"
+}
