@@ -236,6 +236,14 @@ class Server(unittest.TestCase):
             app.publish_bg = old
         self.assertEqual(sorted(done), sorted([ids[0], ids[2]]))
 
+    def test_false_origin(self):
+        st, body, _ = self.submit(package([]), X_DE_Origin="Fan%20art%2C%20own%20theme%20layout",
+                                  X_DE_Original_Author="Unknown")
+        self.assertEqual(st, 201, body)
+        sid = json.loads(body)["id"]
+        app.drop_false_origin(app.STORE)
+        self.assertEqual(app.STORE.get(sid)["ported_from"], "")
+
     def test_worker(self):
         self.assertEqual(self.go("GET", "/api/worker/next", Authorization="Bearer x")[0], 404, "ohne WORKER_KEY aus")
         app.CFG.worker_key = key = "k" * 48

@@ -2323,6 +2323,16 @@ def album_card(group):
             + verdict_pill(list({f["text"]: f for f in found}.values())) + sizes + "</div></div></a>")
 
 
+def drop_false_origin(store):
+    """Einmalige Korrektur: Ein Upload-Skript hat eigene Themes als „Fan art“ von „Unknown“
+    gemeldet. Sie sind nicht umgewandelt."""
+    for x in store.all():
+        if x["status"] == "pending" and x.get("ported_from") == "Fan art, own theme layout" \
+                and x.get("original_author") == "Unknown":
+            x.update(ported_from="", original_author="")
+            store.save(x)
+
+
 def ban_until(b):
     if not b.get("until"):
         return '<span class="pill rejected">dauerhaft</span>'
@@ -3454,6 +3464,7 @@ def main():
     STATS = Stats(CFG.data)
     AI_REPORTS = AiReports(CFG.data)
     EXTRACTS = Extracts(CFG.data)
+    drop_false_origin(STORE)
     for x in STORE.all():
         if x["status"] == "publishing":
             log("Freigabe unterbrochen (Neustart), wartet wieder:", x["id"])
