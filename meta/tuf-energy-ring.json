@@ -6,20 +6,16 @@
   "display": "",
   "width": 480,
   "height": 480,
-  "tags": [
-    "English",
-    "futuristic",
-    "neon"
-  ],
+  "tags": [],
   "category": "scifi",
   "categories": [
     "scifi",
-    "minimal"
+    "monitor"
   ],
   "details": {
-    "style": "futuristic, neon",
+    "accent": "orange, white",
     "color": "black, cyan",
-    "accent": "orange, white"
+    "hardware": "TUF (ASUS)"
   },
   "file": "themes/tuf-energy-ring.detheme",
   "preview": "previews/tuf-energy-ring.png",

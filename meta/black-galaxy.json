@@ -8,20 +8,15 @@
   "height": 480,
   "tags": [
     "English",
-    "futuristic",
-    "neon",
     "hexagons"
   ],
   "category": "scifi",
   "categories": [
-    "scifi",
-    "monitor"
+    "scifi"
   ],
   "details": {
-    "style": "futuristic, neon",
-    "motif": "hexagons",
-    "color": "black, cyan",
-    "accent": "green, red"
+    "accent": "green, red",
+    "color": "black, cyan"
   },
   "file": "themes/black-galaxy.detheme",
   "preview": "previews/black-galaxy.png",

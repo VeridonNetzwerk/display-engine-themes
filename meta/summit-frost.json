@@ -7,21 +7,16 @@
   "width": 480,
   "height": 480,
   "tags": [
-    "English",
-    "monochrome",
-    "clean",
-    "mountains"
+    "English"
   ],
   "category": "nature",
   "categories": [
-    "nature",
-    "minimal"
+    "nature"
   ],
   "details": {
-    "style": "monochrome, clean",
-    "motif": "mountains",
+    "accent": "black",
     "color": "gray, white",
-    "accent": "black"
+    "motif": "mountains"
   },
   "file": "themes/summit-frost.detheme",
   "preview": "previews/summit-frost.png",

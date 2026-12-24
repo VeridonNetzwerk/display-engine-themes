@@ -8,7 +8,6 @@
   "height": 320,
   "tags": [
     "English",
-    "dark",
     "Black Myth: Wukong"
   ],
   "category": "gaming",
@@ -16,11 +15,10 @@
     "gaming"
   ],
   "details": {
-    "style": "dark",
-    "game": "Black Myth: Wukong",
+    "accent": "cyan, red",
     "character": "The Destined One",
     "color": "black, gold",
-    "accent": "cyan, red"
+    "game": "Black Myth: Wukong"
   },
   "file": "themes/black-myth.detheme",
   "preview": "previews/black-myth.png",

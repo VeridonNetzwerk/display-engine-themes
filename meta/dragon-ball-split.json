@@ -15,10 +15,10 @@
     "anime"
   ],
   "details": {
+    "accent": "white, black",
     "anime": "Dragon Ball",
     "character": "Goku",
-    "color": "orange, green",
-    "accent": "white, black"
+    "color": "orange, green"
   },
   "file": "themes/dragon-ball-split.detheme",
   "preview": "previews/dragon-ball-split.png",

@@ -7,17 +7,16 @@
   "width": 320,
   "height": 480,
   "tags": [
-    "English",
-    "clean"
+    "English"
   ],
   "category": "minimal",
   "categories": [
     "minimal"
   ],
   "details": {
-    "style": "clean",
+    "accent": "cyan, green",
     "color": "white",
-    "accent": "cyan, green"
+    "style": "clean"
   },
   "file": "themes/ios-control-center.detheme",
   "preview": "previews/ios-control-center.png",

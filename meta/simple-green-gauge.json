@@ -7,19 +7,16 @@
   "width": 320,
   "height": 480,
   "tags": [
-    "English",
-    "clean",
-    "bold"
+    "English"
   ],
   "category": "minimal",
   "categories": [
-    "minimal",
-    "monitor"
+    "minimal"
   ],
   "details": {
-    "style": "clean, bold",
+    "accent": "white",
     "color": "black, green",
-    "accent": "white"
+    "style": "clean, bold"
   },
   "file": "themes/simple-green-gauge.detheme",
   "preview": "previews/simple-green-gauge.png",

@@ -6,22 +6,14 @@
   "display": "",
   "width": 800,
   "height": 480,
-  "tags": [
-    "futuristic",
-    "technical",
-    "HUD",
-    "data visualization"
-  ],
+  "tags": [],
   "category": "scifi",
   "categories": [
-    "scifi",
-    "monitor"
+    "scifi"
   ],
   "details": {
-    "style": "futuristic, technical",
-    "motif": "HUD, data visualization",
-    "color": "black, cyan",
-    "accent": "white, blue"
+    "accent": "white, blue",
+    "color": "black, cyan"
   },
   "file": "themes/ang-tech-hud.detheme",
   "preview": "previews/ang-tech-hud.png",

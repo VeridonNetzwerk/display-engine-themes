@@ -13,7 +13,7 @@
   "details": {
     "accent": "white, gray",
     "color": "black",
-    "style": "Monochrom"
+    "style": "monochrome"
   },
   "file": "themes/monochrome-tide.detheme",
   "preview": "previews/monochrome-tide.png",
@@ -25,5 +25,8 @@
   "original_author": "TURZX",
   "added": "2026-12-11",
   "submitted_by": "VeridonNetzwerk",
-  "submission": "33909edd9000b526"
+  "submission": "33909edd9000b526",
+  "categories": [
+    "minimal"
+  ]
 }

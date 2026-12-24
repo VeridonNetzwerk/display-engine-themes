@@ -8,8 +8,6 @@
   "height": 480,
   "tags": [
     "English",
-    "cyberpunk",
-    "neon",
     "Cyberpunk 2077"
   ],
   "category": "gaming",
@@ -18,11 +16,10 @@
     "scifi"
   ],
   "details": {
-    "style": "cyberpunk, neon",
-    "game": "Cyberpunk 2077",
+    "accent": "cyan, yellow",
     "character": "V",
     "color": "cyan, yellow",
-    "accent": "cyan, yellow"
+    "game": "Cyberpunk 2077"
   },
   "file": "themes/cyber-pulse.detheme",
   "preview": "previews/cyber-pulse.png",

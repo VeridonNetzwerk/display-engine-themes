@@ -40,6 +40,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import detheme  # noqa: E402
+import rules as ruleslib  # noqa: E402
 import terms as termslib  # noqa: E402
 
 SCHEMA = os.path.join(ROOT, "tools", "detheme-1.schema.json")
@@ -505,11 +506,17 @@ class RateLimit:
             v.append(t)
             self.hits[key] = v
             if len(self.hits) > 20000:
-                self.hits.clear()
+                # Nur Abgelaufenes vergessen, dann die ältesten: Mit vielen Adressen ließen sich
+                # sonst alle Zähler auf null setzen.
+                self.hits = {k: x for k, x in self.hits.items() if x and x[-1] > t - 3600}
+                for k in sorted(self.hits, key=lambda k: self.hits[k][-1])[:max(0, len(self.hits) - 15000)]:
+                    del self.hits[k]
             return True
 
 
 SUBMIT_RATE = RateLimit(30)
+# Ein Upload braucht ausgepackt bis zu 96 MB Arbeitsspeicher.
+UPLOADS = threading.BoundedSemaphore(2)
 API_RATE = RateLimit(600)
 VOTE_RATE = RateLimit(300)
 REPORT_RATE = RateLimit(20)
@@ -836,6 +843,46 @@ def duplicates_of(sub, subs):
                 continue
             out.append((f"„{x['title']}“ von {x['login']} ({status_text(x['status'])})", f"/admin/s/{x['id']}"))
     return out
+
+
+_RULES_CACHE = {}
+
+
+def rule_findings(path, entry):
+    """Befunde der festen Regeln (tools/rules.py), zwischengespeichert nach Datei und Angaben."""
+    try:
+        key = (path, os.path.getmtime(path), hashlib.sha256(json.dumps(
+            [entry.get(k) for k in ("title", "tags", "category", "categories", "details", "description",
+                                    "ported_from", "original_author")], sort_keys=True).encode()).hexdigest())
+    except OSError:
+        return None
+    if key not in _RULES_CACHE:
+        if len(_RULES_CACHE) > 5000:
+            _RULES_CACHE.clear()
+        with open(path, "rb") as f:
+            _RULES_CACHE[key] = ruleslib.check(f.read(), entry)
+    return _RULES_CACHE[key]
+
+
+def verdict(found):
+    """(CSS-Klasse, Text) der Gesamteinschätzung."""
+    if any(f["level"] == ruleslib.PROBLEM for f in found):
+        return "rejected", "Problem"
+    return ("warn", "unsicher") if found else ("approved", "Regeln: passt")
+
+
+def verdict_pill(found):
+    if found is None:
+        return ""
+    cls, text = verdict(found)
+    tip = "\n".join(f["text"] for f in found)
+    return f'<span class="pill {cls}" title="{esc(tip)}">{text}{f" ({len(found)})" if found else ""}</span>'
+
+
+def findings_list(found):
+    return '<ul class="finds">' + "".join(
+        f'<li class="{f["level"]}"><b>{"Problem" if f["level"] == ruleslib.PROBLEM else "Unsicher"}</b> {esc(f["text"])}</li>'
+        for f in found) + "</ul>"
 
 
 def dup_chips(dups):
@@ -1241,6 +1288,9 @@ background:linear-gradient(180deg,#0000,#000000d0)}
 .callout.new{border-color:var(--warn)}
 .pill{display:inline-block;border-radius:11px;padding:1px 9px;font-size:12px;font-weight:600;color:#fff;background:#4e5058;
 vertical-align:middle}
+.pill.warn{background:var(--warn);color:#111}
+.finds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.finds li{border-left:3px solid var(--warn);padding:1px 0 1px 9px;overflow-wrap:anywhere}.finds li.problem{border-color:var(--bad)}
 .pill.pending{background:var(--acc)}.pill.approved{background:var(--ok)}.pill.rejected{background:var(--bad)}
 .empty{background:var(--panel);border-radius:16px;padding:34px;text-align:center;color:var(--dim)}
 .empty b{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
@@ -1799,6 +1849,7 @@ def page(title, body, session=None, nav=""):
             f'<a href="{h}"{" class=on" if nav == k else ""}>{icon(i)}{t}</a>'
             for k, h, t, i in (("list", "/admin", "Übersicht", "grid"),
                                ("done", "/admin?ansicht=entschieden", "Entschieden", "check"),
+                               ("catalog", "/admin/katalog", "Katalog", "grid"),
                                ("reports", "/admin/meldungen", "Meldungen" + report_badge(), "flag"),
                                ("terms", "/admin/begriffe", "Begriffe", "globe"))) + "</nav>"
         content = f"<main>{body}</main>"
@@ -2020,7 +2071,8 @@ def sub_card(s, news=(), dups=()):
             f'<img loading="lazy" src="/admin/s/{s["id"]}/file?name=preview.png" alt="">'
             f'<div class="name"><div class="ctitle">{esc(s["title"])}</div>'
             f'<div class="by">{esc(s["login"])} · {ago(s["created"])}</div></div></div>'
-            '<div class="cbody"><div class="chips">' + dup_chips(dups) + news_chips(news)
+            '<div class="cbody"><div class="chips">' + verdict_pill(rule_findings(STORE.theme_path(s["id"]), s))
+            + dup_chips(dups) + news_chips(news)
             + "".join(f'<span class="chip">{c}</span>' for c in chips)
             + '</div></div></a>')
 
@@ -2062,7 +2114,8 @@ class Handler(BaseHTTPRequestHandler):
         if CFG.trust_proxy:
             fwd = self.headers.get("X-Forwarded-For", "")
             if fwd:
-                return fwd.split(",")[0].strip()
+                # Der letzte Eintrag stammt vom eigenen Proxy; alles davor kann jeder selbst mitschicken.
+                return fwd.split(",")[-1].strip()
         return self.client_address[0]
 
     def lang(self):
@@ -2076,6 +2129,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
+        if CFG.public_url.startswith("https://"):
+            self.send_header("Strict-Transport-Security", "max-age=31536000")
         self.send_header("Cache-Control", "no-store")
         for k, v in (headers or {}).items():
             self.send_header(k, v)
@@ -2121,6 +2176,19 @@ class Handler(BaseHTTPRequestHandler):
             data += chunk
         return bytes(data)
 
+    def drain(self, limit):
+        """Upload verwerfen, ohne ihn im Speicher zu halten: Wer mitten im Senden abgewiesen
+        wird, sieht sonst keinen Grund."""
+        try:
+            n = min(int(self.headers.get("Content-Length", "")), limit)
+        except ValueError:
+            return
+        while n > 0:
+            chunk = self.rfile.read(min(1 << 16, n))
+            if not chunk:
+                return
+            n -= len(chunk)
+
     def form(self):
         raw = self.read_body(64 * 1024)
         if raw is None:
@@ -2134,7 +2202,8 @@ class Handler(BaseHTTPRequestHandler):
             return None
         with SESS_LOCK:
             s = SESSIONS.get(m.group(1))
-            if s and s["expires"] > time.time():
+            # Wer aus ADMINS verschwindet, ist auch in laufenden Sitzungen draußen.
+            if s and s["expires"] > time.time() and s["login"].lower() in CFG.admins:
                 return s
         return None
 
@@ -2183,6 +2252,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.admin_reports(s)
             if p == "/admin/begriffe":
                 return self.admin_terms(s, q)
+            if p == "/admin/katalog":
+                return self.admin_catalog(s)
             m = re.match(r"^/admin/s/([a-f0-9]{16})(/file|/status)?$", p)
             if m and m.group(2) == "/status":
                 x = STORE.get(m.group(1)) or {}
@@ -2208,7 +2279,7 @@ class Handler(BaseHTTPRequestHandler):
         if p.startswith("/admin/"):
             s = self.session()
             f = self.form()
-            if not s or not secrets.compare_digest(f.get("csrf", ""), s["csrf"]):
+            if not s or not secrets.compare_digest(f.get("csrf", "").encode(), s["csrf"].encode()):
                 return self.send(403, "Sitzung abgelaufen – bitte neu anmelden.")
             if p == "/admin/logout":
                 with SESS_LOCK:
@@ -2335,7 +2406,7 @@ class Handler(BaseHTTPRequestHandler):
             text = clean(body.get("text", ""), 500, lines=True) if isinstance(body.get("text", ""), str) else ""
         except (ValueError, KeyError, TypeError, AttributeError):
             return self.error(400, "bad_report")
-        if not isinstance(tid, str) or not THEME_ID.match(tid) or reason not in REPORT_REASONS:
+        if not isinstance(tid, str) or not THEME_ID.match(tid) or not isinstance(reason, str) or reason not in REPORT_REASONS:
             return self.error(400, "bad_report")
         if reason == "other" and not text:
             return self.error(400, "report_text")
@@ -2365,15 +2436,23 @@ class Handler(BaseHTTPRequestHandler):
             return self.error(409, "off")
         if not SUBMIT_RATE.ok(self.client_ip()):
             return self.error(429, "rate")
-        # Erst den ganzen Upload lesen: Wer mitten im Senden abbricht, sieht sonst keinen Grund.
+        # Erst das Konto, dann der Upload: Ohne Anmeldung landet nichts im Speicher.
+        try:
+            user = USERS.get(self.bearer())
+        except GitHubDown:
+            self.drain(CFG.max_upload)
+            return self.error(503, "github_down")
+        if not user or STORE.is_banned(user["id"]):
+            self.drain(CFG.max_upload)
+            return self.error(403, "banned") if user else self.error(401, "auth")
+        with UPLOADS:
+            self.receive(user)
+
+    def receive(self, user):
+        """Der eigentliche Upload eines angemeldeten Kontos (höchstens zwei gleichzeitig)."""
         data = self.read_body(CFG.max_upload)
         if data is None:
             return self.error(413, "size", CFG.max_upload // (1024 * 1024))
-        user = self.api_user()
-        if not user:
-            return
-        if STORE.is_banned(user["id"]):
-            return self.error(403, "banned")
         if user["login"].lower() not in CFG.admins and account_days(user) < CFG.min_account_days:
             return self.error(403, "young", CFG.min_account_days)
         subs = STORE.all()
@@ -2399,6 +2478,9 @@ class Handler(BaseHTTPRequestHandler):
         if not categories:
             categories = clean_categories([h("X-DE-Category")])
         category = categories[0] if categories else ""
+        if categories:  # nur Antworten auf Fragen, die es in diesen Kategorien gibt
+            allowed = questions_of(categories) + ["color", "accent"]
+            details = {k: v for k, v in details.items() if k in allowed}
         lic = h("X-DE-License")
         if not title:
             return self.error(400, "title")
@@ -2470,12 +2552,16 @@ class Handler(BaseHTTPRequestHandler):
             OAUTH_STATES[state] = t + 600
         q = urllib.parse.urlencode({"client_id": CFG.client_id, "redirect_uri": CFG.public_url + "/admin/callback",
                                     "state": state, "allow_signup": "false", "scope": ""})
-        self.redirect(f"{CFG.github_web}/login/oauth/authorize?{q}")
+        self.redirect(f"{CFG.github_web}/login/oauth/authorize?{q}", {
+            "Set-Cookie": f"de_state={state}; Max-Age=600; Path=/admin; HttpOnly; Secure; SameSite=Lax"})
 
     def admin_callback(self, q):
         state, code = (q.get("state") or [""])[0], (q.get("code") or [""])[0]
         with SESS_LOCK:
             ok = OAUTH_STATES.pop(state, 0) > time.time()
+        # Die Anmeldung muss in dem Browser enden, in dem sie begonnen hat.
+        mine = re.search(r"(?:^|;\s*)de_state=([A-Za-z0-9_-]+)", self.headers.get("Cookie", ""))
+        ok = ok and bool(mine) and secrets.compare_digest(mine.group(1).encode(), state.encode())
         if not ok or not code:
             return self.html(400, page("Fehler", "<p>Anmeldung abgelaufen. <a href='/admin/login'>Neu anmelden</a></p>"))
         # Fehler hier mit 400 beantworten, nicht 5xx: Ein Reverse Proxy ersetzt 5xx-Seiten oft
@@ -2506,6 +2592,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.html(403, page("Kein Zugang", "<p>Dieses Konto darf das Dashboard nicht öffnen.</p>"))
         sid = secrets.token_urlsafe(32)
         with SESS_LOCK:
+            for k in [k for k, v in SESSIONS.items() if v["expires"] < time.time()]:
+                del SESSIONS[k]
             SESSIONS[sid] = {"sid": sid, "login": u["login"], "csrf": secrets.token_urlsafe(24),
                              "expires": time.time() + 12 * 3600}
         log("Dashboard: angemeldet", u["login"])
@@ -2620,6 +2708,42 @@ class Handler(BaseHTTPRequestHandler):
         else:
             body += '<p class="muted">Noch nichts.</p>'
         self.html(200, page("Meldungen", body, s, "reports"))
+
+    def admin_catalog(self, s):
+        """Feste Regeln über alle veröffentlichten Themes. Geändert wird hier nichts."""
+        entries = [e for e in published_entries() if THEME_ID.match(e.get("id", ""))]
+        subs = {x["theme_id"]: x["id"] for x in STORE.all() if x.get("theme_id") and x["status"] == "approved"}
+        twins = ruleslib.same_titles(entries)
+        rows, missing, n = [], 0, {"rejected": 0, "warn": 0, "approved": 0}
+        for e in entries:
+            tid = e["id"]
+            found = rule_findings(os.path.join(ROOT, "themes", f"{tid}.detheme"), e)
+            if found is None:
+                missing += 1
+                continue
+            # Text im Bild: Beim Freigeben hat das schon jemand gesehen.
+            found = [f for f in found if f["code"] != "words"]
+            if tid in twins:
+                found = found + [ruleslib.finding(ruleslib.UNSURE, "title", f"Gleicher Titel wie {', '.join(twins[tid])}")]
+            n[verdict(found)[0]] += 1
+            if found:
+                rows.append((e, found))
+        rows.sort(key=lambda r: (verdict(r[1])[0] != "rejected", -len(r[1]), r[0].get("title", "").lower()))
+        body = ('<div class="stats">'
+                f'<div class="stat bad"><b>{n["rejected"]}</b><span>mit Problem</span></div>'
+                f'<div class="stat warn"><b>{n["warn"]}</b><span>unsicher</span></div>'
+                f'<div class="stat ok"><b>{n["approved"]}</b><span>passt</span></div></div>'
+                '<p class="muted">Feste Regeln über alle veröffentlichten Themes. Hier wird nichts von selbst geändert '
+                'oder entfernt.</p>')
+        if missing:
+            body += f'<p class="muted">{missing} neue Themes werden erst nach dem nächsten Neustart des Servers geprüft.</p>'
+        if rows:
+            body += '<table class="list"><tr><th></th><th>Theme</th><th>Befunde</th></tr>' + "".join(
+                f'<tr><td><img loading="lazy" width="110" src="{esc(raw_url(e.get("preview") or ""))}" alt=""></td>'
+                f'<td><b>{esc(e.get("title", ""))}</b><br><code>{esc(e["id"])}</code><br>{verdict_pill(f)}'
+                + (f'<br><a class="small" href="/admin/s/{subs[e["id"]]}">Angaben ändern</a>' if e["id"] in subs else "")
+                + f'</td><td>{findings_list(f)}</td></tr>' for e, f in rows) + "</table>"
+        self.html(200, page("Katalog", body, s, "catalog"))
 
     def admin_terms(self, s, q, problems=()):
         groups = terms_groups()
@@ -2774,6 +2898,12 @@ class Handler(BaseHTTPRequestHandler):
                      "gehören meist nicht dem Theme-Autor.</div>")
         side += "".join(f"<div class='callout'>{esc(n)}</div>" for n in sub.get("notes", []))
         if sub["status"] == "pending":
+            found = rule_findings(STORE.theme_path(sid), sub)
+            if found is not None:
+                side += (f'<div class="box"><h3>Automatische Prüfung</h3><p style="margin:0 0 8px">{verdict_pill(found)}</p>'
+                         + findings_list(found)
+                         + '<p class="muted small" style="margin:8px 0 0">Feste Regeln, keine KI. Texte und Logos, die im '
+                           'Bild stecken, sehen sie nicht. Entscheiden musst du.</p></div>')
             dups = duplicates_of(sub, STORE.all())
             if dups:
                 side += ("<div class='callout dup'><b>Duplikat.</b> Genau dieses Theme gibt es schon "

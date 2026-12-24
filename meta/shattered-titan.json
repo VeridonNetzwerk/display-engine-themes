@@ -8,20 +8,17 @@
   "height": 320,
   "tags": [
     "English",
-    "monochrome",
     "Attack on Titan"
   ],
   "category": "anime",
   "categories": [
-    "anime",
-    "gaming"
+    "anime"
   ],
   "details": {
-    "style": "monochrome",
+    "accent": "gray",
     "anime": "Attack on Titan",
     "character": "Colossal Titan, Eren Yeager, Mikasa Ackerman, Armin Arlert",
-    "color": "black, white",
-    "accent": "gray"
+    "color": "black, white"
   },
   "file": "themes/shattered-titan.detheme",
   "preview": "previews/shattered-titan.png",

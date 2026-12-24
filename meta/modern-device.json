@@ -8,20 +8,15 @@
   "height": 320,
   "tags": [
     "English",
-    "retro",
-    "neon",
     "circuit board"
   ],
-  "category": "scifi",
+  "category": "monitor",
   "categories": [
-    "scifi",
     "monitor"
   ],
   "details": {
-    "style": "retro, neon",
-    "motif": "circuit board",
-    "color": "black, cyan",
-    "accent": "orange, red"
+    "accent": "orange, red",
+    "color": "black, cyan"
   },
   "file": "themes/modern-device.detheme",
   "preview": "previews/modern-device.png",

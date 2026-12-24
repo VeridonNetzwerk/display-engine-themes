@@ -6,21 +6,15 @@
   "display": "",
   "width": 80,
   "height": 160,
-  "tags": [
-    "English",
-    "clean",
-    "beach"
-  ],
-  "category": "minimal",
+  "tags": [],
+  "category": "seasonal",
   "categories": [
-    "minimal",
     "seasonal"
   ],
   "details": {
-    "style": "clean",
-    "motif": "beach",
+    "accent": "red, orange",
     "color": "black",
-    "accent": "red, orange"
+    "occasion": "summer"
   },
   "file": "themes/beach-umbrella-vertical.detheme",
   "preview": "previews/beach-umbrella-vertical.png",

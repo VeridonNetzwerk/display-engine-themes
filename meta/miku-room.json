@@ -15,10 +15,10 @@
     "music"
   ],
   "details": {
+    "accent": "cyan, pink",
+    "artist": "Hatsune Miku",
     "character": "Hatsune Miku",
-    "franchise": "Vocaloid",
-    "color": "gray, white",
-    "accent": "cyan, pink"
+    "color": "gray, white"
   },
   "file": "themes/miku-room.detheme",
   "preview": "previews/miku-room.png",

@@ -7,13 +7,14 @@
   "width": 480,
   "height": 1920,
   "tags": [
+    "English",
     "turzx"
   ],
-  "category": "monitor",
+  "category": "minimal",
   "details": {
     "accent": "black",
     "color": "white",
-    "hardware": "none"
+    "style": "monochrome, clean"
   },
   "file": "themes/datasheet.detheme",
   "preview": "previews/datasheet.png",
@@ -25,5 +26,8 @@
   "original_author": "TURZX",
   "added": "2026-12-11",
   "submitted_by": "VeridonNetzwerk",
-  "submission": "bcd156df9f26b10b"
+  "submission": "bcd156df9f26b10b",
+  "categories": [
+    "minimal"
+  ]
 }

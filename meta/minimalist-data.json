@@ -7,18 +7,16 @@
   "width": 320,
   "height": 480,
   "tags": [
-    "English",
-    "clean",
-    "minimal"
+    "English"
   ],
   "category": "minimal",
   "categories": [
     "minimal"
   ],
   "details": {
-    "style": "clean, minimal",
+    "accent": "black, red",
     "color": "cyan",
-    "accent": "black, red"
+    "style": "clean"
   },
   "file": "themes/minimalist-data.detheme",
   "preview": "previews/minimalist-data.png",

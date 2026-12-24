@@ -7,19 +7,15 @@
   "width": 800,
   "height": 480,
   "tags": [
-    "English",
-    "futuristic",
-    "technical"
+    "English"
   ],
   "category": "scifi",
   "categories": [
-    "scifi",
-    "monitor"
+    "scifi"
   ],
   "details": {
-    "style": "futuristic, technical",
-    "color": "black, cyan",
-    "accent": "white, blue"
+    "accent": "white, blue",
+    "color": "black, cyan"
   },
   "file": "themes/ang-tech-hud-308c42.detheme",
   "preview": "previews/ang-tech-hud-308c42.png",

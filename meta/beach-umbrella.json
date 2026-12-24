@@ -6,19 +6,15 @@
   "display": "",
   "width": 160,
   "height": 80,
-  "tags": [
-    "English",
-    "beach"
-  ],
+  "tags": [],
   "category": "seasonal",
   "categories": [
-    "seasonal",
-    "nature"
+    "seasonal"
   ],
   "details": {
-    "motif": "beach",
+    "accent": "red, orange",
     "color": "black",
-    "accent": "red, orange"
+    "occasion": "summer"
   },
   "file": "themes/beach-umbrella.detheme",
   "preview": "previews/beach-umbrella.png",

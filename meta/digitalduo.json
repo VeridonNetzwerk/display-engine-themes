@@ -7,18 +7,16 @@
   "width": 480,
   "height": 320,
   "tags": [
-    "English",
-    "retro",
-    "technical"
+    "English"
   ],
   "category": "minimal",
   "categories": [
     "minimal"
   ],
   "details": {
-    "style": "retro, technical",
+    "accent": "yellow, green",
     "color": "black",
-    "accent": "yellow, green"
+    "style": "retro"
   },
   "file": "themes/digitalduo.detheme",
   "preview": "previews/digitalduo.png",

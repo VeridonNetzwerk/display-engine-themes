@@ -6,20 +6,15 @@
   "display": "",
   "width": 480,
   "height": 320,
-  "tags": [
-    "English",
-    "minimal",
-    "clock"
-  ],
+  "tags": [],
   "category": "minimal",
   "categories": [
     "minimal"
   ],
   "details": {
-    "style": "minimal",
-    "motif": "clock",
+    "accent": "red, white",
     "color": "black, gray",
-    "accent": "red, white"
+    "style": "clean"
   },
   "file": "themes/big-clock.detheme",
   "preview": "previews/big-clock.png",

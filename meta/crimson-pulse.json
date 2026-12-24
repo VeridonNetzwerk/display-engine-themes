@@ -7,18 +7,15 @@
   "width": 480,
   "height": 320,
   "tags": [
-    "English",
-    "monochrome",
-    "technical"
+    "English"
   ],
-  "category": "minimal",
+  "category": "monitor",
   "categories": [
-    "minimal"
+    "monitor"
   ],
   "details": {
-    "style": "monochrome, technical",
-    "color": "black",
-    "accent": "red"
+    "accent": "red",
+    "color": "black"
   },
   "file": "themes/crimson-pulse.detheme",
   "preview": "previews/crimson-pulse.png",

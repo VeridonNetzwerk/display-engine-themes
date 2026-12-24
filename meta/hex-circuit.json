@@ -8,20 +8,15 @@
   "height": 480,
   "tags": [
     "English",
-    "technical",
-    "bold",
     "hexagons"
   ],
-  "category": "gaming",
+  "category": "scifi",
   "categories": [
-    "gaming",
     "scifi"
   ],
   "details": {
-    "style": "technical, bold",
-    "motif": "hexagons",
-    "color": "black, gray",
-    "accent": "yellow, red"
+    "accent": "yellow, red",
+    "color": "black, gray"
   },
   "file": "themes/hex-circuit.detheme",
   "preview": "previews/hex-circuit.png",

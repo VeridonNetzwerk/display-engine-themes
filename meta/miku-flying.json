@@ -7,8 +7,7 @@
   "width": 800,
   "height": 480,
   "tags": [
-    "English",
-    "futuristic"
+    "English"
   ],
   "category": "anime",
   "categories": [
@@ -16,11 +15,10 @@
     "music"
   ],
   "details": {
-    "style": "futuristic",
+    "accent": "green, white",
+    "artist": "Hatsune Miku",
     "character": "Hatsune Miku",
-    "franchise": "Vocaloid",
-    "color": "cyan, blue",
-    "accent": "green, white"
+    "color": "cyan, blue"
   },
   "file": "themes/miku-flying.detheme",
   "preview": "previews/miku-flying.png",

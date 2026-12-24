@@ -8,19 +8,15 @@
   "height": 480,
   "tags": [
     "English",
-    "technical",
     "circuit board"
   ],
-  "category": "minimal",
+  "category": "monitor",
   "categories": [
-    "minimal",
-    "scifi"
+    "monitor"
   ],
   "details": {
-    "style": "technical",
-    "motif": "circuit board",
-    "color": "black",
-    "accent": "yellow, colorful"
+    "accent": "yellow, colorful",
+    "color": "black"
   },
   "file": "themes/circuit-grid.detheme",
   "preview": "previews/circuit-grid.png",

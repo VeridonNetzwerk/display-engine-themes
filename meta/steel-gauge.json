@@ -7,19 +7,15 @@
   "width": 320,
   "height": 480,
   "tags": [
-    "English",
-    "minimal",
-    "clean"
+    "English"
   ],
-  "category": "minimal",
+  "category": "monitor",
   "categories": [
-    "minimal",
     "monitor"
   ],
   "details": {
-    "style": "minimal, clean",
-    "color": "gray, blue",
-    "accent": "white, black"
+    "accent": "white, black",
+    "color": "gray, blue"
   },
   "file": "themes/steel-gauge.detheme",
   "preview": "previews/steel-gauge.png",

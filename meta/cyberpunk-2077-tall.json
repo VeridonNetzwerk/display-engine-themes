@@ -7,9 +7,6 @@
   "width": 480,
   "height": 1920,
   "tags": [
-    "English",
-    "cyberpunk",
-    "technical",
     "city",
     "Cyberpunk 2077"
   ],
@@ -19,12 +16,10 @@
     "scifi"
   ],
   "details": {
-    "style": "cyberpunk, technical",
-    "motif": "city",
-    "game": "Cyberpunk 2077",
+    "accent": "cyan, red",
     "character": "V",
     "color": "black, yellow",
-    "accent": "cyan, red"
+    "game": "Cyberpunk 2077"
   },
   "file": "themes/cyberpunk-2077-tall.detheme",
   "preview": "previews/cyberpunk-2077-tall.png",

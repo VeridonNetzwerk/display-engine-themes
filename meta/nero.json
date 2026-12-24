@@ -7,19 +7,16 @@
   "width": 480,
   "height": 320,
   "tags": [
-    "English",
-    "clean",
-    "monochrome"
+    "English"
   ],
-  "category": "minimal",
+  "category": "monitor",
   "categories": [
-    "minimal"
+    "monitor"
   ],
   "details": {
-    "hardware": "ROG (ASUS)",
-    "style": "clean, monochrome",
+    "accent": "gray",
     "color": "black, white",
-    "accent": "gray"
+    "hardware": "ROG (ASUS)"
   },
   "file": "themes/nero.detheme",
   "preview": "previews/nero.png",

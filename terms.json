@@ -1,0 +1,303 @@
+{
+  "format": 1,
+  "groups": [
+    {
+      "id": "dark-blue",
+      "names": {
+        "de": "Dunkelblau",
+        "en": "Dark blue"
+      },
+      "aliases": [
+        "navy"
+      ]
+    },
+    {
+      "id": "light-blue",
+      "names": {
+        "de": "Hellblau",
+        "en": "Light blue"
+      },
+      "aliases": [
+        "sky blue"
+      ]
+    },
+    {
+      "id": "dark-gray",
+      "names": {
+        "de": "Dunkelgrau",
+        "en": "Dark gray"
+      },
+      "aliases": [
+        "dark grey",
+        "anthrazit"
+      ]
+    },
+    {
+      "id": "clean",
+      "names": {
+        "de": "Aufgeräumt",
+        "en": "Clean"
+      },
+      "aliases": [
+        "schlicht"
+      ]
+    },
+    {
+      "id": "bold",
+      "names": {
+        "de": "Kräftig",
+        "en": "Bold"
+      },
+      "aliases": [
+        "fett"
+      ]
+    },
+    {
+      "id": "retro",
+      "names": {
+        "de": "Retro",
+        "en": "Retro"
+      },
+      "aliases": [
+        "vintage"
+      ]
+    },
+    {
+      "id": "neon",
+      "names": {
+        "de": "Neon",
+        "en": "Neon"
+      },
+      "aliases": []
+    },
+    {
+      "id": "dark",
+      "names": {
+        "de": "Dunkel",
+        "en": "Dark"
+      },
+      "aliases": []
+    },
+    {
+      "id": "monochrome",
+      "names": {
+        "de": "Einfarbig",
+        "en": "Monochrome"
+      },
+      "aliases": [
+        "monochrom",
+        "schwarz-weiß"
+      ]
+    },
+    {
+      "id": "pastel",
+      "names": {
+        "de": "Pastell",
+        "en": "Pastel"
+      },
+      "aliases": []
+    },
+    {
+      "id": "gradient",
+      "names": {
+        "de": "Farbverlauf",
+        "en": "Gradient"
+      },
+      "aliases": [
+        "verlauf"
+      ]
+    },
+    {
+      "id": "watercolor",
+      "names": {
+        "de": "Aquarell",
+        "en": "Watercolor"
+      },
+      "aliases": [
+        "watercolour"
+      ]
+    },
+    {
+      "id": "glassmorphism",
+      "names": {
+        "de": "Milchglas",
+        "en": "Glassmorphism"
+      },
+      "aliases": [
+        "glass",
+        "glas"
+      ]
+    },
+    {
+      "id": "neumorphism",
+      "names": {
+        "de": "Neumorphismus",
+        "en": "Neumorphism"
+      },
+      "aliases": [
+        "soft ui"
+      ]
+    },
+    {
+      "id": "pixel-art",
+      "names": {
+        "de": "Pixelgrafik",
+        "en": "Pixel art"
+      },
+      "aliases": [
+        "pixelated",
+        "pixel"
+      ]
+    },
+    {
+      "id": "waves",
+      "names": {
+        "de": "Wellen",
+        "en": "Waves"
+      },
+      "aliases": []
+    },
+    {
+      "id": "elegant",
+      "names": {
+        "de": "Elegant",
+        "en": "Elegant"
+      },
+      "aliases": []
+    },
+    {
+      "id": "starry-sky",
+      "names": {
+        "de": "Sternenhimmel",
+        "en": "Starry sky"
+      },
+      "aliases": [
+        "stars",
+        "sterne"
+      ]
+    },
+    {
+      "id": "mountains",
+      "names": {
+        "de": "Berge",
+        "en": "Mountains"
+      },
+      "aliases": [
+        "gebirge"
+      ]
+    },
+    {
+      "id": "forest",
+      "names": {
+        "de": "Wald",
+        "en": "Forest"
+      },
+      "aliases": [
+        "woods"
+      ]
+    },
+    {
+      "id": "sunset",
+      "names": {
+        "de": "Sonnenuntergang",
+        "en": "Sunset"
+      },
+      "aliases": [
+        "dusk"
+      ]
+    },
+    {
+      "id": "northern-lights",
+      "names": {
+        "de": "Nordlicht",
+        "en": "Northern lights"
+      },
+      "aliases": [
+        "aurora",
+        "polarlicht"
+      ]
+    },
+    {
+      "id": "lake",
+      "names": {
+        "de": "See",
+        "en": "Lake"
+      },
+      "aliases": []
+    },
+    {
+      "id": "cherry-blossoms",
+      "names": {
+        "de": "Kirschblüten",
+        "en": "Cherry blossoms"
+      },
+      "aliases": [
+        "sakura"
+      ]
+    },
+    {
+      "id": "circuit-board",
+      "names": {
+        "de": "Platine",
+        "en": "Circuit board"
+      },
+      "aliases": [
+        "leiterplatte"
+      ]
+    },
+    {
+      "id": "hexagons",
+      "names": {
+        "de": "Sechsecke",
+        "en": "Hexagons"
+      },
+      "aliases": [
+        "waben"
+      ]
+    },
+    {
+      "id": "city",
+      "names": {
+        "de": "Stadt",
+        "en": "City"
+      },
+      "aliases": [
+        "skyline"
+      ]
+    },
+    {
+      "id": "summer",
+      "names": {
+        "de": "Sommer",
+        "en": "Summer"
+      },
+      "aliases": []
+    },
+    {
+      "id": "cute",
+      "names": {
+        "de": "Niedlich",
+        "en": "Cute"
+      },
+      "aliases": [
+        "kawaii"
+      ]
+    },
+    {
+      "id": "lang-en",
+      "names": {
+        "de": "Englisch",
+        "en": "English"
+      },
+      "aliases": []
+    },
+    {
+      "id": "lang-de",
+      "names": {
+        "de": "Deutsch",
+        "en": "German"
+      },
+      "aliases": []
+    }
+  ]
+}

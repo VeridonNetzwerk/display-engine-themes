@@ -7,22 +7,16 @@
   "width": 1920,
   "height": 480,
   "tags": [
-    "urban",
-    "cinematic",
-    "city skyline",
-    "clock tower"
+    "English"
   ],
-  "category": "anime",
+  "category": "film",
   "categories": [
-    "anime",
     "film"
   ],
   "details": {
-    "franchise": "Spiderverse",
-    "style": "urban, cinematic",
-    "motif": "city skyline, clock tower",
+    "accent": "white, cyan",
     "color": "purple, gray",
-    "accent": "white, cyan"
+    "franchise": "Spider-Man"
   },
   "file": "themes/spiderverse.detheme",
   "preview": "previews/spiderverse.png",

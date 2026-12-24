@@ -7,20 +7,16 @@
   "width": 800,
   "height": 480,
   "tags": [
-    "English",
-    "dark",
-    "starry sky"
+    "English"
   ],
   "category": "nature",
   "categories": [
-    "nature",
-    "minimal"
+    "nature"
   ],
   "details": {
-    "style": "dark",
-    "motif": "starry sky",
+    "accent": "white",
     "color": "blue, black",
-    "accent": "white"
+    "motif": "starry sky"
   },
   "file": "themes/starry-night-grid.detheme",
   "preview": "previews/starry-night-grid.png",

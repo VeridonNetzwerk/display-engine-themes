@@ -9,10 +9,9 @@
   "tags": [
     "turzx"
   ],
-  "category": "minimal",
+  "category": "scifi",
   "details": {
-    "color": "black, blue, white",
-    "style": "clean, space, modern"
+    "color": "black, blue, white"
   },
   "file": "themes/pale-blue-dot.detheme",
   "preview": "previews/pale-blue-dot.png",
@@ -24,5 +23,8 @@
   "original_author": "TURZX",
   "added": "2026-12-08",
   "submitted_by": "VeridonNetzwerk",
-  "submission": "55c245a528f38d59"
+  "submission": "55c245a528f38d59",
+  "categories": [
+    "scifi"
+  ]
 }

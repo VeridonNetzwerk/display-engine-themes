@@ -7,9 +7,10 @@
   "width": 1920,
   "height": 480,
   "tags": [
+    "English",
     "turzx"
   ],
-  "category": "monitor",
+  "category": "scifi",
   "details": {
     "color": "blue",
     "hardware": "Intel, ROG (ASUS)"
@@ -24,5 +25,9 @@
   "original_author": "TURZX",
   "added": "2026-12-06",
   "submitted_by": "VeridonNetzwerk",
-  "submission": "337379155ff1d8d0"
+  "submission": "337379155ff1d8d0",
+  "categories": [
+    "scifi",
+    "monitor"
+  ]
 }

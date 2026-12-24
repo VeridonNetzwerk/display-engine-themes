@@ -7,19 +7,15 @@
   "width": 320,
   "height": 480,
   "tags": [
-    "English",
-    "cyberpunk",
-    "technical"
+    "English"
   ],
   "category": "scifi",
   "categories": [
-    "scifi",
-    "monitor"
+    "scifi"
   ],
   "details": {
-    "style": "cyberpunk, technical",
-    "color": "cyan, black",
-    "accent": "white"
+    "accent": "white",
+    "color": "cyan, black"
   },
   "file": "themes/info-matrix-vertical.detheme",
   "preview": "previews/info-matrix-vertical.png",

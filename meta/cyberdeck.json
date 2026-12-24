@@ -7,19 +7,15 @@
   "width": 480,
   "height": 320,
   "tags": [
-    "English",
-    "retro",
-    "futuristic"
+    "English"
   ],
   "category": "scifi",
   "categories": [
-    "scifi",
-    "monitor"
+    "scifi"
   ],
   "details": {
-    "style": "retro, futuristic",
-    "color": "blue, orange",
-    "accent": "cyan, red"
+    "accent": "cyan, red",
+    "color": "blue, orange"
   },
   "file": "themes/cyberdeck.detheme",
   "preview": "previews/cyberdeck.png",

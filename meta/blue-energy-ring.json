@@ -6,20 +6,14 @@
   "display": "",
   "width": 480,
   "height": 480,
-  "tags": [
-    "English",
-    "futuristic",
-    "clean"
-  ],
+  "tags": [],
   "category": "scifi",
   "categories": [
-    "scifi",
-    "minimal"
+    "scifi"
   ],
   "details": {
-    "style": "futuristic, clean",
-    "color": "blue, cyan",
-    "accent": "white"
+    "accent": "white",
+    "color": "blue, cyan"
   },
   "file": "themes/blue-energy-ring.detheme",
   "preview": "previews/blue-energy-ring.png",

@@ -9,10 +9,10 @@
   "tags": [
     "turzx"
   ],
-  "category": "monitor",
+  "category": "gaming",
   "details": {
     "color": "black",
-    "hardware": "APEX Legends"
+    "game": "Apex Legends"
   },
   "file": "themes/raven-protocol.detheme",
   "preview": "previews/raven-protocol.png",
@@ -24,5 +24,8 @@
   "original_author": "TURZX",
   "added": "2026-12-06",
   "submitted_by": "VeridonNetzwerk",
-  "submission": "7b648b5f2a936667"
+  "submission": "7b648b5f2a936667",
+  "categories": [
+    "gaming"
+  ]
 }

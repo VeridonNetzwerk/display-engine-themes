@@ -7,18 +7,17 @@
   "width": 480,
   "height": 320,
   "tags": [
-    "English",
-    "clean"
+    "English"
   ],
   "category": "anime",
   "categories": [
     "anime"
   ],
   "details": {
+    "accent": "green, orange",
     "anime": "Saekano",
     "character": "Megumi Kato, Eriri Spencer Sawamura, Utaha Kasumigaoka",
-    "color": "blue, white",
-    "accent": "green, orange"
+    "color": "blue, white"
   },
   "file": "themes/saekano-heroines.detheme",
   "preview": "previews/saekano-heroines.png",

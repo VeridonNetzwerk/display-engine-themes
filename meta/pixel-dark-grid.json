@@ -7,20 +7,16 @@
   "width": 1920,
   "height": 480,
   "tags": [
-    "pixelated",
-    "dark",
-    "blocky",
-    "grid of dark panels"
+    "English"
   ],
   "category": "minimal",
   "categories": [
     "minimal"
   ],
   "details": {
-    "style": "pixelated, dark, blocky",
-    "motif": "grid of dark panels",
+    "accent": "blue, red",
     "color": "black, gray",
-    "accent": "blue, red"
+    "style": "dark"
   },
   "file": "themes/pixel-dark-grid.detheme",
   "preview": "previews/pixel-dark-grid.png",

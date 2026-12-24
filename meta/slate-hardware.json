@@ -7,19 +7,15 @@
   "width": 480,
   "height": 800,
   "tags": [
-    "English",
-    "minimal",
-    "clean"
+    "English"
   ],
-  "category": "minimal",
+  "category": "monitor",
   "categories": [
-    "minimal",
     "monitor"
   ],
   "details": {
-    "style": "minimal, clean",
-    "color": "gray, blue",
-    "accent": "white, blue"
+    "accent": "white, blue",
+    "color": "gray, blue"
   },
   "file": "themes/slate-hardware.detheme",
   "preview": "previews/slate-hardware.png",

@@ -7,18 +7,16 @@
   "width": 480,
   "height": 320,
   "tags": [
-    "English",
-    "clean"
+    "English"
   ],
-  "category": "minimal",
+  "category": "monitor",
   "categories": [
-    "minimal",
-    "scifi"
+    "monitor"
   ],
   "details": {
-    "style": "clean",
+    "accent": "purple, blue",
     "color": "gray, black",
-    "accent": "purple, blue"
+    "hardware": "Intel, ROG (ASUS)"
   },
   "file": "themes/landscape-technology.detheme",
   "preview": "previews/landscape-technology.png",

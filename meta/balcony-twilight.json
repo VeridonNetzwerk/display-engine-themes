@@ -15,9 +15,8 @@
     "anime"
   ],
   "details": {
-    "motif": "city",
-    "color": "white, gray",
-    "accent": "pink, orange"
+    "accent": "pink, orange",
+    "color": "white, gray"
   },
   "file": "themes/balcony-twilight.detheme",
   "preview": "previews/balcony-twilight.png",

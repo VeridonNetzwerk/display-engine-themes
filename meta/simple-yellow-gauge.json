@@ -7,19 +7,16 @@
   "width": 320,
   "height": 480,
   "tags": [
-    "English",
-    "clean",
-    "bold"
+    "English"
   ],
   "category": "minimal",
   "categories": [
-    "minimal",
-    "monitor"
+    "minimal"
   ],
   "details": {
-    "style": "clean, bold",
+    "accent": "white, beige",
     "color": "black, yellow",
-    "accent": "white, beige"
+    "style": "clean, bold"
   },
   "file": "themes/simple-yellow-gauge.detheme",
   "preview": "previews/simple-yellow-gauge.png",

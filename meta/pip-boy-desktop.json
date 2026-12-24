@@ -8,18 +8,16 @@
   "height": 320,
   "tags": [
     "English",
-    "retro",
     "Fallout"
   ],
   "category": "gaming",
   "categories": [
-    "gaming",
-    "scifi"
+    "gaming"
   ],
   "details": {
-    "game": "Fallout",
+    "accent": "gray",
     "color": "green, black",
-    "accent": "gray"
+    "game": "Fallout"
   },
   "file": "themes/pip-boy-desktop.detheme",
   "preview": "previews/pip-boy-desktop.png",

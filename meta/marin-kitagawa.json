@@ -15,10 +15,10 @@
     "anime"
   ],
   "details": {
+    "accent": "magenta, pink",
     "anime": "My Dress-Up Darling",
     "character": "Marin Kitagawa",
-    "color": "white",
-    "accent": "magenta, pink"
+    "color": "white"
   },
   "file": "themes/marin-kitagawa.detheme",
   "preview": "previews/marin-kitagawa.png",

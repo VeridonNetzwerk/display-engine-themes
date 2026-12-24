@@ -7,18 +7,16 @@
   "width": 320,
   "height": 480,
   "tags": [
-    "English",
-    "clean",
-    "bold"
+    "English"
   ],
   "category": "minimal",
   "categories": [
     "minimal"
   ],
   "details": {
-    "style": "clean, bold",
+    "accent": "white, blue",
     "color": "black, blue",
-    "accent": "white, blue"
+    "style": "clean"
   },
   "file": "themes/simple-blue-gauge.detheme",
   "preview": "previews/simple-blue-gauge.png",

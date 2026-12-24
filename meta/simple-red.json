@@ -6,20 +6,15 @@
   "display": "",
   "width": 320,
   "height": 480,
-  "tags": [
-    "English",
-    "bold",
-    "clean"
-  ],
+  "tags": [],
   "category": "minimal",
   "categories": [
-    "minimal",
-    "monitor"
+    "minimal"
   ],
   "details": {
-    "style": "bold, clean",
+    "accent": "white",
     "color": "red, black",
-    "accent": "white"
+    "style": "bold, clean"
   },
   "file": "themes/simple-red.detheme",
   "preview": "previews/simple-red.png",

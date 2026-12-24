@@ -13,7 +13,7 @@
   "details": {
     "accent": "magenta, white",
     "color": "Dunkelgrau",
-    "style": "Neumorphismus"
+    "style": "neumorphism"
   },
   "file": "themes/control-deck.detheme",
   "preview": "previews/control-deck.png",
@@ -25,5 +25,8 @@
   "original_author": "TURZX",
   "added": "2026-12-11",
   "submitted_by": "VeridonNetzwerk",
-  "submission": "d6d20e700c5a45eb"
+  "submission": "d6d20e700c5a45eb",
+  "categories": [
+    "minimal"
+  ]
 }

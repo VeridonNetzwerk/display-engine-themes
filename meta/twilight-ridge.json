@@ -7,18 +7,16 @@
   "width": 480,
   "height": 480,
   "tags": [
-    "English",
-    "sunset"
+    "English"
   ],
   "category": "nature",
   "categories": [
-    "nature",
-    "minimal"
+    "nature"
   ],
   "details": {
-    "motif": "sunset",
+    "accent": "white",
     "color": "orange, pink",
-    "accent": "white"
+    "motif": "mountains, sunset"
   },
   "file": "themes/twilight-ridge.detheme",
   "preview": "previews/twilight-ridge.png",

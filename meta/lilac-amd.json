@@ -9,14 +9,16 @@
   "tags": [
     "turzx"
   ],
-  "category": "monitor",
+  "category": "minimal",
   "categories": [
+    "minimal",
     "monitor"
   ],
   "details": {
     "accent": "white",
     "color": "purple, pink",
-    "hardware": "pastell, clean"
+    "hardware": "AMD",
+    "style": "pastel, clean"
   },
   "file": "themes/lilac-amd.detheme",
   "preview": "previews/lilac-amd.png",

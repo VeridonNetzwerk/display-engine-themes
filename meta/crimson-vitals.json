@@ -6,20 +6,15 @@
   "display": "",
   "width": 480,
   "height": 320,
-  "tags": [
-    "English",
-    "dark",
-    "neon"
-  ],
+  "tags": [],
   "category": "minimal",
   "categories": [
-    "minimal",
-    "scifi"
+    "minimal"
   ],
   "details": {
-    "style": "dark, neon",
+    "accent": "white, magenta",
     "color": "black, red",
-    "accent": "white, magenta"
+    "style": "dark, neon"
   },
   "file": "themes/crimson-vitals.detheme",
   "preview": "previews/crimson-vitals.png",

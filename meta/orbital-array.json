@@ -9,10 +9,9 @@
   "tags": [
     "turzx"
   ],
-  "category": "monitor",
+  "category": "scifi",
   "details": {
-    "color": "blue",
-    "hardware": "none"
+    "color": "blue"
   },
   "file": "themes/orbital-array.detheme",
   "preview": "previews/orbital-array.png",
@@ -24,5 +23,8 @@
   "original_author": "TURZX",
   "added": "2026-12-08",
   "submitted_by": "VeridonNetzwerk",
-  "submission": "5f2be97ef6948ea8"
+  "submission": "5f2be97ef6948ea8",
+  "categories": [
+    "scifi"
+  ]
 }

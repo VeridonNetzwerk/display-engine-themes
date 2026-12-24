@@ -6,19 +6,15 @@
   "display": "",
   "width": 320,
   "height": 480,
-  "tags": [
-    "English",
-    "bold"
-  ],
+  "tags": [],
   "category": "minimal",
   "categories": [
-    "minimal",
-    "monitor"
+    "minimal"
   ],
   "details": {
-    "style": "bold",
+    "accent": "white",
     "color": "black, magenta",
-    "accent": "white"
+    "style": "bold"
   },
   "file": "themes/simple-purple.detheme",
   "preview": "previews/simple-purple.png",

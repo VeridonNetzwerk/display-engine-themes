@@ -7,18 +7,16 @@
   "width": 320,
   "height": 480,
   "tags": [
-    "English",
-    "clean",
-    "bold"
+    "English"
   ],
   "category": "minimal",
   "categories": [
     "minimal"
   ],
   "details": {
-    "style": "clean, bold",
+    "accent": "white",
     "color": "red",
-    "accent": "white"
+    "style": "clean, bold"
   },
   "file": "themes/simple-red-gauge-on-red.detheme",
   "preview": "previews/simple-red-gauge-on-red.png",

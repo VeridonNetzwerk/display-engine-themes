@@ -14,9 +14,9 @@
     "minimal"
   ],
   "details": {
-    "style": "clean, monochrome",
+    "accent": "gray",
     "color": "black, white",
-    "accent": "gray"
+    "style": "clean, monochrome"
   },
   "file": "themes/mono-black.detheme",
   "preview": "previews/mono-black.png",

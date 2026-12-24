@@ -7,18 +7,15 @@
   "width": 480,
   "height": 800,
   "tags": [
-    "English",
-    "pixel art",
-    "clean"
+    "English"
   ],
-  "category": "minimal",
+  "category": "monitor",
   "categories": [
-    "minimal"
+    "monitor"
   ],
   "details": {
-    "style": "pixel art, clean",
-    "color": "gray",
-    "accent": "blue, white"
+    "accent": "blue, white",
+    "color": "gray"
   },
   "file": "themes/slate-hardware-radial.detheme",
   "preview": "previews/slate-hardware-radial.png",

@@ -7,18 +7,16 @@
   "width": 160,
   "height": 80,
   "tags": [
-    "English",
-    "retro",
-    "technical"
+    "English"
   ],
   "category": "minimal",
   "categories": [
     "minimal"
   ],
   "details": {
-    "style": "retro, technical",
+    "accent": "yellow, green",
     "color": "black",
-    "accent": "yellow, green"
+    "style": "retro"
   },
   "file": "themes/retro-gauge.detheme",
   "preview": "previews/retro-gauge.png",

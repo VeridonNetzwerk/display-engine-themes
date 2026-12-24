@@ -7,17 +7,15 @@
   "width": 480,
   "height": 320,
   "tags": [
-    "English",
-    "futuristic"
+    "English"
   ],
   "category": "scifi",
   "categories": [
     "scifi"
   ],
   "details": {
-    "style": "futuristic",
-    "color": "blue, cyan",
-    "accent": "magenta, pink"
+    "accent": "magenta, pink",
+    "color": "blue, cyan"
   },
   "file": "themes/neon-telemetry.detheme",
   "preview": "previews/neon-telemetry.png",

@@ -7,8 +7,7 @@
   "width": 800,
   "height": 480,
   "tags": [
-    "English",
-    "neon"
+    "English"
   ],
   "category": "anime",
   "categories": [
@@ -16,11 +15,10 @@
     "music"
   ],
   "details": {
-    "style": "neon",
+    "accent": "cyan, pink",
+    "artist": "Hatsune Miku",
     "character": "Hatsune Miku",
-    "franchise": "Vocaloid",
-    "color": "purple, orange",
-    "accent": "cyan, pink"
+    "color": "purple, orange"
   },
   "file": "themes/miku-neon-case.detheme",
   "preview": "previews/miku-neon-case.png",

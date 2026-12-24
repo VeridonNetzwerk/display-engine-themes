@@ -6,19 +6,17 @@
   "display": "",
   "width": 480,
   "height": 320,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "film",
   "categories": [
     "film",
     "scifi"
   ],
   "details": {
-    "franchise": "Star Wars",
+    "accent": "red, blue",
     "character": "Stormtrooper",
     "color": "black, white",
-    "accent": "red, blue"
+    "franchise": "Star Wars"
   },
   "file": "themes/stormtrooper-watch.detheme",
   "preview": "previews/stormtrooper-watch.png",

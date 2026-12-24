@@ -1,0 +1,170 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Tests für Server und Prüfregeln, ohne Netz:  python server/test_app.py"""
+
+import http.client
+import io
+import json
+import os
+import sys
+import tempfile
+import threading
+import time
+import unittest
+import zipfile
+
+TMP = tempfile.mkdtemp()
+os.environ.update(DE_ENV_FILE=os.path.join(TMP, "keine.env"), DATA_DIR=TMP, ADMINS="chef", TRUST_PROXY="1",
+                  PUBLIC_URL="https://themes.example.org", GITHUB_CLIENT_ID="x", GITHUB_CLIENT_SECRET="x",
+                  GITHUB_BOT_TOKEN="x")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import app  # noqa: E402
+from app import detheme, ruleslib as rules  # noqa: E402
+
+
+def text(t, x=0.1, y=0.1, **kw):
+    return {"type": "text", "text": t, "rect": {"x": x, "y": y, "w": 0.3, "h": 0.1}, "style": {"size": 0.1}, **kw}
+
+
+def package(layers, raw=None):
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("theme.json", raw or json.dumps({"format": "detheme", "version": 1, "meta": {"name": "Test"},
+                                                    "canvas": {"width": 480, "height": 480},
+                                                    "layers": layers}))
+        z.writestr("preview.png", b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR\0\0\1\0\0\0\1\0")
+    return b.getvalue()
+
+
+GOOD = {"title": "A", "categories": ["minimal"], "details": {"style": "clean", "color": "red"}, "tags": ["English"],
+        "description": "A clean theme with large rings."}
+
+
+def codes(layers, **entry):
+    return {f["code"] for f in rules.check(package(layers), {**GOOD, **entry})}
+
+
+class Rules(unittest.TestCase):
+    SENSOR = {"type": "sensor", "sensor": "cpu.load", "rect": {"x": 0.6, "y": 0.6, "w": 0.2, "h": 0.1}}
+
+    def test_clean_theme(self):
+        self.assertEqual(codes([text("Memory usage"), text("{cpu.name}", y=0.4), self.SENSOR]), set())
+
+    def test_fixed_hardware(self):
+        for t in ("Intel i5-10400", "NVIDIA RTX 3060", "R7 5800x", "32GB DDR4", "RX 6800", "Ryzen 7 5800X3D"):
+            self.assertIn("hardware", codes([text(t), self.SENSOR]), t)
+        for t in ("CPU", "GPU TEMP", "RAM", "GB", "AMD", "Cyberpunk 2077", "TURZX"):
+            self.assertNotIn("hardware", codes([text(t), self.SENSOR]), t)
+
+    def test_language(self):
+        self.assertIn("language", codes([text("内存使用率"), self.SENSOR]))
+        self.assertIn("words", codes([text("CPU"), self.SENSOR]))  # Stichwort ohne Wörter
+        self.assertEqual(codes([text("CPU"), self.SENSOR], tags=[]), set())
+
+    def test_entry(self):
+        self.assertIn("field", codes([text("Memory"), self.SENSOR], details={"motif": "city"}))
+        self.assertIn("category", codes([text("Memory"), self.SENSOR], categories=[]))
+        self.assertIn("author", codes([text("Memory"), self.SENSOR], ported_from="TURZX", original_author="Unknown"))
+
+    def test_other(self):
+        self.assertIn("time", codes([text("12:34"), self.SENSOR]))
+        self.assertIn("token", codes([text("{cpu.modell}"), self.SENSOR]))
+        self.assertIn("outside", codes([text("Memory", x=1.2), self.SENSOR]))
+        self.assertIn("overlap", codes([text("Memory"), text("Storage", x=0.11), self.SENSOR]))
+        self.assertEqual(rules.check(b"kaputt", GOOD)[0]["code"], "broken")
+
+    def test_questions_match_server(self):
+        self.assertEqual(rules.QUESTIONS, app.QUESTIONS)
+
+
+class Server(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        app.STORE, app.VOTES = app.Store(TMP), app.Votes(TMP)
+        app.REPORTS, app.STATS = app.Reports(TMP), app.Stats(TMP)
+        app.published_entries = lambda: [dict(GOOD, id="a", preview="previews/a.png"),
+                                         dict(GOOD, id="b", preview="previews/b.png")]
+        app.discord = lambda *a, **k: None
+        app.log = lambda *a: None
+        users = {"gut": {"login": "neu", "id": 1, "created_at": "2020-01-01T00:00:00Z"}}
+        app.USERS.get = lambda t: users.get(t)
+        cls.srv = app.Server(("127.0.0.1", 0), app.Handler)
+        threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
+        for sid, login, exp in (("c" * 24, "chef", 99), ("w" * 24, "weg", 99), ("a" * 24, "chef", -1)):
+            app.SESSIONS[sid] = {"sid": sid, "login": login, "csrf": "geheim", "expires": time.time() + exp}
+
+    def setUp(self):
+        app.API_RATE.hits.clear()
+        app.SUBMIT_RATE.hits.clear()
+
+    def go(self, method, path, body=None, **headers):
+        c = http.client.HTTPConnection("127.0.0.1", self.srv.server_port, timeout=20)
+        c.request(method, path, body, {k.replace("_", "-"): v for k, v in headers.items()})
+        r = c.getresponse()
+        return r.status, r.read().decode("utf-8", "replace"), r.headers
+
+    def submit(self, data, **h):
+        return self.go("POST", "/api/submissions", data, **{
+            "Authorization": "Bearer gut", "X_DE_Title": "Test", "X_DE_License": next(iter(app.LICENSES)),
+            "X_DE_Categories": "gaming", **h})
+
+    def test_admin_needs_session(self):
+        for p in ("/admin", "/admin/katalog", "/admin/meldungen", "/admin/begriffe"):
+            self.assertEqual(self.go("GET", p)[0], 303)
+            self.assertEqual(self.go("GET", p, Cookie="de_admin=" + "a" * 24)[0], 303, "abgelaufen")
+            self.assertEqual(self.go("GET", p, Cookie="de_admin=" + "w" * 24)[0], 303, "kein Admin mehr")
+
+    def test_catalog(self):
+        st, page, _ = self.go("GET", "/admin/katalog", Cookie="de_admin=" + "c" * 24)
+        self.assertEqual(st, 200)
+        self.assertIn("nach dem nächsten Neustart", page)
+
+    def test_csrf(self):
+        for token in ("", "falsch", "%C3%A4"):
+            self.assertEqual(self.go("POST", "/admin/entsperren", f"csrf={token}&uid=1", Cookie="de_admin=" + "c" * 24)[0], 403)
+
+    def test_oauth_state_needs_same_browser(self):
+        _, _, h = self.go("GET", "/admin/login")
+        state = h["Set-Cookie"].split("de_state=")[1].split(";")[0]
+        st, page, _ = self.go("GET", f"/admin/callback?code=x&state={state}")
+        self.assertEqual(st, 400)
+        self.assertIn("abgelaufen", page)
+
+    def test_forwarded_for_cannot_be_faked(self):
+        app.API_RATE.per_hour, old = 3, app.API_RATE.per_hour
+        try:
+            got = [self.go("GET", "/api/health", X_Forwarded_For=f"1.1.1.{i}, 9.9.9.9")[0] for i in range(5)]
+        finally:
+            app.API_RATE.per_hour = old
+        self.assertEqual(got, [200, 200, 200, 429, 429])
+
+    def test_rate_limit_survives_flood(self):
+        r = app.RateLimit(1)
+        r.ok("ziel")
+        for i in range(20050):
+            r.ok(i)
+            r.hits["ziel"] = [time.time()]
+        self.assertFalse(r.ok("ziel"))
+
+    def test_submit(self):
+        self.assertEqual(self.submit(package([]), Authorization="Bearer falsch")[0], 401)
+        st, body, _ = self.submit(package([text("RTX 3060")]),
+                                  X_DE_Details=json.dumps({"game": "Kirby", "style": "clean", "color": "red"}))
+        self.assertEqual(st, 201, body)
+        sub = app.STORE.get(json.loads(body)["id"])
+        self.assertEqual(sub["details"], {"game": "Kirby", "color": "red"})
+        for p in ("/admin", "/admin/s/" + sub["id"]):
+            st, page, _ = self.go("GET", p, Cookie="de_admin=" + "c" * 24)
+            self.assertEqual(st, 200)
+            self.assertIn("Feste Hardware", page)
+
+    def test_broken_uploads(self):
+        deep = b'{"format":"detheme","layers":' + b"[" * 200000 + b"]" * 200000 + b"}"
+        cut = bytearray(package([text("Memory " * 500)]))
+        cut[60:90] = b"\xff" * 30
+        for data in (b"", b"PK\x05\x06", bytes(cut), package([], raw=deep), package([], raw=b'{"format":"detheme","canvas":[1]}')):
+            self.assertTrue(detheme.check(data, app.SCHEMA).errors)
+            self.assertIn(self.submit(data)[0], (422, 429))
+
+
+if __name__ == "__main__":
+    unittest.main()

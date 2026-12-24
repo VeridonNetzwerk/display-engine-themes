@@ -7,19 +7,15 @@
   "width": 480,
   "height": 320,
   "tags": [
-    "English",
-    "futuristic",
-    "technical"
+    "English"
   ],
   "category": "scifi",
   "categories": [
-    "scifi",
-    "monitor"
+    "scifi"
   ],
   "details": {
-    "style": "futuristic, technical",
-    "color": "black, cyan",
-    "accent": "white"
+    "accent": "white",
+    "color": "black, cyan"
   },
   "file": "themes/info-matrix-horizontal.detheme",
   "preview": "previews/info-matrix-horizontal.png",

@@ -6,22 +6,15 @@
   "display": "",
   "width": 480,
   "height": 480,
-  "tags": [
-    "English",
-    "clean",
-    "dark",
-    "clock"
-  ],
+  "tags": [],
   "category": "minimal",
   "categories": [
-    "minimal",
-    "scifi"
+    "minimal"
   ],
   "details": {
-    "style": "clean, dark",
-    "motif": "clock",
+    "accent": "purple, white",
     "color": "black, blue",
-    "accent": "purple, white"
+    "style": "clean"
   },
   "file": "themes/aurora-dial.detheme",
   "preview": "previews/aurora-dial.png",

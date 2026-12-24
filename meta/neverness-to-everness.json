@@ -8,7 +8,6 @@
   "height": 480,
   "tags": [
     "English",
-    "cyberpunk",
     "Neverness to Everness"
   ],
   "category": "gaming",
@@ -17,11 +16,10 @@
     "anime"
   ],
   "details": {
-    "style": "cyberpunk",
-    "game": "Neverness to Everness",
+    "accent": "cyan, pink",
     "character": "Nanally",
     "color": "blue, purple",
-    "accent": "cyan, pink"
+    "game": "Neverness to Everness"
   },
   "file": "themes/neverness-to-everness.detheme",
   "preview": "previews/neverness-to-everness.png",

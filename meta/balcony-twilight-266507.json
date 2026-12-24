@@ -6,23 +6,14 @@
   "display": "",
   "width": 800,
   "height": 480,
-  "tags": [
-    "anime",
-    "twilight",
-    "urban skyline",
-    "balcony",
-    "cityscape",
-    "dusk sky"
-  ],
+  "tags": [],
   "category": "anime",
   "categories": [
     "anime"
   ],
   "details": {
-    "style": "anime, twilight, urban skyline",
-    "motif": "balcony, cityscape, dusk sky",
-    "color": "white, gray",
-    "accent": "pink, orange"
+    "accent": "pink, orange",
+    "color": "white, gray"
   },
   "file": "themes/balcony-twilight-266507.detheme",
   "preview": "previews/balcony-twilight-266507.png",

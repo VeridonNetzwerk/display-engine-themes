@@ -7,19 +7,16 @@
   "width": 320,
   "height": 480,
   "tags": [
-    "English",
-    "clean",
-    "neon"
+    "English"
   ],
   "category": "minimal",
   "categories": [
-    "minimal",
-    "monitor"
+    "minimal"
   ],
   "details": {
-    "style": "clean, neon",
+    "accent": "magenta, white",
     "color": "black, purple",
-    "accent": "magenta, white"
+    "style": "clean, neon"
   },
   "file": "themes/simple-purple-gauge.detheme",
   "preview": "previews/simple-purple-gauge.png",

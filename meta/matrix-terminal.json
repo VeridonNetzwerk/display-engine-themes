@@ -7,18 +7,15 @@
   "width": 320,
   "height": 480,
   "tags": [
-    "English",
-    "retro"
+    "English"
   ],
   "category": "scifi",
   "categories": [
-    "scifi",
-    "minimal"
+    "scifi"
   ],
   "details": {
-    "style": "retro",
-    "color": "green, black",
-    "accent": "green"
+    "accent": "green",
+    "color": "green, black"
   },
   "file": "themes/matrix-terminal.detheme",
   "preview": "previews/matrix-terminal.png",

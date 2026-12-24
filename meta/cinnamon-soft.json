@@ -8,19 +8,16 @@
   "height": 480,
   "tags": [
     "English",
-    "cute",
-    "pastel"
+    "cute"
   ],
   "category": "anime",
   "categories": [
     "anime"
   ],
   "details": {
-    "style": "cute, pastel",
+    "accent": "cyan, pink",
     "character": "Cinnamoroll",
-    "franchise": "Sanrio",
-    "color": "blue, white",
-    "accent": "cyan, pink"
+    "color": "blue, white"
   },
   "file": "themes/cinnamon-soft.detheme",
   "preview": "previews/cinnamon-soft.png",

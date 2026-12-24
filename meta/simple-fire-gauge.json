@@ -7,19 +7,16 @@
   "width": 320,
   "height": 480,
   "tags": [
-    "English",
-    "bold",
-    "technical"
+    "English"
   ],
   "category": "minimal",
   "categories": [
-    "minimal",
-    "monitor"
+    "minimal"
   ],
   "details": {
-    "style": "bold, technical",
+    "accent": "red, white",
     "color": "black, orange",
-    "accent": "red, white"
+    "style": "bold"
   },
   "file": "themes/simple-fire-gauge.detheme",
   "preview": "previews/simple-fire-gauge.png",

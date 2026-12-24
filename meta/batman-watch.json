@@ -7,9 +7,6 @@
   "width": 480,
   "height": 480,
   "tags": [
-    "English",
-    "dark",
-    "bold",
     "city"
   ],
   "category": "film",
@@ -17,12 +14,10 @@
     "film"
   ],
   "details": {
-    "style": "dark, bold",
-    "motif": "city",
-    "franchise": "Batman",
+    "accent": "white, gray",
     "character": "Batman",
     "color": "black, red",
-    "accent": "white, gray"
+    "franchise": "Batman"
   },
   "file": "themes/batman-watch.detheme",
   "preview": "previews/batman-watch.png",

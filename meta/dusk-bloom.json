@@ -14,9 +14,9 @@
     "abstract"
   ],
   "details": {
-    "style": "wellen, elegant",
+    "accent": "gold, purple",
     "color": "Dunkelblau, black",
-    "accent": "gold, purple"
+    "style": "waves, elegant"
   },
   "file": "themes/dusk-bloom.detheme",
   "preview": "previews/dusk-bloom.png",

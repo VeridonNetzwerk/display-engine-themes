@@ -7,10 +7,7 @@
   "width": 800,
   "height": 480,
   "tags": [
-    "English",
-    "futuristic",
-    "neon",
-    "network"
+    "English"
   ],
   "category": "scifi",
   "categories": [
@@ -18,10 +15,9 @@
     "abstract"
   ],
   "details": {
-    "style": "futuristic, neon",
-    "motif": "network",
+    "accent": "white, pink",
     "color": "purple, black",
-    "accent": "white, pink"
+    "style": "neon"
   },
   "file": "themes/plexus-pulse.detheme",
   "preview": "previews/plexus-pulse.png",

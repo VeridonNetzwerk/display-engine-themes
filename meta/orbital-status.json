@@ -7,20 +7,15 @@
   "width": 480,
   "height": 320,
   "tags": [
-    "English",
-    "clean",
-    "space"
+    "English"
   ],
   "category": "scifi",
   "categories": [
-    "scifi",
-    "minimal"
+    "scifi"
   ],
   "details": {
-    "style": "clean",
-    "motif": "space",
-    "color": "black, white",
-    "accent": "cyan"
+    "accent": "cyan",
+    "color": "black, white"
   },
   "file": "themes/orbital-status.detheme",
   "preview": "previews/orbital-status.png",

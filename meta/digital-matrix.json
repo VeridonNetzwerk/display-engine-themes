@@ -7,18 +7,15 @@
   "width": 800,
   "height": 480,
   "tags": [
-    "English",
-    "technical"
+    "English"
   ],
-  "category": "minimal",
+  "category": "monitor",
   "categories": [
-    "minimal",
-    "scifi"
+    "monitor"
   ],
   "details": {
-    "style": "technical",
-    "color": "black",
-    "accent": "yellow, blue"
+    "accent": "yellow, blue",
+    "color": "black"
   },
   "file": "themes/digital-matrix.detheme",
   "preview": "previews/digital-matrix.png",

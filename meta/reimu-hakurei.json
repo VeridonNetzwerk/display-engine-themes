@@ -7,7 +7,6 @@
   "width": 800,
   "height": 480,
   "tags": [
-    "starry sky",
     "Touhou Project"
   ],
   "category": "gaming",
@@ -16,10 +15,10 @@
     "anime"
   ],
   "details": {
-    "game": "Touhou Project",
+    "accent": "white, magenta, pink",
     "character": "Reimu Hakurei",
     "color": "black, red",
-    "accent": "white, magenta, pink"
+    "game": "Touhou Project"
   },
   "file": "themes/reimu-hakurei.detheme",
   "preview": "previews/reimu-hakurei.png",

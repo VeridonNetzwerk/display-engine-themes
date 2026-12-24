@@ -7,13 +7,14 @@
   "width": 1920,
   "height": 480,
   "tags": [
+    "English",
     "turzx"
   ],
   "category": "monitor",
   "details": {
     "accent": "green, white",
     "color": "black",
-    "hardware": "NVIDIA, GeForce, RTX"
+    "hardware": "NVIDIA"
   },
   "file": "themes/emerald-core.detheme",
   "preview": "previews/emerald-core.png",
@@ -25,5 +26,8 @@
   "original_author": "TURZX",
   "added": "2026-12-11",
   "submitted_by": "VeridonNetzwerk",
-  "submission": "ec89bb436a8aee21"
+  "submission": "ec89bb436a8aee21",
+  "categories": [
+    "monitor"
+  ]
 }

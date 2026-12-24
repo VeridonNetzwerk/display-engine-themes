@@ -7,20 +7,16 @@
   "width": 480,
   "height": 480,
   "tags": [
-    "English",
-    "minimal",
-    "bold"
+    "English"
   ],
   "category": "minimal",
   "categories": [
-    "minimal",
-    "monitor"
+    "minimal"
   ],
   "details": {
-    "hardware": "TURZX",
-    "style": "minimal, bold",
+    "accent": "white",
     "color": "purple, black",
-    "accent": "white"
+    "style": "bold"
   },
   "file": "themes/purple-arc-duo.detheme",
   "preview": "previews/purple-arc-duo.png",

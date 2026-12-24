@@ -7,18 +7,15 @@
   "width": 800,
   "height": 480,
   "tags": [
-    "English",
-    "retro",
-    "monochrome"
+    "English"
   ],
-  "category": "minimal",
+  "category": "monitor",
   "categories": [
-    "minimal"
+    "monitor"
   ],
   "details": {
-    "style": "retro, monochrome",
-    "color": "green",
-    "accent": "black"
+    "accent": "black",
+    "color": "green"
   },
   "file": "themes/old-fashioned.detheme",
   "preview": "previews/old-fashioned.png",

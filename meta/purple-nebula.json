@@ -7,19 +7,16 @@
   "width": 800,
   "height": 480,
   "tags": [
-    "English",
-    "clean",
-    "dark"
+    "English"
   ],
   "category": "minimal",
   "categories": [
-    "minimal",
-    "abstract"
+    "minimal"
   ],
   "details": {
-    "style": "clean, dark",
+    "accent": "blue, white",
     "color": "black, purple",
-    "accent": "blue, white"
+    "style": "clean, dark"
   },
   "file": "themes/purple-nebula.detheme",
   "preview": "previews/purple-nebula.png",

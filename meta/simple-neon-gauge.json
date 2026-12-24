@@ -7,19 +7,16 @@
   "width": 320,
   "height": 480,
   "tags": [
-    "English",
-    "neon",
-    "bold"
+    "English"
   ],
   "category": "minimal",
   "categories": [
-    "minimal",
-    "abstract"
+    "minimal"
   ],
   "details": {
-    "style": "neon, bold",
+    "accent": "pink, magenta",
     "color": "black, purple",
-    "accent": "pink, magenta"
+    "style": "neon, bold"
   },
   "file": "themes/simple-neon-gauge.detheme",
   "preview": "previews/simple-neon-gauge.png",

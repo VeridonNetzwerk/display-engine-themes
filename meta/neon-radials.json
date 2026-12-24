@@ -6,20 +6,15 @@
   "display": "",
   "width": 480,
   "height": 320,
-  "tags": [
-    "English",
-    "neon",
-    "bold"
-  ],
+  "tags": [],
   "category": "minimal",
   "categories": [
-    "minimal",
-    "abstract"
+    "minimal"
   ],
   "details": {
-    "style": "neon, bold",
+    "accent": "green, red",
     "color": "black",
-    "accent": "green, red"
+    "style": "neon, bold"
   },
   "file": "themes/neon-radials.detheme",
   "preview": "previews/neon-radials.png",

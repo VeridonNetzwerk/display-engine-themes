@@ -7,17 +7,15 @@
   "width": 800,
   "height": 480,
   "tags": [
-    "English",
-    "clean"
+    "English"
   ],
-  "category": "minimal",
+  "category": "monitor",
   "categories": [
-    "minimal"
+    "monitor"
   ],
   "details": {
-    "style": "clean",
-    "color": "white, gray",
-    "accent": "orange, purple"
+    "accent": "orange, purple",
+    "color": "white, gray"
   },
   "file": "themes/white-sensor.detheme",
   "preview": "previews/white-sensor.png",

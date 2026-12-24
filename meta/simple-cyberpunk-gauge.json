@@ -8,20 +8,16 @@
   "height": 480,
   "tags": [
     "English",
-    "cyberpunk",
-    "bold",
     "circuit board"
   ],
-  "category": "scifi",
+  "category": "minimal",
   "categories": [
-    "scifi",
     "minimal"
   ],
   "details": {
-    "style": "cyberpunk, bold",
-    "motif": "circuit board",
+    "accent": "yellow, cyan",
     "color": "black",
-    "accent": "yellow, cyan"
+    "style": "bold"
   },
   "file": "themes/simple-cyberpunk-gauge.detheme",
   "preview": "previews/simple-cyberpunk-gauge.png",

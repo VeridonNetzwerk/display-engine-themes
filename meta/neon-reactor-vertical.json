@@ -9,10 +9,9 @@
   "tags": [
     "turzx"
   ],
-  "category": "monitor",
+  "category": "scifi",
   "details": {
-    "color": "blue",
-    "hardware": "none"
+    "color": "blue"
   },
   "file": "themes/neon-reactor-vertical.detheme",
   "preview": "previews/neon-reactor-vertical.png",
@@ -24,5 +23,8 @@
   "original_author": "TURZX",
   "added": "2026-12-06",
   "submitted_by": "VeridonNetzwerk",
-  "submission": "9ef1eaf9cd6dc436"
+  "submission": "9ef1eaf9cd6dc436",
+  "categories": [
+    "scifi"
+  ]
 }

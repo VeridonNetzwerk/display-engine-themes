@@ -13,6 +13,7 @@ import json
 import os
 import re
 import zipfile
+import zlib
 
 MAX_FILES = 256
 MAX_FILE_BYTES = 32 * 1024 * 1024
@@ -115,8 +116,18 @@ class Result:
 
 
 def check(data, schema_path=None):
-    """Prüft die Bytes einer .detheme-Datei. Gibt ein `Result` zurück."""
+    """Prüft die Bytes einer .detheme-Datei. Gibt ein `Result` zurück, auch bei absichtlich
+    kaputten Dateien (defekte Kompression, endlos verschachteltes JSON)."""
     r = Result()
+    try:
+        return _check(data, schema_path, r)
+    except (zipfile.BadZipFile, zlib.error, EOFError, OSError, NotImplementedError, RuntimeError,
+            ValueError, TypeError, AttributeError) as e:  # RecursionError ist ein RuntimeError
+        r.errors.append(f"Die Datei ist beschädigt ({type(e).__name__}).")
+        return r
+
+
+def _check(data, schema_path, r):
     r.size = len(data)
     r.sha256 = hashlib.sha256(data).hexdigest()
     try:

@@ -6,18 +6,15 @@
   "display": "",
   "width": 320,
   "height": 480,
-  "tags": [
-    "English",
-    "bold"
-  ],
+  "tags": [],
   "category": "minimal",
   "categories": [
     "minimal"
   ],
   "details": {
-    "style": "bold",
+    "accent": "gray",
     "color": "yellow, black",
-    "accent": "gray"
+    "style": "bold"
   },
   "file": "themes/simple-yellow.detheme",
   "preview": "previews/simple-yellow.png",

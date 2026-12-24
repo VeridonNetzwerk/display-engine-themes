@@ -6,21 +6,15 @@
   "display": "",
   "width": 480,
   "height": 320,
-  "tags": [
-    "English",
-    "clean",
-    "bold"
-  ],
-  "category": "minimal",
+  "tags": [],
+  "category": "monitor",
   "categories": [
-    "minimal",
     "monitor"
   ],
   "details": {
-    "hardware": "Lian Li",
-    "style": "clean, bold",
+    "accent": "white",
     "color": "black, red",
-    "accent": "white"
+    "hardware": "Lian Li"
   },
   "file": "themes/lian-li.detheme",
   "preview": "previews/lian-li.png",
