@@ -1,0 +1,36 @@
+{
+  "id": "orbital-status",
+  "title": "Orbital Status",
+  "author": "VeridonNetzwerk",
+  "description": "A dark space scene features a glowing blue Earth with city lights, paired with a clean white data column on the left. It displays the time and date, CPU temperature, CPU, GPU, and RAM usage with cyan bars, and the CPU clock speed.",
+  "display": "",
+  "width": 480,
+  "height": 320,
+  "tags": [
+    "English",
+    "clean",
+    "space"
+  ],
+  "category": "scifi",
+  "categories": [
+    "scifi",
+    "minimal"
+  ],
+  "details": {
+    "style": "clean",
+    "motif": "space",
+    "color": "black, white",
+    "accent": "cyan"
+  },
+  "file": "themes/orbital-status.detheme",
+  "preview": "previews/orbital-status.png",
+  "anim": "previews/orbital-status.gif",
+  "size": 248824,
+  "sha256": "7a17cb4cb90bfc2ac220ad421e274933c0955f7a0987b98aaa91879fa7c7a28e",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "mathoudebine",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "eb8f9b7965db3e1e"
+}
