@@ -32,7 +32,7 @@ LABELS = {"game": "Spiel", "anime": "Anime", "character": "Figur / Objekt", "fra
 
 # Platzhalter, die Display Engine kennt (render.rs, system_texts).
 TOKENS = {"cpu.name", "gpu.name", "mem.name", "weather.text", "weather.condition", "weather.place",
-          "media.title", "media.artist", "media.album", "media.position", "media.duration"}
+          "media.title", "media.artist", "media.album", "media.position", "media.duration", "mic.state"}
 
 # Ein bestimmtes Modell: Das gilt nur für den PC des Erstellers.
 MODEL = re.compile(
@@ -222,7 +222,7 @@ def check_theme(theme, entry, fonts=()):
     bad = [m for t in texts for m in re.findall(r"\{([^{}]*)\}", t) if m not in TOKENS]
     if bad:
         out.append(finding(PROBLEM, "token", f"Unbekannter Platzhalter: {_quote(bad)}"))
-    if not any(l.get("type") in ("sensor", "clock", "bar", "ring", "graph", "cover") for l in layers):
+    if not any(l.get("type") in ("sensor", "clock", "bar", "ring", "graph", "cover", "visualizer") for l in layers):
         out.append(finding(UNSURE, "static", "Zeigt weder Werte noch Uhrzeit an."))
     drives = sorted({m.group(1) for l in layers for m in [re.match(r"disk\.([A-Z])\.", str(l.get("sensor", "")))] if m} - {"C"})
     if drives:
