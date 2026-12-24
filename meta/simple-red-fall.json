@@ -1,0 +1,33 @@
+{
+  "id": "simple-red-fall",
+  "title": "Simple Red Fall",
+  "author": "VeridonNetzwerk",
+  "description": "A bold vertical layout features stacked red and orange blocks against a black background, displaying large black numbers alongside white labels. This design tracks CPU load and temperature, GPU load, and RAM usage.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "English",
+    "bold"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "style": "bold",
+    "color": "red, orange",
+    "accent": "black, white"
+  },
+  "file": "themes/simple-red-fall.detheme",
+  "preview": "previews/simple-red-fall.png",
+  "anim": "previews/simple-red-fall.gif",
+  "size": 28339,
+  "sha256": "9dbc3d9d856e1a2c3a15ab45d3266632f1053b7711e45b968b1aad91d3db52be",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "takattila",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "9a21761c3997e352"
+}
