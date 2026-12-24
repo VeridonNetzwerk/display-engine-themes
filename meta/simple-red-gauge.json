@@ -1,0 +1,35 @@
+{
+  "id": "simple-red-gauge",
+  "title": "Simple Red Gauge",
+  "author": "VeridonNetzwerk",
+  "description": "A bold black layout framed by red borders, featuring a large central pie gauge and quadrant panels with red bars. It shows CPU temperature, clock, and load, GPU clock and load, RAM usage and free space, and network download and upload speeds.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "English",
+    "clean",
+    "bold"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "monitor"
+  ],
+  "details": {
+    "style": "clean, bold",
+    "color": "black, red",
+    "accent": "white, pink"
+  },
+  "file": "themes/simple-red-gauge.detheme",
+  "preview": "previews/simple-red-gauge.png",
+  "anim": "previews/simple-red-gauge.gif",
+  "size": 41848,
+  "sha256": "51859e49096106b5f5a3191a463aeba2324767c2c21914756eedbd4550cb681d",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "takattila",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "31bd583f34388d6b"
+}
