@@ -1,0 +1,34 @@
+{
+  "id": "teal-pulse",
+  "title": "Teal Pulse",
+  "author": "VeridonNetzwerk",
+  "description": "A dark circular interface features a bold teal ring framing white digital numbers and small icons. It displays the current time and date, network upload and download speeds, and CPU and GPU usage percentages.",
+  "display": "",
+  "width": 480,
+  "height": 480,
+  "tags": [
+    "English",
+    "clean"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "monitor"
+  ],
+  "details": {
+    "style": "clean",
+    "color": "black, cyan",
+    "accent": "white"
+  },
+  "file": "themes/teal-pulse.detheme",
+  "preview": "previews/teal-pulse.png",
+  "anim": "previews/teal-pulse.gif",
+  "size": 162923,
+  "sha256": "a9b840b7f0796f53b762a34b48b979503e6678f4a5ea72124587c32ebd7f6602",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "mathoudebine",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "7cb4be9a4722d6f3"
+}
