@@ -115,7 +115,7 @@
     },
     {
       "id": "starry-night-grid-large",
-      "title": "Starry Night Grid Large",
+      "title": "Starry Night Grid",
       "author": "VeridonNetzwerk",
       "description": "A starry night sky with a house and field scenery behind white-bordered data boxes. Shows CPU and GPU load, temperature, clock, RAM usage and free space, disk load and free space, network download and upload speeds, and the current time and date.",
       "display": "",
@@ -270,7 +270,7 @@
     },
     {
       "id": "slate-hardware-large",
-      "title": "Slate Hardware Large",
+      "title": "Slate Hardware",
       "author": "VeridonNetzwerk",
       "description": "A cool steel-blue layout with flat gray hardware icons and bold white text, giving a clean technical look. It shows CPU and GPU temperatures, clock speeds, load bars, RAM and VRAM usage, disk space, weather and date-time.",
       "display": "",
@@ -1353,7 +1353,7 @@
     },
     {
       "id": "gradient-rings-compact",
-      "title": "Gradient Rings Compact",
+      "title": "Gradient Rings",
       "author": "VeridonNetzwerk",
       "description": "Three vertical gauges on a black background, each with a purple-to-pink gradient arc and bold white text showing values. Displays CPU load and temperature, GPU load and temperature, and RAM usage with used memory.",
       "display": "",
@@ -1430,7 +1430,7 @@
     },
     {
       "id": "cyberpunk-2077-tall",
-      "title": "Cyberpunk 2077 Tall",
+      "title": "Cyberpunk 2077",
       "author": "VeridonNetzwerk",
       "description": "A dark vertical layout with yellow and cyan accents features Cyberpunk 2077 character V holding a pistol against a moody neon-lit cityscape. It displays CPU and GPU clock, load, and temperature alongside RAM usage.",
       "display": "",
@@ -1510,7 +1510,7 @@
     },
     {
       "id": "crimson-field-800x480",
-      "title": "Crimson Field (800x480)",
+      "title": "Crimson Field",
       "author": "VeridonNetzwerk",
       "description": "A widescreen film frame of a red flower field with drifting petals and a thin clock.",
       "display": "",
@@ -1556,7 +1556,7 @@
     },
     {
       "id": "crimson-field-720x1280",
-      "title": "Crimson Field (720x1280)",
+      "title": "Crimson Field",
       "author": "VeridonNetzwerk",
       "description": "A widescreen film frame of a red flower field with drifting petals and a thin clock.",
       "display": "",
@@ -1602,7 +1602,7 @@
     },
     {
       "id": "crimson-field-480x480",
-      "title": "Crimson Field (480x480)",
+      "title": "Crimson Field",
       "author": "VeridonNetzwerk",
       "description": "A widescreen film frame of a red flower field with drifting petals and a thin clock.",
       "display": "",
@@ -1646,7 +1646,7 @@
     },
     {
       "id": "crimson-field-462x1920",
-      "title": "Crimson Field (462x1920)",
+      "title": "Crimson Field",
       "author": "VeridonNetzwerk",
       "description": "A widescreen film frame of a red flower field with drifting petals and a thin clock.",
       "display": "",
@@ -1691,7 +1691,7 @@
     },
     {
       "id": "crimson-field-1920x462",
-      "title": "Crimson Field (1920x462)",
+      "title": "Crimson Field",
       "author": "VeridonNetzwerk",
       "description": "A widescreen film frame of a red flower field with drifting petals and a thin clock.",
       "display": "",
@@ -1738,7 +1738,7 @@
     },
     {
       "id": "bocchi-mixtape-800x480",
-      "title": "Bocchi – Mixtape (800x480)",
+      "title": "Bocchi – Mixtape",
       "author": "VeridonNetzwerk",
       "description": "A cassette with turning reels and handwritten values, in front of a scribbled wall.",
       "display": "",
@@ -1785,7 +1785,7 @@
     },
     {
       "id": "bocchi-mixtape-720x1280",
-      "title": "Bocchi – Mixtape (720x1280)",
+      "title": "Bocchi – Mixtape",
       "author": "VeridonNetzwerk",
       "description": "A cassette with turning reels and handwritten values, in front of a scribbled wall.",
       "display": "",
@@ -1832,7 +1832,7 @@
     },
     {
       "id": "bocchi-mixtape-480x480",
-      "title": "Bocchi – Mixtape (480x480)",
+      "title": "Bocchi – Mixtape",
       "author": "VeridonNetzwerk",
       "description": "A cassette with turning reels and handwritten values, in front of a scribbled wall.",
       "display": "",
@@ -1878,7 +1878,7 @@
     },
     {
       "id": "bocchi-mixtape-462x1920",
-      "title": "Bocchi – Mixtape (462x1920)",
+      "title": "Bocchi – Mixtape",
       "author": "VeridonNetzwerk",
       "description": "A cassette with turning reels and handwritten values, in front of a scribbled wall.",
       "display": "",
@@ -1924,7 +1924,7 @@
     },
     {
       "id": "bocchi-mixtape-1920x462",
-      "title": "Bocchi – Mixtape (1920x462)",
+      "title": "Bocchi – Mixtape",
       "author": "VeridonNetzwerk",
       "description": "A cassette with turning reels and handwritten values, in front of a scribbled wall.",
       "display": "",
@@ -2009,7 +2009,7 @@
     },
     {
       "id": "beach-umbrella-vertical",
-      "title": "Beach Umbrella Vertical",
+      "title": "Beach Umbrella",
       "author": "VeridonNetzwerk",
       "description": "A cheerful beach umbrella motif with red and white stripes, set against a warm sunset sky and sandy shore. It displays CPU and GPU load and temperature, RAM usage, download and upload speeds, and the current time.",
       "display": "",
@@ -3375,7 +3375,7 @@
     },
     {
       "id": "info-matrix-vertical",
-      "title": "Info Matrix Vertical",
+      "title": "Info Matrix",
       "author": "VeridonNetzwerk",
       "description": "A dark cyberpunk interface features bold cyan typography, digital gauges, and data visualization bars against a black background. It displays system metrics including CPU and GPU temperatures, usage percentages, RAM volume, disk space, and the current date and time.",
       "display": "",
@@ -3411,7 +3411,7 @@
     },
     {
       "id": "info-matrix-horizontal",
-      "title": "Info Matrix Horizontal",
+      "title": "Info Matrix",
       "author": "VeridonNetzwerk",
       "description": "A dark sci-fi interface with glowing cyan text, circular gauges, and horizontal bars against a moody background. It displays CPU and GPU temperatures, usage, RAM, disk, volume, and the current time and date.",
       "display": "",
@@ -4768,7 +4768,7 @@
     },
     {
       "id": "graphite-vertical",
-      "title": "GRAPHITE // VERTICAL",
+      "title": "GRAPHITE",
       "author": "VeridonNetzwerk",
       "description": "The clean dark-grey tile dashboard in portrait format for vertical displays. CPU, GPU, RAM, system, power, network and time are stacked in clear, easy-to-read panels.",
       "display": "",
@@ -5294,7 +5294,7 @@
     },
     {
       "id": "neon-reactor-vertical",
-      "title": "NEON REACTOR // VERTICAL",
+      "title": "NEON REACTOR",
       "author": "VeridonNetzwerk",
       "description": "The cyberpunk reactor HUD in portrait format for vertical displays. A glowing cyan and magenta core sits above a clean stack of system readouts.",
       "display": "",
