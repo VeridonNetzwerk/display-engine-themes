@@ -1,0 +1,36 @@
+{
+  "id": "starry-night-fields",
+  "title": "Starry Night Fields",
+  "author": "VeridonNetzwerk",
+  "description": "A starry night sky shines above a dark landscape with a stone church and wildflowers in the foreground. The layout displays CPU clock, CPU load, CPU temperature, GPU load, GPU temperature, and RAM usage in six clean white-bordered panels.",
+  "display": "",
+  "width": 480,
+  "height": 320,
+  "tags": [
+    "English",
+    "clean",
+    "starry sky"
+  ],
+  "category": "nature",
+  "categories": [
+    "nature",
+    "minimal"
+  ],
+  "details": {
+    "style": "clean",
+    "motif": "starry sky",
+    "color": "blue, white",
+    "accent": "white"
+  },
+  "file": "themes/starry-night-fields.detheme",
+  "preview": "previews/starry-night-fields.png",
+  "anim": "previews/starry-night-fields.gif",
+  "size": 599374,
+  "sha256": "392fdbca970eeef959313b8e92081469dc74eb050eaf60e13bbbd0f5affc07bb",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "mathoudebine",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "417bae447cbb2bc6"
+}
