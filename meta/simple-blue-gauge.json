@@ -1,0 +1,34 @@
+{
+  "id": "simple-blue-gauge",
+  "title": "Simple Blue Gauge",
+  "author": "VeridonNetzwerk",
+  "description": "A bold blue and black layout with a large central pie gauge, framed by four bordered panels showing temperatures, loads, clocks and storage. It displays CPU temperature, clock and load, GPU clock and load, RAM used and free, disk space, and network download and upload speeds.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "English",
+    "clean",
+    "bold"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "style": "clean, bold",
+    "color": "black, blue",
+    "accent": "white, blue"
+  },
+  "file": "themes/simple-blue-gauge.detheme",
+  "preview": "previews/simple-blue-gauge.png",
+  "anim": "previews/simple-blue-gauge.gif",
+  "size": 42771,
+  "sha256": "40253b9e406c1770641053556c6e770ffb5e24d49bc27c028de17f1fd60f7b0b",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "takattila",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "f238ca726b8bb5ad"
+}
