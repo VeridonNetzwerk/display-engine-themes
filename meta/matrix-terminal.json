@@ -1,0 +1,34 @@
+{
+  "id": "matrix-terminal",
+  "title": "Matrix Terminal",
+  "author": "VeridonNetzwerk",
+  "description": "A dark terminal-style layout with glowing green gauges, arrows, and scrolling code text in the background. It shows CPU and GPU load and temperature, RAM and VRAM usage, disk space, upload and download speeds, and the current time and date.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "English",
+    "retro"
+  ],
+  "category": "scifi",
+  "categories": [
+    "scifi",
+    "minimal"
+  ],
+  "details": {
+    "style": "retro",
+    "color": "green, black",
+    "accent": "green"
+  },
+  "file": "themes/matrix-terminal.detheme",
+  "preview": "previews/matrix-terminal.png",
+  "anim": "previews/matrix-terminal.gif",
+  "size": 391993,
+  "sha256": "e5af097efcb96b04bb2cab2c95b5d1750937aa50f7d85d206fc7da64c9571436",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "turing-smart-screen-python",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "543fc3dbfbeb6e40"
+}
