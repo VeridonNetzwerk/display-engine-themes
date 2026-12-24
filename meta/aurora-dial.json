@@ -1,0 +1,37 @@
+{
+  "id": "aurora-dial",
+  "title": "Aurora Dial",
+  "author": "VeridonNetzwerk",
+  "description": "A dark circular face features a glowing blue arc across the top and a vertical purple needle with a white center dot. It displays clock time, temperature, and system load values in a clean radial layout.",
+  "display": "",
+  "width": 480,
+  "height": 480,
+  "tags": [
+    "English",
+    "clean",
+    "dark",
+    "clock"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "scifi"
+  ],
+  "details": {
+    "style": "clean, dark",
+    "motif": "clock",
+    "color": "black, blue",
+    "accent": "purple, white"
+  },
+  "file": "themes/aurora-dial.detheme",
+  "preview": "previews/aurora-dial.png",
+  "anim": "previews/aurora-dial.gif",
+  "size": 150800,
+  "sha256": "00419faa346352af3b679e4f01d8f953deb083c91bbc99edb3b822734d01d25c",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "upir",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "3e2466d6eae08113"
+}
