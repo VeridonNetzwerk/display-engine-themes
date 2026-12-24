@@ -1,0 +1,35 @@
+{
+  "id": "purple-nebula",
+  "title": "Purple Nebula",
+  "author": "VeridonNetzwerk",
+  "description": "A dark interface features glowing purple and blue orbs displaying temperatures alongside clean progress bars for system usage. It tracks CPU and GPU load, RAM and disk usage, network speed, and the current time.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "English",
+    "clean",
+    "dark"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "abstract"
+  ],
+  "details": {
+    "style": "clean, dark",
+    "color": "black, purple",
+    "accent": "blue, white"
+  },
+  "file": "themes/purple-nebula.detheme",
+  "preview": "previews/purple-nebula.png",
+  "anim": "previews/purple-nebula.gif",
+  "size": 333948,
+  "sha256": "30e1ec28b94b5176b9fb5f9afccb04b4de2cd1af121edfd52150e2db394b056d",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "mathoudebine",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "4cdb311a325d5c4f"
+}
