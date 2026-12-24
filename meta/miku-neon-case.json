@@ -1,0 +1,35 @@
+{
+  "id": "miku-neon-case",
+  "title": "Miku Neon Case",
+  "author": "VeridonNetzwerk",
+  "description": "This anime-style PC case interface features Hatsune Miku from the Vocaloid franchise against a glowing orange and purple background. It displays CPU, GPU, and RAM metrics including clock speeds, temperatures, fan speeds, power usage, and network activity.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "English",
+    "neon"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "music"
+  ],
+  "details": {
+    "style": "neon",
+    "character": "Hatsune Miku",
+    "franchise": "Vocaloid",
+    "color": "purple, orange",
+    "accent": "cyan, pink"
+  },
+  "file": "themes/miku-neon-case.detheme",
+  "preview": "previews/miku-neon-case.png",
+  "size": 11263130,
+  "sha256": "0d4eafec0337379bcaebbcb742acd4d77cf1e6182b6265c2a360469a650fd6ab",
+  "license": "CC-BY-4.0",
+  "ported_from": "TURZX (.turtheme)",
+  "original_author": "Kee",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "a44ba147e0080a3a"
+}
