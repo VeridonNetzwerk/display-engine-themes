@@ -67,6 +67,10 @@ gemeint ist:
 - **Port:** Der Server hört auf dem zugewiesenen Port (`SERVER_PORT` setzt Pterodactyl selbst).
 - **Ressourcen:** 256 MB RAM und 1 CPU reichen. Speicher: Platz für die wartenden Themes
   (höchstens `MAX_PENDING_TOTAL` × `MAX_UPLOAD_MB`, also 5 GB bei den Vorgaben).
+- **Speicherplatz des Repositorys:** Unter Pterodactyl entfernt der Server nach dem ersten Start
+  Themes, Vorschaubilder und deren Git-Verlauf aus dem Container (`server/slim.py`) und lädt sie bei
+  späteren Updates auch nicht mehr herunter. Für Regeln und Duplikat-Suche behält er kleine Auszüge
+  in `data/katalog/`. Abschalten: `SLIM_CHECKOUT=0`.
 - **Einstellungen:** Pterodactyl gibt nur die Variablen des Eggs in den Container. Deshalb im
   Dateimanager `server/server.env.example` als **`server.env`** in den Hauptordner kopieren
   (neben `README.md`) und ausfüllen. Die Datei steht in `.gitignore`, ein `git pull` lässt sie

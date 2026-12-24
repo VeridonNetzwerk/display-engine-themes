@@ -243,17 +243,27 @@ def check_theme(theme, entry, fonts=()):
     return out
 
 
+def extract(data):
+    """(theme.json, Schriften) aus einer .detheme-Datei: mehr brauchen die Regeln nicht."""
+    fonts = []
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        if z.getinfo("theme.json").file_size > MAX_THEME_JSON:
+            raise ValueError("theme.json ist zu groß")
+        theme = json.loads(z.read("theme.json").decode("utf-8-sig"))
+        for i in z.infolist():
+            if i.filename.lower().endswith((".ttf", ".otf")) and i.file_size <= 32 << 20:
+                fonts.append((i.filename, font_family(z.read(i))))
+    return theme, fonts
+
+
 def check(data, entry):
     """Alle Regeln. Probleme zuerst."""
-    fonts = []
+    return check_extract(lambda: extract(data), entry)
+
+
+def check_extract(get, entry):
     try:
-        with zipfile.ZipFile(io.BytesIO(data)) as z:
-            if z.getinfo("theme.json").file_size > MAX_THEME_JSON:
-                return [finding(PROBLEM, "broken", "theme.json ist zu groß.")]
-            theme = json.loads(z.read("theme.json").decode("utf-8-sig"))
-            for i in z.infolist():
-                if i.filename.lower().endswith((".ttf", ".otf")) and i.file_size <= 32 << 20:
-                    fonts.append((i.filename, font_family(z.read(i))))
+        theme, fonts = get()
         out = check_theme(theme, entry, fonts) + check_entry(entry)
     except Exception as e:  # noqa: BLE001 - ein kaputtes Theme darf die Prüfseite nie aufhalten
         return [finding(PROBLEM, "broken", f"Theme ließ sich nicht prüfen ({type(e).__name__}).")]

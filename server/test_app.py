@@ -110,6 +110,7 @@ class Server(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         app.STORE, app.VOTES = app.Store(TMP), app.Votes(TMP)
+        app.EXTRACTS = app.Extracts(TMP)
         app.AI_REPORTS = app.AiReports(TMP)
         app.REPORTS, app.STATS = app.Reports(TMP), app.Stats(TMP)
         app.published_entries = lambda: [dict(GOOD, id="a", preview="previews/a.png"),
@@ -147,7 +148,14 @@ class Server(unittest.TestCase):
     def test_catalog(self):
         st, page, _ = self.go("GET", "/admin/katalog", Cookie="de_admin=" + "c" * 24)
         self.assertEqual(st, 200)
-        self.assertIn("nach dem nächsten Neustart", page)
+        self.assertIn("werden noch geladen", page)
+        data = package([text("RTX 3060")])
+        e = dict(GOOD, id="a", sha256="1" * 64, preview="previews/a.png")
+        old, app.published_entries = app.published_entries, lambda: [e]
+        self.addCleanup(setattr, app, "published_entries", old)
+        app.EXTRACTS.put(e, data)
+        self.assertIn("Feste Hardware", self.go("GET", "/admin/katalog", Cookie="de_admin=" + "c" * 24)[1])
+        self.assertIsNone(app.EXTRACTS.get(dict(e, sha256="2" * 64)), "neue Fassung")
 
     def test_csrf(self):
         for token in ("", "falsch", "%C3%A4"):
@@ -194,6 +202,8 @@ class Server(unittest.TestCase):
         self.addCleanup(setattr, app.CFG, "worker_key", "")
         for wrong in ("", "Bearer x", "Bearer " + "k" * 47):
             self.assertEqual(self.go("GET", "/api/worker/next", Authorization=wrong)[0], 401)
+        old, app.published_theme = app.published_theme, lambda e: None  # kein Netz
+        self.addCleanup(setattr, app, "published_theme", old)
         self.submit(package([text("Memory")]), X_DE_Title="Worker")
         a = {"Authorization": "Bearer " + key}
         while True:

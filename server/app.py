@@ -21,6 +21,7 @@ import base64
 import datetime
 import hashlib
 import html
+import http.client
 import io
 import json
 import os
@@ -41,6 +42,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import detheme  # noqa: E402
 import rules as ruleslib  # noqa: E402
+import slim as slimlib  # noqa: E402
 import terms as termslib  # noqa: E402
 
 SCHEMA = os.path.join(ROOT, "tools", "detheme-1.schema.json")
@@ -112,6 +114,8 @@ class Config:
         if self.worker_key and len(self.worker_key) < 40:
             print("Achtung: WORKER_KEY ist kürzer als 40 Zeichen und wird ignoriert", file=sys.stderr)
             self.worker_key = ""
+        # Themes und Vorschaubilder nicht im Container behalten. Von selbst an unter Pterodactyl.
+        self.slim = env("SLIM_CHECKOUT", "1" if env("P_SERVER_UUID") else "0") == "1"
         self.github_api = env("GITHUB_API", "https://api.github.com")
         self.github_web = env("GITHUB_WEB", "https://github.com")
         # Discord: neue und geänderte Themes in einen Kanal, Meldungen in einen anderen.
@@ -520,12 +524,117 @@ class AiReports:
 
 def worker_jobs():
     """Was der Worker ansehen darf: wartende Einreichungen (älteste zuerst), dann veröffentlichte
-    Themes aus dem Checkout. [(Auftrag, Angaben, Datei)]"""
-    out = [("s-" + s["id"], s, STORE.theme_path(s["id"])) for s in reversed(STORE.all()) if s["status"] == "pending"]
-    for e in published_cached():
-        if THEME_ID.match(e.get("id", "")):
-            out.append(("p-" + e["id"], e, os.path.join(ROOT, "themes", f"{e['id']}.detheme")))
-    return [j for j in out if os.path.exists(j[2])]
+    Themes. [(Auftrag, Angaben)]"""
+    out = [("s-" + s["id"], s) for s in reversed(STORE.all())
+           if s["status"] == "pending" and os.path.exists(STORE.theme_path(s["id"]))]
+    return out + [("p-" + e["id"], e) for e in published_cached() if THEME_ID.match(e.get("id", ""))]
+
+
+def job_data(job, entry):
+    """Theme-Datei eines Auftrags, None wenn GitHub sie gerade nicht liefert."""
+    if job.startswith("p-"):
+        return published_theme(entry)
+    with open(STORE.theme_path(entry["id"]), "rb") as f:
+        return f.read()
+
+
+def published_theme(entry):
+    """Datei eines veröffentlichten Themes: aus dem Checkout, sonst von GitHub. Nur mit der
+    Prüfsumme aus dem Katalog."""
+    tid, want = entry.get("id", ""), entry.get("sha256", "")
+    if not THEME_ID.match(tid) or not want:
+        return None
+    data = None
+    try:
+        with open(os.path.join(ROOT, "themes", f"{tid}.detheme"), "rb") as f:
+            data = f.read()
+    except OSError:
+        pass
+    if data is None or hashlib.sha256(data).hexdigest() != want:
+        limit = 64 * 1024 * 1024
+        try:
+            with urllib.request.urlopen(raw_url(f"themes/{tid}.detheme"), timeout=60) as r:
+                data = r.read(limit + 1)
+        except (OSError, ValueError, http.client.HTTPException) as e:
+            log("Theme nicht ladbar:", tid, type(e).__name__)
+            return None
+    return data if hashlib.sha256(data).hexdigest() == want else None
+
+
+class Extracts:
+    """Kleine Auszüge veröffentlichter Themes in DATA_DIR/katalog/<Kennung>.json: theme.json,
+    Schriftnamen und Fingerabdruck. Damit laufen Regeln und Duplikat-Suche ohne die großen Dateien."""
+
+    def __init__(self, root):
+        self.dir = os.path.join(root, "katalog")
+        os.makedirs(self.dir, exist_ok=True)
+        self.fps = {}
+
+    def fp(self, entry):
+        """Fingerabdruck, im Speicher gemerkt: Die Übersicht fragt ihn je Einreichung für alle Themes."""
+        key = (entry.get("id"), entry.get("sha256"))
+        if key not in self.fps:
+            x = self.get(entry)
+            if not x:
+                return None
+            self.fps[key] = x.get("fp")
+        return self.fps[key]
+
+    def get(self, entry):
+        """Auszug zur aktuellen Fassung oder None."""
+        try:
+            with open(os.path.join(self.dir, f"{entry['id']}.json"), encoding="utf-8") as f:
+                x = json.load(f)
+            return x if x.get("sha256") == entry.get("sha256") else None
+        except (OSError, ValueError, KeyError):
+            return None
+
+    def put(self, entry, data):
+        try:
+            theme, fonts = ruleslib.extract(data)
+        except Exception as e:  # noqa: BLE001 - als kaputt merken, sonst lädt er es ewig neu
+            theme, fonts = None, [["", type(e).__name__]]
+        path = os.path.join(self.dir, f"{entry['id']}.json")
+        with open(path + ".tmp", "w", encoding="utf-8") as f:
+            json.dump({"sha256": entry["sha256"], "fp": theme_fingerprint(data), "theme": theme, "fonts": fonts},
+                      f, ensure_ascii=False, separators=(",", ":"))
+        os.replace(path + ".tmp", path)
+
+    def fill(self):
+        """Fehlende Auszüge anlegen, Auszüge entfernter Themes löschen. Gibt, wie viele noch fehlen."""
+        entries = [e for e in published_entries() if THEME_ID.match(e.get("id", "")) and e.get("sha256")]
+        missing = 0
+        for e in entries:
+            if not self.get(e):
+                data = published_theme(e)
+                if data is None:
+                    missing += 1
+                else:
+                    self.put(e, data)
+        if entries:
+            keep = {f"{e['id']}.json" for e in entries}
+            for n in os.listdir(self.dir):
+                if n not in keep:
+                    os.remove(os.path.join(self.dir, n))
+        return missing
+
+
+def catalog_loop():
+    """Im Hintergrund: erst Auszüge anlegen (noch aus den lokalen Dateien), dann den Ordner
+    schlank machen, danach jede Viertelstunde nach neuen Themes sehen."""
+    first = True
+    while True:
+        try:
+            missing = EXTRACTS.fill()
+            if first and CFG.slim:
+                log("Speicherplatz:", slimlib.slim(ROOT, CFG.branch))
+            first = False
+            if missing:
+                log(missing, "Themes ließen sich noch nicht für die Katalog-Prüfung laden")
+        except Exception as e:  # noqa: BLE001 - die Prüfung ist Beiwerk, der Server läuft weiter
+            log("Katalog-Pflege:", type(e).__name__, e)
+            first = False
+        time.sleep(900)
 
 
 # Nur diese Angaben gehen an den Worker: kein Konto, keine IP.
@@ -549,6 +658,7 @@ def clean_findings(raw):
 STORE = None
 REPORTS = None
 AI_REPORTS = None
+EXTRACTS = None
 
 
 class RateLimit:
@@ -798,8 +908,8 @@ def published_entries():
     try:
         _, idx = http_json("GET", url, timeout=20)
         for e in (idx or {}).get("themes", []):
-            if isinstance(e, dict):
-                entries.setdefault(e.get("id", ""), e)
+            if isinstance(e, dict):  # neuer als der Checkout vom letzten Start
+                entries[e.get("id", "")] = e
     except (GitHubError, OSError, ValueError):
         pass
     return list(entries.values())
@@ -892,11 +1002,9 @@ def duplicates_of(sub, subs):
     if not fp:
         return []
     out = []
-    tdir = os.path.join(ROOT, "themes")
-    if os.path.isdir(tdir):
-        for n in sorted(os.listdir(tdir)):
-            if n.endswith(".detheme") and file_fingerprint(os.path.join(tdir, n)) == fp:
-                out.append((f"veröffentlicht als „{n[:-8]}“", ""))
+    for e in published_cached():
+        if THEME_ID.match(e.get("id", "")) and EXTRACTS.fp(e) == fp:
+            out.append((f"veröffentlicht als „{e['id']}“", ""))
     for x in subs:
         if x["id"] != sub["id"] and x["status"] in ("pending", "approved", "publishing") \
                 and file_fingerprint(STORE.theme_path(x["id"])) == fp:
@@ -924,6 +1032,16 @@ def rule_findings(path, entry):
         with open(path, "rb") as f:
             _RULES_CACHE[key] = ruleslib.check(f.read(), entry)
     return _RULES_CACHE[key]
+
+
+def catalog_findings(entry):
+    """Befunde der festen Regeln für ein veröffentlichtes Theme; None: Auszug fehlt noch."""
+    x = EXTRACTS.get(entry)
+    if not x:
+        return None
+    if x["theme"] is None:
+        return [ruleslib.finding(ruleslib.PROBLEM, "broken", f"Theme ließ sich nicht prüfen ({x['fonts'][0][1]}).")]
+    return ruleslib.check_extract(lambda: (x["theme"], x["fonts"]), entry)
 
 
 def verdict(found):
@@ -2402,10 +2520,10 @@ class Handler(BaseHTTPRequestHandler):
             return
         if p == "/api/worker/list":
             return self.json(200, {"jobs": [{"job": j, "sha256": e.get("sha256", ""), "title": e.get("title", "")}
-                                            for j, e, _ in worker_jobs()]})
+                                            for j, e in worker_jobs()]})
         if p == "/api/worker/next":
             skip = set((q.get("skip") or [""])[0].split(","))
-            for job, entry, path in worker_jobs():
+            for job, entry in worker_jobs():
                 if job in skip:
                     continue
                 sha = entry.get("sha256", "")
@@ -2414,10 +2532,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.json(200, {})
         if p == "/api/worker/theme":
             want = (q.get("job") or [""])[0]
-            path = next((x for job, _, x in worker_jobs() if job == want), None)
-            if path:
-                with open(path, "rb") as f:
-                    return self.send(200, f.read(), "application/octet-stream")
+            entry = next((e for job, e in worker_jobs() if job == want), None)
+            data = job_data(want, entry) if entry else None
+            if data:
+                return self.send(200, data, "application/octet-stream")
         self.send(404, "Nicht gefunden")
 
     def api_worker_report(self):
@@ -2428,7 +2546,7 @@ class Handler(BaseHTTPRequestHandler):
             job, sha, found = body["job"], body["sha256"], clean_findings(body["findings"])
         except (ValueError, KeyError, TypeError, RecursionError):
             return self.error(400, "bad_report")
-        jobs = {j: e.get("sha256") for j, e, _ in worker_jobs()}
+        jobs = {j: e.get("sha256") for j, e in worker_jobs()}
         if found is None or not isinstance(job, str) or not sha or jobs.get(job) != sha:
             return self.error(400, "bad_report")
         AI_REPORTS.put(job, sha, found, jobs)
@@ -2849,7 +2967,7 @@ class Handler(BaseHTTPRequestHandler):
         rows, missing, n = [], 0, {"rejected": 0, "warn": 0, "approved": 0}
         for e in entries:
             tid = e["id"]
-            found = rule_findings(os.path.join(ROOT, "themes", f"{tid}.detheme"), e)
+            found = catalog_findings(e)
             if found is None:
                 missing += 1
                 continue
@@ -2871,7 +2989,7 @@ class Handler(BaseHTTPRequestHandler):
                 '<p class="muted">Feste Regeln über alle veröffentlichten Themes. Hier wird nichts von selbst geändert '
                 'oder entfernt.</p>')
         if missing:
-            body += f'<p class="muted">{missing} neue Themes werden erst nach dem nächsten Neustart des Servers geprüft.</p>'
+            body += f'<p class="muted">{missing} Themes werden noch geladen und erscheinen in Kürze.</p>'
         if rows:
             body += '<table class="list"><tr><th></th><th>Theme</th><th>Befunde</th></tr>' + "".join(
                 f'<tr><td><img loading="lazy" width="110" src="{esc(raw_url(e.get("preview") or ""))}" alt=""></td>'
@@ -3218,7 +3336,7 @@ class Server(ThreadingHTTPServer):
 
 
 def main():
-    global STORE, VOTES, REPORTS, STATS, AI_REPORTS
+    global STORE, VOTES, REPORTS, STATS, AI_REPORTS, EXTRACTS
     for stream in (sys.stdout, sys.stderr):
         try:
             stream.reconfigure(encoding="utf-8", errors="replace")
@@ -3229,6 +3347,7 @@ def main():
     REPORTS = Reports(CFG.data)
     STATS = Stats(CFG.data)
     AI_REPORTS = AiReports(CFG.data)
+    EXTRACTS = Extracts(CFG.data)
     for x in STORE.all():
         if x["status"] == "publishing":
             log("Freigabe unterbrochen (Neustart), wartet wieder:", x["id"])
@@ -3249,6 +3368,7 @@ def main():
     except ImportError:
         log("Achtung: jsonschema fehlt, theme.json wird nicht gegen das Schema geprüft.")
     srv = Server((CFG.host, CFG.port), Handler)
+    threading.Thread(target=catalog_loop, daemon=True).start()
     log(f"Display Engine Share {VERSION} hört auf {CFG.host}:{CFG.port}, Repo {CFG.repo}, "
         f"Daten in {CFG.data}, {sum(s['status'] == 'pending' for s in STORE.all())} wartend")
     try:
