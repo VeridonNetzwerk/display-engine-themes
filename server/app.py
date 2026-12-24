@@ -107,6 +107,11 @@ class Config:
         self.max_pending_user = int(env("MAX_PENDING_PER_USER", "3"))
         self.max_per_day = int(env("MAX_PER_DAY", "10"))
         self.max_pending_total = int(env("MAX_PENDING_TOTAL", "200"))
+        # Schlüssel des Prüf-Workers (tools/worker.py); leer: kein Zugang.
+        self.worker_key = env("WORKER_KEY")
+        if self.worker_key and len(self.worker_key) < 40:
+            print("Achtung: WORKER_KEY ist kürzer als 40 Zeichen und wird ignoriert", file=sys.stderr)
+            self.worker_key = ""
         self.github_api = env("GITHUB_API", "https://api.github.com")
         self.github_web = env("GITHUB_WEB", "https://github.com")
         # Discord: neue und geänderte Themes in einen Kanal, Meldungen in einen anderen.
@@ -486,8 +491,64 @@ class Reports:
         return n
 
 
+class AiReports:
+    """Berichte des Prüf-Workers in DATA_DIR/ai.json: Auftrag → {sha256, at, findings}. Auftrag ist
+    „s-<Einreichung>“ oder „p-<Kennung>“. Ein Bericht gilt nur für genau diese Datei."""
+
+    def __init__(self, root):
+        self.path = os.path.join(root, "ai.json")
+        self.lock = threading.Lock()
+        self.data = {}
+        if os.path.exists(self.path):
+            with open(self.path, encoding="utf-8") as f:
+                self.data = json.load(f)
+
+    def get(self, job, sha):
+        with self.lock:
+            r = self.data.get(job)
+            return r if r and r.get("sha256") == sha else None
+
+    def put(self, job, sha, found, keep):
+        with self.lock:
+            self.data = {k: v for k, v in self.data.items() if k in keep}
+            self.data[job] = {"sha256": sha, "at": now_iso(), "findings": found}
+            tmp = self.path + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(self.data, f, ensure_ascii=False)
+            os.replace(tmp, self.path)
+
+
+def worker_jobs():
+    """Was der Worker ansehen darf: wartende Einreichungen (älteste zuerst), dann veröffentlichte
+    Themes aus dem Checkout. [(Auftrag, Angaben, Datei)]"""
+    out = [("s-" + s["id"], s, STORE.theme_path(s["id"])) for s in reversed(STORE.all()) if s["status"] == "pending"]
+    for e in published_cached():
+        if THEME_ID.match(e.get("id", "")):
+            out.append(("p-" + e["id"], e, os.path.join(ROOT, "themes", f"{e['id']}.detheme")))
+    return [j for j in out if os.path.exists(j[2])]
+
+
+# Nur diese Angaben gehen an den Worker: kein Konto, keine IP.
+WORKER_FIELDS = ("title", "description", "tags", "categories", "details")
+
+
+def clean_findings(raw):
+    """Befunde des Workers: nur bekannte Stufen, kurze Texte. None: ungültig."""
+    if not isinstance(raw, list) or len(raw) > 20:
+        return None
+    out = []
+    for f in raw:
+        if not isinstance(f, dict) or f.get("level") not in (ruleslib.PROBLEM, ruleslib.UNSURE) \
+                or not isinstance(f.get("text"), str) or not clean(f["text"], 400):
+            return None
+        code = f.get("code") if isinstance(f.get("code"), str) and re.match(r"^[a-z-]{1,30}$", f["code"]) else "ai"
+        out.append(ruleslib.finding(f["level"], code, clean(f["text"], 400)))
+    return out
+
+
 STORE = None
 REPORTS = None
+AI_REPORTS = None
 
 
 class RateLimit:
@@ -515,6 +576,7 @@ class RateLimit:
 
 
 SUBMIT_RATE = RateLimit(30)
+WORKER_FAILS = RateLimit(20)
 # Ein Upload braucht ausgepackt bis zu 96 MB Arbeitsspeicher.
 UPLOADS = threading.BoundedSemaphore(2)
 API_RATE = RateLimit(600)
@@ -877,6 +939,20 @@ def verdict_pill(found):
     cls, text = verdict(found)
     tip = "\n".join(f["text"] for f in found)
     return f'<span class="pill {cls}" title="{esc(tip)}">{text}{f" ({len(found)})" if found else ""}</span>'
+
+
+def ai_box(job, sha):
+    """Bericht des Workers auf der Prüfseite ("" ohne eingerichteten Worker und Bericht)."""
+    r = AI_REPORTS.get(job, sha)
+    if not r and not CFG.worker_key:
+        return ""
+    if not r:
+        return '<div class="box"><h3>Bildprüfung (KI)</h3><p class="muted" style="margin:0">Noch nicht angesehen.</p></div>'
+    found = r["findings"]
+    pill = verdict_pill(found) if found else '<span class="pill approved">nichts gefunden</span>'
+    return (f'<div class="box"><h3>Bildprüfung (KI)</h3><p style="margin:0 0 8px">{pill} '
+            f'<span class="muted small">{ago(r["at"])}</span></p>{findings_list(found)}'
+            '<p class="muted small" style="margin:8px 0 0">Lokale KI, kann sich irren und etwas übersehen.</p></div>')
 
 
 def findings_list(found):
@@ -2059,6 +2135,7 @@ def fork_html(f):
 
 
 def sub_card(s, news=(), dups=()):
+    ai = AI_REPORTS.get("s-" + s["id"], s.get("sha256"))
     chips = [esc(s["license"]), size_text(s.get("size", 0))]
     if s.get("ported_from"):
         chips.insert(0, "Portiert")
@@ -2072,7 +2149,7 @@ def sub_card(s, news=(), dups=()):
             f'<div class="name"><div class="ctitle">{esc(s["title"])}</div>'
             f'<div class="by">{esc(s["login"])} · {ago(s["created"])}</div></div></div>'
             '<div class="cbody"><div class="chips">' + verdict_pill(rule_findings(STORE.theme_path(s["id"]), s))
-            + dup_chips(dups) + news_chips(news)
+            + (verdict_pill(ai["findings"]).replace('">', '">KI: ', 1) if ai and ai["findings"] else "") + dup_chips(dups) + news_chips(news)
             + "".join(f'<span class="chip">{c}</span>' for c in chips)
             + '</div></div></a>')
 
@@ -2213,7 +2290,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         # Wer im Panel angemeldet ist, lädt pro Seite viele Vorschaubilder: kein Mengen-Limit.
-        if not self.session() and not API_RATE.ok(self.client_ip()):
+        if not self.session() and not self.path.startswith("/api/worker/") and not API_RATE.ok(self.client_ip()):
             return self.error(429, "rate")
         u = urllib.parse.urlsplit(self.path)
         p, q = u.path, urllib.parse.parse_qs(u.query)
@@ -2242,6 +2319,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.admin_login()
         if p == "/admin/callback":
             return self.admin_callback(q)
+        if p.startswith("/api/worker/"):
+            return self.api_worker_get(p, q)
         if p.startswith("/admin"):
             s = self.session()
             if not s:
@@ -2276,6 +2355,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.api_report()
         if p == "/api/stats":
             return self.api_stats()
+        if p == "/api/worker/report":
+            return self.api_worker_report()
         if p.startswith("/admin/"):
             s = self.session()
             f = self.form()
@@ -2301,6 +2382,54 @@ class Handler(BaseHTTPRequestHandler):
                     log("entsperrt:", b.get("login"), "von", s["login"])
                 return self.redirect("/admin#sperren")
         self.send(404, "Nicht gefunden")
+
+    # ---------- Prüf-Worker: Themes abholen, Berichte abgeben, sonst nichts
+    def worker_ok(self):
+        """Prüft den Schlüssel in gleichbleibender Zeit. Falsche Versuche sind je IP begrenzt."""
+        if not CFG.worker_key:
+            self.send(404, "Nicht gefunden")
+            return False
+        if secrets.compare_digest(self.bearer().encode(), CFG.worker_key.encode()):
+            return True
+        if WORKER_FAILS.ok(self.client_ip()):
+            self.error(401, "auth")
+        else:
+            self.error(429, "rate")
+        return False
+
+    def api_worker_get(self, p, q):
+        if not self.worker_ok():
+            return
+        if p == "/api/worker/next":
+            skip = set((q.get("skip") or [""])[0].split(","))
+            for job, entry, path in worker_jobs():
+                if job in skip:
+                    continue
+                sha = entry.get("sha256", "")
+                if sha and not AI_REPORTS.get(job, sha):
+                    return self.json(200, {"job": job, "sha256": sha, "entry": {k: entry.get(k) for k in WORKER_FIELDS}})
+            return self.json(200, {})
+        if p == "/api/worker/theme":
+            want = (q.get("job") or [""])[0]
+            path = next((x for job, _, x in worker_jobs() if job == want), None)
+            if path:
+                with open(path, "rb") as f:
+                    return self.send(200, f.read(), "application/octet-stream")
+        self.send(404, "Nicht gefunden")
+
+    def api_worker_report(self):
+        if not self.worker_ok():
+            return
+        try:
+            body = json.loads(self.read_body(64 * 1024) or b"")
+            job, sha, found = body["job"], body["sha256"], clean_findings(body["findings"])
+        except (ValueError, KeyError, TypeError, RecursionError):
+            return self.error(400, "bad_report")
+        jobs = {j: e.get("sha256") for j, e, _ in worker_jobs()}
+        if found is None or not isinstance(job, str) or not sha or jobs.get(job) != sha:
+            return self.error(400, "bad_report")
+        AI_REPORTS.put(job, sha, found, jobs)
+        self.json(201, {"ok": True})
 
     # ---------- API für Display Engine
     def api_user(self):
@@ -2723,6 +2852,9 @@ class Handler(BaseHTTPRequestHandler):
                 continue
             # Text im Bild: Beim Freigeben hat das schon jemand gesehen.
             found = [f for f in found if f["code"] != "words"]
+            ai = AI_REPORTS.get("p-" + tid, e.get("sha256"))
+            if ai:
+                found = found + [dict(f, text="KI: " + f["text"]) for f in ai["findings"]]
             if tid in twins:
                 found = found + [ruleslib.finding(ruleslib.UNSURE, "title", f"Gleicher Titel wie {', '.join(twins[tid])}")]
             n[verdict(found)[0]] += 1
@@ -2904,6 +3036,7 @@ class Handler(BaseHTTPRequestHandler):
                          + findings_list(found)
                          + '<p class="muted small" style="margin:8px 0 0">Feste Regeln, keine KI. Texte und Logos, die im '
                            'Bild stecken, sehen sie nicht. Entscheiden musst du.</p></div>')
+            side += ai_box("s-" + sid, sub.get("sha256"))
             dups = duplicates_of(sub, STORE.all())
             if dups:
                 side += ("<div class='callout dup'><b>Duplikat.</b> Genau dieses Theme gibt es schon "
@@ -3082,7 +3215,7 @@ class Server(ThreadingHTTPServer):
 
 
 def main():
-    global STORE, VOTES, REPORTS, STATS
+    global STORE, VOTES, REPORTS, STATS, AI_REPORTS
     for stream in (sys.stdout, sys.stderr):
         try:
             stream.reconfigure(encoding="utf-8", errors="replace")
@@ -3092,6 +3225,7 @@ def main():
     VOTES = Votes(CFG.data)
     REPORTS = Reports(CFG.data)
     STATS = Stats(CFG.data)
+    AI_REPORTS = AiReports(CFG.data)
     for x in STORE.all():
         if x["status"] == "publishing":
             log("Freigabe unterbrochen (Neustart), wartet wieder:", x["id"])

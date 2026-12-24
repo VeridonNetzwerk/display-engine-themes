@@ -80,6 +80,7 @@ class Server(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         app.STORE, app.VOTES = app.Store(TMP), app.Votes(TMP)
+        app.AI_REPORTS = app.AiReports(TMP)
         app.REPORTS, app.STATS = app.Reports(TMP), app.Stats(TMP)
         app.published_entries = lambda: [dict(GOOD, id="a", preview="previews/a.png"),
                                          dict(GOOD, id="b", preview="previews/b.png")]
@@ -156,6 +157,40 @@ class Server(unittest.TestCase):
             st, page, _ = self.go("GET", p, Cookie="de_admin=" + "c" * 24)
             self.assertEqual(st, 200)
             self.assertIn("Feste Hardware", page)
+
+    def test_worker(self):
+        self.assertEqual(self.go("GET", "/api/worker/next", Authorization="Bearer x")[0], 404, "ohne WORKER_KEY aus")
+        app.CFG.worker_key = key = "k" * 48
+        self.addCleanup(setattr, app.CFG, "worker_key", "")
+        for wrong in ("", "Bearer x", "Bearer " + "k" * 47):
+            self.assertEqual(self.go("GET", "/api/worker/next", Authorization=wrong)[0], 401)
+        self.submit(package([text("Memory")]), X_DE_Title="Worker")
+        a = {"Authorization": "Bearer " + key}
+        while True:
+            job = json.loads(self.go("GET", "/api/worker/next", **a)[1])
+            if job["entry"]["title"] == "Worker":
+                break
+            self.report(a, job, [])
+        after = json.loads(self.go("GET", "/api/worker/next?skip=" + job["job"], **a)[1])
+        self.assertNotEqual(after.get("job"), job["job"])
+        self.assertEqual(set(job["entry"]), set(app.WORKER_FIELDS), "keine Kontodaten")
+        self.assertEqual(self.go("GET", "/api/worker/theme?job=" + job["job"], **a)[0], 200)
+        self.assertEqual(self.go("GET", "/api/worker/theme?job=../server.env", **a)[0], 404)
+        for bad in ("x", [{"level": "ok", "text": "a"}], [{"level": "problem"}]):
+            self.assertEqual(self.report(a, job, bad), 400)
+        self.assertEqual(self.report(a, dict(job, sha256="0"), []), 400)
+        self.assertEqual(self.report(a, job, [{"level": "unsure", "code": "ai", "text": "<script>böse</script>"}]), 201)
+        sid = job["job"][2:]
+        page = self.go("GET", "/admin/s/" + sid, Cookie="de_admin=" + "c" * 24)[1]
+        self.assertIn("&lt;script&gt;böse", page)
+        self.assertNotIn("<script>böse", page)
+        # Der Schlüssel öffnet sonst nichts und entscheidet nichts.
+        self.assertEqual(self.go("GET", "/admin", **a)[0], 303)
+        self.assertEqual(self.go("POST", f"/admin/s/{sid}/approve", "csrf=geheim", **a)[0], 403)
+        self.assertEqual(app.STORE.get(sid)["status"], "pending")
+
+    def report(self, a, job, found):
+        return self.go("POST", "/api/worker/report", json.dumps({"job": job["job"], "sha256": job["sha256"], "findings": found}), **a)[0]
 
     def test_broken_uploads(self):
         deep = b'{"format":"detheme","layers":' + b"[" * 200000 + b"]" * 200000 + b"}"

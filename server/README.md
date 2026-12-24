@@ -191,3 +191,23 @@ Erlaubt sind nur Adressen `https://discord.com/api/webhooks/…`. Die Nachrichte
 `client` ist eine zufällige Kennung der Installation (kein Konto); gespeichert wird nur ein
 gekürzter Hash davon in `stats.json`. `GET /api/votes` liefert die Zahlen als
 `"stats": {"<id>": [Downloads, Favoriten]}`. In der App abschaltbar.
+
+## Automatische Prüfung
+
+**Feste Regeln** (`tools/rules.py`) laufen ohne KI auf dem Server mit. Jede Einreichung zeigt „Regeln: passt“,
+„unsicher“ oder „Problem“ mit Begründung, die Seite „Katalog“ prüft alle veröffentlichten Themes.
+Ohne Server: `python tools/rules.py`.
+
+**Bildprüfung** (`tools/worker.py`, freiwillig) läuft auf dem eigenen PC mit einer lokalen KI (Magnitude) und sucht
+Hardware-Namen, Texte und Figuren, die im Bild stecken.
+
+1. Auf dem PC: `python tools/worker.py --einrichten`. Das legt den Schlüssel in den Windows-Tresor und zeigt eine
+   Zeile `WORKER_KEY=…`.
+2. Diese Zeile in `server.env` eintragen und den Server neu starten.
+3. Auf dem PC: `python tools/worker.py`. Erst kommen wartende Einreichungen dran, dann der Katalog.
+
+Der Schlüssel erlaubt nur `/api/worker/next`, `/theme` und `/report`: Themes abholen und Berichte abgeben. Dashboard,
+Freigabe und Kontodaten sind damit nicht erreichbar. Neuer Schlüssel: Schritt 1 und 2 wiederholen, der alte gilt
+dann nicht mehr. Entscheiden muss immer ein Mensch.
+
+Tests: `python server/test_app.py`

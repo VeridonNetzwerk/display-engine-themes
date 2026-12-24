@@ -5,7 +5,19 @@
       "id": "dark-blue",
       "names": {
         "de": "Dunkelblau",
-        "en": "Dark blue"
+        "en": "Dark blue",
+        "es": "Azul oscuro",
+        "fr": "Bleu foncé",
+        "it": "Blu scuro",
+        "ja": "ダークブルー",
+        "ko": "짙은 파랑",
+        "nl": "Donkerblauw",
+        "pl": "Ciemny niebieski",
+        "pt-BR": "Azul escuro",
+        "ru": "Тёмно-синий",
+        "tr": "Koyu mavi",
+        "zh-CN": "深蓝",
+        "zh-TW": "深藍"
       },
       "aliases": [
         "navy"
@@ -15,7 +27,19 @@
       "id": "light-blue",
       "names": {
         "de": "Hellblau",
-        "en": "Light blue"
+        "en": "Light blue",
+        "es": "Azul claro",
+        "fr": "Bleu clair",
+        "it": "Blu chiaro",
+        "ja": "ライトブルー",
+        "ko": "옅은 파랑",
+        "nl": "Lichtblauw",
+        "pl": "Jasny niebieski",
+        "pt-BR": "Azul claro",
+        "ru": "Голубой",
+        "tr": "Açık mavi",
+        "zh-CN": "浅蓝",
+        "zh-TW": "淺藍"
       },
       "aliases": [
         "sky blue"
@@ -25,7 +49,19 @@
       "id": "dark-gray",
       "names": {
         "de": "Dunkelgrau",
-        "en": "Dark gray"
+        "en": "Dark gray",
+        "es": "Gris oscuro",
+        "fr": "Gris foncé",
+        "it": "Grigio scuro",
+        "ja": "ダークグレー",
+        "ko": "짙은 회색",
+        "nl": "Donkergrijs",
+        "pl": "Ciemny szary",
+        "pt-BR": "Cinza escuro",
+        "ru": "Тёмно-серый",
+        "tr": "Koyu gri",
+        "zh-CN": "深灰",
+        "zh-TW": "深灰"
       },
       "aliases": [
         "dark grey",
@@ -36,7 +72,19 @@
       "id": "clean",
       "names": {
         "de": "Aufgeräumt",
-        "en": "Clean"
+        "en": "Clean",
+        "es": "Limpio",
+        "fr": "Épuré",
+        "it": "Pulito",
+        "ja": "クリーン",
+        "ko": "깔끔한",
+        "nl": "Strak",
+        "pl": "Czysty",
+        "pt-BR": "Limpo",
+        "ru": "Чистый",
+        "tr": "Sade",
+        "zh-CN": "简洁",
+        "zh-TW": "簡潔"
       },
       "aliases": [
         "schlicht"
@@ -46,7 +94,19 @@
       "id": "bold",
       "names": {
         "de": "Kräftig",
-        "en": "Bold"
+        "en": "Bold",
+        "es": "Intenso",
+        "fr": "Audacieux",
+        "it": "Deciso",
+        "ja": "力強い",
+        "ko": "강렬한",
+        "nl": "Krachtig",
+        "pl": "Mocny",
+        "pt-BR": "Forte",
+        "ru": "Выразительный",
+        "tr": "Güçlü",
+        "zh-CN": "粗犷",
+        "zh-TW": "大膽"
       },
       "aliases": [
         "fett"
@@ -56,7 +116,19 @@
       "id": "retro",
       "names": {
         "de": "Retro",
-        "en": "Retro"
+        "en": "Retro",
+        "es": "Retro",
+        "fr": "Rétro",
+        "it": "Retrò",
+        "ja": "レトロ",
+        "ko": "레트로",
+        "nl": "Retro",
+        "pl": "Retro",
+        "pt-BR": "Retrô",
+        "ru": "Ретро",
+        "tr": "Retro",
+        "zh-CN": "复古",
+        "zh-TW": "復古"
       },
       "aliases": [
         "vintage"
@@ -66,7 +138,19 @@
       "id": "neon",
       "names": {
         "de": "Neon",
-        "en": "Neon"
+        "en": "Neon",
+        "es": "Neón",
+        "fr": "Néon",
+        "it": "Neon",
+        "ja": "ネオン",
+        "ko": "네온",
+        "nl": "Neon",
+        "pl": "Neon",
+        "pt-BR": "Neon",
+        "ru": "Неон",
+        "tr": "Neon",
+        "zh-CN": "霓虹",
+        "zh-TW": "霓虹"
       },
       "aliases": []
     },
@@ -74,7 +158,19 @@
       "id": "dark",
       "names": {
         "de": "Dunkel",
-        "en": "Dark"
+        "en": "Dark",
+        "es": "Oscuro",
+        "fr": "Sombre",
+        "it": "Scuro",
+        "ja": "ダーク",
+        "ko": "다크",
+        "nl": "Donker",
+        "pl": "Ciemny",
+        "pt-BR": "Escuro",
+        "ru": "Тёмный",
+        "tr": "Koyu",
+        "zh-CN": "暗色",
+        "zh-TW": "暗色"
       },
       "aliases": []
     },
@@ -82,7 +178,19 @@
       "id": "monochrome",
       "names": {
         "de": "Einfarbig",
-        "en": "Monochrome"
+        "en": "Monochrome",
+        "es": "Monocromo",
+        "fr": "Monochrome",
+        "it": "Monocromo",
+        "ja": "モノクロ",
+        "ko": "모노크롬",
+        "nl": "Monochroom",
+        "pl": "Monochromatyczny",
+        "pt-BR": "Monocromático",
+        "ru": "Монохром",
+        "tr": "Monokrom",
+        "zh-CN": "单色",
+        "zh-TW": "單色"
       },
       "aliases": [
         "monochrom",
@@ -93,7 +201,19 @@
       "id": "pastel",
       "names": {
         "de": "Pastell",
-        "en": "Pastel"
+        "en": "Pastel",
+        "es": "Pastel",
+        "fr": "Pastel",
+        "it": "Pastello",
+        "ja": "パステル",
+        "ko": "파스텔",
+        "nl": "Pastel",
+        "pl": "Pastel",
+        "pt-BR": "Pastel",
+        "ru": "Пастель",
+        "tr": "Pastel",
+        "zh-CN": "粉彩",
+        "zh-TW": "粉彩"
       },
       "aliases": []
     },
@@ -101,7 +221,19 @@
       "id": "gradient",
       "names": {
         "de": "Farbverlauf",
-        "en": "Gradient"
+        "en": "Gradient",
+        "es": "Degradado",
+        "fr": "Dégradé",
+        "it": "Sfumatura",
+        "ja": "グラデーション",
+        "ko": "그라데이션",
+        "nl": "Verloop",
+        "pl": "Gradient",
+        "pt-BR": "Degradê",
+        "ru": "Градиент",
+        "tr": "Gradyan",
+        "zh-CN": "渐变",
+        "zh-TW": "漸層"
       },
       "aliases": [
         "verlauf"
@@ -111,7 +243,19 @@
       "id": "watercolor",
       "names": {
         "de": "Aquarell",
-        "en": "Watercolor"
+        "en": "Watercolor",
+        "es": "Acuarela",
+        "fr": "Aquarelle",
+        "it": "Acquerello",
+        "ja": "水彩画",
+        "ko": "수채화",
+        "nl": "Aquarel",
+        "pl": "Akwarela",
+        "pt-BR": "Aquarela",
+        "ru": "Акварель",
+        "tr": "Suluboya",
+        "zh-CN": "水彩",
+        "zh-TW": "水彩"
       },
       "aliases": [
         "watercolour"
@@ -121,7 +265,19 @@
       "id": "glassmorphism",
       "names": {
         "de": "Milchglas",
-        "en": "Glassmorphism"
+        "en": "Glassmorphism",
+        "es": "Glassmorphism",
+        "fr": "Glassmorphisme",
+        "it": "Effetto vetro",
+        "ja": "グラスモーフィズム",
+        "ko": "글래스모피즘",
+        "nl": "Glassmorphism",
+        "pl": "Glassmorphism",
+        "pt-BR": "Glassmorphism",
+        "ru": "Стеклянный",
+        "tr": "Cam efekt",
+        "zh-CN": "玻璃拟态",
+        "zh-TW": "玻璃擬態"
       },
       "aliases": [
         "glass",
@@ -132,7 +288,19 @@
       "id": "neumorphism",
       "names": {
         "de": "Neumorphismus",
-        "en": "Neumorphism"
+        "en": "Neumorphism",
+        "es": "Neumorphism",
+        "fr": "Néomorphisme",
+        "it": "Neumorfismo",
+        "ja": "ニューモーフィズム",
+        "ko": "뉴모피즘",
+        "nl": "Neumorphism",
+        "pl": "Neumorfizm",
+        "pt-BR": "Neumorphism",
+        "ru": "Неоморфизм",
+        "tr": "Nöomorfizm",
+        "zh-CN": "新拟态",
+        "zh-TW": "新擬態"
       },
       "aliases": [
         "soft ui"
@@ -142,7 +310,19 @@
       "id": "pixel-art",
       "names": {
         "de": "Pixelgrafik",
-        "en": "Pixel art"
+        "en": "Pixel art",
+        "es": "Pixel art",
+        "fr": "Pixel art",
+        "it": "Pixel art",
+        "ja": "ピクセルアート",
+        "ko": "픽셀 아트",
+        "nl": "Pixelart",
+        "pl": "Pixel art",
+        "pt-BR": "Pixel art",
+        "ru": "Пиксель-арт",
+        "tr": "Piksel sanat",
+        "zh-CN": "像素风",
+        "zh-TW": "像素風"
       },
       "aliases": [
         "pixelated",
@@ -153,7 +333,19 @@
       "id": "waves",
       "names": {
         "de": "Wellen",
-        "en": "Waves"
+        "en": "Waves",
+        "es": "Olas",
+        "fr": "Vagues",
+        "it": "Onde",
+        "ja": "波",
+        "ko": "물결",
+        "nl": "Golven",
+        "pl": "Fale",
+        "pt-BR": "Ondas",
+        "ru": "Волны",
+        "tr": "Dalga",
+        "zh-CN": "波浪",
+        "zh-TW": "波浪"
       },
       "aliases": []
     },
@@ -161,7 +353,19 @@
       "id": "elegant",
       "names": {
         "de": "Elegant",
-        "en": "Elegant"
+        "en": "Elegant",
+        "es": "Elegante",
+        "fr": "Élégant",
+        "it": "Elegante",
+        "ja": "エレガント",
+        "ko": "우아한",
+        "nl": "Elegant",
+        "pl": "Elegancki",
+        "pt-BR": "Elegante",
+        "ru": "Элегантный",
+        "tr": "Zarif",
+        "zh-CN": "优雅",
+        "zh-TW": "優雅"
       },
       "aliases": []
     },
@@ -169,7 +373,19 @@
       "id": "starry-sky",
       "names": {
         "de": "Sternenhimmel",
-        "en": "Starry sky"
+        "en": "Starry sky",
+        "es": "Cielo estrellado",
+        "fr": "Ciel étoilé",
+        "it": "Cielo stellato",
+        "ja": "星空",
+        "ko": "별이 빛나는 하늘",
+        "nl": "Sterrenhemel",
+        "pl": "Gwiaździste niebo",
+        "pt-BR": "Céu estrelado",
+        "ru": "Звёздное небо",
+        "tr": "Yıldızlı gökyüzü",
+        "zh-CN": "星空",
+        "zh-TW": "星空"
       },
       "aliases": [
         "stars",
@@ -180,7 +396,19 @@
       "id": "mountains",
       "names": {
         "de": "Berge",
-        "en": "Mountains"
+        "en": "Mountains",
+        "es": "Montañas",
+        "fr": "Montagnes",
+        "it": "Montagna",
+        "ja": "山",
+        "ko": "산",
+        "nl": "Bergen",
+        "pl": "Góry",
+        "pt-BR": "Montanhas",
+        "ru": "Горы",
+        "tr": "Dağlar",
+        "zh-CN": "山脉",
+        "zh-TW": "山巒"
       },
       "aliases": [
         "gebirge"
@@ -190,7 +418,19 @@
       "id": "forest",
       "names": {
         "de": "Wald",
-        "en": "Forest"
+        "en": "Forest",
+        "es": "Bosque",
+        "fr": "Forêt",
+        "it": "Foresta",
+        "ja": "森",
+        "ko": "숲",
+        "nl": "Bos",
+        "pl": "Las",
+        "pt-BR": "Floresta",
+        "ru": "Лес",
+        "tr": "Orman",
+        "zh-CN": "森林",
+        "zh-TW": "森林"
       },
       "aliases": [
         "woods"
@@ -200,7 +440,19 @@
       "id": "sunset",
       "names": {
         "de": "Sonnenuntergang",
-        "en": "Sunset"
+        "en": "Sunset",
+        "es": "Atardecer",
+        "fr": "Coucher de soleil",
+        "it": "Tramonto",
+        "ja": "夕日",
+        "ko": "노을",
+        "nl": "Zonsondergang",
+        "pl": "Zachód słońca",
+        "pt-BR": "Pôr do sol",
+        "ru": "Закат",
+        "tr": "Gün batımı",
+        "zh-CN": "日落",
+        "zh-TW": "日落"
       },
       "aliases": [
         "dusk"
@@ -210,7 +462,19 @@
       "id": "northern-lights",
       "names": {
         "de": "Nordlicht",
-        "en": "Northern lights"
+        "en": "Northern lights",
+        "es": "Aurora boreal",
+        "fr": "Aurores boréales",
+        "it": "Aurora boreale",
+        "ja": "オーロラ",
+        "ko": "오로라",
+        "nl": "Noorderlicht",
+        "pl": "Zorza polarna",
+        "pt-BR": "Aurora boreal",
+        "ru": "Северное сияние",
+        "tr": "Kuzey ışıkları",
+        "zh-CN": "极光",
+        "zh-TW": "極光"
       },
       "aliases": [
         "aurora",
@@ -221,7 +485,19 @@
       "id": "lake",
       "names": {
         "de": "See",
-        "en": "Lake"
+        "en": "Lake",
+        "es": "Lago",
+        "fr": "Lac",
+        "it": "Lago",
+        "ja": "湖",
+        "ko": "호수",
+        "nl": "Meer",
+        "pl": "Jezioro",
+        "pt-BR": "Lago",
+        "ru": "Озеро",
+        "tr": "Göl",
+        "zh-CN": "湖泊",
+        "zh-TW": "湖泊"
       },
       "aliases": []
     },
@@ -229,7 +505,19 @@
       "id": "cherry-blossoms",
       "names": {
         "de": "Kirschblüten",
-        "en": "Cherry blossoms"
+        "en": "Cherry blossoms",
+        "es": "Flores de cerezo",
+        "fr": "Cerisiers en fleurs",
+        "it": "Fiori di ciliegio",
+        "ja": "桜",
+        "ko": "벚꽃",
+        "nl": "Kersenbloesems",
+        "pl": "Kwiaty wiśni",
+        "pt-BR": "Flor de cerejeira",
+        "ru": "Цветущая вишня",
+        "tr": "Kiraz çiçekleri",
+        "zh-CN": "樱花",
+        "zh-TW": "櫻花"
       },
       "aliases": [
         "sakura"
@@ -239,7 +527,19 @@
       "id": "circuit-board",
       "names": {
         "de": "Platine",
-        "en": "Circuit board"
+        "en": "Circuit board",
+        "es": "Placa de circuito",
+        "fr": "Circuit imprimé",
+        "it": "Circuito stampato",
+        "ja": "回路基板",
+        "ko": "회로 기판",
+        "nl": "Printplaat",
+        "pl": "Płytka drukowana",
+        "pt-BR": "Placa de circuito",
+        "ru": "Печатная плата",
+        "tr": "Devre kartı",
+        "zh-CN": "电路板",
+        "zh-TW": "電路板"
       },
       "aliases": [
         "leiterplatte"
@@ -249,7 +549,19 @@
       "id": "hexagons",
       "names": {
         "de": "Sechsecke",
-        "en": "Hexagons"
+        "en": "Hexagons",
+        "es": "Hexágonos",
+        "fr": "Hexagones",
+        "it": "Esagoni",
+        "ja": "六角形",
+        "ko": "육각형",
+        "nl": "Zeshoeken",
+        "pl": "Sześciokąty",
+        "pt-BR": "Hexágonos",
+        "ru": "Шестиугольники",
+        "tr": "Altıgenler",
+        "zh-CN": "六边形",
+        "zh-TW": "六角形"
       },
       "aliases": [
         "waben"
@@ -259,7 +571,19 @@
       "id": "city",
       "names": {
         "de": "Stadt",
-        "en": "City"
+        "en": "City",
+        "es": "Ciudad",
+        "fr": "Ville",
+        "it": "Città",
+        "ja": "都市",
+        "ko": "도시",
+        "nl": "Stad",
+        "pl": "Miasto",
+        "pt-BR": "Cidade",
+        "ru": "Город",
+        "tr": "Şehir",
+        "zh-CN": "城市",
+        "zh-TW": "城市"
       },
       "aliases": [
         "skyline"
@@ -269,7 +593,19 @@
       "id": "summer",
       "names": {
         "de": "Sommer",
-        "en": "Summer"
+        "en": "Summer",
+        "es": "Verano",
+        "fr": "Été",
+        "it": "Estate",
+        "ja": "夏",
+        "ko": "여름",
+        "nl": "Zomer",
+        "pl": "Lato",
+        "pt-BR": "Verão",
+        "ru": "Лето",
+        "tr": "Yaz",
+        "zh-CN": "夏季",
+        "zh-TW": "夏季"
       },
       "aliases": []
     },
@@ -277,7 +613,19 @@
       "id": "cute",
       "names": {
         "de": "Niedlich",
-        "en": "Cute"
+        "en": "Cute",
+        "es": "Adorable",
+        "fr": "Mignon",
+        "it": "Carino",
+        "ja": "かわいい",
+        "ko": "귀여운",
+        "nl": "Schattig",
+        "pl": "Uroczy",
+        "pt-BR": "Fofo",
+        "ru": "Милый",
+        "tr": "Sevimli",
+        "zh-CN": "可爱",
+        "zh-TW": "可愛"
       },
       "aliases": [
         "kawaii"
@@ -287,7 +635,19 @@
       "id": "lang-en",
       "names": {
         "de": "Englisch",
-        "en": "English"
+        "en": "English",
+        "es": "Inglés",
+        "fr": "Anglais",
+        "it": "Inglese",
+        "ja": "英語",
+        "ko": "영어",
+        "nl": "Engels",
+        "pl": "Angielski",
+        "pt-BR": "Inglês",
+        "ru": "Английский",
+        "tr": "İngilizce",
+        "zh-CN": "英语",
+        "zh-TW": "英文"
       },
       "aliases": []
     },
@@ -295,7 +655,19 @@
       "id": "lang-de",
       "names": {
         "de": "Deutsch",
-        "en": "German"
+        "en": "German",
+        "es": "Alemán",
+        "fr": "Allemand",
+        "it": "Tedesco",
+        "ja": "ドイツ語",
+        "ko": "독일어",
+        "nl": "Duits",
+        "pl": "Niemiecki",
+        "pt-BR": "Alemão",
+        "ru": "Немецкий",
+        "tr": "Almanca",
+        "zh-CN": "德语",
+        "zh-TW": "德文"
       },
       "aliases": []
     }
