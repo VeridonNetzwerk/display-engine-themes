@@ -1,0 +1,35 @@
+{
+  "id": "cyberdeck",
+  "title": "Cyberdeck",
+  "author": "VeridonNetzwerk",
+  "description": "A retro-futuristic HUD layout with bold orange borders, cyan gauges, and a dark blue background evoking a sci-fi cockpit interface. It shows CPU and GPU load and temperature, fan speeds, RAM and VRAM usage, FPS, and network download and upload rates.",
+  "display": "",
+  "width": 480,
+  "height": 320,
+  "tags": [
+    "English",
+    "retro",
+    "futuristic"
+  ],
+  "category": "scifi",
+  "categories": [
+    "scifi",
+    "monitor"
+  ],
+  "details": {
+    "style": "retro, futuristic",
+    "color": "blue, orange",
+    "accent": "cyan, red"
+  },
+  "file": "themes/cyberdeck.detheme",
+  "preview": "previews/cyberdeck.png",
+  "anim": "previews/cyberdeck.gif",
+  "size": 278594,
+  "sha256": "632a74b8d8574c2a6364b324e6728220affb76b43e4f7e30d493f30d38eb62ee",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "hicwic",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "af610b37744a5aac"
+}
