@@ -1,0 +1,37 @@
+{
+  "id": "summit-frost",
+  "title": "Summit Frost",
+  "author": "VeridonNetzwerk",
+  "description": "A monochrome mountain landscape fills the lower arc, with jagged peaks and snow rendered in grayscale tones. The display shows CPU clock and CPU usage percentage with a progress bar beneath.",
+  "display": "",
+  "width": 480,
+  "height": 480,
+  "tags": [
+    "English",
+    "monochrome",
+    "clean",
+    "mountains"
+  ],
+  "category": "nature",
+  "categories": [
+    "nature",
+    "minimal"
+  ],
+  "details": {
+    "style": "monochrome, clean",
+    "motif": "mountains",
+    "color": "gray, white",
+    "accent": "black"
+  },
+  "file": "themes/summit-frost.detheme",
+  "preview": "previews/summit-frost.png",
+  "anim": "previews/summit-frost.gif",
+  "size": 386680,
+  "sha256": "2c6c7d8587162705e70eaa6490d38e8e1f82f77ba210989678d7862f3762d849",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "mathoudebine",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "dc332513a727a1d7"
+}
