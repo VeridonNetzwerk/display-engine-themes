@@ -1509,6 +1509,144 @@
       }
     },
     {
+      "id": "crimson-field-720x1280",
+      "title": "Crimson Field (720x1280)",
+      "author": "VeridonNetzwerk",
+      "description": "A widescreen film frame of a red flower field with drifting petals and a thin clock.",
+      "display": "",
+      "width": 720,
+      "height": 1280,
+      "tags": [
+        "anime",
+        "mecha",
+        "cinematic",
+        "scenery",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "86: Eighty Six",
+        "character": "Shinei Nouzen",
+        "color": "black",
+        "accent": "red"
+      },
+      "file": "themes/crimson-field-720x1280.detheme",
+      "preview": "previews/crimson-field-720x1280.png",
+      "size": 560356,
+      "sha256": "4d82d54c1eb26ef3fed7504cb98c294efaf63f1816f9a087ad978153d97c4605",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "a5efeccda7774934",
+      "preview_size": [
+        720,
+        1280
+      ],
+      "sized": {
+        "320": "previews/sized/crimson-field-720x1280-320.jpg",
+        "640": "previews/sized/crimson-field-720x1280-640.jpg"
+      }
+    },
+    {
+      "id": "crimson-field-462x1920",
+      "title": "Crimson Field (462x1920)",
+      "author": "VeridonNetzwerk",
+      "description": "A widescreen film frame of a red flower field with drifting petals and a thin clock.",
+      "display": "",
+      "width": 462,
+      "height": 1920,
+      "tags": [
+        "anime",
+        "mecha",
+        "cinematic",
+        "scenery",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "86: Eighty Six",
+        "character": "Shinei Nouzen",
+        "color": "black",
+        "accent": "red"
+      },
+      "file": "themes/crimson-field-462x1920.detheme",
+      "preview": "previews/crimson-field-462x1920.png",
+      "size": 756071,
+      "sha256": "348d4551c2209c601b05366b910f744637e5409b4f8681de116b7bfb1caa57c4",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "6135915a9d9a3e9d",
+      "preview_size": [
+        462,
+        1920
+      ],
+      "sized": {
+        "320": "previews/sized/crimson-field-462x1920-320.jpg"
+      }
+    },
+    {
+      "id": "crimson-field-1920x462",
+      "title": "Crimson Field (1920x462)",
+      "author": "VeridonNetzwerk",
+      "description": "A widescreen film frame of a red flower field with drifting petals and a thin clock.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "mecha",
+        "cinematic",
+        "scenery",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "86: Eighty Six",
+        "character": "Shinei Nouzen",
+        "color": "black",
+        "accent": "red"
+      },
+      "file": "themes/crimson-field-1920x462.detheme",
+      "preview": "previews/crimson-field-1920x462.png",
+      "size": 546979,
+      "sha256": "b26ea0cae469508edd58b07dcf90bca502cdaa4272cbcbb516cc95c220a21399",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-24",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "566390d593ff66a5",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/crimson-field-1920x462-320.jpg",
+        "640": "previews/sized/crimson-field-1920x462-640.jpg",
+        "1280": "previews/sized/crimson-field-1920x462-1280.jpg"
+      }
+    },
+    {
       "id": "bocchi-mixtape-800x480",
       "title": "Bocchi – Mixtape (800x480)",
       "author": "VeridonNetzwerk",
