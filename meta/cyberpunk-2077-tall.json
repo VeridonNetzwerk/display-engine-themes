@@ -1,0 +1,40 @@
+{
+  "id": "cyberpunk-2077-tall",
+  "title": "Cyberpunk 2077 Tall",
+  "author": "VeridonNetzwerk",
+  "description": "A dark vertical layout with yellow and cyan accents features Cyberpunk 2077 character V holding a pistol against a moody neon-lit cityscape. It displays CPU and GPU clock, load, and temperature alongside RAM usage.",
+  "display": "",
+  "width": 480,
+  "height": 1920,
+  "tags": [
+    "English",
+    "cyberpunk",
+    "technical",
+    "city",
+    "Cyberpunk 2077"
+  ],
+  "category": "gaming",
+  "categories": [
+    "gaming",
+    "scifi"
+  ],
+  "details": {
+    "style": "cyberpunk, technical",
+    "motif": "city",
+    "game": "Cyberpunk 2077",
+    "character": "V",
+    "color": "black, yellow",
+    "accent": "cyan, red"
+  },
+  "file": "themes/cyberpunk-2077-tall.detheme",
+  "preview": "previews/cyberpunk-2077-tall.png",
+  "anim": "previews/cyberpunk-2077-tall.gif",
+  "size": 2184752,
+  "sha256": "b61fbbd0b68a2667491c6677dc69bd6dfd045d91767826f329413f9a73597617",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "mathoudebine",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "277c9ba62d0ab623"
+}
