@@ -1,0 +1,35 @@
+{
+  "id": "simple-green-gauge",
+  "title": "Simple Green Gauge",
+  "author": "VeridonNetzwerk",
+  "description": "A bold black layout framed by bright green lines, with a large circular gauge at the center and blocky white readouts. It shows CPU temperature, clock and load, GPU clock and load, RAM usage and free space, and download and upload speeds.",
+  "display": "",
+  "width": 320,
+  "height": 480,
+  "tags": [
+    "English",
+    "clean",
+    "bold"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "monitor"
+  ],
+  "details": {
+    "style": "clean, bold",
+    "color": "black, green",
+    "accent": "white"
+  },
+  "file": "themes/simple-green-gauge.detheme",
+  "preview": "previews/simple-green-gauge.png",
+  "anim": "previews/simple-green-gauge.gif",
+  "size": 41368,
+  "sha256": "79efee32527b1564657dc49adb1e5dc26f9cf59c70d103bd3e451b43d2340bb7",
+  "license": "CC-BY-4.0",
+  "ported_from": "turing-smart-screen (theme.yaml)",
+  "original_author": "takattila",
+  "added": "2026-12-24",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "2d6631ad2aa75027"
+}
