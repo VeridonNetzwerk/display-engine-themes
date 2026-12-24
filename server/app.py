@@ -2190,7 +2190,7 @@ def decide_dialogs(sub, sid, c):
 
 def apply_edit(sub, f):
     """Die Felder aus „Angaben bearbeiten“ in die Einreichung übernehmen."""
-    title = clean(f.get("title", ""), 80)
+    title = album_name(clean(f.get("title", ""), 80))
     if title:
         sub["title"] = title
     sub["description"] = clean(f.get("description", ""), 1000, lines=True)
@@ -2304,14 +2304,14 @@ def sub_card(s, news=(), dups=()):
 
 
 SIZE_WORDS = {"vertical", "horizontal", "portrait", "landscape", "large", "small", "compact", "wide",
-              "hochkant", "quer"}
+              "tall", "hochkant", "quer"}
 
 
 def album_name(title):
     """Titel ohne Größenangaben am Ende: „Night Owl (800x480)“ → „Night Owl“."""
     words = str(title).split()
     while len(words) > 1:
-        w = words[-1].lower().strip("()[]_-–·")
+        w = words[-1].lower().strip("()[]_-–·/|")
         if not (w == "" or w in SIZE_WORDS or re.fullmatch(r"\d+[x×]\d+", w)):
             break
         words.pop()
@@ -2354,6 +2354,14 @@ def drop_false_origin(store):
         if x["status"] == "pending" and x.get("ported_from") == "Fan art, own theme layout" \
                 and x.get("original_author") == "Unknown":
             x.update(ported_from="", original_author="")
+            store.save(x)
+
+
+def drop_size_suffixes(store):
+    """Wartende Einreichungen von Größenzusätzen im Namen befreien."""
+    for x in store.all():
+        if x["status"] == "pending" and x.get("title") != album_name(x.get("title", "")):
+            x["title"] = album_name(x["title"])
             store.save(x)
 
 
@@ -2815,7 +2823,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.error(429, "full")
 
         h = lambda k: urllib.parse.unquote(self.headers.get(k, ""))  # noqa: E731
-        title = clean(h("X-DE-Title"), 80)
+        # Alle Größen eines Albums heißen gleich; die Größe steht daneben, nicht im Namen.
+        title = album_name(clean(h("X-DE-Title"), 80))
         desc = clean(h("X-DE-Description"), 1000, lines=True)
         tags = [clean(t, 30) for t in re.split(r"[,;]", h("X-DE-Tags")) if t.strip()][:12]
         details = clean_details(h("X-DE-Details"))
@@ -3181,7 +3190,7 @@ class Handler(BaseHTTPRequestHandler):
         if rows:
             body += '<table class="list"><tr><th></th><th>Theme</th><th>Befunde</th></tr>' + "".join(
                 f'<tr><td><img loading="lazy" width="110" src="{esc(raw_url(e.get("preview") or ""))}" alt=""></td>'
-                f'<td><b>{esc(e.get("title", ""))}</b><br><code>{esc(e["id"])}</code><br>{verdict_pill(f)}'
+                f'<td><b>{esc(e.get("title", ""))}</b> <span class="muted">{esc(e.get("width"))} × {esc(e.get("height"))}</span><br><code>{esc(e["id"])}</code><br>{verdict_pill(f)}'
                 + f'<br><a class="small" href="/admin/theme/{esc(e["id"])}">Angaben ändern</a>'
                 + f'</td><td>{findings_list(f)}</td></tr>' for e, f in rows) + "</table>"
         self.html(200, page("Katalog", body, s, "catalog"))
@@ -3533,6 +3542,7 @@ def main():
     AI_REPORTS = AiReports(CFG.data)
     EXTRACTS = Extracts(CFG.data)
     drop_false_origin(STORE)
+    drop_size_suffixes(STORE)
     for x in STORE.all():
         if x["status"] == "publishing":
             log("Freigabe unterbrochen (Neustart), wartet wieder:", x["id"])

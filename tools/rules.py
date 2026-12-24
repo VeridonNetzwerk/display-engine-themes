@@ -272,11 +272,12 @@ def check_extract(get, entry):
 
 
 def same_titles(entries):
-    """Veröffentlichte Themes mit gleichem Titel: {Kennung: [andere Kennungen]}."""
+    """Veröffentlichte Themes mit gleichem Titel in gleicher Größe: {Kennung: [andere Kennungen]}."""
     by = {}
     for e in entries:
-        by.setdefault(fold(e.get("title", "")), []).append(e.get("id", ""))
-    return {i: [x for x in ids if x != i] for t, ids in by.items() if t and len(ids) > 1 for i in ids}
+        # Verschiedene Größen mit gleichem Namen sind ein Album, keine Doppelung.
+        by.setdefault((fold(e.get("title", "")), e.get("width"), e.get("height")), []).append(e.get("id", ""))
+    return {i: [x for x in ids if x != i] for (t, *_), ids in by.items() if t and len(ids) > 1 for i in ids}
 
 
 def main():

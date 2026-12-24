@@ -1,6 +1,6 @@
 {
   "id": "gradient-rings-compact",
-  "title": "Gradient Rings Compact",
+  "title": "Gradient Rings",
   "author": "VeridonNetzwerk",
   "description": "Three vertical gauges on a black background, each with a purple-to-pink gradient arc and bold white text showing values. Displays CPU load and temperature, GPU load and temperature, and RAM usage with used memory.",
   "display": "",

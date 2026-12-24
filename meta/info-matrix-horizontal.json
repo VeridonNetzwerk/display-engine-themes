@@ -1,6 +1,6 @@
 {
   "id": "info-matrix-horizontal",
-  "title": "Info Matrix Horizontal",
+  "title": "Info Matrix",
   "author": "VeridonNetzwerk",
   "description": "A dark sci-fi interface with glowing cyan text, circular gauges, and horizontal bars against a moody background. It displays CPU and GPU temperatures, usage, RAM, disk, volume, and the current time and date.",
   "display": "",
