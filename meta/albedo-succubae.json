@@ -1,0 +1,41 @@
+{
+  "id": "albedo-succubae",
+  "title": "Albedo – Succubae",
+  "author": "VeridonNetzwerk",
+  "description": "A white emblem on black with three candles burning with the load.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "Overlord",
+    "Albedo",
+    "emblem",
+    "monochrome",
+    "dark",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "minimal"
+  ],
+  "details": {
+    "anime": "Overlord",
+    "character": "Albedo",
+    "color": "black",
+    "accent": "white"
+  },
+  "file": "themes/albedo-succubae.detheme",
+  "preview": "previews/albedo-succubae.png",
+  "size": 197670,
+  "sha256": "faddec7bf679a923cb30edb8dc7cc1f4dfd3bbe68785e84d5c635ca8de2add0a",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "86b6f6a3d07d4fa4"
+}
