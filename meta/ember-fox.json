@@ -1,0 +1,37 @@
+{
+  "id": "ember-fox",
+  "title": "Ember Fox",
+  "author": "VeridonNetzwerk",
+  "description": "A fire fox in the stars with three orbits for CPU, GPU and RAM.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "fox",
+    "space",
+    "painterly",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "nature"
+  ],
+  "details": {
+    "color": "dark blue",
+    "accent": "orange"
+  },
+  "file": "themes/ember-fox.detheme",
+  "preview": "previews/ember-fox.png",
+  "size": 460011,
+  "sha256": "907808ce6c7451d6f536ef8c9548efa228dfb40cc18f3683e54d31228dbebf4e",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "16db1531b1ffae9e"
+}
