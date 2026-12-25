@@ -1,0 +1,37 @@
+{
+  "id": "golden-howl",
+  "title": "Golden Howl",
+  "author": "VeridonNetzwerk",
+  "description": "An ink wolf under a golden moon; three golden rings show the load.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "wolf",
+    "ink",
+    "gold",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "nature"
+  ],
+  "details": {
+    "color": "white",
+    "accent": "gold"
+  },
+  "file": "themes/golden-howl.detheme",
+  "preview": "previews/golden-howl.png",
+  "size": 332308,
+  "sha256": "7cf4eb55bcf502c747aa675245123d45876e7e7331d83e9c32ce48467cc30193",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "171de266d8e6b111"
+}
