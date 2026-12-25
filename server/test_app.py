@@ -350,6 +350,17 @@ class Server(unittest.TestCase):
         self.assertEqual(st, 303)
         self.assertEqual(app.STORE.get(job["job"][2:])["tags"], ["Neon", "Stadt"])
         self.assertEqual(app.AI_REPORTS.suggestions(), {})
+        # Rückfrage: erscheint als Chat, die Antwort steht danach im Theme.
+        body = {"job": job["job"], "sha256": job["sha256"], "findings": [{"level": "unsure", "code": "ai", "text": "<script>böse</script>"}], "v": app.AI_VERSION,
+                "questions": [{"field": "tags", "text": "Ist das eine Stadt?", "options": ["Stadt"]},
+                              {"field": "hack", "text": "x"}]}
+        self.assertEqual(self.go("POST", "/api/worker/report", json.dumps(body), **a)[0], 201)
+        self.assertIn("Ist das eine Stadt?", self.go("GET", "/admin/vorschlaege", **admin)[1])
+        st = self.go("POST", "/admin/antwort", f"csrf=geheim&job={job['job']}&i=0&option=Nacht",
+                     Content_Type="application/x-www-form-urlencoded", **admin)[0]
+        self.assertEqual(st, 303)
+        self.assertEqual(app.STORE.get(job["job"][2:])["tags"], ["Neon", "Stadt", "Nacht"])
+        self.assertEqual(app.AI_REPORTS.questions(), {})
         sid = job["job"][2:]
         page = self.go("GET", "/admin/s/" + sid, Cookie="de_admin=" + "c" * 24)[1]
         self.assertIn("&lt;script&gt;böse", page)

@@ -524,6 +524,18 @@ class AiReports:
             return {k: list(r["suggestions"]) for k, r in self.data.items()
                     if r.get("v") == AI_VERSION and r.get("suggestions")}
 
+    def questions(self):
+        with self.lock:
+            return {k: list(r["questions"]) for k, r in self.data.items()
+                    if r.get("v") == AI_VERSION and r.get("questions")}
+
+    def drop_question(self, job, i):
+        with self.lock:
+            asked = (self.data.get(job) or {}).get("questions") or []
+            if 0 <= i < len(asked):
+                del asked[i]
+                self._write()
+
     def drop_suggestions(self, job):
         with self.lock:
             if job in self.data:
@@ -536,11 +548,11 @@ class AiReports:
             json.dump(self.data, f, ensure_ascii=False)
         os.replace(tmp, self.path)
 
-    def put(self, job, sha, found, keep, suggestions=(), version=None):
+    def put(self, job, sha, found, keep, suggestions=(), version=None, questions=()):
         with self.lock:
             self.data = {k: v for k, v in self.data.items() if k in keep}
             self.data[job] = {"sha256": sha, "at": now_iso(), "findings": found, "v": version,
-                              "suggestions": list(suggestions)}
+                              "suggestions": list(suggestions), "questions": list(questions)}
             self._write()
 
 
@@ -685,6 +697,20 @@ def clean_suggestions(raw):
         if value:
             out.append({"field": field, "value": value})
     return out[:10]
+
+
+def clean_questions(raw):
+    """Rückfragen des Workers: {"field", "text", "options"}; nur bekannte Felder."""
+    out = []
+    for x in raw if isinstance(raw, list) else []:
+        if not isinstance(x, dict) or not isinstance(x.get("text"), str) or not clean(x["text"], 200):
+            continue
+        field = x.get("field")
+        if field not in DETAIL_KEYS and field not in ("tags", "category"):
+            continue
+        options = [clean(o, 60) for o in x.get("options") or [] if isinstance(o, str)]
+        out.append({"field": field, "text": clean(x["text"], 200), "options": [o for o in options if o][:4]})
+    return out[:3]
 
 
 def current_value(sub, field):
@@ -1704,6 +1730,10 @@ margin-left:4px;line-height:17px}
 .rlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .rlist li{background:var(--input);border-radius:5px;padding:7px 10px}.rlist .desc{margin:4px 0 0}
 .racts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.racts form{margin-left:auto}
+.chat{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;max-width:760px}
+.bubble{background:var(--panel);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:12px 16px;flex:1}
+.bubble p{margin:4px 0 10px}.answers{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.answers input{flex:1;min-width:160px}
 @media (max-width:1200px){.top{gap:10px}.user .muted{display:none}.nav a{padding-left:8px;padding-right:8px}}
 @media (max-width:900px){.layout{grid-template-columns:1fr}.side{position:static}.nav{display:none}
 .rcard{flex-direction:column}.tmb.big{width:100%;height:auto;aspect-ratio:16/10}}
@@ -2202,7 +2232,7 @@ def publish_flash(q):
 
 
 def suggest_badge():
-    n = len(AI_REPORTS.suggestions()) if AI_REPORTS else 0
+    n = len(AI_REPORTS.suggestions()) + sum(map(len, AI_REPORTS.questions().values())) if AI_REPORTS else 0
     return f'<span class="nb">{n}</span>' if n else ""
 
 
@@ -2780,6 +2810,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.admin_report_action(s, p.rsplit("/", 1)[1], f)
             if p in ("/admin/begriffe/zuordnen", "/admin/begriffe/speichern", "/admin/begriffe/loeschen"):
                 return self.admin_terms_action(s, p.rsplit("/", 1)[1], f)
+            if p == "/admin/antwort":
+                return self.admin_answer(s, f)
             if p == "/admin/vorschlag":
                 return self.admin_suggestion_action(s, f)
             if p == "/admin/entsperren":
@@ -2839,7 +2871,8 @@ class Handler(BaseHTTPRequestHandler):
         version = body.get("v")
         if found is None or not isinstance(job, str) or not sha or jobs.get(job) != sha:
             return self.error(400, "bad_report")
-        AI_REPORTS.put(job, sha, found, jobs, suggestions, version)
+        AI_REPORTS.put(job, sha, found, jobs, suggestions, version,
+                       clean_questions(body.get("questions")))
         self.json(201, {"ok": True})
 
     # ---------- API für Display Engine
@@ -3300,10 +3333,64 @@ class Handler(BaseHTTPRequestHandler):
                          f'<div class="rmain"><div class="rhead"><b>{esc(sub.get("title", ""))}</b></div>{rows}'
                          '<div class="racts"><button class="ok" name="act" value="take">Übernehmen</button>'
                          '<button class="ghost" name="act" value="drop">Ignorieren</button></div></div></form>')
-        body = ('<h2>Vorschläge des Workers</h2><p class="muted">Angehakte Änderungen werden übernommen. '
+        chat = ""
+        for job, asked in AI_REPORTS.questions().items():
+            target = self.suggestion_target(job)
+            if not target:
+                continue
+            sub, img, link = target
+            for i, q in enumerate(asked):
+                buttons = "".join(f'<button class="ghost" name="option" value="{esc(o)}">{esc(o)}</button>'
+                                  for o in q["options"])
+                label = {"tags": "Stichwörter", "category": "Kategorie"}.get(q["field"],
+                                                                             DETAIL_LABELS.get(q["field"], q["field"]))
+                chat += (f'<form class="chat" method="post" action="/admin/antwort">{c}'
+                         f'<input type="hidden" name="job" value="{esc(job)}"><input type="hidden" name="i" value="{i}">'
+                         f'<a class="tmb" href="{link}"><img loading="lazy" src="{esc(img)}" alt=""></a>'
+                         f'<div class="bubble"><small class="muted">{esc(sub.get("title", ""))} · {esc(label)}</small>'
+                         f'<p>{esc(q["text"])}</p><div class="answers">{buttons}</div>'
+                         '<div class="answers"><input name="text" maxlength="60" placeholder="Eigene Antwort …">'
+                         '<button class="ok">Senden</button>'
+                         '<button class="ghost" name="skip" value="1">Egal</button></div></div></form>')
+        if chat:
+            chat = '<h2>Fragen des Workers</h2><p class="muted">Deine Antwort steht danach im Theme.</p>' + chat
+        body = (chat + '<h2>Vorschläge des Workers</h2><p class="muted">Angehakte Änderungen werden übernommen. '
                 'Ein Stichwort, das danach kein Theme mehr hat, verschwindet von selbst aus den Filtern.</p>'
                 + ("".join(cards) or '<div class="empty"><i>✓</i><b>Nichts offen</b></div>'))
         self.html(200, page("Vorschläge", body, s, "suggest"))
+
+    def admin_answer(self, s, f):
+        """Antwort auf eine Rückfrage: Sie kommt in das gefragte Feld, die Frage verschwindet."""
+        job, i = f.get("job", ""), int(f.get("i") or 0) if str(f.get("i", "0")).isdigit() else -1
+        asked = AI_REPORTS.questions().get(job) or []
+        if not 0 <= i < len(asked):
+            return self.redirect("/admin/vorschlaege")
+        field = asked[i]["field"]
+        value = "" if f.get("skip") else clean(f.get("option") or f.get("text", ""), 60)
+        target = value and self.suggestion_target(job, fresh=True)
+        if target:
+            sub = dict(target[0])
+            old = current_value(sub, field)
+            # Stichwörter kommen dazu, alles andere wird ersetzt.
+            new = f"{old}, {value}" if field == "tags" and old else value
+            if field == "category":
+                new = next((k for k, v in CATEGORY_LABELS.items() if fold(value) in (fold(k), fold(v))), "")
+            chosen = clean_suggestions([{"field": field, "value": new}])
+            if not chosen:
+                return self.redirect("/admin/vorschlaege")
+            apply_suggestions(sub, chosen)
+            if job.startswith("p-"):
+                try:
+                    update_meta(sub, s["login"])
+                except (GitHubError, OSError, KeyError, ValueError) as e:
+                    log("Antwort nicht gespeichert:", job, e)
+                    return self.html(409, page("Fehler", f"<p>Ändern im Katalog ging nicht: {esc(e)}</p>"
+                                                         "<p><a href='/admin/vorschlaege'>Zurück</a></p>", s))
+            else:
+                STORE.save(sub)
+            log("Rückfrage beantwortet:", job, field, "von", s["login"])
+        AI_REPORTS.drop_question(job, i)
+        self.redirect("/admin/vorschlaege")
 
     def admin_suggestion_action(self, s, f):
         job = f.get("job", "")

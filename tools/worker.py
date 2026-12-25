@@ -69,6 +69,9 @@ no fine shades, no near-duplicates of what is already there.
 - tags: at most 5 short, common keywords (keep the good existing ones). No language names, no resolutions.
 - category: one or two of: %s
 - style, motif, game, anime, franchise, character: one short value, only if you are certain.
+If you are unsure about something that matters (who it is, which work, which category), do not guess: add
+"questions": [{"field": "character", "text": "short question in German", "options": ["likely answer", "other answer"]}],
+at most 2 questions, 2 or 3 options each.
 Reply only with JSON, leave out every field you would not change. Details: %s"""
 COLOR_WORDS = ("black", "white", "red", "orange", "yellow", "green", "cyan", "blue", "purple", "pink",
                "brown", "gray", "gold", "silver", "beige", "colorful")
@@ -328,16 +331,27 @@ def related(name, known):
     return bool(whole) and whole in known or any(p in known for p in parts)
 
 
-def suggest(picture, entry, ask):
-    """Vorschläge für die Angaben: [{"field", "value"}], nur was sich wirklich ändern würde."""
+def allowed_fields(cats):
+    return {q for c in cats for q in rules.QUESTIONS.get(c, [])} | {"tags", "category", "color", "accent"}
+
+
+def suggest(picture, entry, ask, questions=None):
+    """Vorschläge für die Angaben: [{"field", "value"}], nur was sich wirklich ändern würde.
+    `questions` sammelt Rückfragen an den Menschen."""
     details = entry.get("details") or {}
     cats = entry.get("categories") or []
     now = {"title": entry.get("title", ""), "tags": entry.get("tags") or [], "category": cats,
            **{k: v for k, v in details.items() if k != "language"}}
     d = ask(SUGGEST % (", ".join(COLOR_WORDS), ", ".join(rules.QUESTIONS), json.dumps(now, ensure_ascii=False)), picture)
+    for q in d.get("questions") or [] if isinstance(d.get("questions"), list) else []:
+        if questions is None or len(questions) >= 2 or not isinstance(q, dict):
+            continue
+        field, text = q.get("field"), " ".join(str(q.get("text", "")).split())[:200]
+        if text and (field in allowed_fields(cats)):
+            questions.append({"field": field, "text": text, "options": strings(q.get("options"), 3)})
     fields = {"tags": 5, "category": 2, "color": 2, "accent": 2, "style": 1, "motif": 1, "game": 1,
               "anime": 1, "franchise": 1, "character": 1}
-    allowed = {q for c in cats for q in rules.QUESTIONS.get(c, [])} | {"tags", "category", "color", "accent"}
+    allowed = allowed_fields(cats)
     out = []
     for field, most in fields.items():
         v = d.get(field)
@@ -358,14 +372,15 @@ def suggest(picture, entry, ask):
     return out
 
 
-def analyse(data, entry, ask=ask, job="", index=None, suggestions=None):
+def analyse(data, entry, ask=ask, job="", index=None, suggestions=None, questions=None):
     """Ein Theme gründlich ansehen. Gibt Befunde wie tools/rules.py. `index` für die Duplikat-Suche,
-    `suggestions` sammelt Vorschläge für die Angaben."""
+    `suggestions` sammelt Vorschläge für die Angaben, `questions` Rückfragen."""
     r = detheme.check(data)
     if r.errors:
         return [rules.finding(rules.PROBLEM, "broken", r.errors[0])]
     F, P, U = rules.finding, rules.PROBLEM, rules.UNSURE
     out, baked, rest, art = [], [], [], None
+    name, named, who, work, sure = "", False, "", "", 0
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         pics = sorted((i for i in z.infolist() if i.filename.startswith("assets/")
                        and i.filename.rsplit(".", 1)[-1].lower() in detheme.IMAGE), key=lambda i: -i.file_size)
@@ -417,7 +432,7 @@ def analyse(data, entry, ask=ask, job="", index=None, suggestions=None):
                          for n, t in enumerate(foreign))
         out.append(F(U, "ai-text", f"Im Bild steht auf {rules.script_of(foreign) or 'einer anderen Sprache'}: {said}"[:400]))
     if suggestions is not None:
-        suggestions += suggest(to_png(preview), entry, ask)
+        suggestions += suggest(to_png(preview), entry, ask, questions)
     if see.get("figure") is True:
         known = rules.fold(" ".join([entry.get("title", ""), entry.get("description", ""), *(entry.get("tags") or []),
                                      *(v for v in (entry.get("details") or {}).values() if isinstance(v, str))]))
@@ -437,6 +452,9 @@ def analyse(data, entry, ask=ask, job="", index=None, suggestions=None):
         elif not named:
             out.append(F(U, "ai-character", "Eine Figur ist zu sehen, aber die KI erkennt sie nicht sicher"
                                             + (f" (Vermutung: „{name}“)" if name else "") + "."))
+    if see.get("figure") is True and questions is not None and name and not named and 30 <= sure < 85:
+        questions.insert(0, {"field": "character", "text": f"Ich sehe eine Figur. Ist das {name}? Ich bin zu {sure} % sicher.",
+                             "options": [who or work]})
     over = strings(see.get("overlap"), 5)
     if over:
         out.append(F(U, "ai-overlap", f"Texte wirken überdeckt: {rules._quote(over)}"))
@@ -500,11 +518,12 @@ def step(base, key, skip):
         raise
     index = refresh_index(base, key, skip)
     t = time.time()
-    ideas = []
-    found = analyse(data, job["entry"], job=job["job"], index=index, suggestions=ideas)
+    ideas, asked = [], []
+    found = analyse(data, job["entry"], job=job["job"], index=index, suggestions=ideas, questions=asked)
     server(base, key, "/api/worker/report", {"job": job["job"], "sha256": job["sha256"], "v": VERSION,
-                                             "findings": found, "suggestions": ideas})
-    print(time.strftime("%H:%M"), job["entry"].get("title", ""), f"– {len(found)} Befunde, {len(ideas)} Vorschläge, {time.time() - t:.0f} s", flush=True)
+                                             "findings": found, "suggestions": ideas,
+                                             "questions": asked[:3]})
+    print(time.strftime("%H:%M"), job["entry"].get("title", ""), f"– {len(found)} Befunde, {len(ideas)} Vorschläge, {len(asked)} Fragen, {time.time() - t:.0f} s", flush=True)
     return True
 
 
@@ -563,13 +582,15 @@ def main():
             with open(os.path.join(root, "meta", f"{tid}.json"), encoding="utf-8") as f:
                 entry = json.load(f)
             with open(os.path.join(root, "themes", f"{tid}.detheme"), "rb") as f:
-                ideas = []
-                found = analyse(f.read(), entry, job="p-" + tid, index=index, suggestions=ideas)
+                ideas, asked = [], []
+                found = analyse(f.read(), entry, job="p-" + tid, index=index, suggestions=ideas, questions=asked)
             print(f"{tid}:", "passt" if not found else "", flush=True)
             for x in found:
                 print("   ", "PROBLEM" if x["level"] == rules.PROBLEM else "unsicher", x["text"], flush=True)
             for x in ideas:
                 print("    Vorschlag", x["field"], "→", x["value"], flush=True)
+            for x in asked:
+                print("    Frage", x["field"], "→", x["text"], x["options"], flush=True)
         return
     try:
         run(a.server.rstrip("/"), a.einmal, a.pause)
