@@ -1,0 +1,37 @@
+{
+  "id": "orca-lighthouse",
+  "title": "Orca Lighthouse",
+  "author": "VeridonNetzwerk",
+  "description": "A watercolor orca around a lighthouse; three towers show the load.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "orca",
+    "lighthouse",
+    "watercolor",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "nature"
+  ],
+  "details": {
+    "color": "white",
+    "accent": "black"
+  },
+  "file": "themes/orca-lighthouse.detheme",
+  "preview": "previews/orca-lighthouse.png",
+  "size": 221685,
+  "sha256": "020160c764bf2a93ffc99f7015608ccedcacd2b94fb55022891206861831f5d7",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "4479f20988d1b257"
+}
