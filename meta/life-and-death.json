@@ -1,0 +1,37 @@
+{
+  "id": "life-and-death",
+  "title": "Life and Death",
+  "author": "VeridonNetzwerk",
+  "description": "A diagonal splits the display into Life with the clock and Death with your PC values.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "typography",
+    "gradient",
+    "flowers",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "minimal"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "pink"
+  },
+  "file": "themes/life-and-death.detheme",
+  "preview": "previews/life-and-death.png",
+  "size": 195956,
+  "sha256": "85476212fdc6c696114e98c6b7c852e95a4e6072055ea33c150ec042434f6fbd",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "09a4d75073f6d872"
+}
