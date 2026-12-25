@@ -1,0 +1,37 @@
+{
+  "id": "black-and-white-duel",
+  "title": "Black and White Duel",
+  "author": "VeridonNetzwerk",
+  "description": "The hour in the light, the minute in the dark, and a spear across both.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "duel",
+    "monochrome",
+    "minimal",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "minimal"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "white"
+  },
+  "file": "themes/black-and-white-duel.detheme",
+  "preview": "previews/black-and-white-duel.png",
+  "size": 230019,
+  "sha256": "62af4fd744ad3cf8813a7778883154c743ae73a4c35be430883e29f86cae3976",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "57c461935cf9e96b"
+}
