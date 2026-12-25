@@ -1,0 +1,41 @@
+{
+  "id": "emilia-violet",
+  "title": "Emilia – Violet",
+  "author": "VeridonNetzwerk",
+  "description": "Calm violet layout with a large white clock and three big numbers.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "Re:Zero",
+    "Emilia",
+    "violet",
+    "minimal",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "Re:Zero",
+    "character": "Emilia",
+    "color": "purple",
+    "accent": "white"
+  },
+  "file": "themes/emilia-violet.detheme",
+  "preview": "previews/emilia-violet.png",
+  "size": 335759,
+  "sha256": "72de01c1faedfff8696e17b24821533dab3561d108831f943a89256f8a068d3e",
+  "license": "CC-BY-4.0",
+  "ported_from": "Fan art, own theme layout",
+  "original_author": "TianZ",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "5e8af2d35064ccce"
+}
