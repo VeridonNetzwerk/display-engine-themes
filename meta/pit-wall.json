@@ -1,0 +1,34 @@
+{
+  "id": "pit-wall",
+  "title": "Pit Wall",
+  "author": "VeridonNetzwerk",
+  "description": "A race engineer's timing screen with sectors and tyre temps.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "racing",
+    "telemetry",
+    "timing",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "monitor",
+  "categories": [
+    "monitor",
+    "vehicles"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "purple"
+  },
+  "file": "themes/pit-wall.detheme",
+  "preview": "previews/pit-wall.png",
+  "size": 91392,
+  "sha256": "9d56fc7122514359eb9f3704f36a4d0c899aa2149be2d62e8c601cf0ef09af5f",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "6e9d6d795fff7a41"
+}
