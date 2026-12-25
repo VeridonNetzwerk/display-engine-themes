@@ -1,0 +1,40 @@
+{
+  "id": "tensura-sketchbook",
+  "title": "Tensura – Sketchbook",
+  "author": "VeridonNetzwerk",
+  "description": "A hand-drawn frame around the whole display with sketched load bars.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "That Time I Got Reincarnated a",
+    "Rimuru",
+    "sketch",
+    "group",
+    "friends",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "That Time I Got Reincarnated as a Slime",
+    "character": "Rimuru, Milim, Veldora, Ramiris",
+    "color": "white",
+    "accent": "orange"
+  },
+  "file": "themes/tensura-sketchbook.detheme",
+  "preview": "previews/tensura-sketchbook.png",
+  "size": 787603,
+  "sha256": "2f9d951657d1858bea72ceda29cdcc39b52b262ab14f5a1ea27dac805ab8d604",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "133436f2b9534832"
+}
