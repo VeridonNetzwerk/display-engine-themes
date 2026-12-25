@@ -1,0 +1,37 @@
+{
+  "id": "daijin-golden-eyes",
+  "title": "Daijin – Golden Eyes",
+  "author": "VeridonNetzwerk",
+  "description": "Daijin with two golden eyes as CPU and GPU dials and RAM as a slim line.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "Suzume",
+    "Daijin",
+    "cat",
+    "gold",
+    "system monitor",
+    "clock",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "Suzume",
+    "character": "Daijin",
+    "color": "dark brown",
+    "accent": "gold"
+  },
+  "file": "themes/daijin-golden-eyes.detheme",
+  "preview": "previews/daijin-golden-eyes.png",
+  "size": 431879,
+  "sha256": "68cbf2141ca3f22b27b48ff382b29a9fb5452a124705c7d40da2eed6e6cfa458",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "b5d47ff54901fc8b"
+}
