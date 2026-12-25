@@ -1,0 +1,38 @@
+{
+  "id": "wings-of-freedom",
+  "title": "Wings of Freedom",
+  "author": "VeridonNetzwerk",
+  "description": "The Survey Corps wings with three gas canisters for your PC values.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "Attack on Titan",
+    "Survey Corps",
+    "dark",
+    "emblem",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "Attack on Titan",
+    "color": "black",
+    "accent": "blue"
+  },
+  "file": "themes/wings-of-freedom.detheme",
+  "preview": "previews/wings-of-freedom.png",
+  "size": 324172,
+  "sha256": "e1f17c204d62500d4e17e4d7ba49f8c113d38fe02b17179a156c3567efc5207f",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "bd82e76c2722172a"
+}
