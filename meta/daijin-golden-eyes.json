@@ -24,7 +24,8 @@
     "anime": "Suzume",
     "character": "Daijin",
     "color": "dark brown",
-    "accent": "gold"
+    "accent": "gold",
+    "language": "none"
   },
   "file": "themes/daijin-golden-eyes.detheme",
   "preview": "previews/daijin-golden-eyes.png",

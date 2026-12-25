@@ -14,7 +14,8 @@
   "details": {
     "accent": "white",
     "color": "black, cyan",
-    "style": "clean"
+    "style": "clean",
+    "language": "none"
   },
   "file": "themes/teal-pulse.detheme",
   "preview": "previews/teal-pulse.png",

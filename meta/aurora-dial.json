@@ -14,7 +14,8 @@
   "details": {
     "accent": "purple, white",
     "color": "black, blue",
-    "style": "clean"
+    "style": "clean",
+    "language": "none"
   },
   "file": "themes/aurora-dial.detheme",
   "preview": "previews/aurora-dial.png",

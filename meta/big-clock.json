@@ -14,7 +14,8 @@
   "details": {
     "accent": "red, white",
     "color": "black, gray",
-    "style": "clean"
+    "style": "clean",
+    "language": "none"
   },
   "file": "themes/big-clock.detheme",
   "preview": "previews/big-clock.png",

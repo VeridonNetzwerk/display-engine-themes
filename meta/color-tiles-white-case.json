@@ -6,9 +6,7 @@
   "display": "",
   "width": 800,
   "height": 480,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "monitor",
   "categories": [
     "monitor"
@@ -16,7 +14,8 @@
   "details": {
     "accent": "blue, green",
     "color": "black, white",
-    "hardware": "TURZX"
+    "hardware": "TURZX",
+    "language": "en"
   },
   "file": "themes/color-tiles-white-case.detheme",
   "preview": "previews/color-tiles-white-case.png",

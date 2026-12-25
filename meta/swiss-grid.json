@@ -11,7 +11,6 @@
     "grid",
     "typography",
     "system monitor",
-    "English",
     "landscape"
   ],
   "category": "minimal",
@@ -20,7 +19,8 @@
   ],
   "details": {
     "color": "white",
-    "accent": "red"
+    "accent": "red",
+    "language": "none"
   },
   "file": "themes/swiss-grid.detheme",
   "preview": "previews/swiss-grid.png",

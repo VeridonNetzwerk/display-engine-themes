@@ -7,14 +7,14 @@
   "width": 480,
   "height": 1920,
   "tags": [
-    "English",
     "turzx"
   ],
   "category": "minimal",
   "details": {
     "accent": "black",
     "color": "white",
-    "style": "monochrome, clean"
+    "style": "monochrome, clean",
+    "language": "en"
   },
   "file": "themes/datasheet.detheme",
   "preview": "previews/datasheet.png",

@@ -12,7 +12,8 @@
   "category": "minimal",
   "details": {
     "color": "black, purple, pink",
-    "style": "clean"
+    "style": "clean",
+    "language": "none"
   },
   "file": "themes/synthwave-stack.detheme",
   "preview": "previews/synthwave-stack.png",

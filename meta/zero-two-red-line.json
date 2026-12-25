@@ -25,7 +25,8 @@
     "anime": "DARLING in the FRANXX",
     "character": "Zero Two",
     "color": "white",
-    "accent": "red"
+    "accent": "red",
+    "language": "none"
   },
   "file": "themes/zero-two-red-line.detheme",
   "preview": "previews/zero-two-red-line.png",

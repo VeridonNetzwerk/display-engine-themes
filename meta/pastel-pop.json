@@ -11,7 +11,8 @@
   ],
   "details": {
     "accent": "Hellblau, purple, white",
-    "color": "pink"
+    "color": "pink",
+    "language": "none"
   },
   "file": "themes/pastel-pop.detheme",
   "preview": "previews/pastel-pop.png",

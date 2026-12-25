@@ -16,7 +16,8 @@
     "accent": "red, blue",
     "character": "Stormtrooper",
     "color": "black, white",
-    "franchise": "Star Wars"
+    "franchise": "Star Wars",
+    "language": "none"
   },
   "file": "themes/stormtrooper-watch.detheme",
   "preview": "previews/stormtrooper-watch.png",

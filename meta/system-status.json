@@ -7,7 +7,6 @@
   "width": 480,
   "height": 320,
   "tags": [
-    "English",
     "NieR: Automata"
   ],
   "category": "gaming",
@@ -18,7 +17,8 @@
     "accent": "black",
     "character": "2B",
     "color": "beige, gray",
-    "game": "NieR: Automata"
+    "game": "NieR: Automata",
+    "language": "none"
   },
   "file": "themes/system-status.detheme",
   "preview": "previews/system-status.png",

@@ -7,7 +7,6 @@
   "width": 800,
   "height": 480,
   "tags": [
-    "English",
     "Dragon Ball"
   ],
   "category": "anime",
@@ -18,7 +17,8 @@
     "accent": "white, black",
     "anime": "Dragon Ball",
     "character": "Goku",
-    "color": "orange, green"
+    "color": "orange, green",
+    "language": "en"
   },
   "file": "themes/dragon-ball-split.detheme",
   "preview": "previews/dragon-ball-split.png",

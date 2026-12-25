@@ -13,7 +13,8 @@
   "details": {
     "accent": "white, gray",
     "color": "black",
-    "style": "monochrome"
+    "style": "monochrome",
+    "language": "none"
   },
   "file": "themes/monochrome-tide.detheme",
   "preview": "previews/monochrome-tide.png",

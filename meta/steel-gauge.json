@@ -6,16 +6,15 @@
   "display": "",
   "width": 320,
   "height": 480,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "monitor",
   "categories": [
     "monitor"
   ],
   "details": {
     "accent": "white, black",
-    "color": "gray, blue"
+    "color": "gray, blue",
+    "language": "en"
   },
   "file": "themes/steel-gauge.detheme",
   "preview": "previews/steel-gauge.png",

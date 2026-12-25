@@ -6,9 +6,7 @@
   "display": "",
   "width": 480,
   "height": 320,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "nature",
   "categories": [
     "nature"
@@ -16,7 +14,8 @@
   "details": {
     "accent": "white",
     "color": "blue, white",
-    "motif": "starry sky"
+    "motif": "starry sky",
+    "language": "none"
   },
   "file": "themes/starry-night-fields.detheme",
   "preview": "previews/starry-night-fields.png",

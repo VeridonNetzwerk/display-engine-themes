@@ -12,7 +12,8 @@
   "category": "anime",
   "details": {
     "anime": "Steins;Gate",
-    "character": "OSHMKUFA 2010"
+    "character": "OSHMKUFA 2010",
+    "language": "none"
   },
   "file": "themes/future-gadget-lab-system-monitor.detheme",
   "preview": "previews/future-gadget-lab-system-monitor.png",

@@ -7,7 +7,6 @@
   "width": 480,
   "height": 320,
   "tags": [
-    "English",
     "cute"
   ],
   "category": "anime",
@@ -18,7 +17,8 @@
     "accent": "magenta, pink",
     "anime": "My Dress-Up Darling",
     "character": "Marin Kitagawa",
-    "color": "white"
+    "color": "white",
+    "language": "en"
   },
   "file": "themes/marin-kitagawa.detheme",
   "preview": "previews/marin-kitagawa.png",

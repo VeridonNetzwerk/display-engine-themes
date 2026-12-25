@@ -14,7 +14,8 @@
   "details": {
     "accent": "black",
     "color": "magenta",
-    "style": "bold"
+    "style": "bold",
+    "language": "en"
   },
   "file": "themes/simple-purple-fall.detheme",
   "preview": "previews/simple-purple-fall.png",

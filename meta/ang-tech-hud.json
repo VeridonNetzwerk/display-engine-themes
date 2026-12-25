@@ -13,7 +13,8 @@
   ],
   "details": {
     "accent": "white, blue",
-    "color": "black, cyan"
+    "color": "black, cyan",
+    "language": "zh"
   },
   "file": "themes/ang-tech-hud.detheme",
   "preview": "previews/ang-tech-hud.png",

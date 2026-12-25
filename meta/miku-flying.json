@@ -6,9 +6,7 @@
   "display": "",
   "width": 800,
   "height": 480,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "anime",
   "categories": [
     "anime",
@@ -18,7 +16,8 @@
     "accent": "green, white",
     "artist": "Hatsune Miku",
     "character": "Hatsune Miku",
-    "color": "cyan, blue"
+    "color": "cyan, blue",
+    "language": "en"
   },
   "file": "themes/miku-flying.detheme",
   "preview": "previews/miku-flying.png",

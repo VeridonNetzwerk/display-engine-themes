@@ -132,7 +132,7 @@ CATEGORIES = {"gaming", "anime", "scifi", "film", "music", "seasonal", "monitor"
 MAX_CATEGORIES = 3
 LICENSES = ["CC-BY-4.0"]
 # Fragebogen beim Teilen, gleiche Schlüssel wie in der App (store.rs, QUESTIONS und COLORS).
-DETAIL_KEYS = {"game", "anime", "character", "franchise", "hardware", "style", "motif", "brand", "model",
+DETAIL_KEYS = {"language", "game", "anime", "character", "franchise", "hardware", "style", "motif", "brand", "model",
                "subject", "artist", "occasion", "color", "accent"}
 COLORS = {"black", "white", "red", "orange", "yellow", "green", "cyan", "blue", "purple", "pink", "magenta", "brown",
           "gray", "gold", "silver", "beige", "colorful"}
@@ -146,7 +146,9 @@ DETAIL_LABELS = {"game": "Spiel", "anime": "Anime", "character": "Figur / Objekt
                  "hardware": "Hardware", "style": "Stil", "motif": "Motiv", "brand": "Marke",
                  "model": "Modell", "subject": "Thema", "artist": "Künstler", "occasion": "Anlass",
                  "color": "Hauptfarben",
-                 "accent": "Akzentfarben"}
+                 "accent": "Akzentfarben", "language": "Sprache"}
+# Fragen, die es bei jeder Kategorie gibt.
+COMMON_KEYS = ["language", "color", "accent"]
 CATEGORY_LABELS = {"gaming": "Gaming", "anime": "Anime", "scifi": "Sci-Fi", "film": "Film & Serien",
                    "music": "Musik", "seasonal": "Saisonal", "monitor": "Systemmonitor",
                    "minimal": "Minimal", "nature": "Natur", "vehicles": "Fahrzeuge", "abstract": "Abstrakt",
@@ -495,6 +497,10 @@ class Reports:
         return n
 
 
+# Fassung der Prüfung (wie VERSION in tools/worker.py). Höher: alte Berichte gelten nicht mehr.
+AI_VERSION = 2
+
+
 class AiReports:
     """Berichte des Prüf-Workers in DATA_DIR/ai.json: Auftrag → {sha256, at, findings}. Auftrag ist
     „s-<Einreichung>“ oder „p-<Kennung>“. Ein Bericht gilt nur für genau diese Datei."""
@@ -510,16 +516,32 @@ class AiReports:
     def get(self, job, sha):
         with self.lock:
             r = self.data.get(job)
-            return r if r and r.get("sha256") == sha else None
+            # Berichte älterer Worker zählen nicht mehr: alles wird neu geprüft.
+            return r if r and r.get("sha256") == sha and r.get("v") == AI_VERSION else None
 
-    def put(self, job, sha, found, keep):
+    def suggestions(self):
+        with self.lock:
+            return {k: list(r["suggestions"]) for k, r in self.data.items()
+                    if r.get("v") == AI_VERSION and r.get("suggestions")}
+
+    def drop_suggestions(self, job):
+        with self.lock:
+            if job in self.data:
+                self.data[job].pop("suggestions", None)
+                self._write()
+
+    def _write(self):
+        tmp = self.path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(self.data, f, ensure_ascii=False)
+        os.replace(tmp, self.path)
+
+    def put(self, job, sha, found, keep, suggestions=(), version=None):
         with self.lock:
             self.data = {k: v for k, v in self.data.items() if k in keep}
-            self.data[job] = {"sha256": sha, "at": now_iso(), "findings": found}
-            tmp = self.path + ".tmp"
-            with open(tmp, "w", encoding="utf-8") as f:
-                json.dump(self.data, f, ensure_ascii=False)
-            os.replace(tmp, self.path)
+            self.data[job] = {"sha256": sha, "at": now_iso(), "findings": found, "v": version,
+                              "suggestions": list(suggestions)}
+            self._write()
 
 
 def worker_jobs():
@@ -641,6 +663,50 @@ def catalog_loop():
 WORKER_FIELDS = ("title", "description", "tags", "categories", "details")
 
 
+def clean_suggestions(raw):
+    """Vorschläge des Workers: {"field", "value"}; nur bekannte Felder und Werte."""
+    out = []
+    for x in raw if isinstance(raw, list) else []:
+        if not isinstance(x, dict) or not isinstance(x.get("value"), str):
+            continue
+        field, value = x.get("field"), clean(x["value"], 200)
+        if field == "tags":
+            value = ", ".join([clean(t, 30) for t in value.split(",") if t.strip()][:8])
+        elif field == "category":
+            value = ", ".join(clean_categories([c.strip() for c in value.split(",")]))
+        elif field in DETAIL_KEYS:
+            value = clean_details(json.dumps({field: value})).get(field, "")
+            if field in ("color", "accent"):  # nur Farben, die jeder kennt
+                value = ", ".join(v for v in detail_values(value) if v in COLOR_DE)
+            elif field == "language":
+                value = ", ".join(v for v in detail_values(value) if v in ruleslib.LANG_NAMES)
+        else:
+            continue
+        if value:
+            out.append({"field": field, "value": value})
+    return out[:10]
+
+
+def current_value(sub, field):
+    if field == "tags":
+        return ", ".join(sub.get("tags") or [])
+    if field == "category":
+        return ", ".join(cats_of(sub))
+    return (sub.get("details") or {}).get(field, "")
+
+
+def apply_suggestions(sub, chosen):
+    for x in chosen:
+        field, value = x["field"], x["value"]
+        if field == "tags":
+            sub["tags"] = [t.strip() for t in value.split(",") if t.strip()]
+        elif field == "category":
+            sub["categories"] = clean_categories(value.split(", "))
+            sub["category"] = sub["categories"][0] if sub["categories"] else ""
+        else:
+            sub["details"] = dict(sub.get("details") or {}, **{field: value})
+
+
 def clean_findings(raw):
     """Befunde des Workers: nur bekannte Stufen, kurze Texte. None: ungültig."""
     if not isinstance(raw, list) or len(raw) > 20:
@@ -729,13 +795,15 @@ def clean_details(raw):
             x = clean(x, 60)
             if k in ("color", "accent") and x:
                 x = color_key(x)
+            elif k == "language" and x:
+                x = ruleslib.language_key(x)
             if not x or fold(x) in seen:
                 continue
             seen.add(fold(x))
             vals.append(x)
         if vals:
             out[k] = ", ".join(vals[:MAX_VALUES])
-    return dict(list(out.items())[:8])
+    return dict(list(out.items())[:10])
 
 
 # ------------------------------------------------------------------------------- Bewertungen
@@ -950,7 +1018,7 @@ def news_of(sub, entries):
     out = [("Neue Kategorie", CATEGORY_LABELS[c]) for c in cats_of(sub) if c not in used]
     known = existing_answers(entries)
     for k, v in (sub.get("details") or {}).items():
-        if k in ("color", "accent") or not isinstance(v, str):
+        if k in COMMON_KEYS or not isinstance(v, str):
             continue
         for x in detail_values(v):
             if fold(x) not in known.get(k, {}):
@@ -1113,12 +1181,16 @@ def answer_stats(entries):
         for k, x in vals:
             if k in ("color", "accent"):
                 x = COLOR_DE.get(color_key(x), x)
+            elif k == "language":
+                x = ruleslib.LANG_NAMES.get(ruleslib.language_key(x), x)
             row = acc.setdefault(k, {}).setdefault(fold(x), [x, 0, 0])
             row[1] += 1
             row[2] += likes
     for c in COLOR_DE.values():
         for k in ("color", "accent"):
             acc.setdefault(k, {}).setdefault(fold(c), [c, 0, 0])
+    for name in ruleslib.LANG_NAMES.values():
+        acc.setdefault("language", {}).setdefault(fold(name), [name, 0, 0])
     out = {k: list(v.values()) for k, v in acc.items()}
     out["_rel"] = answer_parents(entries)
     return out
@@ -1136,7 +1208,7 @@ def answer_parents(entries):
         if not parents:
             continue
         for k, v in d.items():
-            if k in firsts or k in ("color", "accent"):
+            if k in firsts or k in COMMON_KEYS:
                 continue
             for x in detail_values(v):
                 s = rel.setdefault(k, {}).setdefault(fold(x), [])
@@ -1206,7 +1278,7 @@ def unassigned_answers(entries, groups):
         vals += [("tags", t) for t in e.get("tags", []) if isinstance(t, str)]
         for k, x in vals:
             f = termslib.fold(x)
-            if not f or f in owned or (k in ("color", "accent") and f in known_colors):
+            if not f or f in owned or k == "language" or (k in ("color", "accent") and f in known_colors):
                 continue
             row = acc.setdefault(f, [x, set(), set()])
             row[1].add(e.get("id", ""))
@@ -1649,6 +1721,38 @@ border:1px solid var(--line);border-radius:16px;padding:8px 10px 8px 16px;margin
 
 
 ADMIN_JS = r"""
+// „Angaben bearbeiten“ speichert von selbst. Beim Freigeben gehen die Felder zusätzlich mit.
+function autoSave() {
+  const form = document.querySelector("form.edit");
+  if (!form) return;
+  const note = document.createElement("p");
+  note.className = "muted small";
+  note.textContent = "Änderungen werden automatisch gespeichert.";
+  form.append(note);
+  form.querySelector("button.save")?.remove();
+  const state = () => new URLSearchParams(new FormData(form)).toString();
+  // Veröffentlichte Themes: jedes Speichern ist ein Commit, deshalb länger warten.
+  const wait = form.action.includes("/admin/theme/") ? 4000 : 800;
+  let saved = state(), seen = saved, since = Date.now(), busy = false;
+  setInterval(async () => {
+    const now = state();
+    if (now !== seen) { seen = now; since = Date.now(); if (now !== saved) note.textContent = "…"; return; }
+    if (busy || now === saved || Date.now() - since < wait) return;
+    busy = true;
+    try {
+      const r = await fetch(form.action, { method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: now });
+      if (!r.ok) throw new Error(r.status);
+      saved = now;
+      note.textContent = "Gespeichert ✓";
+    } catch {
+      note.textContent = "Speichern ging nicht, neuer Versuch …";
+      since = Date.now();
+    }
+    busy = false;
+  }, 300);
+}
+
 // Prüfmodus mit der Tastatur: Pfeile blättern, Esc beendet.
 function reviewKeys() {
   if (!document.getElementById("rquit")) return;
@@ -1664,6 +1768,7 @@ function reviewKeys() {
 document.addEventListener("DOMContentLoaded", () => {
   editForm();
   reviewKeys();
+  autoSave();
   const t = document.getElementById("done");
   if (!t) return;
   const q = document.getElementById("q"), st = document.getElementById("st"), n = document.getElementById("n");
@@ -2095,6 +2200,11 @@ def publish_flash(q):
             'wird im Hintergrund veröffentlicht. Du kannst direkt weitermachen.</span></div>')
 
 
+def suggest_badge():
+    n = len(AI_REPORTS.suggestions()) if AI_REPORTS else 0
+    return f'<span class="nb">{n}</span>' if n else ""
+
+
 def page(title, body, session=None, nav=""):
     """Seitenrahmen. Ohne Sitzung (Startseite, Fehler) steht der Inhalt in einer Karte in der Mitte."""
     right = ""
@@ -2109,6 +2219,7 @@ def page(title, body, session=None, nav=""):
             for k, h, t, i in (("list", "/admin", "Übersicht", "grid"),
                                ("done", "/admin?ansicht=entschieden", "Entschieden", "check"),
                                ("catalog", "/admin/katalog", "Katalog", "grid"),
+                               ("suggest", "/admin/vorschlaege", "Vorschläge" + suggest_badge(), "check"),
                                ("reports", "/admin/meldungen", "Meldungen" + report_badge(), "flag"),
                                ("terms", "/admin/begriffe", "Begriffe", "globe"))) + "</nav>"
         content = f"<main>{body}</main>"
@@ -2151,7 +2262,8 @@ def theme_texts(theme):
 def show_values(k, v):
     """Antworten zum Anzeigen: bekannte Farben deutsch."""
     vals = detail_values(v)
-    return ", ".join(COLOR_DE.get(x, x) for x in vals) if k in ("color", "accent") else ", ".join(vals)
+    names = COLOR_DE if k in ("color", "accent") else ruleslib.LANG_NAMES if k == "language" else {}
+    return ", ".join(names.get(x, x) for x in vals)
 
 
 def edit_box(sub, sid, c, action=""):
@@ -2169,9 +2281,9 @@ def edit_box(sub, sid, c, action=""):
     for q in QUESTIONS.values():
         keys += [k for k in q if k not in keys]
     fields = ""
-    for k in keys + ["color", "accent"]:
-        cats = " ".join(c for c, q in QUESTIONS.items() if k in q) if k not in ("color", "accent") else "*"
-        shown = k in ("color", "accent") or any(c in cats.split() for c in chosen)
+    for k in keys + COMMON_KEYS:
+        cats = " ".join(c for c, q in QUESTIONS.items() if k in q) if k not in COMMON_KEYS else "*"
+        shown = k in COMMON_KEYS or any(c in cats.split() for c in chosen)
         fields += (f'<div class="tagf" data-key="{k}" data-max="{MAX_VALUES}" data-cats="{cats}"{"" if shown else " hidden"}>'
                    f'<label class="small muted">{esc(DETAIL_LABELS.get(k, k))}</label>'
                    f'<input type="text" class="tagval" name="d_{k}" maxlength="400" '
@@ -2192,8 +2304,8 @@ def edit_box(sub, sid, c, action=""):
             '<p class="ferr" hidden></p>'
             + ('<p class="muted small" style="margin:0">Das Theme ist schon veröffentlicht: Speichern ändert '
                'seinen Eintrag im Katalog (meta/), der Katalog wird danach automatisch neu gebaut.</p>'
-               '<button class="ok wide">Speichern und im Katalog ändern</button>' if sub["status"] == "approved"
-               else '<button class="wide">Speichern</button>') + '</form></div>')
+               '<button class="ok wide save">Speichern und im Katalog ändern</button>' if sub["status"] == "approved"
+               else '<button class="wide save">Speichern</button>') + '</form></div>')
 
 
 REJECT_HINTS = ["Fremde Bilder oder Videos ohne Erlaubnis", "Vorschau passt nicht zum Theme",
@@ -2246,7 +2358,7 @@ def apply_edit(sub, f):
     cats = clean_categories([k for k in CATEGORY_LABELS if f.get("cat_" + k)])
     sub["categories"] = cats
     sub["category"] = cats[0] if cats else ""
-    keys = questions_of(cats) + ["color", "accent"]
+    keys = questions_of(cats) + COMMON_KEYS
     sub["details"] = clean_details(json.dumps({k: f.get("d_" + k, "") for k in keys}))
 
 
@@ -2414,6 +2526,21 @@ def drop_size_suffixes(store):
         if x["status"] == "pending" and new != title:
             x["title"] = new
             store.save(x)
+
+
+def add_languages(store):
+    """Wartende Einreichungen ohne Angabe zur Sprache bekommen sie aus ihren festen Texten."""
+    for x in store.all():
+        if x["status"] != "pending" or (x.get("details") or {}).get("language"):
+            continue
+        try:
+            with zipfile.ZipFile(store.theme_path(x["id"])) as z:
+                theme = json.loads(z.read("theme.json").decode("utf-8-sig"))
+        except (OSError, KeyError, ValueError, zipfile.BadZipFile):
+            continue
+        x["details"] = dict(x.get("details") or {}, language=ruleslib.static_language(theme))
+        x["tags"] = [t for t in x.get("tags") or [] if fold(t) not in {fold(t) for t in ruleslib.LANG_TAGS}]
+        store.save(x)
 
 
 def ban_until(b):
@@ -2589,6 +2716,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.redirect("/admin/login")
             if p in ("/admin", "/admin/"):
                 return self.admin_list(s, q)
+            if p == "/admin/vorschlaege":
+                return self.admin_suggestions(s)
             if p == "/admin/meldungen":
                 return self.admin_reports(s)
             if p == "/admin/begriffe":
@@ -2650,6 +2779,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.admin_report_action(s, p.rsplit("/", 1)[1], f)
             if p in ("/admin/begriffe/zuordnen", "/admin/begriffe/speichern", "/admin/begriffe/loeschen"):
                 return self.admin_terms_action(s, p.rsplit("/", 1)[1], f)
+            if p == "/admin/vorschlag":
+                return self.admin_suggestion_action(s, f)
             if p == "/admin/entsperren":
                 b = STORE.unban(f.get("uid", ""))
                 if b:
@@ -2703,9 +2834,11 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, KeyError, TypeError, RecursionError):
             return self.error(400, "bad_report")
         jobs = {j: e.get("sha256") for j, e in worker_jobs()}
+        suggestions = clean_suggestions(body.get("suggestions"))
+        version = body.get("v")
         if found is None or not isinstance(job, str) or not sha or jobs.get(job) != sha:
             return self.error(400, "bad_report")
-        AI_REPORTS.put(job, sha, found, jobs)
+        AI_REPORTS.put(job, sha, found, jobs, suggestions, version)
         self.json(201, {"ok": True})
 
     # ---------- API für Display Engine
@@ -2886,7 +3019,7 @@ class Handler(BaseHTTPRequestHandler):
             categories = clean_categories([h("X-DE-Category")])
         category = categories[0] if categories else ""
         if categories:  # nur Antworten auf Fragen, die es in diesen Kategorien gibt
-            allowed = questions_of(categories) + ["color", "accent"]
+            allowed = questions_of(categories) + COMMON_KEYS
             details = {k: v for k, v in details.items() if k in allowed}
         lic = h("X-DE-License")
         if not title:
@@ -2898,6 +3031,8 @@ class Handler(BaseHTTPRequestHandler):
             log("abgelehnt (Prüfung):", user["login"], r.errors[:3])
             return self.error(422, "invalid", details=r.errors[:20])
         meta = r.theme.get("meta") or {}
+        if not details.get("language"):
+            details["language"] = ruleslib.static_language(r.theme)
         canvas = r.theme.get("canvas") or {}
         # Umgewandelt? Die Angabe im Theme zählt, die App schickt sie zusätzlich mit.
         origin = clean(h("X-DE-Origin"), 100) or (clean(meta["origin"], 100) if isinstance(meta.get("origin"), str) else "")
@@ -3118,6 +3253,78 @@ class Handler(BaseHTTPRequestHandler):
             if (STORE.get(x) or {}).get("status") == "pending":
                 return f"/admin/s/{x}{flash}"
         return f"/admin{flash}"
+
+    def suggestion_target(self, job, fresh=False):
+        """(Theme in der Form einer Einreichung, Bildadresse, Seite) zu einem Auftrag oder None."""
+        if job.startswith("s-"):
+            sub = STORE.get(job[2:])
+            if not sub or sub["status"] != "pending":
+                return None
+            return sub, f"/admin/s/{sub['id']}/file?name=preview.png", f"/admin/s/{sub['id']}"
+        tid = job[2:]
+        if fresh:
+            sub = self.catalog_sub(tid)
+        else:
+            entry = next((e for e in published_cached() if e.get("id") == tid), None)
+            sub = entry and dict(entry, theme_id=tid, status="approved")
+        return (sub, raw_url(sub.get("preview", "")), f"/admin/theme/{tid}") if sub else None
+
+    def admin_suggestions(self, s):
+        c = f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">'
+        cards = []
+        for job, items in AI_REPORTS.suggestions().items():
+            target = self.suggestion_target(job)
+            if not target:
+                continue
+            sub, img, link = target
+            rows = ""
+            for i, x in enumerate(items):
+                field = x["field"]
+                old = current_value(sub, field)
+                new = x["value"]
+                if field == "category":
+                    old, new = (", ".join(CATEGORY_LABELS.get(k, k) for k in v.split(", ") if k) for v in (old, new))
+                elif field != "tags":
+                    old, new = show_values(field, old), show_values(field, new)
+                if old == new:
+                    continue
+                label = {"tags": "Stichwörter", "category": "Kategorie"}.get(field, DETAIL_LABELS.get(field, field))
+                rows += (f'<label class="check"><input type="checkbox" name="s_{i}" value="1" checked><span>'
+                         f'<b>{esc(label)}</b>: <span class="muted">{esc(old or "–")}</span> → {esc(new)}</span></label>')
+            if not rows:
+                continue
+            cards.append(f'<form class="rcard" method="post" action="/admin/vorschlag">{c}'
+                         f'<input type="hidden" name="job" value="{esc(job)}">'
+                         f'<a class="tmb big" href="{link}"><img loading="lazy" src="{esc(img)}" alt=""></a>'
+                         f'<div class="rmain"><div class="rhead"><b>{esc(sub.get("title", ""))}</b></div>{rows}'
+                         '<div class="racts"><button class="ok" name="act" value="take">Übernehmen</button>'
+                         '<button class="ghost" name="act" value="drop">Ignorieren</button></div></div></form>')
+        body = ('<h2>Vorschläge des Workers</h2><p class="muted">Angehakte Änderungen werden übernommen. '
+                'Ein Stichwort, das danach kein Theme mehr hat, verschwindet von selbst aus den Filtern.</p>'
+                + ("".join(cards) or '<div class="empty"><i>✓</i><b>Nichts offen</b></div>'))
+        self.html(200, page("Vorschläge", body, s, "suggest"))
+
+    def admin_suggestion_action(self, s, f):
+        job = f.get("job", "")
+        items = AI_REPORTS.suggestions().get(job)
+        if items and f.get("act") == "take":
+            chosen = [x for i, x in enumerate(items) if f.get(f"s_{i}")]
+            target = self.suggestion_target(job, fresh=True)
+            if target and chosen:
+                sub = dict(target[0])
+                apply_suggestions(sub, chosen)
+                if job.startswith("p-"):
+                    try:
+                        update_meta(sub, s["login"])
+                    except (GitHubError, OSError, KeyError, ValueError) as e:
+                        log("Vorschlag nicht gespeichert:", job, e)
+                        return self.html(409, page("Fehler", f"<p>Ändern im Katalog ging nicht: {esc(e)}</p>"
+                                                             "<p><a href='/admin/vorschlaege'>Zurück</a></p>", s))
+                else:
+                    STORE.save(sub)
+                log("Vorschlag übernommen:", job, "von", s["login"])
+        AI_REPORTS.drop_suggestions(job)
+        self.redirect("/admin/vorschlaege")
 
     def admin_reports(self, s):
         reps = REPORTS.all()
@@ -3615,6 +3822,7 @@ def main():
     EXTRACTS = Extracts(CFG.data)
     drop_false_origin(STORE)
     drop_size_suffixes(STORE)
+    add_languages(STORE)
     for x in STORE.all():
         if x["status"] == "publishing":
             log("Freigabe unterbrochen (Neustart), wartet wieder:", x["id"])

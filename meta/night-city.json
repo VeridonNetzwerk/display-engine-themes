@@ -13,7 +13,8 @@
   "details": {
     "character": "V",
     "color": "black, yellow",
-    "game": "Cyberpunk 2077"
+    "game": "Cyberpunk 2077",
+    "language": "none"
   },
   "file": "themes/night-city.detheme",
   "preview": "previews/night-city.png",

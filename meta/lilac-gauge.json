@@ -16,7 +16,8 @@
   "details": {
     "accent": "white",
     "color": "purple, pink",
-    "style": "pastel, clean"
+    "style": "pastel, clean",
+    "language": "none"
   },
   "file": "themes/lilac-gauge.detheme",
   "preview": "previews/lilac-gauge.png",

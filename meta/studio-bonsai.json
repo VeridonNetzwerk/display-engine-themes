@@ -8,11 +8,9 @@
   "height": 462,
   "tags": [
     "bonsai",
-    "japanese",
     "photo",
     "light",
     "system monitor",
-    "English",
     "landscape"
   ],
   "category": "minimal",
@@ -22,7 +20,8 @@
   ],
   "details": {
     "color": "white",
-    "accent": "green"
+    "accent": "green",
+    "language": "none"
   },
   "file": "themes/studio-bonsai.detheme",
   "preview": "previews/studio-bonsai.png",

@@ -26,7 +26,8 @@
     "anime": "Cyberpunk: Edgerunners",
     "character": "Lucy, David Martinez",
     "color": "black",
-    "accent": "cyan"
+    "accent": "cyan",
+    "language": "none"
   },
   "file": "themes/edgerunners-reach.detheme",
   "preview": "previews/edgerunners-reach.png",

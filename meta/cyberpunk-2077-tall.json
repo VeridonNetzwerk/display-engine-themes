@@ -19,7 +19,8 @@
     "accent": "cyan, red",
     "character": "V",
     "color": "black, yellow",
-    "game": "Cyberpunk 2077"
+    "game": "Cyberpunk 2077",
+    "language": "none"
   },
   "file": "themes/cyberpunk-2077-tall.detheme",
   "preview": "previews/cyberpunk-2077-tall.png",

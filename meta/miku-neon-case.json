@@ -6,9 +6,7 @@
   "display": "",
   "width": 800,
   "height": 480,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "anime",
   "categories": [
     "anime",
@@ -18,7 +16,8 @@
     "accent": "cyan, pink",
     "artist": "Hatsune Miku",
     "character": "Hatsune Miku",
-    "color": "purple, orange"
+    "color": "purple, orange",
+    "language": "en"
   },
   "file": "themes/miku-neon-case.detheme",
   "preview": "previews/miku-neon-case.png",

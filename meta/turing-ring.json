@@ -13,7 +13,8 @@
   ],
   "details": {
     "accent": "cyan",
-    "color": "black, cyan"
+    "color": "black, cyan",
+    "language": "none"
   },
   "file": "themes/turing-ring.detheme",
   "preview": "previews/turing-ring.png",

@@ -7,7 +7,6 @@
   "width": 320,
   "height": 480,
   "tags": [
-    "English",
     "turzx"
   ],
   "category": "monitor",
@@ -17,7 +16,8 @@
   "details": {
     "accent": "white",
     "color": "black, red",
-    "hardware": "MSI"
+    "hardware": "MSI",
+    "language": "en"
   },
   "file": "themes/dragon-forge.detheme",
   "preview": "previews/dragon-forge.png",

@@ -6,9 +6,7 @@
   "display": "",
   "width": 1920,
   "height": 480,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "minimal",
   "categories": [
     "minimal"
@@ -16,7 +14,8 @@
   "details": {
     "accent": "blue, red",
     "color": "black, gray",
-    "style": "dark"
+    "style": "dark",
+    "language": "en"
   },
   "file": "themes/pixel-dark-grid.detheme",
   "preview": "previews/pixel-dark-grid.png",

@@ -14,7 +14,6 @@
     "poster",
     "system monitor",
     "clock",
-    "English",
     "music",
     "landscape"
   ],
@@ -26,7 +25,8 @@
     "anime": "Re:Zero",
     "character": "Rem",
     "color": "blue",
-    "accent": "pink"
+    "accent": "pink",
+    "language": "none"
   },
   "file": "themes/rem-electric-blue.detheme",
   "preview": "previews/rem-electric-blue.png",

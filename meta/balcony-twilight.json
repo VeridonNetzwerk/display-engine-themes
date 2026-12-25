@@ -7,7 +7,6 @@
   "width": 800,
   "height": 480,
   "tags": [
-    "English",
     "city"
   ],
   "category": "anime",
@@ -16,7 +15,8 @@
   ],
   "details": {
     "accent": "pink, orange",
-    "color": "white, gray"
+    "color": "white, gray",
+    "language": "en"
   },
   "file": "themes/balcony-twilight.detheme",
   "preview": "previews/balcony-twilight.png",

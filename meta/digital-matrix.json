@@ -6,16 +6,15 @@
   "display": "",
   "width": 800,
   "height": 480,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "monitor",
   "categories": [
     "monitor"
   ],
   "details": {
     "accent": "yellow, blue",
-    "color": "black"
+    "color": "black",
+    "language": "none"
   },
   "file": "themes/digital-matrix.detheme",
   "preview": "previews/digital-matrix.png",

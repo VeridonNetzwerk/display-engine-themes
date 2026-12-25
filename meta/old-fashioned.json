@@ -6,16 +6,15 @@
   "display": "",
   "width": 800,
   "height": 480,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "monitor",
   "categories": [
     "monitor"
   ],
   "details": {
     "accent": "black",
-    "color": "green"
+    "color": "green",
+    "language": "none"
   },
   "file": "themes/old-fashioned.detheme",
   "preview": "previews/old-fashioned.png",

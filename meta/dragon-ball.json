@@ -13,7 +13,8 @@
   "details": {
     "anime": "Dragon Ball",
     "character": "Goku",
-    "color": "blue, green, orange, pink"
+    "color": "blue, green, orange, pink",
+    "language": "none"
   },
   "file": "themes/dragon-ball.detheme",
   "preview": "previews/dragon-ball.png",

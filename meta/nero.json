@@ -6,9 +6,7 @@
   "display": "",
   "width": 480,
   "height": 320,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "monitor",
   "categories": [
     "monitor"
@@ -16,7 +14,8 @@
   "details": {
     "accent": "gray",
     "color": "black, white",
-    "hardware": "ROG (ASUS)"
+    "hardware": "ROG (ASUS)",
+    "language": "none"
   },
   "file": "themes/nero.detheme",
   "preview": "previews/nero.png",

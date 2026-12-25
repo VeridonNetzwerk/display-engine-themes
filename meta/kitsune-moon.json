@@ -13,7 +13,6 @@
     "sakura",
     "system monitor",
     "clock",
-    "English",
     "music",
     "landscape"
   ],
@@ -24,7 +23,8 @@
   ],
   "details": {
     "color": "black",
-    "accent": "pink"
+    "accent": "pink",
+    "language": "none"
   },
   "file": "themes/kitsune-moon.detheme",
   "preview": "previews/kitsune-moon.png",

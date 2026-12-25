@@ -15,7 +15,8 @@
   "details": {
     "accent": "orange, white",
     "color": "black, cyan",
-    "hardware": "TUF (ASUS)"
+    "hardware": "TUF (ASUS)",
+    "language": "none"
   },
   "file": "themes/tuf-energy-ring.detheme",
   "preview": "previews/tuf-energy-ring.png",

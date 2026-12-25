@@ -13,7 +13,8 @@
   "details": {
     "character": "Ghost",
     "color": "black, green",
-    "game": "Call of Duty"
+    "game": "Call of Duty",
+    "language": "none"
   },
   "file": "themes/task-force-141.detheme",
   "preview": "previews/task-force-141.png",

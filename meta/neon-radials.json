@@ -14,7 +14,8 @@
   "details": {
     "accent": "green, red",
     "color": "black",
-    "style": "neon, bold"
+    "style": "neon, bold",
+    "language": "none"
   },
   "file": "themes/neon-radials.detheme",
   "preview": "previews/neon-radials.png",

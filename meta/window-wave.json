@@ -12,7 +12,6 @@
     "minimal",
     "system monitor",
     "clock",
-    "English",
     "music",
     "landscape"
   ],
@@ -25,7 +24,8 @@
     "character": "Osage-chan",
     "artist": "Osage-chan",
     "color": "gray",
-    "accent": "white"
+    "accent": "white",
+    "language": "none"
   },
   "file": "themes/window-wave.detheme",
   "preview": "previews/window-wave.png",

@@ -22,7 +22,8 @@
   ],
   "details": {
     "color": "gray",
-    "accent": "pink"
+    "accent": "pink",
+    "language": "none"
   },
   "file": "themes/pixel-cat-status.detheme",
   "preview": "previews/pixel-cat-status.png",

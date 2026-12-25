@@ -6,9 +6,7 @@
   "display": "",
   "width": 480,
   "height": 480,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "nature",
   "categories": [
     "nature"
@@ -16,7 +14,8 @@
   "details": {
     "accent": "black",
     "color": "gray, white",
-    "motif": "mountains"
+    "motif": "mountains",
+    "language": "none"
   },
   "file": "themes/summit-frost.detheme",
   "preview": "previews/summit-frost.png",

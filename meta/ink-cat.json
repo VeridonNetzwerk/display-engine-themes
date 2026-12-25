@@ -13,7 +13,6 @@
     "painting",
     "system monitor",
     "clock",
-    "English",
     "music",
     "landscape"
   ],
@@ -24,7 +23,8 @@
   ],
   "details": {
     "color": "white",
-    "accent": "red"
+    "accent": "red",
+    "language": "none"
   },
   "file": "themes/ink-cat.detheme",
   "preview": "previews/ink-cat.png",

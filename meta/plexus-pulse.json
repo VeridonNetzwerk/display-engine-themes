@@ -6,9 +6,7 @@
   "display": "",
   "width": 800,
   "height": 480,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "scifi",
   "categories": [
     "scifi",
@@ -17,7 +15,8 @@
   "details": {
     "accent": "white, pink",
     "color": "purple, black",
-    "style": "neon"
+    "style": "neon",
+    "language": "en"
   },
   "file": "themes/plexus-pulse.detheme",
   "preview": "previews/plexus-pulse.png",

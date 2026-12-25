@@ -14,7 +14,6 @@
     "magazine",
     "system monitor",
     "clock",
-    "English",
     "music",
     "landscape"
   ],
@@ -26,7 +25,8 @@
     "anime": "Oshi no Ko",
     "character": "Kana Arima",
     "color": "off white",
-    "accent": "crimson"
+    "accent": "crimson",
+    "language": "en"
   },
   "file": "themes/oshi-no-ko-ruby-red-657bc6.detheme",
   "preview": "previews/oshi-no-ko-ruby-red-657bc6.png",

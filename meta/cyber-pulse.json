@@ -7,7 +7,6 @@
   "width": 1920,
   "height": 480,
   "tags": [
-    "English",
     "Cyberpunk 2077"
   ],
   "category": "gaming",
@@ -19,7 +18,8 @@
     "accent": "cyan, yellow",
     "character": "V",
     "color": "cyan, yellow",
-    "game": "Cyberpunk 2077"
+    "game": "Cyberpunk 2077",
+    "language": "en"
   },
   "file": "themes/cyber-pulse.detheme",
   "preview": "previews/cyber-pulse.png",

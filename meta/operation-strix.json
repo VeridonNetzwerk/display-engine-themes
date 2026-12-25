@@ -17,7 +17,8 @@
     "accent": "black, white",
     "anime": "Spy x Family",
     "character": "Anya",
-    "color": "pink"
+    "color": "pink",
+    "language": "none"
   },
   "file": "themes/operation-strix.detheme",
   "preview": "previews/operation-strix.png",

@@ -16,7 +16,8 @@
   "details": {
     "accent": "white, blue",
     "color": "cyan, pink",
-    "style": "watercolor, glassmorphism"
+    "style": "watercolor, glassmorphism",
+    "language": "none"
   },
   "file": "themes/aquarell-tide.detheme",
   "preview": "previews/aquarell-tide.png",

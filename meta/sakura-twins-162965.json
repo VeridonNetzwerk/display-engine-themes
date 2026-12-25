@@ -7,7 +7,6 @@
   "width": 800,
   "height": 480,
   "tags": [
-    "English",
     "cherry blossoms"
   ],
   "category": "anime",
@@ -16,7 +15,8 @@
   ],
   "details": {
     "accent": "green, magenta",
-    "color": "pink, white"
+    "color": "pink, white",
+    "language": "en"
   },
   "file": "themes/sakura-twins-162965.detheme",
   "preview": "previews/sakura-twins-162965.png",

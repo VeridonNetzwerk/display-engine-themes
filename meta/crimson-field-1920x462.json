@@ -13,7 +13,6 @@
     "scenery",
     "system monitor",
     "clock",
-    "English",
     "music",
     "landscape"
   ],
@@ -25,7 +24,8 @@
     "anime": "86: Eighty Six",
     "character": "Shinei Nouzen",
     "color": "black",
-    "accent": "red"
+    "accent": "red",
+    "language": "none"
   },
   "file": "themes/crimson-field-1920x462.detheme",
   "preview": "previews/crimson-field-1920x462.png",

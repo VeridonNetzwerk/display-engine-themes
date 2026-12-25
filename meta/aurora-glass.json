@@ -16,7 +16,8 @@
   "details": {
     "accent": "white, gray",
     "color": "green, Dunkelblau",
-    "motif": "northern lights, lake, starry sky"
+    "motif": "northern lights, lake, starry sky",
+    "language": "none"
   },
   "file": "themes/aurora-glass.detheme",
   "preview": "previews/aurora-glass.png",

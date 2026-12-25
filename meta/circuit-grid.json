@@ -7,7 +7,6 @@
   "width": 800,
   "height": 480,
   "tags": [
-    "English",
     "circuit board"
   ],
   "category": "monitor",
@@ -16,7 +15,8 @@
   ],
   "details": {
     "accent": "yellow, colorful",
-    "color": "black"
+    "color": "black",
+    "language": "en"
   },
   "file": "themes/circuit-grid.detheme",
   "preview": "previews/circuit-grid.png",

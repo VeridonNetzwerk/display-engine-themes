@@ -11,7 +11,6 @@
     "contour",
     "video",
     "system monitor",
-    "English",
     "landscape"
   ],
   "category": "nature",
@@ -21,7 +20,8 @@
   ],
   "details": {
     "color": "green",
-    "accent": "beige"
+    "accent": "beige",
+    "language": "none"
   },
   "file": "themes/contour-lines.detheme",
   "preview": "previews/contour-lines.png",

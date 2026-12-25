@@ -14,7 +14,6 @@
     "monochrome",
     "system monitor",
     "clock",
-    "English",
     "music",
     "landscape"
   ],
@@ -26,7 +25,8 @@
     "game": "Hollow Knight",
     "character": "Knight",
     "color": "white",
-    "accent": "black"
+    "accent": "black",
+    "language": "none"
   },
   "file": "themes/hollow-echo.detheme",
   "preview": "previews/hollow-echo.png",

@@ -14,7 +14,8 @@
     "accent": "blue, white",
     "character": "Ranni",
     "color": "Dunkelblau",
-    "game": "Elden Ring"
+    "game": "Elden Ring",
+    "language": "none"
   },
   "file": "themes/age-of-stars.detheme",
   "preview": "previews/age-of-stars.png",

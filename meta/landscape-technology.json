@@ -6,9 +6,7 @@
   "display": "",
   "width": 480,
   "height": 320,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "monitor",
   "categories": [
     "monitor"
@@ -16,7 +14,8 @@
   "details": {
     "accent": "purple, blue",
     "color": "gray, black",
-    "hardware": "Intel, ROG (ASUS)"
+    "hardware": "Intel, ROG (ASUS)",
+    "language": "none"
   },
   "file": "themes/landscape-technology.detheme",
   "preview": "previews/landscape-technology.png",

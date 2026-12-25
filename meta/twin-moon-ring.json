@@ -23,7 +23,8 @@
   ],
   "details": {
     "color": "gray",
-    "accent": "coral"
+    "accent": "coral",
+    "language": "none"
   },
   "file": "themes/twin-moon-ring.detheme",
   "preview": "previews/twin-moon-ring.png",

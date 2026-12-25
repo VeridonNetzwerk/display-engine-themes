@@ -6,9 +6,7 @@
   "display": "",
   "width": 160,
   "height": 80,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "minimal",
   "categories": [
     "minimal"
@@ -16,7 +14,8 @@
   "details": {
     "accent": "yellow, green",
     "color": "black",
-    "style": "retro"
+    "style": "retro",
+    "language": "en"
   },
   "file": "themes/retro-gauge.detheme",
   "preview": "previews/retro-gauge.png",

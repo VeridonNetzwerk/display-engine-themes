@@ -16,7 +16,8 @@
   "details": {
     "accent": "white",
     "color": "red, orange",
-    "style": "watercolor, glassmorphism"
+    "style": "watercolor, glassmorphism",
+    "language": "none"
   },
   "file": "themes/aquarell-ember.detheme",
   "preview": "previews/aquarell-ember.png",

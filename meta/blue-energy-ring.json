@@ -13,7 +13,8 @@
   ],
   "details": {
     "accent": "white",
-    "color": "blue, cyan"
+    "color": "blue, cyan",
+    "language": "none"
   },
   "file": "themes/blue-energy-ring.detheme",
   "preview": "previews/blue-energy-ring.png",

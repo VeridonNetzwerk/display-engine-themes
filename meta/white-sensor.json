@@ -6,16 +6,15 @@
   "display": "",
   "width": 800,
   "height": 480,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "monitor",
   "categories": [
     "monitor"
   ],
   "details": {
     "accent": "orange, purple",
-    "color": "white, gray"
+    "color": "white, gray",
+    "language": "none"
   },
   "file": "themes/white-sensor.detheme",
   "preview": "previews/white-sensor.png",

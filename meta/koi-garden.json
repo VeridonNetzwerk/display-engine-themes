@@ -13,7 +13,6 @@
     "video",
     "photo",
     "system monitor",
-    "English",
     "landscape"
   ],
   "category": "nature",
@@ -22,7 +21,8 @@
   ],
   "details": {
     "color": "gray",
-    "accent": "orange"
+    "accent": "orange",
+    "language": "none"
   },
   "file": "themes/koi-garden.detheme",
   "preview": "previews/koi-garden.png",

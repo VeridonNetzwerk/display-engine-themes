@@ -13,7 +13,8 @@
   "details": {
     "accent": "purple, gray, white",
     "color": "Dunkelgrau",
-    "hardware": "Intel, ROG (ASUS)"
+    "hardware": "Intel, ROG (ASUS)",
+    "language": "none"
   },
   "file": "themes/graphite.detheme",
   "preview": "previews/graphite.png",

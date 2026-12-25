@@ -7,7 +7,6 @@
   "width": 480,
   "height": 1920,
   "tags": [
-    "English",
     "turzx"
   ],
   "category": "monitor",
@@ -17,7 +16,8 @@
   "details": {
     "accent": "gray, white",
     "color": "Dunkelgrau",
-    "hardware": "Intel, ROG (ASUS), AMD"
+    "hardware": "Intel, ROG (ASUS), AMD",
+    "language": "en"
   },
   "file": "themes/graphite-vertical.detheme",
   "preview": "previews/graphite-vertical.png",

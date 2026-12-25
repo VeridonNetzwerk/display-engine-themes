@@ -6,16 +6,15 @@
   "display": "",
   "width": 320,
   "height": 480,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "scifi",
   "categories": [
     "scifi"
   ],
   "details": {
     "accent": "white",
-    "color": "cyan, black"
+    "color": "cyan, black",
+    "language": "none"
   },
   "file": "themes/info-matrix-vertical.detheme",
   "preview": "previews/info-matrix-vertical.png",

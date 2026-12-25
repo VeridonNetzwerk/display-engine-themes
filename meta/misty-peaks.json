@@ -6,9 +6,7 @@
   "display": "",
   "width": 480,
   "height": 480,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "nature",
   "categories": [
     "nature"
@@ -16,7 +14,8 @@
   "details": {
     "accent": "gray",
     "color": "blue, white",
-    "motif": "mountains, forest"
+    "motif": "mountains, forest",
+    "language": "none"
   },
   "file": "themes/misty-peaks.detheme",
   "preview": "previews/misty-peaks.png",

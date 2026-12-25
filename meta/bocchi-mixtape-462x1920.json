@@ -14,7 +14,6 @@
     "light",
     "system monitor",
     "clock",
-    "English",
     "music",
     "portrait"
   ],
@@ -26,7 +25,8 @@
     "color": "light gray",
     "accent": "pink",
     "anime": "Bocchi the Rock!",
-    "character": "Hitori Gotoh"
+    "character": "Hitori Gotoh",
+    "language": "en"
   },
   "file": "themes/bocchi-mixtape-462x1920.detheme",
   "preview": "previews/bocchi-mixtape-462x1920.png",

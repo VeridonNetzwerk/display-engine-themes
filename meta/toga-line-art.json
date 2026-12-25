@@ -25,7 +25,8 @@
     "anime": "My Hero Academia",
     "character": "Himiko Toga",
     "color": "black",
-    "accent": "yellow"
+    "accent": "yellow",
+    "language": "none"
   },
   "file": "themes/toga-line-art.detheme",
   "preview": "previews/toga-line-art.png",

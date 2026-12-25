@@ -17,7 +17,8 @@
     "accent": "white, gray",
     "character": "Batman",
     "color": "black, red",
-    "franchise": "Batman"
+    "franchise": "Batman",
+    "language": "none"
   },
   "file": "themes/batman-watch.detheme",
   "preview": "previews/batman-watch.png",

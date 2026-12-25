@@ -6,16 +6,15 @@
   "display": "",
   "width": 800,
   "height": 480,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "scifi",
   "categories": [
     "scifi"
   ],
   "details": {
     "accent": "white, blue",
-    "color": "black, cyan"
+    "color": "black, cyan",
+    "language": "en"
   },
   "file": "themes/ang-tech-hud-308c42.detheme",
   "preview": "previews/ang-tech-hud-308c42.png",

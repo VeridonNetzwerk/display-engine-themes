@@ -13,7 +13,6 @@
     "dark",
     "system monitor",
     "clock",
-    "English",
     "music",
     "landscape"
   ],
@@ -25,7 +24,8 @@
   "details": {
     "artist": "Osage-chan",
     "color": "navy",
-    "accent": "light blue"
+    "accent": "light blue",
+    "language": "none"
   },
   "file": "themes/silhouette-drift.detheme",
   "preview": "previews/silhouette-drift.png",

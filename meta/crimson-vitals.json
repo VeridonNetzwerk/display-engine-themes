@@ -14,7 +14,8 @@
   "details": {
     "accent": "white, magenta",
     "color": "black, red",
-    "style": "dark, neon"
+    "style": "dark, neon",
+    "language": "none"
   },
   "file": "themes/crimson-vitals.detheme",
   "preview": "previews/crimson-vitals.png",

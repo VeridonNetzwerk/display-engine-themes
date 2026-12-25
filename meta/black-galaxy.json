@@ -7,7 +7,6 @@
   "width": 800,
   "height": 480,
   "tags": [
-    "English",
     "hexagons"
   ],
   "category": "scifi",
@@ -16,7 +15,8 @@
   ],
   "details": {
     "accent": "green, red",
-    "color": "black, cyan"
+    "color": "black, cyan",
+    "language": "en"
   },
   "file": "themes/black-galaxy.detheme",
   "preview": "previews/black-galaxy.png",

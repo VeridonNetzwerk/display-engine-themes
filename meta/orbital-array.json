@@ -11,7 +11,8 @@
   ],
   "category": "scifi",
   "details": {
-    "color": "blue"
+    "color": "blue",
+    "language": "none"
   },
   "file": "themes/orbital-array.detheme",
   "preview": "previews/orbital-array.png",

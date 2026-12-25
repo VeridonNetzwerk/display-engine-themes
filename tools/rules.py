@@ -26,7 +26,7 @@ QUESTIONS = {"gaming": ["game", "character"], "anime": ["anime", "character"],
              "nature": ["motif"], "vehicles": ["brand", "model"], "abstract": ["style"],
              "film": ["franchise", "character"], "music": ["artist"], "seasonal": ["occasion"],
              "other": ["subject"]}
-LABELS = {"game": "Spiel", "anime": "Anime", "character": "Figur / Objekt", "franchise": "Reihe",
+LABELS = {"language": "Sprache", "game": "Spiel", "anime": "Anime", "character": "Figur / Objekt", "franchise": "Reihe",
           "hardware": "Hardware", "style": "Stil", "motif": "Motiv", "brand": "Marke", "model": "Modell",
           "subject": "Thema", "artist": "Künstler", "occasion": "Anlass"}
 
@@ -127,6 +127,29 @@ def language(texts):
     return ("Englisch" if words else ""), words
 
 
+# Schlüssel der Angabe „language“ (wie LANGUAGES in store.rs); „none“: kein fester Text.
+LANG_NAMES = {"none": "Keine", "en": "Englisch", "de": "Deutsch", "ja": "Japanisch", "zh": "Chinesisch",
+              "ko": "Koreanisch", "ru": "Russisch", "es": "Spanisch", "fr": "Französisch", "it": "Italienisch",
+              "pt": "Portugiesisch", "pl": "Polnisch", "tr": "Türkisch", "nl": "Niederländisch"}
+
+
+def language_key(x):
+    """„Englisch“, „en“, „None“ → Schlüssel, sonst der Text."""
+    f = fold(x)
+    english = {"english": "en", "german": "de", "japanese": "ja", "chinese": "zh", "korean": "ko", "russian": "ru",
+               "spanish": "es", "french": "fr", "italian": "it", "portuguese": "pt", "polish": "pl",
+               "turkish": "tr", "dutch": "nl", "none": "none"}
+    return next((k for k, v in LANG_NAMES.items() if f in (fold(k), fold(v))), english.get(f, x))
+
+
+def static_language(theme, extra=()):
+    """Sprache der festen Texte eines Themes (dazu `extra`, z. B. aus Bildern) als Schlüssel.
+    Werte, Uhrzeit und Datum zählen nicht: die stellt das Programm in der Sprache des Nutzers dar."""
+    texts = [str(l.get("text", "")) for l in (theme.get("layers") or [])
+             if isinstance(l, dict) and l.get("type") == "text"]
+    return language_key(language(texts + list(extra))[0] or "none")
+
+
 def _box(layer, canvas):
     """Ungefähr belegte Fläche eines Textes in Pixeln, oder None."""
     r, st = layer.get("rect"), layer.get("style")
@@ -180,11 +203,11 @@ def check_entry(entry):
     details = {k: v for k, v in (entry.get("details") or {}).items() if isinstance(v, str) and v.strip()}
     if not cats:
         out.append(finding(PROBLEM, "category", "Keine Kategorie gewählt."))
-    allowed = {q for c in cats for q in QUESTIONS.get(c, [])} | {"color", "accent"}
+    allowed = {q for c in cats for q in QUESTIONS.get(c, [])} | {"color", "accent", "language"}
     wrong = [LABELS.get(k, k) for k in details if k not in allowed]
     if cats and wrong:
         out.append(finding(PROBLEM, "field", f"Felder, die es in dieser Kategorie nicht gibt: {', '.join(wrong)}"))
-    if any(fold(x) in ("none", "keine", "unknown", "unbekannt", "na") for k in details if k != "accent" for x in details[k].split(",")):
+    if any(fold(x) in ("none", "keine", "unknown", "unbekannt", "na") for k in details if k not in ("accent", "language") for x in details[k].split(",")):
         out.append(finding(PROBLEM, "empty", "Ein Feld enthält „none“ oder „unknown“ statt einer Angabe."))
     for c, k in (("gaming", "game"), ("anime", "anime"), ("film", "franchise")):
         if c in cats and k not in details and "character" not in details:
@@ -230,15 +253,13 @@ def check_theme(theme, entry, fonts=()):
     risky = [f"{name[7:]} ({fam})" if fam else name[7:] for name, fam in fonts if FONTS.search(f"{name} {fam}")]
     if risky:
         out.append(finding(UNSURE, "font", f"Schrift darf man vermutlich nicht weitergeben: {_quote(risky)}"))
-    lang, _ = language(texts)
-    tagged = {fold(t) for t in entry.get("tags") or []} & {fold(t) for t in LANG_TAGS}
-    if lang and lang != "Englisch":
-        out.append(finding(UNSURE, "language", f"Texte sind {lang}, bevorzugt ist Englisch."))
-    if not lang and tagged:
-        out.append(finding(UNSURE, "words", "Sprache als Stichwort, aber keine eindeutigen Wörter im Theme "
-                                               "(vielleicht stehen sie im Bild)."))
-    if lang and not tagged:
-        out.append(finding(UNSURE, "language", f"Stichwort für die Sprache fehlt (erkannt: {lang})."))
+    lang = language_key(language(texts)[0] or "none")
+    stated = [language_key(x) for x in str((entry.get("details") or {}).get("language", "")).split(",") if x.strip()]
+    if not stated:
+        out.append(finding(PROBLEM, "language", "Die Angabe zur Sprache fehlt."))
+    elif lang != "none" and lang not in stated:
+        out.append(finding(UNSURE, "language", f"Im Theme steht Text auf {LANG_NAMES.get(lang, lang)}, "
+                                               "angegeben ist etwas anderes."))
     if isinstance(canvas.get("width"), int) and isinstance(canvas.get("height"), int):
         out += layout(layers, canvas)
     return out

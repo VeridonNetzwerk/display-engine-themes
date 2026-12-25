@@ -7,12 +7,12 @@
   "width": 1920,
   "height": 480,
   "tags": [
-    "English",
     "turzx"
   ],
   "category": "monitor",
   "details": {
-    "hardware": "AMD"
+    "hardware": "AMD",
+    "language": "en"
   },
   "file": "themes/amd-crimson-core.detheme",
   "preview": "previews/amd-crimson-core.png",

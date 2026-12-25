@@ -7,7 +7,6 @@
   "width": 480,
   "height": 480,
   "tags": [
-    "English",
     "Naruto"
   ],
   "category": "anime",
@@ -17,7 +16,8 @@
   "details": {
     "accent": "white",
     "anime": "Naruto",
-    "color": "red, black"
+    "color": "red, black",
+    "language": "en"
   },
   "file": "themes/sharingan.detheme",
   "preview": "previews/sharingan.png",

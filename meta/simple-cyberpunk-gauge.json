@@ -7,7 +7,6 @@
   "width": 320,
   "height": 480,
   "tags": [
-    "English",
     "circuit board"
   ],
   "category": "minimal",
@@ -17,7 +16,8 @@
   "details": {
     "accent": "yellow, cyan",
     "color": "black",
-    "style": "bold"
+    "style": "bold",
+    "language": "en"
   },
   "file": "themes/simple-cyberpunk-gauge.detheme",
   "preview": "previews/simple-cyberpunk-gauge.png",

@@ -7,7 +7,6 @@
   "width": 480,
   "height": 320,
   "tags": [
-    "English",
     "Fallout"
   ],
   "category": "gaming",
@@ -17,7 +16,8 @@
   "details": {
     "accent": "gray",
     "color": "green, black",
-    "game": "Fallout"
+    "game": "Fallout",
+    "language": "none"
   },
   "file": "themes/pip-boy-desktop.detheme",
   "preview": "previews/pip-boy-desktop.png",

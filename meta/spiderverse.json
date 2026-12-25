@@ -6,9 +6,7 @@
   "display": "",
   "width": 1920,
   "height": 480,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "film",
   "categories": [
     "film"
@@ -16,7 +14,8 @@
   "details": {
     "accent": "white, cyan",
     "color": "purple, gray",
-    "franchise": "Spider-Man"
+    "franchise": "Spider-Man",
+    "language": "en"
   },
   "file": "themes/spiderverse.detheme",
   "preview": "previews/spiderverse.png",

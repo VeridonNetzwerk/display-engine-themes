@@ -11,7 +11,8 @@
   ],
   "category": "scifi",
   "details": {
-    "color": "black, blue, white"
+    "color": "black, blue, white",
+    "language": "none"
   },
   "file": "themes/pale-blue-dot.detheme",
   "preview": "previews/pale-blue-dot.png",

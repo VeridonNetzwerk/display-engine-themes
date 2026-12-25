@@ -13,7 +13,6 @@
     "cute",
     "system monitor",
     "clock",
-    "English",
     "landscape"
   ],
   "category": "anime",
@@ -24,7 +23,8 @@
   "details": {
     "artist": "Ado",
     "color": "white",
-    "accent": "blue"
+    "accent": "blue",
+    "language": "none"
   },
   "file": "themes/headphone-beat.detheme",
   "preview": "previews/headphone-beat.png",

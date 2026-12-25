@@ -14,7 +14,8 @@
   "details": {
     "accent": "black",
     "color": "yellow, black",
-    "style": "bold"
+    "style": "bold",
+    "language": "en"
   },
   "file": "themes/simple-yellow-fall.detheme",
   "preview": "previews/simple-yellow-fall.png",

@@ -7,7 +7,6 @@
   "width": 1920,
   "height": 480,
   "tags": [
-    "English",
     "cute"
   ],
   "category": "anime",
@@ -17,7 +16,8 @@
   "details": {
     "accent": "cyan, pink",
     "character": "Cinnamoroll",
-    "color": "blue, white"
+    "color": "blue, white",
+    "language": "en"
   },
   "file": "themes/cinnamon-soft.detheme",
   "preview": "previews/cinnamon-soft.png",

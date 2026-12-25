@@ -14,7 +14,8 @@
   "details": {
     "accent": "red, orange",
     "color": "black",
-    "occasion": "summer"
+    "occasion": "summer",
+    "language": "none"
   },
   "file": "themes/beach-umbrella.detheme",
   "preview": "previews/beach-umbrella.png",

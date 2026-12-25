@@ -6,16 +6,15 @@
   "display": "",
   "width": 480,
   "height": 320,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "scifi",
   "categories": [
     "scifi"
   ],
   "details": {
     "accent": "magenta, pink",
-    "color": "blue, cyan"
+    "color": "blue, cyan",
+    "language": "en"
   },
   "file": "themes/neon-telemetry.detheme",
   "preview": "previews/neon-telemetry.png",

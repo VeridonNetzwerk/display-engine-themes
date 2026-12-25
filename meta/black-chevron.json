@@ -6,9 +6,7 @@
   "display": "",
   "width": 800,
   "height": 480,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "abstract",
   "categories": [
     "abstract"
@@ -16,7 +14,8 @@
   "details": {
     "accent": "gold, orange",
     "color": "black",
-    "style": "dark"
+    "style": "dark",
+    "language": "en"
   },
   "file": "themes/black-chevron.detheme",
   "preview": "previews/black-chevron.png",

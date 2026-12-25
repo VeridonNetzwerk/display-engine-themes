@@ -14,7 +14,8 @@
     "accent": "purple, yellow, white",
     "character": "Kirby",
     "color": "pink",
-    "game": "Kirby"
+    "game": "Kirby",
+    "language": "none"
   },
   "file": "themes/dream-land.detheme",
   "preview": "previews/dream-land.png",

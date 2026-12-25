@@ -14,7 +14,8 @@
   "details": {
     "accent": "black, white",
     "color": "red, orange",
-    "style": "bold"
+    "style": "bold",
+    "language": "en"
   },
   "file": "themes/simple-red-fall.detheme",
   "preview": "previews/simple-red-fall.png",

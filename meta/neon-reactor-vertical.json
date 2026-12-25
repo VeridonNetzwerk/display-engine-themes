@@ -11,7 +11,8 @@
   ],
   "category": "scifi",
   "details": {
-    "color": "blue"
+    "color": "blue",
+    "language": "none"
   },
   "file": "themes/neon-reactor-vertical.detheme",
   "preview": "previews/neon-reactor-vertical.png",

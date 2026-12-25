@@ -12,7 +12,6 @@
     "garden",
     "photo",
     "system monitor",
-    "English",
     "landscape"
   ],
   "category": "seasonal",
@@ -22,7 +21,8 @@
   "details": {
     "occasion": "easter",
     "color": "green",
-    "accent": "orange"
+    "accent": "orange",
+    "language": "en"
   },
   "file": "themes/painted-eggs.detheme",
   "preview": "previews/painted-eggs.png",

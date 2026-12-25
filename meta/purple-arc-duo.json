@@ -6,9 +6,7 @@
   "display": "",
   "width": 480,
   "height": 480,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "minimal",
   "categories": [
     "minimal"
@@ -16,7 +14,8 @@
   "details": {
     "accent": "white",
     "color": "purple, black",
-    "style": "bold"
+    "style": "bold",
+    "language": "en"
   },
   "file": "themes/purple-arc-duo.detheme",
   "preview": "previews/purple-arc-duo.png",

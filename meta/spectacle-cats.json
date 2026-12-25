@@ -13,7 +13,6 @@
     "glasses",
     "system monitor",
     "clock",
-    "English",
     "music",
     "landscape"
   ],
@@ -23,7 +22,8 @@
   ],
   "details": {
     "color": "slate",
-    "accent": "cream"
+    "accent": "cream",
+    "language": "none"
   },
   "file": "themes/spectacle-cats.detheme",
   "preview": "previews/spectacle-cats.png",

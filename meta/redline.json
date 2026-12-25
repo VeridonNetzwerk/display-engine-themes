@@ -16,7 +16,8 @@
   "details": {
     "accent": "white, green",
     "color": "Dunkelgrau, red",
-    "hardware": "ROG (ASUS)"
+    "hardware": "ROG (ASUS)",
+    "language": "none"
   },
   "file": "themes/redline.detheme",
   "preview": "previews/redline.png",

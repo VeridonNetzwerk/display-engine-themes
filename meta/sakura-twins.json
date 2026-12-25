@@ -15,7 +15,8 @@
   ],
   "details": {
     "accent": "green, magenta",
-    "color": "pink, white"
+    "color": "pink, white",
+    "language": "zh"
   },
   "file": "themes/sakura-twins.detheme",
   "preview": "previews/sakura-twins.png",

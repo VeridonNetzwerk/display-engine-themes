@@ -7,13 +7,13 @@
   "width": 1920,
   "height": 480,
   "tags": [
-    "English",
     "turzx"
   ],
   "category": "scifi",
   "details": {
     "color": "blue",
-    "hardware": "Intel, ROG (ASUS)"
+    "hardware": "Intel, ROG (ASUS)",
+    "language": "en"
   },
   "file": "themes/neon-reactor.detheme",
   "preview": "previews/neon-reactor.png",

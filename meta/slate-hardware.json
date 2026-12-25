@@ -6,16 +6,15 @@
   "display": "",
   "width": 480,
   "height": 800,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "monitor",
   "categories": [
     "monitor"
   ],
   "details": {
     "accent": "white, blue",
-    "color": "gray, blue"
+    "color": "gray, blue",
+    "language": "en"
   },
   "file": "themes/slate-hardware.detheme",
   "preview": "previews/slate-hardware.png",

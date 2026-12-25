@@ -6,9 +6,7 @@
   "display": "",
   "width": 800,
   "height": 480,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "anime",
   "categories": [
     "anime",
@@ -18,7 +16,8 @@
     "accent": "cyan, pink",
     "artist": "Hatsune Miku",
     "character": "Hatsune Miku",
-    "color": "gray, white"
+    "color": "gray, white",
+    "language": "en"
   },
   "file": "themes/miku-room.detheme",
   "preview": "previews/miku-room.png",

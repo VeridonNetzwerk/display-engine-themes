@@ -6,9 +6,7 @@
   "display": "",
   "width": 480,
   "height": 1920,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "minimal",
   "categories": [
     "minimal"
@@ -16,7 +14,8 @@
   "details": {
     "accent": "gray",
     "color": "black, white",
-    "style": "clean, monochrome"
+    "style": "clean, monochrome",
+    "language": "en"
   },
   "file": "themes/mono-white.detheme",
   "preview": "previews/mono-white.png",

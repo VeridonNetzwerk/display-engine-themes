@@ -7,7 +7,6 @@
   "width": 800,
   "height": 480,
   "tags": [
-    "English",
     "circuit board",
     "Cyberpunk 2077"
   ],
@@ -19,7 +18,8 @@
   "details": {
     "accent": "white, red",
     "color": "black, red",
-    "game": "Cyberpunk 2077"
+    "game": "Cyberpunk 2077",
+    "language": "en"
   },
   "file": "themes/samurai-circuit.detheme",
   "preview": "previews/samurai-circuit.png",

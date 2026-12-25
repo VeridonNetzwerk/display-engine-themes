@@ -12,7 +12,8 @@
   "category": "gaming",
   "details": {
     "color": "black",
-    "game": "Apex Legends"
+    "game": "Apex Legends",
+    "language": "none"
   },
   "file": "themes/raven-protocol.detheme",
   "preview": "previews/raven-protocol.png",

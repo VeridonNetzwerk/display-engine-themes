@@ -7,7 +7,6 @@
   "width": 800,
   "height": 480,
   "tags": [
-    "English",
     "Neverness to Everness"
   ],
   "category": "gaming",
@@ -19,7 +18,8 @@
     "accent": "cyan, pink",
     "character": "Nanally",
     "color": "blue, purple",
-    "game": "Neverness to Everness"
+    "game": "Neverness to Everness",
+    "language": "en"
   },
   "file": "themes/neverness-to-everness.detheme",
   "preview": "previews/neverness-to-everness.png",

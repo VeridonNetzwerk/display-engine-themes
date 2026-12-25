@@ -13,7 +13,8 @@
   "details": {
     "accent": "magenta, white",
     "color": "Dunkelgrau",
-    "style": "neumorphism"
+    "style": "neumorphism",
+    "language": "none"
   },
   "file": "themes/control-deck.detheme",
   "preview": "previews/control-deck.png",

@@ -6,16 +6,15 @@
   "display": "",
   "width": 320,
   "height": 480,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "scifi",
   "categories": [
     "scifi"
   ],
   "details": {
     "accent": "green",
-    "color": "green, black"
+    "color": "green, black",
+    "language": "none"
   },
   "file": "themes/matrix-terminal.detheme",
   "preview": "previews/matrix-terminal.png",

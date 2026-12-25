@@ -11,7 +11,6 @@
     "dashboard",
     "needles",
     "system monitor",
-    "English",
     "landscape"
   ],
   "category": "vehicles",
@@ -20,7 +19,8 @@
   ],
   "details": {
     "color": "black",
-    "accent": "orange"
+    "accent": "orange",
+    "language": "en"
   },
   "file": "themes/night-drive.detheme",
   "preview": "previews/night-drive.png",

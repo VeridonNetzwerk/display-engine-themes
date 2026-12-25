@@ -14,7 +14,6 @@
     "magenta",
     "system monitor",
     "clock",
-    "English",
     "music",
     "landscape"
   ],
@@ -26,7 +25,8 @@
     "anime": "Re:Zero",
     "character": "Emilia",
     "color": "magenta",
-    "accent": "purple"
+    "accent": "purple",
+    "language": "en"
   },
   "file": "themes/emilia-magenta-wind.detheme",
   "preview": "previews/emilia-magenta-wind.png",

@@ -13,7 +13,6 @@
     "nature",
     "system monitor",
     "clock",
-    "English",
     "music",
     "landscape"
   ],
@@ -24,7 +23,8 @@
   ],
   "details": {
     "color": "green",
-    "accent": "cream"
+    "accent": "cream",
+    "language": "none"
   },
   "file": "themes/lazy-meadow.detheme",
   "preview": "previews/lazy-meadow.png",

@@ -18,7 +18,8 @@
     "accent": "white",
     "color": "purple, pink",
     "hardware": "AMD",
-    "style": "pastel, clean"
+    "style": "pastel, clean",
+    "language": "none"
   },
   "file": "themes/lilac-amd.detheme",
   "preview": "previews/lilac-amd.png",

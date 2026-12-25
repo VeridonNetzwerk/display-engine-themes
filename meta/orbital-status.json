@@ -6,16 +6,15 @@
   "display": "",
   "width": 480,
   "height": 320,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "scifi",
   "categories": [
     "scifi"
   ],
   "details": {
     "accent": "cyan",
-    "color": "black, white"
+    "color": "black, white",
+    "language": "none"
   },
   "file": "themes/orbital-status.detheme",
   "preview": "previews/orbital-status.png",

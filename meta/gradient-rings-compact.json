@@ -14,7 +14,8 @@
   "details": {
     "accent": "white",
     "color": "black, purple",
-    "style": "gradient, clean"
+    "style": "gradient, clean",
+    "language": "none"
   },
   "file": "themes/gradient-rings-compact.detheme",
   "preview": "previews/gradient-rings-compact.png",

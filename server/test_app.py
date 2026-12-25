@@ -36,7 +36,7 @@ def package(layers, raw=None):
     return b.getvalue()
 
 
-GOOD = {"title": "A", "categories": ["minimal"], "details": {"style": "clean", "color": "red"}, "tags": ["English"],
+GOOD = {"title": "A", "categories": ["minimal"], "details": {"style": "clean", "color": "red", "language": "en"}, "tags": ["English"],
         "description": "A clean theme with large rings."}
 
 
@@ -57,9 +57,13 @@ class Rules(unittest.TestCase):
             self.assertNotIn("hardware", codes([text(t), self.SENSOR]), t)
 
     def test_language(self):
-        self.assertIn("language", codes([text("内存使用率"), self.SENSOR]))
-        self.assertIn("words", codes([text("CPU"), self.SENSOR]))  # Stichwort ohne Wörter
-        self.assertEqual(codes([text("CPU"), self.SENSOR], tags=[]), set())
+        chinese = [text("内存使用率"), self.SENSOR]
+        self.assertIn("language", codes(chinese))  # angegeben ist Englisch
+        self.assertNotIn("language", codes(chinese, details={"language": "zh"}))
+        self.assertIn("language", codes([text("CPU"), self.SENSOR], details={}))  # Angabe fehlt
+        # Nur Kürzel, Werte und Uhrzeit: keine Sprache, nie von selbst Englisch.
+        self.assertEqual(app.ruleslib.static_language({"layers": [text("CPU"), self.SENSOR]}), "none")
+        self.assertEqual(app.ruleslib.static_language({"layers": [text("Memory usage")]}), "en")
 
     def test_entry(self):
         self.assertIn("field", codes([text("Memory"), self.SENSOR], details={"motif": "city"}))
@@ -233,10 +237,10 @@ class Server(unittest.TestCase):
     def test_submit(self):
         self.assertEqual(self.submit(package([]), Authorization="Bearer falsch")[0], 401)
         st, body, _ = self.submit(package([text("RTX 3060")]),
-                                  X_DE_Details=json.dumps({"game": "Kirby", "style": "clean", "color": "red"}))
+                                  X_DE_Details=json.dumps({"game": "Kirby", "style": "clean", "color": "red", "language": "none"}))
         self.assertEqual(st, 201, body)
         sub = app.STORE.get(json.loads(body)["id"])
-        self.assertEqual(sub["details"], {"game": "Kirby", "color": "red"})
+        self.assertEqual(sub["details"], {"game": "Kirby", "color": "red", "language": "none"})
         for p in ("/admin", "/admin/s/" + sub["id"]):
             st, page, _ = self.go("GET", p, Cookie="de_admin=" + "c" * 24)
             self.assertEqual(st, 200)
@@ -321,6 +325,16 @@ class Server(unittest.TestCase):
             self.assertEqual(self.report(a, job, bad), 400)
         self.assertEqual(self.report(a, dict(job, sha256="0"), []), 400)
         self.assertEqual(self.report(a, job, [{"level": "unsure", "code": "ai", "text": "<script>böse</script>"}]), 201)
+        # Vorschläge: nur bekannte Felder und alltägliche Farben, und sie stehen im eigenen Reiter.
+        self.assertEqual(app.clean_suggestions([{"field": "color", "value": "off-white"},
+                                                {"field": "color", "value": "Weiß, off-white"},
+                                                {"field": "language", "value": "Japanisch"},
+                                                {"field": "hack", "value": "x"}]),
+                         [{"field": "color", "value": "white"}, {"field": "language", "value": "ja"}])
+        self.assertEqual(self.report(a, job, [{"level": "unsure", "code": "ai", "text": "<script>böse</script>"}],
+                                     [{"field": "tags", "value": "Neon, Stadt"}]), 201)
+        admin = {"Cookie": "de_admin=" + "c" * 24}
+        self.assertIn("Neon, Stadt", self.go("GET", "/admin/vorschlaege", **admin)[1])
         sid = job["job"][2:]
         page = self.go("GET", "/admin/s/" + sid, Cookie="de_admin=" + "c" * 24)[1]
         self.assertIn("&lt;script&gt;böse", page)
@@ -330,8 +344,10 @@ class Server(unittest.TestCase):
         self.assertEqual(self.go("POST", f"/admin/s/{sid}/approve", "csrf=geheim", **a)[0], 403)
         self.assertEqual(app.STORE.get(sid)["status"], "pending")
 
-    def report(self, a, job, found):
-        return self.go("POST", "/api/worker/report", json.dumps({"job": job["job"], "sha256": job["sha256"], "findings": found}), **a)[0]
+    def report(self, a, job, found, suggestions=(), v=app.AI_VERSION):
+        body = {"job": job["job"], "sha256": job["sha256"], "findings": found, "v": v,
+                "suggestions": list(suggestions)}
+        return self.go("POST", "/api/worker/report", json.dumps(body), **a)[0]
 
     def test_broken_uploads(self):
         deep = b'{"format":"detheme","layers":' + b"[" * 200000 + b"]" * 200000 + b"}"

@@ -13,7 +13,6 @@
     "cute",
     "system monitor",
     "clock",
-    "English",
     "music",
     "landscape"
   ],
@@ -23,7 +22,8 @@
   ],
   "details": {
     "color": "navy",
-    "accent": "blue"
+    "accent": "blue",
+    "language": "none"
   },
   "file": "themes/paw-prints.detheme",
   "preview": "previews/paw-prints.png",

@@ -7,7 +7,6 @@
   "width": 480,
   "height": 320,
   "tags": [
-    "English",
     "circuit board"
   ],
   "category": "monitor",
@@ -16,7 +15,8 @@
   ],
   "details": {
     "accent": "orange, red",
-    "color": "black, cyan"
+    "color": "black, cyan",
+    "language": "none"
   },
   "file": "themes/modern-device.detheme",
   "preview": "previews/modern-device.png",

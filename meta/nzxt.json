@@ -6,9 +6,7 @@
   "display": "",
   "width": 480,
   "height": 480,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "monitor",
   "categories": [
     "monitor"
@@ -16,7 +14,8 @@
   "details": {
     "accent": "cyan, red",
     "color": "black, gray",
-    "hardware": "NZXT"
+    "hardware": "NZXT",
+    "language": "en"
   },
   "file": "themes/nzxt.detheme",
   "preview": "previews/nzxt.png",

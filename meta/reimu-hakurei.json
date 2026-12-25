@@ -18,7 +18,8 @@
     "accent": "white, magenta, pink",
     "character": "Reimu Hakurei",
     "color": "black, red",
-    "game": "Touhou Project"
+    "game": "Touhou Project",
+    "language": "none"
   },
   "file": "themes/reimu-hakurei.detheme",
   "preview": "previews/reimu-hakurei.png",

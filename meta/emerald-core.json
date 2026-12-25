@@ -7,14 +7,14 @@
   "width": 1920,
   "height": 480,
   "tags": [
-    "English",
     "turzx"
   ],
   "category": "monitor",
   "details": {
     "accent": "green, white",
     "color": "black",
-    "hardware": "NVIDIA"
+    "hardware": "NVIDIA",
+    "language": "en"
   },
   "file": "themes/emerald-core.detheme",
   "preview": "previews/emerald-core.png",

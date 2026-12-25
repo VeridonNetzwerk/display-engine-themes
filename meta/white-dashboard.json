@@ -6,16 +6,15 @@
   "display": "",
   "width": 800,
   "height": 480,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "monitor",
   "categories": [
     "monitor"
   ],
   "details": {
     "accent": "purple, colorful",
-    "color": "white"
+    "color": "white",
+    "language": "en"
   },
   "file": "themes/white-dashboard.detheme",
   "preview": "previews/white-dashboard.png",

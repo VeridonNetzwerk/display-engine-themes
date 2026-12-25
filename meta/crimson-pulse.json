@@ -6,16 +6,15 @@
   "display": "",
   "width": 480,
   "height": 320,
-  "tags": [
-    "English"
-  ],
+  "tags": [],
   "category": "monitor",
   "categories": [
     "monitor"
   ],
   "details": {
     "accent": "red",
-    "color": "black"
+    "color": "black",
+    "language": "none"
   },
   "file": "themes/crimson-pulse.detheme",
   "preview": "previews/crimson-pulse.png",
