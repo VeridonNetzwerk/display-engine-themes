@@ -1,0 +1,42 @@
+{
+  "id": "steins-gate-worldline",
+  "title": "Steins;Gate – Worldline",
+  "author": "VeridonNetzwerk",
+  "description": "A nixie tube clock and meter panels in front of broken clockwork.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "Steins",
+    "Gate",
+    "Rintaro Okabe",
+    "nixie",
+    "clockwork",
+    "retro",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "scifi"
+  ],
+  "details": {
+    "anime": "Steins;Gate",
+    "character": "Rintaro Okabe, Kurisu Makise",
+    "color": "black",
+    "accent": "orange"
+  },
+  "file": "themes/steins-gate-worldline.detheme",
+  "preview": "previews/steins-gate-worldline.png",
+  "size": 375935,
+  "sha256": "5079772e189e28b8e3d414ee50433ffa2f1a45f189abbd1cff06d6e33a48dea5",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "9844d0ee0dd663cb"
+}
