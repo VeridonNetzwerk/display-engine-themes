@@ -1,0 +1,37 @@
+{
+  "id": "lazy-meadow",
+  "title": "Lazy Meadow",
+  "author": "VeridonNetzwerk",
+  "description": "A cat sleeping in the grass; your PC values bloom as three flowers.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "cat",
+    "cute",
+    "nature",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "nature"
+  ],
+  "details": {
+    "color": "green",
+    "accent": "cream"
+  },
+  "file": "themes/lazy-meadow.detheme",
+  "preview": "previews/lazy-meadow.png",
+  "size": 1285470,
+  "sha256": "1028c9ca177864e13c6e430b3caa144906bc333fc673dbea9d0d1552528c68d3",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "b40dabe14ebc7849"
+}
