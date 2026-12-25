@@ -1,0 +1,35 @@
+{
+  "id": "pixel-cat-status",
+  "title": "Pixel Cat Status",
+  "author": "VeridonNetzwerk",
+  "description": "A pixel game screen with a cat on a girl's head, block bars and dialog boxes.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "pixel art",
+    "cat",
+    "retro",
+    "system monitor",
+    "clock",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "color": "gray",
+    "accent": "pink"
+  },
+  "file": "themes/pixel-cat-status.detheme",
+  "preview": "previews/pixel-cat-status.png",
+  "size": 191030,
+  "sha256": "928d7a04880805dc1c764c654589bf3ae22fb18e59f6e973a13755bb4bfbae4d",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "cd772ec0313434b9"
+}
