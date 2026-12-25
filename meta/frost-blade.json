@@ -1,0 +1,37 @@
+{
+  "id": "frost-blade",
+  "title": "Frost Blade",
+  "author": "VeridonNetzwerk",
+  "description": "A katana wrapped in pale blossoms across the whole display.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "katana",
+    "minimal",
+    "dark",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "minimal"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "light blue"
+  },
+  "file": "themes/frost-blade.detheme",
+  "preview": "previews/frost-blade.png",
+  "size": 195963,
+  "sha256": "78273a716f96f6a051c1b55d9a8592ab03be7403886de4c3d5e072376e7ec76e",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "eb6e780b60c1b63f"
+}
