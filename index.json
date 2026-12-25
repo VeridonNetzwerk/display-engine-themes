@@ -929,6 +929,52 @@
       }
     },
     {
+      "id": "orca-lighthouse",
+      "title": "Orca Lighthouse",
+      "author": "VeridonNetzwerk",
+      "description": "A watercolor orca around a lighthouse; three towers show the load.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "orca",
+        "lighthouse",
+        "watercolor",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "nature"
+      ],
+      "details": {
+        "color": "white",
+        "accent": "black"
+      },
+      "file": "themes/orca-lighthouse.detheme",
+      "preview": "previews/orca-lighthouse.png",
+      "size": 221685,
+      "sha256": "020160c764bf2a93ffc99f7015608ccedcacd2b94fb55022891206861831f5d7",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "4479f20988d1b257",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/orca-lighthouse-320.jpg",
+        "640": "previews/sized/orca-lighthouse-640.jpg",
+        "1280": "previews/sized/orca-lighthouse-1280.jpg"
+      }
+    },
+    {
       "id": "night-drive",
       "title": "Night Drive",
       "author": "VeridonNetzwerk",
@@ -1012,6 +1058,51 @@
         "320": "previews/sized/neon-gaze-320.jpg",
         "640": "previews/sized/neon-gaze-640.jpg",
         "1280": "previews/sized/neon-gaze-1280.jpg"
+      }
+    },
+    {
+      "id": "little-dragon",
+      "title": "Little Dragon",
+      "author": "VeridonNetzwerk",
+      "description": "A dragon girl in watercolor with segmented load bars.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "dragon",
+        "watercolor",
+        "chibi",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "white",
+        "accent": "coral"
+      },
+      "file": "themes/little-dragon.detheme",
+      "preview": "previews/little-dragon.png",
+      "size": 280170,
+      "sha256": "732be0cd2304c6172678437f65695a50759e670a555fb4a8e0d932dc3312c7ee",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "07fb5dd71ba2c47d",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/little-dragon-320.jpg",
+        "640": "previews/sized/little-dragon-640.jpg",
+        "1280": "previews/sized/little-dragon-1280.jpg"
       }
     },
     {
@@ -1790,6 +1881,54 @@
         "320": "previews/sized/blue-sigil-320.jpg",
         "640": "previews/sized/blue-sigil-640.jpg",
         "1280": "previews/sized/blue-sigil-1280.jpg"
+      }
+    },
+    {
+      "id": "a-silent-voice-bridge",
+      "title": "A Silent Voice – Bridge",
+      "author": "VeridonNetzwerk",
+      "description": "The bridge railing runs across the display; the values fill up as blue crosses.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "A Silent Voice",
+        "Shoya Ishida",
+        "minimal",
+        "bridge",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "A Silent Voice",
+        "character": "Shoya Ishida, Shoko Nishimiya",
+        "color": "slate",
+        "accent": "light blue"
+      },
+      "file": "themes/a-silent-voice-bridge.detheme",
+      "preview": "previews/a-silent-voice-bridge.png",
+      "size": 232712,
+      "sha256": "a6a30cae8cd5ad847e9fe34d5acf8db2591443f9302fb36aea39c199d6460a08",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "103b27613f8c5163",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/a-silent-voice-bridge-320.jpg",
+        "640": "previews/sized/a-silent-voice-bridge-640.jpg",
+        "1280": "previews/sized/a-silent-voice-bridge-1280.jpg"
       }
     },
     {
