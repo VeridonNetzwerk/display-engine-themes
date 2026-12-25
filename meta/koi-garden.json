@@ -1,0 +1,37 @@
+{
+  "id": "koi-garden",
+  "title": "Koi Garden",
+  "author": "VeridonNetzwerk",
+  "description": "Koi gliding in a garden pond, the water gently moving. Photo: JuicyTomato56, CC0.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "koi",
+    "pond",
+    "fish",
+    "video",
+    "photo",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "nature",
+  "categories": [
+    "nature"
+  ],
+  "details": {
+    "color": "gray",
+    "accent": "orange"
+  },
+  "file": "themes/koi-garden.detheme",
+  "preview": "previews/koi-garden.png",
+  "size": 2773650,
+  "sha256": "4ebdcb446c72d3104e8147152882ac8b252ad1f7f7727d4b3885463036010429",
+  "license": "CC-BY-4.0",
+  "ported_from": "Photo (CC0), own theme layout",
+  "original_author": "JuicyTomato56",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "0a289aa301a1440e"
+}
