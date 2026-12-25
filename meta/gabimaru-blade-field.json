@@ -1,0 +1,39 @@
+{
+  "id": "gabimaru-blade-field",
+  "title": "Gabimaru – Blade Field",
+  "author": "VeridonNetzwerk",
+  "description": "A misty field of swords; each blade is drawn as far as the load goes.",
+  "display": "",
+  "width": 720,
+  "height": 1280,
+  "tags": [
+    "anime",
+    "Hell's Paradise",
+    "Gabimaru",
+    "swords",
+    "dark",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "portrait"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "Hell's Paradise",
+    "character": "Gabimaru",
+    "color": "dark blue",
+    "accent": "light blue"
+  },
+  "file": "themes/gabimaru-blade-field.detheme",
+  "preview": "previews/gabimaru-blade-field.png",
+  "size": 878164,
+  "sha256": "c41f0b8a9b318c6e8aa68a99cad9165111bb7da2e7fa52da7b1224586ff66461",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "6b2c49e077108388"
+}
