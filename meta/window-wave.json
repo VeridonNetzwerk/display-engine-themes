@@ -1,0 +1,38 @@
+{
+  "id": "window-wave",
+  "title": "Window Wave",
+  "author": "VeridonNetzwerk",
+  "description": "A grayscale room; your PC values are windows filling with light.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "monochrome",
+    "minimal",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "music"
+  ],
+  "details": {
+    "character": "Osage-chan",
+    "artist": "Osage-chan",
+    "color": "gray",
+    "accent": "white"
+  },
+  "file": "themes/window-wave.detheme",
+  "preview": "previews/window-wave.png",
+  "size": 186323,
+  "sha256": "58d9f60ed7b64a6919e37f1d75808d61f53c530f806968808232310b70b5e7ac",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "e9bc5a178e265f2d"
+}
