@@ -1,0 +1,34 @@
+{
+  "id": "contour-lines",
+  "title": "Contour Lines",
+  "author": "VeridonNetzwerk",
+  "description": "Slowly breathing topographic contours.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "topographic",
+    "contour",
+    "video",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "nature",
+  "categories": [
+    "nature",
+    "abstract"
+  ],
+  "details": {
+    "color": "green",
+    "accent": "beige"
+  },
+  "file": "themes/contour-lines.detheme",
+  "preview": "previews/contour-lines.png",
+  "size": 5212332,
+  "sha256": "a5da456dd0579e1fd85e441073ff8e2b865eedbd374debf32eb357beeb758c8f",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "ef2cf396c9228978"
+}
