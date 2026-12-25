@@ -1,0 +1,40 @@
+{
+  "id": "reze-rec",
+  "title": "Reze – Rec",
+  "author": "VeridonNetzwerk",
+  "description": "A camcorder viewfinder over a purple night with a tape counter clock.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "Chainsaw Man",
+    "Reze",
+    "VHS",
+    "night",
+    "retro",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "Chainsaw Man",
+    "character": "Reze",
+    "color": "purple",
+    "accent": "pink"
+  },
+  "file": "themes/reze-rec.detheme",
+  "preview": "previews/reze-rec.png",
+  "size": 705126,
+  "sha256": "4ada2c74ad2dee5fe962bcdf3295b2e41a56a3e026b43a07f99833b35c1986cc",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "92b2b72b82bdbddd"
+}
