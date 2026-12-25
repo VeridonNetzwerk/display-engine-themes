@@ -278,6 +278,51 @@
       }
     },
     {
+      "id": "spectacle-cats",
+      "title": "Spectacle Cats",
+      "author": "VeridonNetzwerk",
+      "description": "CPU and GPU are the two lenses of a pair of glasses, RAM runs below.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "cat ears",
+        "cute",
+        "glasses",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "slate",
+        "accent": "cream"
+      },
+      "file": "themes/spectacle-cats.detheme",
+      "preview": "previews/spectacle-cats.png",
+      "size": 442202,
+      "sha256": "62df867671b53bcacdd33ec749462700bfada1416d7047f592e787f737ffe1c6",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "e310b8cca29e22d5",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/spectacle-cats-320.jpg",
+        "640": "previews/sized/spectacle-cats-640.jpg",
+        "1280": "previews/sized/spectacle-cats-1280.jpg"
+      }
+    },
+    {
       "id": "silhouette-drift",
       "title": "Silhouette Drift",
       "author": "VeridonNetzwerk",
