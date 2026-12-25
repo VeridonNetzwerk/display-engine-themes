@@ -1,0 +1,37 @@
+{
+  "id": "painted-eggs",
+  "title": "Painted Eggs",
+  "author": "VeridonNetzwerk",
+  "description": "Hand-painted giant eggs on a lawn for the Easter season. Photo: Jernej Furman from Slovenia",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "easter",
+    "eggs",
+    "garden",
+    "photo",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "seasonal",
+  "categories": [
+    "seasonal"
+  ],
+  "details": {
+    "occasion": "easter",
+    "color": "green",
+    "accent": "orange"
+  },
+  "file": "themes/painted-eggs.detheme",
+  "preview": "previews/painted-eggs.png",
+  "size": 1718619,
+  "sha256": "ef409b86309bba5c3134f99148bc86f9d91c9ccf7a6fcdc4e3c6505773f21d90",
+  "license": "CC-BY-4.0",
+  "ported_from": "Photo (CC BY 2.0), own theme layout",
+  "original_author": "Jernej Furman from Slovenia",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "62e090789ca58db0"
+}
