@@ -1,0 +1,34 @@
+{
+  "id": "colour-blocks",
+  "title": "Colour Blocks",
+  "author": "VeridonNetzwerk",
+  "description": "Full-height colour fields that brighten from below with load.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "blocks",
+    "flat",
+    "colorful",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "abstract"
+  ],
+  "details": {
+    "color": "colorful",
+    "accent": "white"
+  },
+  "file": "themes/colour-blocks.detheme",
+  "preview": "previews/colour-blocks.png",
+  "size": 47780,
+  "sha256": "0bb2f5cfa24974dc93489ea0deea309ebbc7962e29b5dfe916b0a696900cd0a6",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "2c06d4d01517e7b0"
+}
