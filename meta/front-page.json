@@ -1,0 +1,33 @@
+{
+  "id": "front-page",
+  "title": "Front Page",
+  "author": "VeridonNetzwerk",
+  "description": "A morning newspaper whose headlines are your PC's numbers.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "newspaper",
+    "print",
+    "editorial",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "other",
+  "categories": [
+    "other"
+  ],
+  "details": {
+    "color": "white",
+    "accent": "black"
+  },
+  "file": "themes/front-page.detheme",
+  "preview": "previews/front-page.png",
+  "size": 1716941,
+  "sha256": "3b4203dd344f69f6c0ef93ba5c81bd75766252ffbb124df3ee3140f854227388",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "6615f4d7c5056566"
+}
