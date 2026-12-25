@@ -1,0 +1,36 @@
+{
+  "id": "spring-nap",
+  "title": "Spring Nap",
+  "author": "VeridonNetzwerk",
+  "description": "A cat sleeping on still water under blossoms; rings on the water show the load.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "cat",
+    "sakura",
+    "calm",
+    "system monitor",
+    "clock",
+    "English",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "nature"
+  ],
+  "details": {
+    "color": "cream",
+    "accent": "red"
+  },
+  "file": "themes/spring-nap.detheme",
+  "preview": "previews/spring-nap.png",
+  "size": 434003,
+  "sha256": "93e98e75d8390b9988cb03195236fff9329aabb38d50c33f683b86e48ae8508a",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "b7622e6f76d4485b"
+}
