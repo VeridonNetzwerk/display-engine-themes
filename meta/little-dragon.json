@@ -1,0 +1,36 @@
+{
+  "id": "little-dragon",
+  "title": "Little Dragon",
+  "author": "VeridonNetzwerk",
+  "description": "A dragon girl in watercolor with segmented load bars.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "dragon",
+    "watercolor",
+    "chibi",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "color": "white",
+    "accent": "coral"
+  },
+  "file": "themes/little-dragon.detheme",
+  "preview": "previews/little-dragon.png",
+  "size": 280170,
+  "sha256": "732be0cd2304c6172678437f65695a50759e670a555fb4a8e0d932dc3312c7ee",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "07fb5dd71ba2c47d"
+}
