@@ -94,6 +94,54 @@
       }
     },
     {
+      "id": "hollow-echo",
+      "title": "Hollow Echo",
+      "author": "VeridonNetzwerk",
+      "description": "An ink sketch from Hollow Knight; horned masks fill up with the load of your PC.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Knight",
+        "Hollow Knight",
+        "ink",
+        "monochrome",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming"
+      ],
+      "details": {
+        "game": "Hollow Knight",
+        "character": "Knight",
+        "color": "white",
+        "accent": "black"
+      },
+      "file": "themes/hollow-echo.detheme",
+      "preview": "previews/hollow-echo.png",
+      "size": 289339,
+      "sha256": "1ee0ad86279a2bd136e1ad3d995f72ef07dc5747455a2c851c7fd40c377cdea5",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "e0b3df0d580895df",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/hollow-echo-320.jpg",
+        "640": "previews/sized/hollow-echo-640.jpg",
+        "1280": "previews/sized/hollow-echo-1280.jpg"
+      }
+    },
+    {
       "id": "emilia-magenta-wind",
       "title": "Emilia – Magenta Wind",
       "author": "VeridonNetzwerk",
