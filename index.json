@@ -2846,6 +2846,52 @@
       }
     },
     {
+      "id": "ash-plume",
+      "title": "Ash Plume",
+      "author": "VeridonNetzwerk",
+      "description": "A volcano erupting, photographed from the International Space Station, with your GPU temperature as the headline. Photo: NASA, Public domain (NASA).",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "volcano",
+        "space station",
+        "earth",
+        "photo",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "monitor",
+      "categories": [
+        "monitor",
+        "nature"
+      ],
+      "details": {
+        "color": "brown",
+        "accent": "orange"
+      },
+      "file": "themes/ash-plume.detheme",
+      "preview": "previews/ash-plume.png",
+      "size": 1089227,
+      "sha256": "778c5a860e41cd6345f4f95d6b047efabc1c576f695cf039d36b3ce4ea5f9b82",
+      "license": "CC-BY-4.0",
+      "ported_from": "Photo (Public domain (NASA)), own theme layout",
+      "original_author": "NASA",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "11a224e57d697bf8",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/ash-plume-320.jpg",
+        "640": "previews/sized/ash-plume-640.jpg",
+        "1280": "previews/sized/ash-plume-1280.jpg"
+      }
+    },
+    {
       "id": "albedo-succubae",
       "title": "Albedo – Succubae",
       "author": "VeridonNetzwerk",
