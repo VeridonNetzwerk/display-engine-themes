@@ -1373,6 +1373,50 @@
       }
     },
     {
+      "id": "blue-sigil",
+      "title": "Blue Sigil",
+      "author": "VeridonNetzwerk",
+      "description": "Deep blue portrait with your PC values hanging as crystal threads.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "dark",
+        "minimal",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "navy",
+        "accent": "blue"
+      },
+      "file": "themes/blue-sigil.detheme",
+      "preview": "previews/blue-sigil.png",
+      "size": 445444,
+      "sha256": "0a4805b75a5a4e2ea02b6e4b400b927d1abc1b2736a3fa0929a721f37c4f8196",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "93d368e13ff55fc9",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/blue-sigil-320.jpg",
+        "640": "previews/sized/blue-sigil-640.jpg",
+        "1280": "previews/sized/blue-sigil-1280.jpg"
+      }
+    },
+    {
       "id": "terminal-glow",
       "title": "Terminal Glow",
       "author": "VeridonNetzwerk",
