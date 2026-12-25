@@ -1,0 +1,35 @@
+{
+  "id": "neon-gaze",
+  "title": "Neon Gaze",
+  "author": "VeridonNetzwerk",
+  "description": "Two neon tubes in her light colors and a clock split into pink and blue.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "neon",
+    "portrait art",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "color": "purple",
+    "accent": "pink"
+  },
+  "file": "themes/neon-gaze.detheme",
+  "preview": "previews/neon-gaze.png",
+  "size": 436701,
+  "sha256": "fed8825376e1a73b0e583a7372a2d3b39f855076da885ac94fbc83221f780c2b",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "6ef2b47b92702595"
+}
