@@ -49,6 +49,53 @@
       }
     },
     {
+      "id": "window-wave",
+      "title": "Window Wave",
+      "author": "VeridonNetzwerk",
+      "description": "A grayscale room; your PC values are windows filling with light.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "monochrome",
+        "minimal",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "music"
+      ],
+      "details": {
+        "character": "Osage-chan",
+        "artist": "Osage-chan",
+        "color": "gray",
+        "accent": "white"
+      },
+      "file": "themes/window-wave.detheme",
+      "preview": "previews/window-wave.png",
+      "size": 186323,
+      "sha256": "58d9f60ed7b64a6919e37f1d75808d61f53c530f806968808232310b70b5e7ac",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "e9bc5a178e265f2d",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/window-wave-320.jpg",
+        "640": "previews/sized/window-wave-640.jpg",
+        "1280": "previews/sized/window-wave-1280.jpg"
+      }
+    },
+    {
       "id": "toga-line-art",
       "title": "Toga – Line Art",
       "author": "VeridonNetzwerk",
@@ -181,6 +228,53 @@
         "320": "previews/sized/studio-bonsai-320.jpg",
         "640": "previews/sized/studio-bonsai-640.jpg",
         "1280": "previews/sized/studio-bonsai-1280.jpg"
+      }
+    },
+    {
+      "id": "silhouette-drift",
+      "title": "Silhouette Drift",
+      "author": "VeridonNetzwerk",
+      "description": "Two tones only: a giant stacked clock, a drifting figure and segmented rings.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "minimal",
+        "typography",
+        "dark",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "music"
+      ],
+      "details": {
+        "artist": "Osage-chan",
+        "color": "navy",
+        "accent": "light blue"
+      },
+      "file": "themes/silhouette-drift.detheme",
+      "preview": "previews/silhouette-drift.png",
+      "size": 226523,
+      "sha256": "7e4d1d4356bd5f507f7209ad46d1f61243c0d84f8e175fd58a5ae6bf933ac8a0",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "6145c05556f9a876",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/silhouette-drift-320.jpg",
+        "640": "previews/sized/silhouette-drift-640.jpg",
+        "1280": "previews/sized/silhouette-drift-1280.jpg"
       }
     },
     {
@@ -542,6 +636,52 @@
         "320": "previews/sized/kitsune-moon-320.jpg",
         "640": "previews/sized/kitsune-moon-640.jpg",
         "1280": "previews/sized/kitsune-moon-1280.jpg"
+      }
+    },
+    {
+      "id": "ink-cat",
+      "title": "Ink Cat",
+      "author": "VeridonNetzwerk",
+      "description": "A brush painting of a black cat; the values are red seal stamps.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "cat",
+        "ink",
+        "painting",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "nature"
+      ],
+      "details": {
+        "color": "white",
+        "accent": "red"
+      },
+      "file": "themes/ink-cat.detheme",
+      "preview": "previews/ink-cat.png",
+      "size": 434278,
+      "sha256": "5993be68a1a1efa4c90e97c34517093ef1346886ff2eccd347b81630f67e9ef4",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "044d05e31b42e39d",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/ink-cat-320.jpg",
+        "640": "previews/sized/ink-cat-640.jpg",
+        "1280": "previews/sized/ink-cat-1280.jpg"
       }
     },
     {
