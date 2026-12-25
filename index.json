@@ -2,6 +2,48 @@
   "format": 1,
   "themes": [
     {
+      "id": "swiss-grid",
+      "title": "Swiss Grid",
+      "author": "VeridonNetzwerk",
+      "description": "A strict white grid with red accent in the Swiss poster tradition.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "swiss",
+        "grid",
+        "typography",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "color": "white",
+        "accent": "red"
+      },
+      "file": "themes/swiss-grid.detheme",
+      "preview": "previews/swiss-grid.png",
+      "size": 91118,
+      "sha256": "943aaf31910f3cce4d373e9b62fc74f1ef14e45288bf35955e214b9ed03bed59",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "1bf9e97929ca5343",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/swiss-grid-320.jpg",
+        "640": "previews/sized/swiss-grid-640.jpg",
+        "1280": "previews/sized/swiss-grid-1280.jpg"
+      }
+    },
+    {
       "id": "studio-bonsai",
       "title": "Studio Bonsai",
       "author": "VeridonNetzwerk",
@@ -45,6 +87,49 @@
         "320": "previews/sized/studio-bonsai-320.jpg",
         "640": "previews/sized/studio-bonsai-640.jpg",
         "1280": "previews/sized/studio-bonsai-1280.jpg"
+      }
+    },
+    {
+      "id": "pit-wall",
+      "title": "Pit Wall",
+      "author": "VeridonNetzwerk",
+      "description": "A race engineer's timing screen with sectors and tyre temps.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "racing",
+        "telemetry",
+        "timing",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "monitor",
+      "categories": [
+        "monitor",
+        "vehicles"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "purple"
+      },
+      "file": "themes/pit-wall.detheme",
+      "preview": "previews/pit-wall.png",
+      "size": 91392,
+      "sha256": "9d56fc7122514359eb9f3704f36a4d0c899aa2149be2d62e8c601cf0ef09af5f",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "6e9d6d795fff7a41",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/pit-wall-320.jpg",
+        "640": "previews/sized/pit-wall-640.jpg",
+        "1280": "previews/sized/pit-wall-1280.jpg"
       }
     },
     {
@@ -411,6 +496,49 @@
         "320": "previews/sized/emilia-magenta-wind-320.jpg",
         "640": "previews/sized/emilia-magenta-wind-640.jpg",
         "1280": "previews/sized/emilia-magenta-wind-1280.jpg"
+      }
+    },
+    {
+      "id": "contour-lines",
+      "title": "Contour Lines",
+      "author": "VeridonNetzwerk",
+      "description": "Slowly breathing topographic contours.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "topographic",
+        "contour",
+        "video",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "nature",
+      "categories": [
+        "nature",
+        "abstract"
+      ],
+      "details": {
+        "color": "green",
+        "accent": "beige"
+      },
+      "file": "themes/contour-lines.detheme",
+      "preview": "previews/contour-lines.png",
+      "size": 5212332,
+      "sha256": "a5da456dd0579e1fd85e441073ff8e2b865eedbd374debf32eb357beeb758c8f",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "ef2cf396c9228978",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/contour-lines-320.jpg",
+        "640": "previews/sized/contour-lines-640.jpg",
+        "1280": "previews/sized/contour-lines-1280.jpg"
       }
     },
     {
