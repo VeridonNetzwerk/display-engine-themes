@@ -1,0 +1,40 @@
+{
+  "id": "oshi-no-ko-idol-circle",
+  "title": "Oshi no Ko – Idol Circle",
+  "author": "VeridonNetzwerk",
+  "description": "Three idols in three circles, one for each value.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "Oshi no Ko",
+    "Ruby Hoshino",
+    "idol",
+    "group",
+    "pop",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "Oshi no Ko",
+    "character": "Ruby Hoshino, Kana Arima, MEM-cho",
+    "color": "cream",
+    "accent": "red"
+  },
+  "file": "themes/oshi-no-ko-idol-circle.detheme",
+  "preview": "previews/oshi-no-ko-idol-circle.png",
+  "size": 774968,
+  "sha256": "d4468a8c2ba083f5e67a6e7ed9eb1d2ee543fd19bb285bb5fc1ff909d3423942",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "37acaddda6863fbe"
+}
