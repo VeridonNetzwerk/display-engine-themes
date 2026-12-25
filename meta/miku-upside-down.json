@@ -1,0 +1,39 @@
+{
+  "id": "miku-upside-down",
+  "title": "Miku – Upside Down",
+  "author": "VeridonNetzwerk",
+  "description": "Miku hangs from a line that runs across the display; everything hangs with her.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "Vocaloid",
+    "Hatsune Miku",
+    "chibi",
+    "funny",
+    "cute",
+    "system monitor",
+    "clock",
+    "English",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "Vocaloid",
+    "character": "Hatsune Miku",
+    "color": "lilac",
+    "accent": "teal"
+  },
+  "file": "themes/miku-upside-down.detheme",
+  "preview": "previews/miku-upside-down.png",
+  "size": 389411,
+  "sha256": "5bbf232ecabdd88a2f73a29e17e8555d1af0d61db531fdae8a1bbd081cb58848",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "008c65f5b3a95b7f"
+}
