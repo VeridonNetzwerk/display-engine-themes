@@ -1,0 +1,33 @@
+{
+  "id": "swiss-grid",
+  "title": "Swiss Grid",
+  "author": "VeridonNetzwerk",
+  "description": "A strict white grid with red accent in the Swiss poster tradition.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "swiss",
+    "grid",
+    "typography",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "color": "white",
+    "accent": "red"
+  },
+  "file": "themes/swiss-grid.detheme",
+  "preview": "previews/swiss-grid.png",
+  "size": 91118,
+  "sha256": "943aaf31910f3cce4d373e9b62fc74f1ef14e45288bf35955e214b9ed03bed59",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "1bf9e97929ca5343"
+}
