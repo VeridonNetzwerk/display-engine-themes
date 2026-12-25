@@ -61,6 +61,9 @@ class Rules(unittest.TestCase):
         self.assertIn("language", codes(chinese))  # angegeben ist Englisch
         self.assertNotIn("language", codes(chinese, details={"language": "zh"}))
         self.assertIn("language", codes([text("CPU"), self.SENSOR], details={}))  # Angabe fehlt
+        # Zwei verlesene Kana zwischen chinesischen Wörtern machen daraus kein Japanisch.
+        self.assertEqual(app.ruleslib.script_of(["のて", "功率", "温度", "网络", "上行"]), "Chinesisch")
+        self.assertEqual(app.ruleslib.script_of(["冬のバルコニー"]), "Japanisch")
         # Nur Kürzel, Werte und Uhrzeit: keine Sprache, nie von selbst Englisch.
         self.assertEqual(app.ruleslib.static_language({"layers": [text("CPU"), self.SENSOR]}), "none")
         self.assertEqual(app.ruleslib.static_language({"layers": [text("Memory usage")]}), "en")

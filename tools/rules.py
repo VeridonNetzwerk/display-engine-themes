@@ -101,7 +101,9 @@ def font_family(data):
 def script_of(texts):
     """Schrift, die nicht lateinisch ist: Sprache oder ""."""
     s = "".join(texts)
-    if re.search("[\u3040-\u30ff]", s):
+    # Japanisch mischt viele Kana unter die Zeichen. Ein, zwei einzelne sind meist verlesen.
+    kana, han = len(re.findall("[\u3040-\u30ff]", s)), len(re.findall("[\u4e00-\u9fff]", s))
+    if kana and kana * 3 >= han:
         return "Japanisch"
     if re.search("[\uac00-\ud7af]", s):
         return "Koreanisch"
