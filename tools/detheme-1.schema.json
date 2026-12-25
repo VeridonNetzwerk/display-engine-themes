@@ -489,6 +489,52 @@
           "additionalProperties": false,
           "properties": {
             "type": {
+              "const": "particles"
+            },
+            "rect": {
+              "$ref": "#/$defs/rect"
+            },
+            "effect": {
+              "enum": [
+                "rain",
+                "snow",
+                "leaves"
+              ]
+            },
+            "color": {
+              "$ref": "#/$defs/color"
+            },
+            "amount": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 300,
+              "default": 60
+            },
+            "speed": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 400,
+              "default": 100
+            },
+            "size": {
+              "type": "integer",
+              "minimum": 25,
+              "maximum": 400,
+              "default": 100
+            },
+            "fx": {
+              "$ref": "#/$defs/fx"
+            }
+          },
+          "required": [
+            "effect",
+            "color"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
               "const": "visualizer"
             },
             "rect": {

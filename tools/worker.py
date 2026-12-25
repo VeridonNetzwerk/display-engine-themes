@@ -120,7 +120,7 @@ def ai_key():
         return json.load(f)["network"]["apiKey"]
 
 
-def ai(path, body=None, timeout=600):
+def ai(path, body=None, timeout=1800):
     req = urllib.request.Request(AI + path, json.dumps(body).encode() if body else None,
                                  {"Authorization": "Bearer " + ai_key(), "Content-Type": "application/json"})
     try:
