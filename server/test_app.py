@@ -345,6 +345,11 @@ class Server(unittest.TestCase):
                                      [{"field": "tags", "value": "Neon, Stadt"}]), 201)
         admin = {"Cookie": "de_admin=" + "c" * 24}
         self.assertIn("Neon, Stadt", self.go("GET", "/admin/vorschlaege", **admin)[1])
+        st = self.go("POST", "/admin/vorschlag", f"csrf=geheim&job={job['job']}&act=take&s_0=1",
+                     Content_Type="application/x-www-form-urlencoded", **admin)[0]
+        self.assertEqual(st, 303)
+        self.assertEqual(app.STORE.get(job["job"][2:])["tags"], ["Neon", "Stadt"])
+        self.assertEqual(app.AI_REPORTS.suggestions(), {})
         sid = job["job"][2:]
         page = self.go("GET", "/admin/s/" + sid, Cookie="de_admin=" + "c" * 24)[1]
         self.assertIn("&lt;script&gt;böse", page)

@@ -1704,6 +1704,7 @@ margin-left:4px;line-height:17px}
 .rlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .rlist li{background:var(--input);border-radius:5px;padding:7px 10px}.rlist .desc{margin:4px 0 0}
 .racts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.racts form{margin-left:auto}
+@media (max-width:1200px){.top{gap:10px}.user .muted{display:none}.nav a{padding-left:8px;padding-right:8px}}
 @media (max-width:900px){.layout{grid-template-columns:1fr}.side{position:static}.nav{display:none}
 .rcard{flex-direction:column}.tmb.big{width:100%;height:auto;aspect-ratio:16/10}}
 /* Brise: helle Flächen tragen dunkle Schrift */
