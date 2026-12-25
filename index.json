@@ -90,6 +90,54 @@
       }
     },
     {
+      "id": "rem-electric-blue",
+      "title": "Rem – Electric Blue",
+      "author": "VeridonNetzwerk",
+      "description": "A poster of Rem on electric blue with a handwritten weekday and slanted pink bars.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Re:Zero",
+        "Rem",
+        "neon",
+        "poster",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "Re:Zero",
+        "character": "Rem",
+        "color": "blue",
+        "accent": "pink"
+      },
+      "file": "themes/rem-electric-blue.detheme",
+      "preview": "previews/rem-electric-blue.png",
+      "size": 306965,
+      "sha256": "945b56f08a1dd85cdffc537a1a71c88b033f07256690075b636083958e7de770",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "e80115bab7a03a6f",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/rem-electric-blue-320.jpg",
+        "640": "previews/sized/rem-electric-blue-640.jpg",
+        "1280": "previews/sized/rem-electric-blue-1280.jpg"
+      }
+    },
+    {
       "id": "pit-wall",
       "title": "Pit Wall",
       "author": "VeridonNetzwerk",
@@ -218,6 +266,52 @@
         "320": "previews/sized/night-drive-320.jpg",
         "640": "previews/sized/night-drive-640.jpg",
         "1280": "previews/sized/night-drive-1280.jpg"
+      }
+    },
+    {
+      "id": "lazy-meadow",
+      "title": "Lazy Meadow",
+      "author": "VeridonNetzwerk",
+      "description": "A cat sleeping in the grass; your PC values bloom as three flowers.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "cat",
+        "cute",
+        "nature",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "nature"
+      ],
+      "details": {
+        "color": "green",
+        "accent": "cream"
+      },
+      "file": "themes/lazy-meadow.detheme",
+      "preview": "previews/lazy-meadow.png",
+      "size": 1285470,
+      "sha256": "1028c9ca177864e13c6e430b3caa144906bc333fc673dbea9d0d1552528c68d3",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "b40dabe14ebc7849",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/lazy-meadow-320.jpg",
+        "640": "previews/sized/lazy-meadow-640.jpg",
+        "1280": "previews/sized/lazy-meadow-1280.jpg"
       }
     },
     {
