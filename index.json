@@ -48,6 +48,94 @@
       }
     },
     {
+      "id": "night-drive",
+      "title": "Night Drive",
+      "author": "VeridonNetzwerk",
+      "description": "A car cluster: processor on the left dial, graphics on the right.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "car",
+        "dashboard",
+        "needles",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "vehicles",
+      "categories": [
+        "vehicles"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "orange"
+      },
+      "file": "themes/night-drive.detheme",
+      "preview": "previews/night-drive.png",
+      "size": 293433,
+      "sha256": "8e80094caaf45c770b09a2c924a93f5c9c84f8ec083b13de8447167016ad90ea",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "4c9745d12ca1a105",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/night-drive-320.jpg",
+        "640": "previews/sized/night-drive-640.jpg",
+        "1280": "previews/sized/night-drive-1280.jpg"
+      }
+    },
+    {
+      "id": "koi-garden",
+      "title": "Koi Garden",
+      "author": "VeridonNetzwerk",
+      "description": "Koi gliding in a garden pond, the water gently moving. Photo: JuicyTomato56, CC0.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "koi",
+        "pond",
+        "fish",
+        "video",
+        "photo",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "nature",
+      "categories": [
+        "nature"
+      ],
+      "details": {
+        "color": "gray",
+        "accent": "orange"
+      },
+      "file": "themes/koi-garden.detheme",
+      "preview": "previews/koi-garden.png",
+      "size": 2773650,
+      "sha256": "4ebdcb446c72d3104e8147152882ac8b252ad1f7f7727d4b3885463036010429",
+      "license": "CC-BY-4.0",
+      "ported_from": "Photo (CC0), own theme layout",
+      "original_author": "JuicyTomato56",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "0a289aa301a1440e",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/koi-garden-320.jpg",
+        "640": "previews/sized/koi-garden-640.jpg",
+        "1280": "previews/sized/koi-garden-1280.jpg"
+      }
+    },
+    {
       "id": "kitsune-moon",
       "title": "Kitsune Moon",
       "author": "VeridonNetzwerk",
@@ -235,6 +323,49 @@
         "320": "previews/sized/emilia-magenta-wind-320.jpg",
         "640": "previews/sized/emilia-magenta-wind-640.jpg",
         "1280": "previews/sized/emilia-magenta-wind-1280.jpg"
+      }
+    },
+    {
+      "id": "colour-blocks",
+      "title": "Colour Blocks",
+      "author": "VeridonNetzwerk",
+      "description": "Full-height colour fields that brighten from below with load.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "blocks",
+        "flat",
+        "colorful",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "abstract"
+      ],
+      "details": {
+        "color": "colorful",
+        "accent": "white"
+      },
+      "file": "themes/colour-blocks.detheme",
+      "preview": "previews/colour-blocks.png",
+      "size": 47780,
+      "sha256": "0bb2f5cfa24974dc93489ea0deea309ebbc7962e29b5dfe916b0a696900cd0a6",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "2c06d4d01517e7b0",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/colour-blocks-320.jpg",
+        "640": "previews/sized/colour-blocks-640.jpg",
+        "1280": "previews/sized/colour-blocks-1280.jpg"
       }
     },
     {
