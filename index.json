@@ -28,7 +28,8 @@
         "anime": "DARLING in the FRANXX",
         "character": "Zero Two",
         "color": "white",
-        "accent": "red"
+        "accent": "red",
+        "language": "none"
       },
       "file": "themes/zero-two-red-line.detheme",
       "preview": "previews/zero-two-red-line.png",
@@ -109,7 +110,6 @@
         "minimal",
         "system monitor",
         "clock",
-        "English",
         "music",
         "landscape"
       ],
@@ -122,7 +122,8 @@
         "character": "Osage-chan",
         "artist": "Osage-chan",
         "color": "gray",
-        "accent": "white"
+        "accent": "white",
+        "language": "none"
       },
       "file": "themes/window-wave.detheme",
       "preview": "previews/window-wave.png",
@@ -167,7 +168,8 @@
       ],
       "details": {
         "color": "gray",
-        "accent": "coral"
+        "accent": "coral",
+        "language": "none"
       },
       "file": "themes/twin-moon-ring.detheme",
       "preview": "previews/twin-moon-ring.png",
@@ -216,7 +218,8 @@
         "anime": "My Hero Academia",
         "character": "Himiko Toga",
         "color": "black",
-        "accent": "yellow"
+        "accent": "yellow",
+        "language": "none"
       },
       "file": "themes/toga-line-art.detheme",
       "preview": "previews/toga-line-art.png",
@@ -347,7 +350,6 @@
         "grid",
         "typography",
         "system monitor",
-        "English",
         "landscape"
       ],
       "category": "minimal",
@@ -356,7 +358,8 @@
       ],
       "details": {
         "color": "white",
-        "accent": "red"
+        "accent": "red",
+        "language": "none"
       },
       "file": "themes/swiss-grid.detheme",
       "preview": "previews/swiss-grid.png",
@@ -386,11 +389,9 @@
       "height": 462,
       "tags": [
         "bonsai",
-        "japanese",
         "photo",
         "light",
         "system monitor",
-        "English",
         "landscape"
       ],
       "category": "minimal",
@@ -400,7 +401,8 @@
       ],
       "details": {
         "color": "white",
-        "accent": "green"
+        "accent": "green",
+        "language": "none"
       },
       "file": "themes/studio-bonsai.detheme",
       "preview": "previews/studio-bonsai.png",
@@ -533,7 +535,6 @@
         "glasses",
         "system monitor",
         "clock",
-        "English",
         "music",
         "landscape"
       ],
@@ -543,7 +544,8 @@
       ],
       "details": {
         "color": "slate",
-        "accent": "cream"
+        "accent": "cream",
+        "language": "none"
       },
       "file": "themes/spectacle-cats.detheme",
       "preview": "previews/spectacle-cats.png",
@@ -578,7 +580,6 @@
         "dark",
         "system monitor",
         "clock",
-        "English",
         "music",
         "landscape"
       ],
@@ -590,7 +591,8 @@
       "details": {
         "artist": "Osage-chan",
         "color": "navy",
-        "accent": "light blue"
+        "accent": "light blue",
+        "language": "none"
       },
       "file": "themes/silhouette-drift.detheme",
       "preview": "previews/silhouette-drift.png",
@@ -675,7 +677,6 @@
         "poster",
         "system monitor",
         "clock",
-        "English",
         "music",
         "landscape"
       ],
@@ -687,7 +688,8 @@
         "anime": "Re:Zero",
         "character": "Rem",
         "color": "blue",
-        "accent": "pink"
+        "accent": "pink",
+        "language": "none"
       },
       "file": "themes/rem-electric-blue.detheme",
       "preview": "previews/rem-electric-blue.png",
@@ -731,7 +733,8 @@
       ],
       "details": {
         "color": "gray",
-        "accent": "pink"
+        "accent": "pink",
+        "language": "none"
       },
       "file": "themes/pixel-cat-status.detheme",
       "preview": "previews/pixel-cat-status.png",
@@ -764,7 +767,6 @@
         "telemetry",
         "timing",
         "system monitor",
-        "English",
         "landscape"
       ],
       "category": "monitor",
@@ -774,7 +776,8 @@
       ],
       "details": {
         "color": "black",
-        "accent": "purple"
+        "accent": "purple",
+        "language": "none"
       },
       "file": "themes/pit-wall.detheme",
       "preview": "previews/pit-wall.png",
@@ -809,7 +812,6 @@
         "cute",
         "system monitor",
         "clock",
-        "English",
         "music",
         "landscape"
       ],
@@ -819,7 +821,8 @@
       ],
       "details": {
         "color": "navy",
-        "accent": "blue"
+        "accent": "blue",
+        "language": "none"
       },
       "file": "themes/paw-prints.detheme",
       "preview": "previews/paw-prints.png",
@@ -853,7 +856,6 @@
         "garden",
         "photo",
         "system monitor",
-        "English",
         "landscape"
       ],
       "category": "seasonal",
@@ -863,7 +865,8 @@
       "details": {
         "occasion": "easter",
         "color": "green",
-        "accent": "orange"
+        "accent": "orange",
+        "language": "en"
       },
       "file": "themes/painted-eggs.detheme",
       "preview": "previews/painted-eggs.png",
@@ -901,7 +904,6 @@
         "magazine",
         "system monitor",
         "clock",
-        "English",
         "music",
         "landscape"
       ],
@@ -913,7 +915,8 @@
         "anime": "Oshi no Ko",
         "character": "Kana Arima",
         "color": "off white",
-        "accent": "crimson"
+        "accent": "crimson",
+        "language": "en"
       },
       "file": "themes/oshi-no-ko-ruby-red-657bc6.detheme",
       "preview": "previews/oshi-no-ko-ruby-red-657bc6.png",
@@ -949,7 +952,6 @@
         "magazine",
         "system monitor",
         "clock",
-        "English",
         "music",
         "portrait"
       ],
@@ -961,7 +963,8 @@
         "anime": "Oshi no Ko",
         "character": "Kana Arima",
         "color": "off white",
-        "accent": "crimson"
+        "accent": "crimson",
+        "language": "none"
       },
       "file": "themes/oshi-no-ko-ruby-red-4329cf.detheme",
       "preview": "previews/oshi-no-ko-ruby-red-4329cf.png",
@@ -995,7 +998,6 @@
         "magazine",
         "system monitor",
         "clock",
-        "English",
         "music",
         "portrait"
       ],
@@ -1007,7 +1009,8 @@
         "anime": "Oshi no Ko",
         "character": "Kana Arima",
         "color": "off white",
-        "accent": "crimson"
+        "accent": "crimson",
+        "language": "none"
       },
       "file": "themes/oshi-no-ko-ruby-red.detheme",
       "preview": "previews/oshi-no-ko-ruby-red.png",
@@ -1330,7 +1333,6 @@
         "dashboard",
         "needles",
         "system monitor",
-        "English",
         "landscape"
       ],
       "category": "vehicles",
@@ -1339,7 +1341,8 @@
       ],
       "details": {
         "color": "black",
-        "accent": "orange"
+        "accent": "orange",
+        "language": "en"
       },
       "file": "themes/night-drive.detheme",
       "preview": "previews/night-drive.png",
@@ -1605,7 +1608,6 @@
         "nature",
         "system monitor",
         "clock",
-        "English",
         "music",
         "landscape"
       ],
@@ -1616,7 +1618,8 @@
       ],
       "details": {
         "color": "green",
-        "accent": "cream"
+        "accent": "cream",
+        "language": "none"
       },
       "file": "themes/lazy-meadow.detheme",
       "preview": "previews/lazy-meadow.png",
@@ -1651,7 +1654,6 @@
         "video",
         "photo",
         "system monitor",
-        "English",
         "landscape"
       ],
       "category": "nature",
@@ -1660,7 +1662,8 @@
       ],
       "details": {
         "color": "gray",
-        "accent": "orange"
+        "accent": "orange",
+        "language": "none"
       },
       "file": "themes/koi-garden.detheme",
       "preview": "previews/koi-garden.png",
@@ -1743,7 +1746,6 @@
         "sakura",
         "system monitor",
         "clock",
-        "English",
         "music",
         "landscape"
       ],
@@ -1754,7 +1756,8 @@
       ],
       "details": {
         "color": "black",
-        "accent": "pink"
+        "accent": "pink",
+        "language": "none"
       },
       "file": "themes/kitsune-moon.detheme",
       "preview": "previews/kitsune-moon.png",
@@ -1789,7 +1792,6 @@
         "painting",
         "system monitor",
         "clock",
-        "English",
         "music",
         "landscape"
       ],
@@ -1800,7 +1802,8 @@
       ],
       "details": {
         "color": "white",
-        "accent": "red"
+        "accent": "red",
+        "language": "none"
       },
       "file": "themes/ink-cat.detheme",
       "preview": "previews/ink-cat.png",
@@ -1978,7 +1981,6 @@
         "monochrome",
         "system monitor",
         "clock",
-        "English",
         "music",
         "landscape"
       ],
@@ -1990,7 +1992,8 @@
         "game": "Hollow Knight",
         "character": "Knight",
         "color": "white",
-        "accent": "black"
+        "accent": "black",
+        "language": "none"
       },
       "file": "themes/hollow-echo.detheme",
       "preview": "previews/hollow-echo.png",
@@ -2025,7 +2028,6 @@
         "cute",
         "system monitor",
         "clock",
-        "English",
         "landscape"
       ],
       "category": "anime",
@@ -2036,7 +2038,8 @@
       "details": {
         "artist": "Ado",
         "color": "white",
-        "accent": "blue"
+        "accent": "blue",
+        "language": "none"
       },
       "file": "themes/headphone-beat.detheme",
       "preview": "previews/headphone-beat.png",
@@ -2208,7 +2211,6 @@
         "print",
         "editorial",
         "system monitor",
-        "English",
         "landscape"
       ],
       "category": "other",
@@ -2217,7 +2219,8 @@
       ],
       "details": {
         "color": "white",
-        "accent": "black"
+        "accent": "black",
+        "language": "none"
       },
       "file": "themes/front-page.detheme",
       "preview": "previews/front-page.png",
@@ -2495,7 +2498,6 @@
         "magenta",
         "system monitor",
         "clock",
-        "English",
         "music",
         "landscape"
       ],
@@ -2507,7 +2509,8 @@
         "anime": "Re:Zero",
         "character": "Emilia",
         "color": "magenta",
-        "accent": "purple"
+        "accent": "purple",
+        "language": "en"
       },
       "file": "themes/emilia-magenta-wind.detheme",
       "preview": "previews/emilia-magenta-wind.png",
@@ -2603,7 +2606,8 @@
         "anime": "Cyberpunk: Edgerunners",
         "character": "Lucy, David Martinez",
         "color": "black",
-        "accent": "cyan"
+        "accent": "cyan",
+        "language": "none"
       },
       "file": "themes/edgerunners-reach.detheme",
       "preview": "previews/edgerunners-reach.png",
@@ -2649,7 +2653,8 @@
         "anime": "Suzume",
         "character": "Daijin",
         "color": "dark brown",
-        "accent": "gold"
+        "accent": "gold",
+        "language": "none"
       },
       "file": "themes/daijin-golden-eyes.detheme",
       "preview": "previews/daijin-golden-eyes.png",
@@ -2682,7 +2687,6 @@
         "contour",
         "video",
         "system monitor",
-        "English",
         "landscape"
       ],
       "category": "nature",
@@ -2692,7 +2696,8 @@
       ],
       "details": {
         "color": "green",
-        "accent": "beige"
+        "accent": "beige",
+        "language": "none"
       },
       "file": "themes/contour-lines.detheme",
       "preview": "previews/contour-lines.png",
@@ -2725,7 +2730,6 @@
         "flat",
         "colorful",
         "system monitor",
-        "English",
         "landscape"
       ],
       "category": "minimal",
@@ -2735,7 +2739,8 @@
       ],
       "details": {
         "color": "colorful",
-        "accent": "white"
+        "accent": "white",
+        "language": "en"
       },
       "file": "themes/colour-blocks.detheme",
       "preview": "previews/colour-blocks.png",
@@ -2997,16 +3002,15 @@
       "display": "",
       "width": 320,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "scifi",
       "categories": [
         "scifi"
       ],
       "details": {
         "accent": "green",
-        "color": "green, black"
+        "color": "green, black",
+        "language": "none"
       },
       "file": "themes/terminal-glow.detheme",
       "preview": "previews/terminal-glow.png",
@@ -3041,7 +3045,8 @@
       "details": {
         "accent": "white",
         "color": "black, cyan",
-        "style": "clean"
+        "style": "clean",
+        "language": "none"
       },
       "file": "themes/teal-pulse.detheme",
       "preview": "previews/teal-pulse.png",
@@ -3070,9 +3075,7 @@
       "display": "",
       "width": 480,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "nature",
       "categories": [
         "nature"
@@ -3080,7 +3083,8 @@
       "details": {
         "accent": "black",
         "color": "gray, white",
-        "motif": "mountains"
+        "motif": "mountains",
+        "language": "none"
       },
       "file": "themes/summit-frost.detheme",
       "preview": "previews/summit-frost.png",
@@ -3109,9 +3113,7 @@
       "display": "",
       "width": 1280,
       "height": 800,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "nature",
       "categories": [
         "nature"
@@ -3119,7 +3121,8 @@
       "details": {
         "accent": "white",
         "color": "blue, white",
-        "motif": "starry sky"
+        "motif": "starry sky",
+        "language": "en"
       },
       "file": "themes/starry-night-grid-large.detheme",
       "preview": "previews/starry-night-grid-large.png",
@@ -3148,9 +3151,7 @@
       "display": "",
       "width": 800,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "nature",
       "categories": [
         "nature"
@@ -3158,7 +3159,8 @@
       "details": {
         "accent": "white",
         "color": "blue, black",
-        "motif": "starry sky"
+        "motif": "starry sky",
+        "language": "en"
       },
       "file": "themes/starry-night-grid.detheme",
       "preview": "previews/starry-night-grid.png",
@@ -3187,9 +3189,7 @@
       "display": "",
       "width": 480,
       "height": 320,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "nature",
       "categories": [
         "nature"
@@ -3197,7 +3197,8 @@
       "details": {
         "accent": "white",
         "color": "blue, white",
-        "motif": "starry sky"
+        "motif": "starry sky",
+        "language": "none"
       },
       "file": "themes/starry-night-fields.detheme",
       "preview": "previews/starry-night-fields.png",
@@ -3226,16 +3227,15 @@
       "display": "",
       "width": 480,
       "height": 800,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "monitor",
       "categories": [
         "monitor"
       ],
       "details": {
         "accent": "blue, white",
-        "color": "gray"
+        "color": "gray",
+        "language": "en"
       },
       "file": "themes/slate-hardware-radial.detheme",
       "preview": "previews/slate-hardware-radial.png",
@@ -3264,16 +3264,15 @@
       "display": "",
       "width": 800,
       "height": 1280,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "monitor",
       "categories": [
         "monitor"
       ],
       "details": {
         "accent": "white, blue",
-        "color": "gray, blue"
+        "color": "gray, blue",
+        "language": "en"
       },
       "file": "themes/slate-hardware-large.detheme",
       "preview": "previews/slate-hardware-large.png",
@@ -3303,16 +3302,15 @@
       "display": "",
       "width": 480,
       "height": 800,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "monitor",
       "categories": [
         "monitor"
       ],
       "details": {
         "accent": "white, blue",
-        "color": "gray, blue"
+        "color": "gray, blue",
+        "language": "en"
       },
       "file": "themes/slate-hardware.detheme",
       "preview": "previews/slate-hardware.png",
@@ -3341,9 +3339,7 @@
       "display": "",
       "width": 320,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
@@ -3351,7 +3347,8 @@
       "details": {
         "accent": "white, beige",
         "color": "black, yellow",
-        "style": "clean, bold"
+        "style": "clean, bold",
+        "language": "en"
       },
       "file": "themes/simple-yellow-gauge.detheme",
       "preview": "previews/simple-yellow-gauge.png",
@@ -3386,7 +3383,8 @@
       "details": {
         "accent": "black",
         "color": "yellow, black",
-        "style": "bold"
+        "style": "bold",
+        "language": "en"
       },
       "file": "themes/simple-yellow-fall.detheme",
       "preview": "previews/simple-yellow-fall.png",
@@ -3421,7 +3419,8 @@
       "details": {
         "accent": "gray",
         "color": "yellow, black",
-        "style": "bold"
+        "style": "bold",
+        "language": "en"
       },
       "file": "themes/simple-yellow.detheme",
       "preview": "previews/simple-yellow.png",
@@ -3448,9 +3447,7 @@
       "display": "",
       "width": 320,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
@@ -3458,7 +3455,8 @@
       "details": {
         "accent": "white",
         "color": "red",
-        "style": "clean, bold"
+        "style": "clean, bold",
+        "language": "en"
       },
       "file": "themes/simple-red-gauge-on-red.detheme",
       "preview": "previews/simple-red-gauge-on-red.png",
@@ -3485,9 +3483,7 @@
       "display": "",
       "width": 320,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
@@ -3495,7 +3491,8 @@
       "details": {
         "accent": "white, pink",
         "color": "black, red",
-        "style": "clean, bold"
+        "style": "clean, bold",
+        "language": "en"
       },
       "file": "themes/simple-red-gauge.detheme",
       "preview": "previews/simple-red-gauge.png",
@@ -3530,7 +3527,8 @@
       "details": {
         "accent": "black, white",
         "color": "red, orange",
-        "style": "bold"
+        "style": "bold",
+        "language": "en"
       },
       "file": "themes/simple-red-fall.detheme",
       "preview": "previews/simple-red-fall.png",
@@ -3565,7 +3563,8 @@
       "details": {
         "accent": "white",
         "color": "red, black",
-        "style": "bold, clean"
+        "style": "bold, clean",
+        "language": "en"
       },
       "file": "themes/simple-red.detheme",
       "preview": "previews/simple-red.png",
@@ -3592,9 +3591,7 @@
       "display": "",
       "width": 320,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
@@ -3602,7 +3599,8 @@
       "details": {
         "accent": "magenta, white",
         "color": "black, purple",
-        "style": "clean, neon"
+        "style": "clean, neon",
+        "language": "en"
       },
       "file": "themes/simple-purple-gauge.detheme",
       "preview": "previews/simple-purple-gauge.png",
@@ -3637,7 +3635,8 @@
       "details": {
         "accent": "black",
         "color": "magenta",
-        "style": "bold"
+        "style": "bold",
+        "language": "en"
       },
       "file": "themes/simple-purple-fall.detheme",
       "preview": "previews/simple-purple-fall.png",
@@ -3672,7 +3671,8 @@
       "details": {
         "accent": "white",
         "color": "black, magenta",
-        "style": "bold"
+        "style": "bold",
+        "language": "en"
       },
       "file": "themes/simple-purple.detheme",
       "preview": "previews/simple-purple.png",
@@ -3699,9 +3699,7 @@
       "display": "",
       "width": 320,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
@@ -3709,7 +3707,8 @@
       "details": {
         "accent": "white, orange",
         "color": "black, orange",
-        "style": "clean, bold"
+        "style": "clean, bold",
+        "language": "en"
       },
       "file": "themes/simple-orange-gauge.detheme",
       "preview": "previews/simple-orange-gauge.png",
@@ -3736,9 +3735,7 @@
       "display": "",
       "width": 320,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
@@ -3746,7 +3743,8 @@
       "details": {
         "accent": "pink, magenta",
         "color": "black, purple",
-        "style": "neon, bold"
+        "style": "neon, bold",
+        "language": "en"
       },
       "file": "themes/simple-neon-gauge.detheme",
       "preview": "previews/simple-neon-gauge.png",
@@ -3773,9 +3771,7 @@
       "display": "",
       "width": 320,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
@@ -3783,7 +3779,8 @@
       "details": {
         "accent": "white",
         "color": "black, green",
-        "style": "clean, bold"
+        "style": "clean, bold",
+        "language": "en"
       },
       "file": "themes/simple-green-gauge.detheme",
       "preview": "previews/simple-green-gauge.png",
@@ -3810,9 +3807,7 @@
       "display": "",
       "width": 320,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
@@ -3820,7 +3815,8 @@
       "details": {
         "accent": "red, white",
         "color": "black, orange",
-        "style": "bold"
+        "style": "bold",
+        "language": "en"
       },
       "file": "themes/simple-fire-gauge.detheme",
       "preview": "previews/simple-fire-gauge.png",
@@ -3848,7 +3844,6 @@
       "width": 320,
       "height": 480,
       "tags": [
-        "English",
         "circuit board"
       ],
       "category": "minimal",
@@ -3858,7 +3853,8 @@
       "details": {
         "accent": "yellow, cyan",
         "color": "black",
-        "style": "bold"
+        "style": "bold",
+        "language": "en"
       },
       "file": "themes/simple-cyberpunk-gauge.detheme",
       "preview": "previews/simple-cyberpunk-gauge.png",
@@ -3885,9 +3881,7 @@
       "display": "",
       "width": 320,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
@@ -3895,7 +3889,8 @@
       "details": {
         "accent": "white, blue",
         "color": "black, blue",
-        "style": "clean"
+        "style": "clean",
+        "language": "en"
       },
       "file": "themes/simple-blue-gauge.detheme",
       "preview": "previews/simple-blue-gauge.png",
@@ -3922,9 +3917,7 @@
       "display": "",
       "width": 160,
       "height": 80,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
@@ -3932,7 +3925,8 @@
       "details": {
         "accent": "yellow, green",
         "color": "black",
-        "style": "retro"
+        "style": "retro",
+        "language": "en"
       },
       "file": "themes/retro-gauge.detheme",
       "preview": "previews/retro-gauge.png",
@@ -3959,9 +3953,7 @@
       "display": "",
       "width": 800,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
@@ -3969,7 +3961,8 @@
       "details": {
         "accent": "blue, white",
         "color": "black, purple",
-        "style": "clean, dark"
+        "style": "clean, dark",
+        "language": "none"
       },
       "file": "themes/purple-nebula.detheme",
       "preview": "previews/purple-nebula.png",
@@ -3999,9 +3992,7 @@
       "display": "",
       "width": 800,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "scifi",
       "categories": [
         "scifi",
@@ -4010,7 +4001,8 @@
       "details": {
         "accent": "white, pink",
         "color": "purple, black",
-        "style": "neon"
+        "style": "neon",
+        "language": "en"
       },
       "file": "themes/plexus-pulse.detheme",
       "preview": "previews/plexus-pulse.png",
@@ -4040,16 +4032,15 @@
       "display": "",
       "width": 480,
       "height": 320,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "scifi",
       "categories": [
         "scifi"
       ],
       "details": {
         "accent": "cyan",
-        "color": "black, white"
+        "color": "black, white",
+        "language": "none"
       },
       "file": "themes/orbital-status.detheme",
       "preview": "previews/orbital-status.png",
@@ -4078,16 +4069,15 @@
       "display": "",
       "width": 480,
       "height": 320,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "scifi",
       "categories": [
         "scifi"
       ],
       "details": {
         "accent": "magenta, pink",
-        "color": "blue, cyan"
+        "color": "blue, cyan",
+        "language": "en"
       },
       "file": "themes/neon-telemetry.detheme",
       "preview": "previews/neon-telemetry.png",
@@ -4124,7 +4114,8 @@
       "details": {
         "accent": "green, red",
         "color": "black",
-        "style": "neon, bold"
+        "style": "neon, bold",
+        "language": "none"
       },
       "file": "themes/neon-radials.detheme",
       "preview": "previews/neon-radials.png",
@@ -4154,7 +4145,6 @@
       "width": 480,
       "height": 320,
       "tags": [
-        "English",
         "circuit board"
       ],
       "category": "monitor",
@@ -4163,7 +4153,8 @@
       ],
       "details": {
         "accent": "orange, red",
-        "color": "black, cyan"
+        "color": "black, cyan",
+        "language": "none"
       },
       "file": "themes/modern-device.detheme",
       "preview": "previews/modern-device.png",
@@ -4192,9 +4183,7 @@
       "display": "",
       "width": 480,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "nature",
       "categories": [
         "nature"
@@ -4202,7 +4191,8 @@
       "details": {
         "accent": "gray",
         "color": "blue, white",
-        "motif": "mountains, forest"
+        "motif": "mountains, forest",
+        "language": "none"
       },
       "file": "themes/misty-peaks.detheme",
       "preview": "previews/misty-peaks.png",
@@ -4231,9 +4221,7 @@
       "display": "",
       "width": 800,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "anime",
       "categories": [
         "anime",
@@ -4243,7 +4231,8 @@
         "accent": "cyan, pink",
         "artist": "Hatsune Miku",
         "character": "Hatsune Miku",
-        "color": "purple, orange"
+        "color": "purple, orange",
+        "language": "en"
       },
       "file": "themes/miku-neon-case.detheme",
       "preview": "previews/miku-neon-case.png",
@@ -4272,16 +4261,15 @@
       "display": "",
       "width": 320,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "scifi",
       "categories": [
         "scifi"
       ],
       "details": {
         "accent": "green",
-        "color": "green, black"
+        "color": "green, black",
+        "language": "none"
       },
       "file": "themes/matrix-terminal.detheme",
       "preview": "previews/matrix-terminal.png",
@@ -4308,9 +4296,7 @@
       "display": "",
       "width": 480,
       "height": 320,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "monitor",
       "categories": [
         "monitor"
@@ -4318,7 +4304,8 @@
       "details": {
         "accent": "purple, blue",
         "color": "gray, black",
-        "hardware": "Intel, ROG (ASUS)"
+        "hardware": "Intel, ROG (ASUS)",
+        "language": "none"
       },
       "file": "themes/landscape-technology.detheme",
       "preview": "previews/landscape-technology.png",
@@ -4355,7 +4342,8 @@
       "details": {
         "accent": "white",
         "color": "black, purple",
-        "style": "gradient, clean"
+        "style": "gradient, clean",
+        "language": "none"
       },
       "file": "themes/gradient-rings-compact.detheme",
       "preview": "previews/gradient-rings-compact.png",
@@ -4383,7 +4371,6 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "English",
         "Dragon Ball"
       ],
       "category": "anime",
@@ -4394,7 +4381,8 @@
         "accent": "white, black",
         "anime": "Dragon Ball",
         "character": "Goku",
-        "color": "orange, green"
+        "color": "orange, green",
+        "language": "en"
       },
       "file": "themes/dragon-ball-split.detheme",
       "preview": "previews/dragon-ball-split.png",
@@ -4437,7 +4425,8 @@
         "accent": "cyan, red",
         "character": "V",
         "color": "black, yellow",
-        "game": "Cyberpunk 2077"
+        "game": "Cyberpunk 2077",
+        "language": "none"
       },
       "file": "themes/cyberpunk-2077-tall.detheme",
       "preview": "previews/cyberpunk-2077-tall.png",
@@ -4466,16 +4455,15 @@
       "display": "",
       "width": 480,
       "height": 320,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "scifi",
       "categories": [
         "scifi"
       ],
       "details": {
         "accent": "cyan, red",
-        "color": "blue, orange"
+        "color": "blue, orange",
+        "language": "none"
       },
       "file": "themes/cyberdeck.detheme",
       "preview": "previews/cyberdeck.png",
@@ -4511,7 +4499,6 @@
         "scenery",
         "system monitor",
         "clock",
-        "English",
         "music",
         "compact"
       ],
@@ -4523,7 +4510,8 @@
         "anime": "86: Eighty Six",
         "character": "Shinei Nouzen",
         "color": "black",
-        "accent": "red"
+        "accent": "red",
+        "language": "none"
       },
       "file": "themes/crimson-field-800x480.detheme",
       "preview": "previews/crimson-field-800x480.png",
@@ -4557,7 +4545,6 @@
         "scenery",
         "system monitor",
         "clock",
-        "English",
         "music",
         "portrait"
       ],
@@ -4569,7 +4556,8 @@
         "anime": "86: Eighty Six",
         "character": "Shinei Nouzen",
         "color": "black",
-        "accent": "red"
+        "accent": "red",
+        "language": "none"
       },
       "file": "themes/crimson-field-720x1280.detheme",
       "preview": "previews/crimson-field-720x1280.png",
@@ -4603,7 +4591,6 @@
         "scenery",
         "system monitor",
         "clock",
-        "English",
         "round"
       ],
       "category": "anime",
@@ -4614,7 +4601,8 @@
         "anime": "86: Eighty Six",
         "character": "Shinei Nouzen",
         "color": "black",
-        "accent": "red"
+        "accent": "red",
+        "language": "none"
       },
       "file": "themes/crimson-field-480x480.detheme",
       "preview": "previews/crimson-field-480x480.png",
@@ -4647,7 +4635,6 @@
         "scenery",
         "system monitor",
         "clock",
-        "English",
         "music",
         "portrait"
       ],
@@ -4659,7 +4646,8 @@
         "anime": "86: Eighty Six",
         "character": "Shinei Nouzen",
         "color": "black",
-        "accent": "red"
+        "accent": "red",
+        "language": "none"
       },
       "file": "themes/crimson-field-462x1920.detheme",
       "preview": "previews/crimson-field-462x1920.png",
@@ -4692,7 +4680,6 @@
         "scenery",
         "system monitor",
         "clock",
-        "English",
         "music",
         "landscape"
       ],
@@ -4704,7 +4691,8 @@
         "anime": "86: Eighty Six",
         "character": "Shinei Nouzen",
         "color": "black",
-        "accent": "red"
+        "accent": "red",
+        "language": "none"
       },
       "file": "themes/crimson-field-1920x462.detheme",
       "preview": "previews/crimson-field-1920x462.png",
@@ -4740,7 +4728,6 @@
         "light",
         "system monitor",
         "clock",
-        "English",
         "music",
         "compact"
       ],
@@ -4752,7 +4739,8 @@
         "color": "light gray",
         "accent": "pink",
         "anime": "Bocchi the Rock!",
-        "character": "Hitori Gotoh"
+        "character": "Hitori Gotoh",
+        "language": "en"
       },
       "file": "themes/bocchi-mixtape-800x480.detheme",
       "preview": "previews/bocchi-mixtape-800x480.png",
@@ -4787,7 +4775,6 @@
         "light",
         "system monitor",
         "clock",
-        "English",
         "music",
         "portrait"
       ],
@@ -4799,7 +4786,8 @@
         "color": "light gray",
         "accent": "pink",
         "anime": "Bocchi the Rock!",
-        "character": "Hitori Gotoh"
+        "character": "Hitori Gotoh",
+        "language": "en"
       },
       "file": "themes/bocchi-mixtape-720x1280.detheme",
       "preview": "previews/bocchi-mixtape-720x1280.png",
@@ -4834,7 +4822,6 @@
         "light",
         "system monitor",
         "clock",
-        "English",
         "music",
         "round"
       ],
@@ -4846,7 +4833,8 @@
         "color": "light gray",
         "accent": "pink",
         "anime": "Bocchi the Rock!",
-        "character": "Hitori Gotoh"
+        "character": "Hitori Gotoh",
+        "language": "en"
       },
       "file": "themes/bocchi-mixtape-480x480.detheme",
       "preview": "previews/bocchi-mixtape-480x480.png",
@@ -4880,7 +4868,6 @@
         "light",
         "system monitor",
         "clock",
-        "English",
         "music",
         "portrait"
       ],
@@ -4892,7 +4879,8 @@
         "color": "light gray",
         "accent": "pink",
         "anime": "Bocchi the Rock!",
-        "character": "Hitori Gotoh"
+        "character": "Hitori Gotoh",
+        "language": "en"
       },
       "file": "themes/bocchi-mixtape-462x1920.detheme",
       "preview": "previews/bocchi-mixtape-462x1920.png",
@@ -4926,7 +4914,6 @@
         "light",
         "system monitor",
         "clock",
-        "English",
         "music",
         "landscape"
       ],
@@ -4938,7 +4925,8 @@
         "color": "light gray",
         "accent": "pink",
         "anime": "Bocchi the Rock!",
-        "character": "Hitori Gotoh"
+        "character": "Hitori Gotoh",
+        "language": "en"
       },
       "file": "themes/bocchi-mixtape-1920x462.detheme",
       "preview": "previews/bocchi-mixtape-1920x462.png",
@@ -4974,7 +4962,8 @@
       "details": {
         "accent": "red, white",
         "color": "black, gray",
-        "style": "clean"
+        "style": "clean",
+        "language": "none"
       },
       "file": "themes/big-clock.detheme",
       "preview": "previews/big-clock.png",
@@ -5011,7 +5000,8 @@
       "details": {
         "accent": "red, orange",
         "color": "black",
-        "occasion": "summer"
+        "occasion": "summer",
+        "language": "none"
       },
       "file": "themes/beach-umbrella-vertical.detheme",
       "preview": "previews/beach-umbrella-vertical.png",
@@ -5046,7 +5036,8 @@
       "details": {
         "accent": "red, orange",
         "color": "black",
-        "occasion": "summer"
+        "occasion": "summer",
+        "language": "none"
       },
       "file": "themes/beach-umbrella.detheme",
       "preview": "previews/beach-umbrella.png",
@@ -5081,7 +5072,8 @@
       "details": {
         "accent": "purple, white",
         "color": "black, blue",
-        "style": "clean"
+        "style": "clean",
+        "language": "none"
       },
       "file": "themes/aurora-dial.detheme",
       "preview": "previews/aurora-dial.png",
@@ -5110,16 +5102,15 @@
       "display": "",
       "width": 800,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "monitor",
       "categories": [
         "monitor"
       ],
       "details": {
         "accent": "orange, purple",
-        "color": "white, gray"
+        "color": "white, gray",
+        "language": "none"
       },
       "file": "themes/white-sensor.detheme",
       "preview": "previews/white-sensor.png",
@@ -5149,16 +5140,15 @@
       "display": "",
       "width": 800,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "monitor",
       "categories": [
         "monitor"
       ],
       "details": {
         "accent": "purple, colorful",
-        "color": "white"
+        "color": "white",
+        "language": "en"
       },
       "file": "themes/white-dashboard.detheme",
       "preview": "previews/white-dashboard.png",
@@ -5188,9 +5178,7 @@
       "display": "",
       "width": 480,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "nature",
       "categories": [
         "nature"
@@ -5198,7 +5186,8 @@
       "details": {
         "accent": "white",
         "color": "orange, pink",
-        "motif": "mountains, sunset"
+        "motif": "mountains, sunset",
+        "language": "none"
       },
       "file": "themes/twilight-ridge.detheme",
       "preview": "previews/twilight-ridge.png",
@@ -5234,7 +5223,8 @@
       ],
       "details": {
         "accent": "cyan",
-        "color": "black, cyan"
+        "color": "black, cyan",
+        "language": "none"
       },
       "file": "themes/turing-ring.detheme",
       "preview": "previews/turing-ring.png",
@@ -5272,7 +5262,8 @@
       "details": {
         "accent": "orange, white",
         "color": "black, cyan",
-        "hardware": "TUF (ASUS)"
+        "hardware": "TUF (ASUS)",
+        "language": "none"
       },
       "file": "themes/tuf-energy-ring.detheme",
       "preview": "previews/tuf-energy-ring.png",
@@ -5301,7 +5292,6 @@
       "width": 480,
       "height": 320,
       "tags": [
-        "English",
         "NieR: Automata"
       ],
       "category": "gaming",
@@ -5312,7 +5302,8 @@
         "accent": "black",
         "character": "2B",
         "color": "beige, gray",
-        "game": "NieR: Automata"
+        "game": "NieR: Automata",
+        "language": "none"
       },
       "file": "themes/system-status.detheme",
       "preview": "previews/system-status.png",
@@ -5351,7 +5342,8 @@
         "accent": "red, blue",
         "character": "Stormtrooper",
         "color": "black, white",
-        "franchise": "Star Wars"
+        "franchise": "Star Wars",
+        "language": "none"
       },
       "file": "themes/stormtrooper-watch.detheme",
       "preview": "previews/stormtrooper-watch.png",
@@ -5380,16 +5372,15 @@
       "display": "",
       "width": 320,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "monitor",
       "categories": [
         "monitor"
       ],
       "details": {
         "accent": "white, black",
-        "color": "gray, blue"
+        "color": "gray, blue",
+        "language": "en"
       },
       "file": "themes/steel-gauge.detheme",
       "preview": "previews/steel-gauge.png",
@@ -5416,9 +5407,7 @@
       "display": "",
       "width": 1920,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "film",
       "categories": [
         "film"
@@ -5426,7 +5415,8 @@
       "details": {
         "accent": "white, cyan",
         "color": "purple, gray",
-        "franchise": "Spider-Man"
+        "franchise": "Spider-Man",
+        "language": "en"
       },
       "file": "themes/spiderverse.detheme",
       "preview": "previews/spiderverse.png",
@@ -5458,7 +5448,6 @@
       "width": 480,
       "height": 320,
       "tags": [
-        "English",
         "Attack on Titan"
       ],
       "category": "anime",
@@ -5469,7 +5458,8 @@
         "accent": "gray",
         "anime": "Attack on Titan",
         "character": "Colossal Titan, Eren Yeager, Mikasa Ackerman, Armin Arlert",
-        "color": "black, white"
+        "color": "black, white",
+        "language": "none"
       },
       "file": "themes/shattered-titan.detheme",
       "preview": "previews/shattered-titan.png",
@@ -5499,7 +5489,6 @@
       "width": 480,
       "height": 480,
       "tags": [
-        "English",
         "Naruto"
       ],
       "category": "anime",
@@ -5509,7 +5498,8 @@
       "details": {
         "accent": "white",
         "anime": "Naruto",
-        "color": "red, black"
+        "color": "red, black",
+        "language": "en"
       },
       "file": "themes/sharingan.detheme",
       "preview": "previews/sharingan.png",
@@ -5539,7 +5529,6 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "English",
         "circuit board",
         "Cyberpunk 2077"
       ],
@@ -5551,7 +5540,8 @@
       "details": {
         "accent": "white, red",
         "color": "black, red",
-        "game": "Cyberpunk 2077"
+        "game": "Cyberpunk 2077",
+        "language": "en"
       },
       "file": "themes/samurai-circuit.detheme",
       "preview": "previews/samurai-circuit.png",
@@ -5581,7 +5571,6 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "English",
         "cherry blossoms"
       ],
       "category": "anime",
@@ -5590,7 +5579,8 @@
       ],
       "details": {
         "accent": "green, magenta",
-        "color": "pink, white"
+        "color": "pink, white",
+        "language": "en"
       },
       "file": "themes/sakura-twins-162965.detheme",
       "preview": "previews/sakura-twins-162965.png",
@@ -5628,7 +5618,8 @@
       ],
       "details": {
         "accent": "green, magenta",
-        "color": "pink, white"
+        "color": "pink, white",
+        "language": "zh"
       },
       "file": "themes/sakura-twins.detheme",
       "preview": "previews/sakura-twins.png",
@@ -5657,9 +5648,7 @@
       "display": "",
       "width": 480,
       "height": 320,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "anime",
       "categories": [
         "anime"
@@ -5668,7 +5657,8 @@
         "accent": "green, orange",
         "anime": "Saekano",
         "character": "Megumi Kato, Eriri Spencer Sawamura, Utaha Kasumigaoka",
-        "color": "blue, white"
+        "color": "blue, white",
+        "language": "en"
       },
       "file": "themes/saekano-heroines.detheme",
       "preview": "previews/saekano-heroines.png",
@@ -5709,7 +5699,8 @@
         "accent": "white, magenta, pink",
         "character": "Reimu Hakurei",
         "color": "black, red",
-        "game": "Touhou Project"
+        "game": "Touhou Project",
+        "language": "none"
       },
       "file": "themes/reimu-hakurei.detheme",
       "preview": "previews/reimu-hakurei.png",
@@ -5738,9 +5729,7 @@
       "display": "",
       "width": 480,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
@@ -5748,7 +5737,8 @@
       "details": {
         "accent": "white",
         "color": "purple, black",
-        "style": "bold"
+        "style": "bold",
+        "language": "en"
       },
       "file": "themes/purple-arc-duo.detheme",
       "preview": "previews/purple-arc-duo.png",
@@ -5777,9 +5767,7 @@
       "display": "",
       "width": 480,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
@@ -5787,7 +5775,8 @@
       "details": {
         "accent": "white",
         "color": "black, purple",
-        "style": "bold"
+        "style": "bold",
+        "language": "en"
       },
       "file": "themes/purple-arc.detheme",
       "preview": "previews/purple-arc.png",
@@ -5816,9 +5805,7 @@
       "display": "",
       "width": 1920,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
@@ -5826,7 +5813,8 @@
       "details": {
         "accent": "blue, red",
         "color": "black, gray",
-        "style": "dark"
+        "style": "dark",
+        "language": "en"
       },
       "file": "themes/pixel-dark-grid.detheme",
       "preview": "previews/pixel-dark-grid.png",
@@ -5858,7 +5846,6 @@
       "width": 480,
       "height": 320,
       "tags": [
-        "English",
         "Fallout"
       ],
       "category": "gaming",
@@ -5868,7 +5855,8 @@
       "details": {
         "accent": "gray",
         "color": "green, black",
-        "game": "Fallout"
+        "game": "Fallout",
+        "language": "none"
       },
       "file": "themes/pip-boy-desktop.detheme",
       "preview": "previews/pip-boy-desktop.png",
@@ -5897,16 +5885,15 @@
       "display": "",
       "width": 800,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "monitor",
       "categories": [
         "monitor"
       ],
       "details": {
         "accent": "black",
-        "color": "green"
+        "color": "green",
+        "language": "none"
       },
       "file": "themes/old-fashioned.detheme",
       "preview": "previews/old-fashioned.png",
@@ -5936,9 +5923,7 @@
       "display": "",
       "width": 480,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "monitor",
       "categories": [
         "monitor"
@@ -5946,7 +5931,8 @@
       "details": {
         "accent": "cyan, red",
         "color": "black, gray",
-        "hardware": "NZXT"
+        "hardware": "NZXT",
+        "language": "en"
       },
       "file": "themes/nzxt.detheme",
       "preview": "previews/nzxt.png",
@@ -5976,7 +5962,6 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "English",
         "Neverness to Everness"
       ],
       "category": "gaming",
@@ -5988,7 +5973,8 @@
         "accent": "cyan, pink",
         "character": "Nanally",
         "color": "blue, purple",
-        "game": "Neverness to Everness"
+        "game": "Neverness to Everness",
+        "language": "en"
       },
       "file": "themes/neverness-to-everness.detheme",
       "preview": "previews/neverness-to-everness.png",
@@ -6017,9 +6003,7 @@
       "display": "",
       "width": 480,
       "height": 320,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "monitor",
       "categories": [
         "monitor"
@@ -6027,7 +6011,8 @@
       "details": {
         "accent": "gray",
         "color": "black, white",
-        "hardware": "ROG (ASUS)"
+        "hardware": "ROG (ASUS)",
+        "language": "none"
       },
       "file": "themes/nero.detheme",
       "preview": "previews/nero.png",
@@ -6056,9 +6041,7 @@
       "display": "",
       "width": 480,
       "height": 1920,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
@@ -6066,7 +6049,8 @@
       "details": {
         "accent": "gray",
         "color": "black, white",
-        "style": "clean, monochrome"
+        "style": "clean, monochrome",
+        "language": "en"
       },
       "file": "themes/mono-white.detheme",
       "preview": "previews/mono-white.png",
@@ -6095,9 +6079,7 @@
       "display": "",
       "width": 480,
       "height": 1920,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
@@ -6105,7 +6087,8 @@
       "details": {
         "accent": "gray",
         "color": "black, white",
-        "style": "clean, monochrome"
+        "style": "clean, monochrome",
+        "language": "en"
       },
       "file": "themes/mono-black.detheme",
       "preview": "previews/mono-black.png",
@@ -6134,9 +6117,7 @@
       "display": "",
       "width": 320,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
@@ -6144,7 +6125,8 @@
       "details": {
         "accent": "black, red",
         "color": "cyan",
-        "style": "clean"
+        "style": "clean",
+        "language": "none"
       },
       "file": "themes/minimalist-data.detheme",
       "preview": "previews/minimalist-data.png",
@@ -6171,9 +6153,7 @@
       "display": "",
       "width": 800,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "anime",
       "categories": [
         "anime",
@@ -6183,7 +6163,8 @@
         "accent": "cyan, pink",
         "artist": "Hatsune Miku",
         "character": "Hatsune Miku",
-        "color": "gray, white"
+        "color": "gray, white",
+        "language": "en"
       },
       "file": "themes/miku-room.detheme",
       "preview": "previews/miku-room.png",
@@ -6212,9 +6193,7 @@
       "display": "",
       "width": 800,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "anime",
       "categories": [
         "anime",
@@ -6224,7 +6203,8 @@
         "accent": "green, white",
         "artist": "Hatsune Miku",
         "character": "Hatsune Miku",
-        "color": "cyan, blue"
+        "color": "cyan, blue",
+        "language": "en"
       },
       "file": "themes/miku-flying.detheme",
       "preview": "previews/miku-flying.png",
@@ -6255,7 +6235,6 @@
       "width": 480,
       "height": 320,
       "tags": [
-        "English",
         "cute"
       ],
       "category": "anime",
@@ -6266,7 +6245,8 @@
         "accent": "magenta, pink",
         "anime": "My Dress-Up Darling",
         "character": "Marin Kitagawa",
-        "color": "white"
+        "color": "white",
+        "language": "en"
       },
       "file": "themes/marin-kitagawa.detheme",
       "preview": "previews/marin-kitagawa.png",
@@ -6303,7 +6283,8 @@
       "details": {
         "accent": "white",
         "color": "black, red",
-        "hardware": "Lian Li"
+        "hardware": "Lian Li",
+        "language": "none"
       },
       "file": "themes/lian-li.detheme",
       "preview": "previews/lian-li.png",
@@ -6332,9 +6313,7 @@
       "display": "",
       "width": 320,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
@@ -6342,7 +6321,8 @@
       "details": {
         "accent": "cyan, green",
         "color": "white",
-        "style": "clean"
+        "style": "clean",
+        "language": "none"
       },
       "file": "themes/ios-control-center.detheme",
       "preview": "previews/ios-control-center.png",
@@ -6369,16 +6349,15 @@
       "display": "",
       "width": 320,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "scifi",
       "categories": [
         "scifi"
       ],
       "details": {
         "accent": "white",
-        "color": "cyan, black"
+        "color": "cyan, black",
+        "language": "none"
       },
       "file": "themes/info-matrix-vertical.detheme",
       "preview": "previews/info-matrix-vertical.png",
@@ -6405,16 +6384,15 @@
       "display": "",
       "width": 480,
       "height": 320,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "scifi",
       "categories": [
         "scifi"
       ],
       "details": {
         "accent": "white",
-        "color": "black, cyan"
+        "color": "black, cyan",
+        "language": "none"
       },
       "file": "themes/info-matrix-horizontal.detheme",
       "preview": "previews/info-matrix-horizontal.png",
@@ -6444,7 +6422,6 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "English",
         "hexagons"
       ],
       "category": "scifi",
@@ -6453,7 +6430,8 @@
       ],
       "details": {
         "accent": "yellow, red",
-        "color": "black, gray"
+        "color": "black, gray",
+        "language": "none"
       },
       "file": "themes/hex-circuit.detheme",
       "preview": "previews/hex-circuit.png",
@@ -6482,9 +6460,7 @@
       "display": "",
       "width": 480,
       "height": 320,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "minimal",
       "categories": [
         "minimal"
@@ -6492,7 +6468,8 @@
       "details": {
         "accent": "yellow, green",
         "color": "black",
-        "style": "retro"
+        "style": "retro",
+        "language": "none"
       },
       "file": "themes/digitalduo.detheme",
       "preview": "previews/digitalduo.png",
@@ -6521,16 +6498,15 @@
       "display": "",
       "width": 800,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "monitor",
       "categories": [
         "monitor"
       ],
       "details": {
         "accent": "yellow, blue",
-        "color": "black"
+        "color": "black",
+        "language": "none"
       },
       "file": "themes/digital-matrix.detheme",
       "preview": "previews/digital-matrix.png",
@@ -6561,7 +6537,6 @@
       "width": 1920,
       "height": 480,
       "tags": [
-        "English",
         "Cyberpunk 2077"
       ],
       "category": "gaming",
@@ -6573,7 +6548,8 @@
         "accent": "cyan, yellow",
         "character": "V",
         "color": "cyan, yellow",
-        "game": "Cyberpunk 2077"
+        "game": "Cyberpunk 2077",
+        "language": "en"
       },
       "file": "themes/cyber-pulse.detheme",
       "preview": "previews/cyber-pulse.png",
@@ -6612,7 +6588,8 @@
       "details": {
         "accent": "white, magenta",
         "color": "black, red",
-        "style": "dark, neon"
+        "style": "dark, neon",
+        "language": "none"
       },
       "file": "themes/crimson-vitals.detheme",
       "preview": "previews/crimson-vitals.png",
@@ -6641,16 +6618,15 @@
       "display": "",
       "width": 480,
       "height": 320,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "monitor",
       "categories": [
         "monitor"
       ],
       "details": {
         "accent": "red",
-        "color": "black"
+        "color": "black",
+        "language": "none"
       },
       "file": "themes/crimson-pulse.detheme",
       "preview": "previews/crimson-pulse.png",
@@ -6679,9 +6655,7 @@
       "display": "",
       "width": 800,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "monitor",
       "categories": [
         "monitor"
@@ -6689,7 +6663,8 @@
       "details": {
         "accent": "blue, green",
         "color": "black, white",
-        "hardware": "TURZX"
+        "hardware": "TURZX",
+        "language": "en"
       },
       "file": "themes/color-tiles-white-case.detheme",
       "preview": "previews/color-tiles-white-case.png",
@@ -6720,7 +6695,6 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "English",
         "circuit board"
       ],
       "category": "monitor",
@@ -6729,7 +6703,8 @@
       ],
       "details": {
         "accent": "yellow, colorful",
-        "color": "black"
+        "color": "black",
+        "language": "en"
       },
       "file": "themes/circuit-grid.detheme",
       "preview": "previews/circuit-grid.png",
@@ -6760,7 +6735,6 @@
       "width": 1920,
       "height": 480,
       "tags": [
-        "English",
         "cute"
       ],
       "category": "anime",
@@ -6770,7 +6744,8 @@
       "details": {
         "accent": "cyan, pink",
         "character": "Cinnamoroll",
-        "color": "blue, white"
+        "color": "blue, white",
+        "language": "en"
       },
       "file": "themes/cinnamon-soft.detheme",
       "preview": "previews/cinnamon-soft.png",
@@ -6808,7 +6783,8 @@
       ],
       "details": {
         "accent": "white",
-        "color": "blue, cyan"
+        "color": "blue, cyan",
+        "language": "none"
       },
       "file": "themes/blue-energy-ring.detheme",
       "preview": "previews/blue-energy-ring.png",
@@ -6837,7 +6813,6 @@
       "width": 480,
       "height": 320,
       "tags": [
-        "English",
         "Black Myth: Wukong"
       ],
       "category": "gaming",
@@ -6848,7 +6823,8 @@
         "accent": "cyan, red",
         "character": "The Destined One",
         "color": "black, gold",
-        "game": "Black Myth: Wukong"
+        "game": "Black Myth: Wukong",
+        "language": "none"
       },
       "file": "themes/black-myth.detheme",
       "preview": "previews/black-myth.png",
@@ -6877,7 +6853,6 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "English",
         "hexagons"
       ],
       "category": "scifi",
@@ -6886,7 +6861,8 @@
       ],
       "details": {
         "accent": "green, red",
-        "color": "black, cyan"
+        "color": "black, cyan",
+        "language": "en"
       },
       "file": "themes/black-galaxy.detheme",
       "preview": "previews/black-galaxy.png",
@@ -6915,9 +6891,7 @@
       "display": "",
       "width": 800,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "abstract",
       "categories": [
         "abstract"
@@ -6925,7 +6899,8 @@
       "details": {
         "accent": "gold, orange",
         "color": "black",
-        "style": "dark"
+        "style": "dark",
+        "language": "en"
       },
       "file": "themes/black-chevron.detheme",
       "preview": "previews/black-chevron.png",
@@ -6965,7 +6940,8 @@
         "accent": "white, gray",
         "character": "Batman",
         "color": "black, red",
-        "franchise": "Batman"
+        "franchise": "Batman",
+        "language": "none"
       },
       "file": "themes/batman-watch.detheme",
       "preview": "previews/batman-watch.png",
@@ -7001,7 +6977,8 @@
       ],
       "details": {
         "accent": "pink, orange",
-        "color": "white, gray"
+        "color": "white, gray",
+        "language": "zh"
       },
       "file": "themes/balcony-twilight-266507.detheme",
       "preview": "previews/balcony-twilight-266507.png",
@@ -7031,7 +7008,6 @@
       "width": 800,
       "height": 480,
       "tags": [
-        "English",
         "city"
       ],
       "category": "anime",
@@ -7040,7 +7016,8 @@
       ],
       "details": {
         "accent": "pink, orange",
-        "color": "white, gray"
+        "color": "white, gray",
+        "language": "en"
       },
       "file": "themes/balcony-twilight.detheme",
       "preview": "previews/balcony-twilight.png",
@@ -7069,16 +7046,15 @@
       "display": "",
       "width": 800,
       "height": 480,
-      "tags": [
-        "English"
-      ],
+      "tags": [],
       "category": "scifi",
       "categories": [
         "scifi"
       ],
       "details": {
         "accent": "white, blue",
-        "color": "black, cyan"
+        "color": "black, cyan",
+        "language": "en"
       },
       "file": "themes/ang-tech-hud-308c42.detheme",
       "preview": "previews/ang-tech-hud-308c42.png",
@@ -7115,7 +7091,8 @@
       ],
       "details": {
         "accent": "white, blue",
-        "color": "black, cyan"
+        "color": "black, cyan",
+        "language": "zh"
       },
       "file": "themes/ang-tech-hud.detheme",
       "preview": "previews/ang-tech-hud.png",
@@ -7155,7 +7132,8 @@
       "details": {
         "accent": "white, green",
         "color": "Dunkelgrau, red",
-        "hardware": "ROG (ASUS)"
+        "hardware": "ROG (ASUS)",
+        "language": "none"
       },
       "file": "themes/redline.detheme",
       "preview": "previews/redline.png",
@@ -7195,7 +7173,8 @@
       "details": {
         "accent": "white",
         "color": "purple, pink",
-        "style": "pastel, clean"
+        "style": "pastel, clean",
+        "language": "none"
       },
       "file": "themes/lilac-gpu.detheme",
       "preview": "previews/lilac-gpu.png",
@@ -7232,7 +7211,8 @@
       "details": {
         "accent": "white",
         "color": "purple, pink",
-        "style": "pastel, clean"
+        "style": "pastel, clean",
+        "language": "none"
       },
       "file": "themes/lilac-gauge.detheme",
       "preview": "previews/lilac-gauge.png",
@@ -7269,7 +7249,8 @@
       "details": {
         "accent": "white",
         "color": "purple, pink",
-        "style": "pastel, clean"
+        "style": "pastel, clean",
+        "language": "none"
       },
       "file": "themes/lilac-desktop.detheme",
       "preview": "previews/lilac-desktop.png",
@@ -7306,7 +7287,8 @@
       "details": {
         "accent": "white",
         "color": "purple, pink",
-        "style": "pastel, clean"
+        "style": "pastel, clean",
+        "language": "none"
       },
       "file": "themes/lilac-chart.detheme",
       "preview": "previews/lilac-chart.png",
@@ -7345,7 +7327,8 @@
         "accent": "white",
         "color": "purple, pink",
         "hardware": "AMD",
-        "style": "pastel, clean"
+        "style": "pastel, clean",
+        "language": "none"
       },
       "file": "themes/lilac-amd.detheme",
       "preview": "previews/lilac-amd.png",
@@ -7382,7 +7365,8 @@
       "details": {
         "accent": "gold, purple",
         "color": "Dunkelblau, black",
-        "style": "waves, elegant"
+        "style": "waves, elegant",
+        "language": "none"
       },
       "file": "themes/dusk-bloom.detheme",
       "preview": "previews/dusk-bloom.png",
@@ -7410,7 +7394,6 @@
       "width": 320,
       "height": 480,
       "tags": [
-        "English",
         "turzx"
       ],
       "category": "monitor",
@@ -7420,7 +7403,8 @@
       "details": {
         "accent": "white",
         "color": "black, red",
-        "hardware": "MSI"
+        "hardware": "MSI",
+        "language": "en"
       },
       "file": "themes/dragon-forge.detheme",
       "preview": "previews/dragon-forge.png",
@@ -7457,7 +7441,8 @@
       "details": {
         "accent": "white, gray",
         "color": "green, Dunkelblau",
-        "motif": "northern lights, lake, starry sky"
+        "motif": "northern lights, lake, starry sky",
+        "language": "none"
       },
       "file": "themes/aurora-glass.detheme",
       "preview": "previews/aurora-glass.png",
@@ -7496,7 +7481,8 @@
       "details": {
         "accent": "white, blue",
         "color": "cyan, pink",
-        "style": "watercolor, glassmorphism"
+        "style": "watercolor, glassmorphism",
+        "language": "none"
       },
       "file": "themes/aquarell-tide.detheme",
       "preview": "previews/aquarell-tide.png",
@@ -7533,7 +7519,8 @@
       "details": {
         "accent": "white",
         "color": "red, orange",
-        "style": "watercolor, glassmorphism"
+        "style": "watercolor, glassmorphism",
+        "language": "none"
       },
       "file": "themes/aquarell-ember.detheme",
       "preview": "previews/aquarell-ember.png",
@@ -7566,7 +7553,8 @@
       "category": "minimal",
       "details": {
         "color": "black, purple, pink",
-        "style": "clean"
+        "style": "clean",
+        "language": "none"
       },
       "file": "themes/synthwave-stack.detheme",
       "preview": "previews/synthwave-stack.png",
@@ -7608,7 +7596,8 @@
       "details": {
         "accent": "red, cyan, white",
         "color": "black",
-        "hardware": "TURZX"
+        "hardware": "TURZX",
+        "language": "none"
       },
       "file": "themes/stechnology-x.detheme",
       "preview": "previews/stechnology-x.png",
@@ -7644,7 +7633,8 @@
       ],
       "details": {
         "accent": "Hellblau, purple, white",
-        "color": "pink"
+        "color": "pink",
+        "language": "none"
       },
       "file": "themes/pastel-pop.detheme",
       "preview": "previews/pastel-pop.png",
@@ -7690,7 +7680,8 @@
         "accent": "black, white",
         "anime": "Spy x Family",
         "character": "Anya",
-        "color": "pink"
+        "color": "pink",
+        "language": "none"
       },
       "file": "themes/operation-strix.detheme",
       "preview": "previews/operation-strix.png",
@@ -7728,7 +7719,8 @@
       "details": {
         "accent": "white, gray",
         "color": "black",
-        "style": "monochrome"
+        "style": "monochrome",
+        "language": "none"
       },
       "file": "themes/monochrome-tide.detheme",
       "preview": "previews/monochrome-tide.png",
@@ -7763,7 +7755,6 @@
       "width": 480,
       "height": 1920,
       "tags": [
-        "English",
         "turzx"
       ],
       "category": "monitor",
@@ -7773,7 +7764,8 @@
       "details": {
         "accent": "gray, white",
         "color": "Dunkelgrau",
-        "hardware": "Intel, ROG (ASUS), AMD"
+        "hardware": "Intel, ROG (ASUS), AMD",
+        "language": "en"
       },
       "file": "themes/graphite-vertical.detheme",
       "preview": "previews/graphite-vertical.png",
@@ -7809,7 +7801,8 @@
       "details": {
         "accent": "purple, gray, white",
         "color": "Dunkelgrau",
-        "hardware": "Intel, ROG (ASUS)"
+        "hardware": "Intel, ROG (ASUS)",
+        "language": "none"
       },
       "file": "themes/graphite.detheme",
       "preview": "previews/graphite.png",
@@ -7844,14 +7837,14 @@
       "width": 1920,
       "height": 480,
       "tags": [
-        "English",
         "turzx"
       ],
       "category": "monitor",
       "details": {
         "accent": "green, white",
         "color": "black",
-        "hardware": "NVIDIA"
+        "hardware": "NVIDIA",
+        "language": "en"
       },
       "file": "themes/emerald-core.detheme",
       "preview": "previews/emerald-core.png",
@@ -7893,7 +7886,8 @@
         "accent": "purple, yellow, white",
         "character": "Kirby",
         "color": "pink",
-        "game": "Kirby"
+        "game": "Kirby",
+        "language": "none"
       },
       "file": "themes/dream-land.detheme",
       "preview": "previews/dream-land.png",
@@ -7926,14 +7920,14 @@
       "width": 480,
       "height": 1920,
       "tags": [
-        "English",
         "turzx"
       ],
       "category": "minimal",
       "details": {
         "accent": "black",
         "color": "white",
-        "style": "monochrome, clean"
+        "style": "monochrome, clean",
+        "language": "en"
       },
       "file": "themes/datasheet.detheme",
       "preview": "previews/datasheet.png",
@@ -7972,7 +7966,8 @@
       "details": {
         "accent": "magenta, white",
         "color": "Dunkelgrau",
-        "style": "neumorphism"
+        "style": "neumorphism",
+        "language": "none"
       },
       "file": "themes/control-deck.detheme",
       "preview": "previews/control-deck.png",
@@ -8012,7 +8007,8 @@
         "accent": "blue, white",
         "character": "Ranni",
         "color": "Dunkelblau",
-        "game": "Elden Ring"
+        "game": "Elden Ring",
+        "language": "none"
       },
       "file": "themes/age-of-stars.detheme",
       "preview": "previews/age-of-stars.png",
@@ -8053,7 +8049,8 @@
       "details": {
         "character": "Ghost",
         "color": "black, green",
-        "game": "Call of Duty"
+        "game": "Call of Duty",
+        "language": "none"
       },
       "file": "themes/task-force-141.detheme",
       "preview": "previews/task-force-141.png",
@@ -8092,7 +8089,8 @@
       ],
       "category": "scifi",
       "details": {
-        "color": "black, blue, white"
+        "color": "black, blue, white",
+        "language": "none"
       },
       "file": "themes/pale-blue-dot.detheme",
       "preview": "previews/pale-blue-dot.png",
@@ -8131,7 +8129,8 @@
       ],
       "category": "scifi",
       "details": {
-        "color": "blue"
+        "color": "blue",
+        "language": "none"
       },
       "file": "themes/orbital-array.detheme",
       "preview": "previews/orbital-array.png",
@@ -8172,7 +8171,8 @@
       "details": {
         "character": "V",
         "color": "black, yellow",
-        "game": "Cyberpunk 2077"
+        "game": "Cyberpunk 2077",
+        "language": "none"
       },
       "file": "themes/night-city.detheme",
       "preview": "previews/night-city.png",
@@ -8214,7 +8214,8 @@
       "details": {
         "anime": "Dragon Ball",
         "character": "Goku",
-        "color": "blue, green, orange, pink"
+        "color": "blue, green, orange, pink",
+        "language": "none"
       },
       "file": "themes/dragon-ball.detheme",
       "preview": "previews/dragon-ball.png",
@@ -8254,7 +8255,8 @@
       "category": "gaming",
       "details": {
         "color": "black",
-        "game": "Apex Legends"
+        "game": "Apex Legends",
+        "language": "none"
       },
       "file": "themes/raven-protocol.detheme",
       "preview": "previews/raven-protocol.png",
@@ -8293,7 +8295,8 @@
       ],
       "category": "scifi",
       "details": {
-        "color": "blue"
+        "color": "blue",
+        "language": "none"
       },
       "file": "themes/neon-reactor-vertical.detheme",
       "preview": "previews/neon-reactor-vertical.png",
@@ -8326,13 +8329,13 @@
       "width": 1920,
       "height": 480,
       "tags": [
-        "English",
         "turzx"
       ],
       "category": "scifi",
       "details": {
         "color": "blue",
-        "hardware": "Intel, ROG (ASUS)"
+        "hardware": "Intel, ROG (ASUS)",
+        "language": "en"
       },
       "file": "themes/neon-reactor.detheme",
       "preview": "previews/neon-reactor.png",
@@ -8368,12 +8371,12 @@
       "width": 1920,
       "height": 480,
       "tags": [
-        "English",
         "turzx"
       ],
       "category": "monitor",
       "details": {
-        "hardware": "AMD"
+        "hardware": "AMD",
+        "language": "en"
       },
       "file": "themes/amd-crimson-core.detheme",
       "preview": "previews/amd-crimson-core.png",
@@ -8413,7 +8416,8 @@
       "category": "anime",
       "details": {
         "anime": "Steins;Gate",
-        "character": "OSHMKUFA 2010"
+        "character": "OSHMKUFA 2010",
+        "language": "none"
       },
       "file": "themes/future-gadget-lab-system-monitor.detheme",
       "preview": "previews/future-gadget-lab-system-monitor.png",
