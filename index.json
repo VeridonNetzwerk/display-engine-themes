@@ -1061,6 +1061,54 @@
       }
     },
     {
+      "id": "miku-upside-down",
+      "title": "Miku – Upside Down",
+      "author": "VeridonNetzwerk",
+      "description": "Miku hangs from a line that runs across the display; everything hangs with her.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Vocaloid",
+        "Hatsune Miku",
+        "chibi",
+        "funny",
+        "cute",
+        "system monitor",
+        "clock",
+        "English",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "Vocaloid",
+        "character": "Hatsune Miku",
+        "color": "lilac",
+        "accent": "teal"
+      },
+      "file": "themes/miku-upside-down.detheme",
+      "preview": "previews/miku-upside-down.png",
+      "size": 389411,
+      "sha256": "5bbf232ecabdd88a2f73a29e17e8555d1af0d61db531fdae8a1bbd081cb58848",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "008c65f5b3a95b7f",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/miku-upside-down-320.jpg",
+        "640": "previews/sized/miku-upside-down-640.jpg",
+        "1280": "previews/sized/miku-upside-down-1280.jpg"
+      }
+    },
+    {
       "id": "little-dragon",
       "title": "Little Dragon",
       "author": "VeridonNetzwerk",
@@ -1379,6 +1427,55 @@
         "320": "previews/sized/ink-cat-320.jpg",
         "640": "previews/sized/ink-cat-640.jpg",
         "1280": "previews/sized/ink-cat-1280.jpg"
+      }
+    },
+    {
+      "id": "i-am-atomic",
+      "title": "I Am Atomic",
+      "author": "VeridonNetzwerk",
+      "description": "A red moon and floating rubble that glows with your PC load.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "The Eminence in Shadow",
+        "Cid Kagenou",
+        "moon",
+        "silhouette",
+        "atomic",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "The Eminence in Shadow",
+        "character": "Cid Kagenou",
+        "color": "purple",
+        "accent": "pink"
+      },
+      "file": "themes/i-am-atomic.detheme",
+      "preview": "previews/i-am-atomic.png",
+      "size": 962203,
+      "sha256": "657b78b9852ca3ced36861643f4ade525bc793564075d477886e014a5d0e5752",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "ddf0556451e02e14",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/i-am-atomic-320.jpg",
+        "640": "previews/sized/i-am-atomic-640.jpg",
+        "1280": "previews/sized/i-am-atomic-1280.jpg"
       }
     },
     {
@@ -1754,6 +1851,52 @@
         "320": "previews/sized/frieren-dusk-320.jpg",
         "640": "previews/sized/frieren-dusk-640.jpg",
         "1280": "previews/sized/frieren-dusk-1280.jpg"
+      }
+    },
+    {
+      "id": "fox-mask-blade",
+      "title": "Fox Mask Blade",
+      "author": "VeridonNetzwerk",
+      "description": "A white fox mask under blossoms with three upright blades as load bars.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "kitsune",
+        "mask",
+        "katana",
+        "sakura",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "navy",
+        "accent": "pink"
+      },
+      "file": "themes/fox-mask-blade.detheme",
+      "preview": "previews/fox-mask-blade.png",
+      "size": 323569,
+      "sha256": "e72bb4b7e1ca9c1d472c445df634062f662241bd5558b0c2bff7c1625894ca5b",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "755759c34d8d9005",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/fox-mask-blade-320.jpg",
+        "640": "previews/sized/fox-mask-blade-640.jpg",
+        "1280": "previews/sized/fox-mask-blade-1280.jpg"
       }
     },
     {
