@@ -1437,21 +1437,19 @@ def update_meta(sub, by):
 # --------------------------------------------------------------------------------- Dashboard
 
 CSS = """
-:root{--bg:#141a2e;--panel:#1b2236;--card2:#2a3350;--input:#161c2f;--header:#141a2e;--line:#ffffff1c;
---hover:#ffffff12;--btn:#2a3350;--btn-h:#323c5c;
---text:#eef3fb;--text2:#d3dae8;--muted:#a7b2c8;--dim:#8792aa;--acc:#c8a35a;--acc-h:#d6b674;--acc2:#e3cfa6;
---on-acc:#141a2e;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;--black:#0d1220}
+:root{--bg:#090c17;--panel:#141a2e;--card2:#1c2339;--input:#10152a;--header:#141a2e;--line:#eef3fb26;
+--hover:#eef3fb14;--btn:#1c2339;--btn-h:#252d45;
+--text:#eef3fb;--text2:#d3dae8;--muted:#cdd5e6;--dim:#aab3c9;--acc:#eef3fb;--acc-h:#ffffff;--acc2:#eef3fb;
+--on-acc:#141a2e;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;--black:#0b0f1d}
 *{box-sizing:border-box}html{color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
 a{color:var(--acc2);text-decoration:none}a:hover{text-decoration:underline}
 code{font:12px Consolas,ui-monospace,monospace;background:var(--input);padding:1px 5px;border-radius:10px;word-break:break-all}
-.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--acc);height:56px;
-display:flex;align-items:flex-end;gap:22px;padding:0 16px}
-.top>*{margin-bottom:8px}.top .nav{margin-bottom:0}
+.top{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);height:64px;
+display:flex;align-items:center;gap:22px;padding:0 18px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:650;font-size:15px}
 .brand:hover{text-decoration:none}.brand img{width:34px;height:34px;object-fit:contain}.brand span{color:var(--dim);font-weight:400}
-.nav{display:flex;gap:2px}.nav a{color:var(--text2);padding:7px 14px;border-radius:10px 10px 0 0;font-weight:500;
-font-size:15px;background:var(--panel)}
+.nav{display:flex;gap:2px}.nav a{color:var(--text2);padding:8px 16px;border-radius:20px;font-weight:500;font-size:15px}
 .nav a:hover{background:var(--hover);color:var(--text);text-decoration:none}.nav a.on{background:var(--acc);color:var(--on-acc)}
 .user{margin-left:auto;display:flex;align-items:center;gap:10px}
 .avatar{width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;
@@ -1558,8 +1556,8 @@ details.ban summary{margin:0;color:var(--bad);font-size:13px}
 .tagbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .tag{display:inline-flex;align-items:center;gap:2px;background:var(--acc);color:var(--on-acc);border-radius:14px;
 padding:3px 4px 3px 11px;font-size:13px;font-weight:500}
-.tag button{background:transparent;color:#fff;padding:0 6px;border-radius:10px;font-size:15px;line-height:18px;opacity:.85}
-.tag button:hover{background:#ffffff26;opacity:1}
+.tag button{background:transparent;color:var(--on-acc);padding:0 6px;border-radius:10px;font-size:15px;line-height:18px;opacity:.85}
+.tag button:hover{background:#141a2e1f;opacity:1}
 button.addpill{background:var(--card2);color:var(--text2);border-radius:14px;padding:4px 12px;font-size:13px}
 button.addpill:hover{background:var(--btn-h);color:#fff}
 .tsearch{position:relative}.tsearch input[type=text]{border-radius:17px;padding:7px 34px 7px 14px}
@@ -1568,17 +1566,16 @@ button.addpill:hover{background:var(--btn-h);color:#fff}
 .tlist{list-style:none;margin:4px 0 0;padding:4px 0;background:var(--input);border-radius:16px;max-height:252px;overflow:auto;
 box-shadow:0 8px 20px #0006}
 .tlist li{padding:6px 12px;cursor:pointer}.tlist li b{display:block;font-weight:600;font-size:13px;color:var(--text)}
-.tlist li span{font-size:11.5px;color:var(--dim)}.tlist li.on,.tlist li:hover{background:#c8a35a29}
+.tlist li span{font-size:11.5px;color:var(--dim)}.tlist li.on,.tlist li:hover{background:#eef3fb1f}
 .tlist li.new b{color:var(--acc2)}
 .tagf{display:flex;flex-direction:column;gap:6px}.tagf[hidden]{display:none}
 .ferr{color:var(--bad);font-size:12.5px;margin:0;background:#da373c1a;border-radius:10px;padding:8px 10px}
 .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
 vertical-align:-3px;margin-right:7px}
-.nav a{border:1px solid var(--line);border-bottom:0}.nav a.on{border-color:var(--acc)}
 h2{font-size:14px;color:var(--text);text-transform:none;letter-spacing:0;font-weight:600;padding-bottom:6px;
-border-bottom:2px solid var(--acc)}
+border-bottom:1px solid var(--line)}
 .box h3{font-size:13px;color:var(--text);text-transform:none;letter-spacing:0;font-weight:600;padding-bottom:6px;
-border-bottom:2px solid var(--acc)}
+border-bottom:1px solid var(--line)}
 .pill{text-transform:uppercase;font-size:10.5px;font-weight:700;letter-spacing:.03em;border-radius:3px;padding:2px 7px}
 .pill.publishing{background:var(--warn);color:#111}
 .sbox{position:relative;flex:1;min-width:220px;display:block}.sbox input{padding-right:34px}
@@ -1614,7 +1611,7 @@ border-radius:0 0 10px 10px}.dbtn .ghost{padding:9px 16px}
 .durs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
 .durs label{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:16px;background:var(--input);cursor:pointer;
 border:1px solid var(--line)}
-.durs label:has(input:checked){border-color:var(--acc);background:#c8a35a24}
+.durs label:has(input:checked){border-color:var(--acc);background:#eef3fb1f}
 .durs input{accent-color:var(--acc);margin:0}
 .chart{padding:12px 14px 8px}.wchart{width:100%;height:auto;display:block}
 .wchart .gl{stroke:var(--line);stroke-width:1}.wchart .ax{fill:var(--dim);font-size:11px}
@@ -1639,13 +1636,34 @@ margin-left:4px;line-height:17px}
 .rcard{flex-direction:column}.tmb.big{width:100%;height:auto;aspect-ratio:16/10}}
 /* Brise: helle Flächen tragen dunkle Schrift */
 .pill.pending,.pill.approved,.pill.rejected,button.ok,button.bad,button.acc{color:var(--on-acc)}
-body{background:radial-gradient(1200px 600px at 85% -10%,#c8a35a14,transparent 60%),var(--bg) fixed}
+.nav a,.brand{white-space:nowrap}.brand span{display:none}
+.btn,.nav a.on,button.ok,.tag{font-weight:600}
+button.ok:hover,button.acc:hover{background:var(--acc-h)}
+.rbar{position:sticky;top:64px;z-index:4;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--panel);
+border:1px solid var(--line);border-radius:16px;padding:8px 10px 8px 16px;margin:0 0 14px}
+.rbar b{font-size:14px}.rbar .pos{color:var(--dim)}.rbar .sp{margin-left:auto}
+.rbar a{display:inline-block;padding:7px 14px;border-radius:20px;background:var(--btn);color:var(--text);font-weight:500}
+.rbar a:hover{background:var(--btn-h);text-decoration:none}.rbar a.off{opacity:.35;pointer-events:none}
+.side{top:132px}@media (max-width:900px){.side{position:static}.rbar{top:0}}
 """
 
 
 ADMIN_JS = r"""
+// Prüfmodus mit der Tastatur: Pfeile blättern, Esc beendet.
+function reviewKeys() {
+  if (!document.getElementById("rquit")) return;
+  document.addEventListener("keydown", e => {
+    if (e.ctrlKey || e.altKey || e.metaKey || e.defaultPrevented) return;
+    if (document.querySelector("dialog[open], .lb") || e.target.closest("input, textarea, select, video, audio")) return;
+    const id = { ArrowLeft: "rprev", ArrowRight: "rnext", Escape: "rquit" }[e.key];
+    const a = id && document.getElementById(id);
+    if (a && !a.classList.contains("off")) location.href = a.href;
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   editForm();
+  reviewKeys();
   const t = document.getElementById("done");
   if (!t) return;
   const q = document.getElementById("q"), st = document.getElementById("st"), n = document.getElementById("n");
@@ -2045,6 +2063,36 @@ def report_badge():
 def icon(name):
     """Strich-Symbol wie in der App (24×24)."""
     return (f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS[name]}"/></svg>')
+
+
+def oldest_pending(subs):
+    """Wartende Einreichungen, die älteste zuerst."""
+    return sorted((x for x in subs if x["status"] == "pending"), key=lambda x: x["created"])
+
+
+def review_queue():
+    """Reihenfolge im Prüfmodus: wie in der Übersicht, Alben bleiben beieinander."""
+    return [x["id"] for g in albums(oldest_pending(STORE.all())) for x in g]
+
+
+def review_bar(stops, i, what):
+    """Leiste über der Prüfseite. `stops`: Adressen der Reihe nach, `i`: die aktuelle."""
+    def link(j, key, text):
+        ok = 0 <= j < len(stops)
+        return f'<a id="{key}" href="{stops[j] if ok else "#"}"{"" if ok else " class=off"}>{text}</a>'
+    return (f'<div class="rbar"><b>Prüfmodus</b><span class="pos">{what} {i + 1} von {len(stops)} · '
+            f'älteste zuerst</span><span class="sp"></span>{link(i - 1, "rprev", "← Zurück")}'
+            f'{link(i + 1, "rnext", "Überspringen →")}<a id="rquit" href="/admin">Beenden (Esc)</a></div>')
+
+
+def publish_flash(q):
+    """Hinweis auf eine Freigabe, die im Hintergrund läuft."""
+    sid = (q.get("frei") or [""])[0]
+    x = STORE.get(sid) if SUB_ID.match(sid) else None
+    if not x:
+        return ""
+    return (f'<div class="flash" data-poll="{x["id"]}"><span class="spin"></span><span class="ft">„{esc(x["title"])}“ '
+            'wird im Hintergrund veröffentlicht. Du kannst direkt weitermachen.</span></div>')
 
 
 def page(title, body, session=None, nav=""):
@@ -2561,7 +2609,7 @@ class Handler(BaseHTTPRequestHandler):
             if m and m.group(2):
                 return self.admin_file(m.group(1), (q.get("name") or [""])[0])
             if m:
-                return self.admin_detail(s, m.group(1))
+                return self.admin_detail(s, m.group(1), q)
         self.send(404, "Nicht gefunden")
 
     def do_POST(self):
@@ -2960,13 +3008,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def admin_list(self, s, q):
         subs = STORE.all()
-        pending = [x for x in subs if x["status"] == "pending"]
+        pending = oldest_pending(subs)
         done = [x for x in subs if x["status"] != "pending"]
         n_ok = sum(x["status"] == "approved" for x in done)
         n_bad = sum(x["status"] == "rejected" for x in done)
         bans = STORE.active_bans()
         view = (q.get("ansicht") or [""])[0]
-        frei = STORE.get((q.get("frei") or [""])[0]) if SUB_ID.match((q.get("frei") or [""])[0]) else None
         body = ('<div class="stats">'
                 f'<div class="stat"><b>{len(pending)}</b><span>warten auf Prüfung</span></div>'
                 f'<div class="stat ok"><b>{n_ok}</b><span>freigegeben</span></div>'
@@ -2975,9 +3022,7 @@ class Handler(BaseHTTPRequestHandler):
                 f'<a class="stat rep" href="/admin/meldungen"><b>{len(REPORTS.open())}</b><span>offene Meldungen</span></a></div>')
         if view != "entschieden":
             body += '<h2>Einreichungen pro Woche</h2>' + week_chart(subs)
-        if frei:
-            body += (f'<div class="flash" data-poll="{frei["id"]}"><span class="spin"></span><span class="ft">„{esc(frei["title"])}“ '
-                     'wird im Hintergrund veröffentlicht. Du kannst direkt weitermachen.</span></div>')
+        body += publish_flash(q)
         if view != "entschieden":
             groups = albums(pending)
             body += (f'<h2>Wartet auf Prüfung <span class="count">{len(pending)}</span>'
@@ -3014,7 +3059,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def album_of(self, sid):
         """Wartende Einreichungen aus dem Album von `sid` (leer: gibt es nicht mehr)."""
-        pending = [x for x in STORE.all() if x["status"] == "pending"]
+        pending = oldest_pending(STORE.all())
         return next((g for g in albums(pending) if any(x["id"] == sid for x in g)), [])
 
     def admin_album(self, s, sid, q):
@@ -3028,7 +3073,11 @@ class Handler(BaseHTTPRequestHandler):
             f'{x.get("width", "?")}×{x.get("height", "?")}</label>'
             + sub_card(x, news_of(x, pub), duplicates_of(x, subs)) + "</div>" for x in group)
         error = '<div class="flash">Zum Ablehnen bitte einen Grund angeben.</div>' if q.get("fehler") else ""
-        body = (f'<p><a href="/admin">← Zurück</a></p><h2>{esc(album_name(group[0]["title"]))} '
+        groups = albums(oldest_pending(STORE.all()))
+        stops = [f"/admin/album/{g[0]['id']}" if len(g) > 1 else f"/admin/s/{g[0]['id']}" for g in groups]
+        at = next(i for i, g in enumerate(groups) if any(x["id"] == sid for x in g))
+        body = (review_bar(stops, at, "Gruppe") + publish_flash(q)
+                + f'<h2>{esc(album_name(group[0]["title"]))} '
                 f'<span class="count">{album_count(group)}</span></h2>{error}'
                 f'<form id="album" class="albumbar" method="post" action="/admin/album/{sid}/approve">{c}'
                 f'<button>Ausgewählte freigeben</button>'
@@ -3038,7 +3087,9 @@ class Handler(BaseHTTPRequestHandler):
         self.html(200, page("Album prüfen", body, s, "list"))
 
     def admin_album_action(self, s, sid, action, f):
-        chosen = [x for x in self.album_of(sid) if f.get(f"s_{x['id']}")]
+        group = self.album_of(sid)
+        chosen = [x for x in group if f.get(f"s_{x['id']}")]
+        queue = review_queue()
         reason = clean(f.get("reason", ""), 300)
         if action == "reject" and not reason:
             return self.redirect(f"/admin/album/{sid}?fehler=grund")
@@ -3055,7 +3106,18 @@ class Handler(BaseHTTPRequestHandler):
         if action == "approve" and chosen:
             # Nacheinander: gleichzeitige Commits ins Repository würden sich gegenseitig stören.
             threading.Thread(target=lambda: [publish_bg(x["id"], s["login"]) for x in chosen], daemon=True).start()
-        self.redirect("/admin")
+        # Weiter mit dem, was in der Reihenfolge nach diesem Album kommt.
+        inside = {x["id"] for x in group}
+        last = max((i for i, x in enumerate(queue) if x in inside), default=-1)
+        flash = f"?frei={chosen[0]['id']}" if action == "approve" and chosen else ""
+        self.redirect(self.review_next(queue[last + 1:], flash))
+
+    def review_next(self, ids, flash=""):
+        """Adresse der nächsten wartenden Einreichung aus `ids`, sonst die Übersicht."""
+        for x in ids:
+            if (STORE.get(x) or {}).get("status") == "pending":
+                return f"/admin/s/{x}{flash}"
+        return f"/admin{flash}"
 
     def admin_reports(self, s):
         reps = REPORTS.all()
@@ -3320,7 +3382,7 @@ class Handler(BaseHTTPRequestHandler):
         discord(CFG.discord_reports, f"Theme entfernt: {tid}", reason, [("Durch", s["login"], True)], color=0x4E5058)
         self.redirect("/admin/meldungen")
 
-    def admin_detail(self, s, sid):
+    def admin_detail(self, s, sid, q=None):
         sub = STORE.get(sid)
         if not sub:
             return self.send(404, "Nicht gefunden")
@@ -3428,7 +3490,10 @@ class Handler(BaseHTTPRequestHandler):
                      'hochgeladene Datei gelöscht.' + (f' Freigegebene Themes liegen im <a href="https://github.com/'
                                                        f'{esc(CFG.repo)}" target="_blank">Repository</a>.'
                                                        if sub["status"] == "approved" else "") + '</div>')
-        body = (f'<a class="back" href="/admin">← Übersicht</a><div class="titlebar"><h1>{esc(sub["title"])}</h1>'
+        queue = review_queue() if sub["status"] == "pending" else []
+        bar = review_bar([f"/admin/s/{x}" for x in queue], queue.index(sid), "Theme") if sid in queue \
+            else '<a class="back" href="/admin">← Übersicht</a>'
+        body = (bar + publish_flash(q or {}) + f'<div class="titlebar"><h1>{esc(sub["title"])}</h1>'
                 f'<span class="pill {sub["status"]}">{status_text(sub["status"])}</span></div>'
                 f'<div class="layout"><div>{main}</div><aside class="side">{side}</aside></div>')
         self.html(200, page(sub["title"], body, s))
@@ -3487,6 +3552,10 @@ class Handler(BaseHTTPRequestHandler):
         sub = STORE.get(sid)
         if not sub or sub["status"] != "pending":
             return self.redirect(f"/admin/s/{sid}")
+        queue = review_queue()
+        at = queue.index(sid) if sid in queue else 0
+        # Erst alles danach, dann die übersprungenen davor.
+        rest = queue[at + 1:] + queue[:at]
         reason = clean(f.get("reason", ""), 300)
         # Die Entscheidung schickt die Angaben mit: ungespeicherte Änderungen gehen nicht verloren.
         if "title" in f:
@@ -3497,7 +3566,7 @@ class Handler(BaseHTTPRequestHandler):
             sub.update(status="publishing", decided_by=s["login"], decided_at=now_iso())
             STORE.save(sub)
             threading.Thread(target=publish_bg, args=(sid, s["login"]), daemon=True).start()
-            return self.redirect(f"/admin?frei={sid}")
+            return self.redirect(self.review_next(rest, f"?frei={sid}"))
         else:
             if not reason:
                 return self.redirect(f"/admin/s/{sid}?fehler=grund")
@@ -3516,7 +3585,7 @@ class Handler(BaseHTTPRequestHandler):
         sub.update(decided_by=s["login"], decided_at=now_iso())
         STORE.save(sub)
         STORE.drop_file(sid)
-        self.redirect("/admin")
+        self.redirect(self.review_next(rest))
 
 
 class Server(ThreadingHTTPServer):

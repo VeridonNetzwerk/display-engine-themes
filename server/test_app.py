@@ -146,6 +146,34 @@ class Server(unittest.TestCase):
             self.assertEqual(self.go("GET", p, Cookie="de_admin=" + "a" * 24)[0], 303, "abgelaufen")
             self.assertEqual(self.go("GET", p, Cookie="de_admin=" + "w" * 24)[0], 303, "kein Admin mehr")
 
+    def test_review_mode(self):
+        app.STORE.subs.clear()
+        ids = []
+        for i in range(3):
+            st, body, _ = self.submit(package([text(f"Nummer {i}")]), X_DE_Title=f"Thema{i}")
+            self.assertEqual(st, 201, body)
+            ids.append(json.loads(body)["id"])
+        for i, sid in enumerate(ids):
+            app.STORE.subs[sid]["created"] = f"2026-01-0{i + 1}T00:00:00Z"
+        cookie = "de_admin=" + "c" * 24
+        _, page, _ = self.go("GET", "/admin", Cookie=cookie)
+        at = [page.index(f"/admin/s/{sid}") for sid in ids]
+        self.assertEqual(at, sorted(at), "älteste zuerst")
+        _, page, _ = self.go("GET", f"/admin/s/{ids[1]}", Cookie=cookie)
+        self.assertIn("Theme 2 von 3", page)
+        self.assertIn(f'id="rprev" href="/admin/s/{ids[0]}"', page)
+        self.assertIn(f'id="rnext" href="/admin/s/{ids[2]}"', page)
+
+        def reject(sid):
+            st, _, h = self.go("POST", f"/admin/s/{sid}/reject", "csrf=geheim&reason=nein", Cookie=cookie,
+                               Content_Type="application/x-www-form-urlencoded")
+            self.assertEqual(st, 303)
+            return h["Location"]
+
+        self.assertEqual(reject(ids[1]), f"/admin/s/{ids[2]}")
+        self.assertEqual(reject(ids[2]), f"/admin/s/{ids[0]}", "danach die übersprungenen")
+        self.assertEqual(reject(ids[0]), "/admin")
+
     def test_catalog(self):
         st, page, _ = self.go("GET", "/admin/katalog", Cookie="de_admin=" + "c" * 24)
         self.assertEqual(st, 200)
