@@ -96,6 +96,53 @@
       }
     },
     {
+      "id": "twin-moon-ring",
+      "title": "Twin Moon Ring",
+      "author": "VeridonNetzwerk",
+      "description": "A quiet valley inside a glowing ring; your values are small moons.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "scenery",
+        "calm",
+        "sunset",
+        "system monitor",
+        "clock",
+        "music",
+        "landscape"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "nature"
+      ],
+      "details": {
+        "color": "gray",
+        "accent": "coral"
+      },
+      "file": "themes/twin-moon-ring.detheme",
+      "preview": "previews/twin-moon-ring.png",
+      "size": 283453,
+      "sha256": "994dd8e3a1df341ebeae7e95b4d9f9e40febf3eb44f34f19b728fe69a95a57d5",
+      "license": "CC-BY-4.0",
+      "ported_from": "Fan art, own theme layout",
+      "original_author": "rednote ID 416538983",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "a1c958d4294cd29c",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/twin-moon-ring-320.jpg",
+        "640": "previews/sized/twin-moon-ring-640.jpg",
+        "1280": "previews/sized/twin-moon-ring-1280.jpg"
+      }
+    },
+    {
       "id": "toga-line-art",
       "title": "Toga – Line Art",
       "author": "VeridonNetzwerk",
@@ -868,6 +915,54 @@
         "320": "previews/sized/emilia-magenta-wind-320.jpg",
         "640": "previews/sized/emilia-magenta-wind-640.jpg",
         "1280": "previews/sized/emilia-magenta-wind-1280.jpg"
+      }
+    },
+    {
+      "id": "edgerunners-reach",
+      "title": "Edgerunners – Reach",
+      "author": "VeridonNetzwerk",
+      "description": "Lucy and David reaching for each other across the stars with neon load lines.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Cyberpunk: Edgerunners",
+        "Lucy",
+        "space",
+        "neon",
+        "cyberpunk",
+        "system monitor",
+        "clock",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "Cyberpunk: Edgerunners",
+        "character": "Lucy, David Martinez",
+        "color": "black",
+        "accent": "cyan"
+      },
+      "file": "themes/edgerunners-reach.detheme",
+      "preview": "previews/edgerunners-reach.png",
+      "size": 533686,
+      "sha256": "97498b3df18956ed08b4d7456b094f1f293913e482906db44afbd445f357f7af",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "1642ff7c0a3b0bba",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/edgerunners-reach-320.jpg",
+        "640": "previews/sized/edgerunners-reach-640.jpg",
+        "1280": "previews/sized/edgerunners-reach-1280.jpg"
       }
     },
     {
