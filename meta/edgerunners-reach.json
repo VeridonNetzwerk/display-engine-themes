@@ -1,0 +1,39 @@
+{
+  "id": "edgerunners-reach",
+  "title": "Edgerunners – Reach",
+  "author": "VeridonNetzwerk",
+  "description": "Lucy and David reaching for each other across the stars with neon load lines.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "Cyberpunk: Edgerunners",
+    "Lucy",
+    "space",
+    "neon",
+    "cyberpunk",
+    "system monitor",
+    "clock",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "Cyberpunk: Edgerunners",
+    "character": "Lucy, David Martinez",
+    "color": "black",
+    "accent": "cyan"
+  },
+  "file": "themes/edgerunners-reach.detheme",
+  "preview": "previews/edgerunners-reach.png",
+  "size": 533686,
+  "sha256": "97498b3df18956ed08b4d7456b094f1f293913e482906db44afbd445f357f7af",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "1642ff7c0a3b0bba"
+}
