@@ -1,0 +1,38 @@
+{
+  "id": "frieren-dusk",
+  "title": "Frieren – Dusk",
+  "author": "VeridonNetzwerk",
+  "description": "Frieren in warm light with thin golden threads for the load.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "Frieren: Beyond Journey's End",
+    "Frieren",
+    "gold",
+    "elf",
+    "system monitor",
+    "clock",
+    "English",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "Frieren: Beyond Journey's End",
+    "character": "Frieren",
+    "color": "black",
+    "accent": "gold"
+  },
+  "file": "themes/frieren-dusk.detheme",
+  "preview": "previews/frieren-dusk.png",
+  "size": 787335,
+  "sha256": "94e3b25cefddfdb08ebf7b24225ac965d4679e6f79678be8f88177b9cc7ccae5",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "53dc3a4dce212422"
+}
