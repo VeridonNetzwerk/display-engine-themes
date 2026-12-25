@@ -237,6 +237,104 @@
       }
     },
     {
+      "id": "tensura-sketchbook",
+      "title": "Tensura – Sketchbook",
+      "author": "VeridonNetzwerk",
+      "description": "A hand-drawn frame around the whole display with sketched load bars.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "That Time I Got Reincarnated a",
+        "Rimuru",
+        "sketch",
+        "group",
+        "friends",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "That Time I Got Reincarnated as a Slime",
+        "character": "Rimuru, Milim, Veldora, Ramiris",
+        "color": "white",
+        "accent": "orange"
+      },
+      "file": "themes/tensura-sketchbook.detheme",
+      "preview": "previews/tensura-sketchbook.png",
+      "size": 787603,
+      "sha256": "2f9d951657d1858bea72ceda29cdcc39b52b262ab14f5a1ea27dac805ab8d604",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "133436f2b9534832",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/tensura-sketchbook-320.jpg",
+        "640": "previews/sized/tensura-sketchbook-640.jpg",
+        "1280": "previews/sized/tensura-sketchbook-1280.jpg"
+      }
+    },
+    {
+      "id": "tensura-piggyback-tower",
+      "title": "Tensura – Piggyback Tower",
+      "author": "VeridonNetzwerk",
+      "description": "A piggyback tower next to stacked load bars.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "That Time I Got Reincarnated a",
+        "Rimuru",
+        "group",
+        "chibi",
+        "funny",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "That Time I Got Reincarnated as a Slime",
+        "character": "Rimuru, Milim, Veldora, Ramiris",
+        "color": "white",
+        "accent": "pink"
+      },
+      "file": "themes/tensura-piggyback-tower.detheme",
+      "preview": "previews/tensura-piggyback-tower.png",
+      "size": 311077,
+      "sha256": "e20d93f2ca014fd4f50bee0d3ba8de8146d64792f5fe8878c518ec209f1d2ec5",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "a1e9cca7d97f6ebe",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/tensura-piggyback-tower-320.jpg",
+        "640": "previews/sized/tensura-piggyback-tower-640.jpg",
+        "1280": "previews/sized/tensura-piggyback-tower-1280.jpg"
+      }
+    },
+    {
       "id": "swiss-grid",
       "title": "Swiss Grid",
       "author": "VeridonNetzwerk",
@@ -1900,6 +1998,54 @@
       }
     },
     {
+      "id": "five-leaf-blade",
+      "title": "Five-Leaf Blade",
+      "author": "VeridonNetzwerk",
+      "description": "The broken sword lies across the display with the five-leaf clover in the middle.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Black Clover",
+        "clover",
+        "sword",
+        "monochrome",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "minimal"
+      ],
+      "details": {
+        "anime": "Black Clover",
+        "color": "black",
+        "accent": "white"
+      },
+      "file": "themes/five-leaf-blade.detheme",
+      "preview": "previews/five-leaf-blade.png",
+      "size": 277171,
+      "sha256": "6c23a5a7fb9fde646b6aa1cd52a880c06dad18257fc659291ad259c3b2fcb1c4",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "53775c5943d5c8d1",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/five-leaf-blade-320.jpg",
+        "640": "previews/sized/five-leaf-blade-640.jpg",
+        "1280": "previews/sized/five-leaf-blade-1280.jpg"
+      }
+    },
+    {
       "id": "emilia-violet",
       "title": "Emilia – Violet",
       "author": "VeridonNetzwerk",
@@ -2267,6 +2413,102 @@
         "320": "previews/sized/blue-sigil-320.jpg",
         "640": "previews/sized/blue-sigil-640.jpg",
         "1280": "previews/sized/blue-sigil-1280.jpg"
+      }
+    },
+    {
+      "id": "black-and-white-duel",
+      "title": "Black and White Duel",
+      "author": "VeridonNetzwerk",
+      "description": "The hour in the light, the minute in the dark, and a spear across both.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "duel",
+        "monochrome",
+        "minimal",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "minimal"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "white"
+      },
+      "file": "themes/black-and-white-duel.detheme",
+      "preview": "previews/black-and-white-duel.png",
+      "size": 230019,
+      "sha256": "62af4fd744ad3cf8813a7778883154c743ae73a4c35be430883e29f86cae3976",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "57c461935cf9e96b",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/black-and-white-duel-320.jpg",
+        "640": "previews/sized/black-and-white-duel-640.jpg",
+        "1280": "previews/sized/black-and-white-duel-1280.jpg"
+      }
+    },
+    {
+      "id": "albedo-succubae",
+      "title": "Albedo – Succubae",
+      "author": "VeridonNetzwerk",
+      "description": "A white emblem on black with three candles burning with the load.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Overlord",
+        "Albedo",
+        "emblem",
+        "monochrome",
+        "dark",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "minimal"
+      ],
+      "details": {
+        "anime": "Overlord",
+        "character": "Albedo",
+        "color": "black",
+        "accent": "white"
+      },
+      "file": "themes/albedo-succubae.detheme",
+      "preview": "previews/albedo-succubae.png",
+      "size": 197670,
+      "sha256": "faddec7bf679a923cb30edb8dc7cc1f4dfd3bbe68785e84d5c635ca8de2add0a",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "86b6f6a3d07d4fa4",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/albedo-succubae-320.jpg",
+        "640": "previews/sized/albedo-succubae-640.jpg",
+        "1280": "previews/sized/albedo-succubae-1280.jpg"
       }
     },
     {
