@@ -27,6 +27,8 @@ IMAGE = {"png", "jpg", "jpeg", "gif", "webp", "bmp"}
 FONT = {"ttf", "otf"}
 VIDEO = {"mp4", "m4v", "mov", "wmv", "avi", "mkv"}
 AUDIO = {"mp3", "wav", "m4a", "aac", "wma", "flac", "ogg"}
+# 3D-Objekte: reine Geometrie, Display Engine liest daraus nur Punkte und Flächen.
+MODEL = {"obj", "stl"}
 
 def safe_asset(name):
     """Wie `safe_name` in Display Engine (de-theme/src/package.rs): `assets/<name>`, Name aus
@@ -51,6 +53,13 @@ SAFE_ASSET = _SafeAsset()
 
 def _magic_ok(ext, data):
     h = data[:16]
+    if ext == "obj":
+        # Text ohne Nullbytes mit mindestens einem Eckpunkt
+        return b"\0" not in data and (data.startswith(b"v ") or b"\nv " in data)
+    if ext == "stl":
+        if len(data) >= 84 and 84 + 50 * int.from_bytes(data[80:84], "little") == len(data):
+            return True
+        return h.startswith(b"solid") and b"vertex" in data
     if ext == "png":
         return h.startswith(b"\x89PNG\r\n\x1a\n")
     if ext in ("jpg", "jpeg"):
@@ -229,7 +238,7 @@ def _check(data, schema_path, r):
 
     for name, b in files.items():
         ext = name.rsplit(".", 1)[-1].lower() if "." in name else ""
-        if ext not in IMAGE | FONT | VIDEO | AUDIO:
+        if ext not in IMAGE | FONT | VIDEO | AUDIO | MODEL:
             r.errors.append(f"„{name}“: Dateiart „.{ext}“ ist nicht erlaubt.")
         elif not _magic_ok(ext, b):
             r.errors.append(f"„{name}“: Inhalt passt nicht zur Endung „.{ext}“.")

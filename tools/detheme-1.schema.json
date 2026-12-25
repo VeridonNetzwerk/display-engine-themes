@@ -98,6 +98,13 @@
           "minimum": 100,
           "maximum": 60000,
           "default": 1000
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 120,
+          "default": 4,
+          "description": "Länge der Zeitleiste in Sekunden"
         }
       }
     },
@@ -605,6 +612,61 @@
               "description": "Drehung des Videobilds im Uhrzeigersinn, nach crop"
             }
           }
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "model"
+            },
+            "rect": {
+              "$ref": "#/$defs/rect"
+            },
+            "src": {
+              "type": "string",
+              "pattern": "^(builtin:(cube|sphere|torus|crystal|cylinder|cone)|assets/[^/\\\\]+\\.([oO][bB][jJ]|[sS][tT][lL]))$"
+            },
+            "color": {
+              "$ref": "#/$defs/color"
+            },
+            "rx": {
+              "type": "number",
+              "minimum": -3600,
+              "maximum": 3600,
+              "default": 0
+            },
+            "ry": {
+              "type": "number",
+              "minimum": -3600,
+              "maximum": 3600,
+              "default": 0
+            },
+            "rz": {
+              "type": "number",
+              "minimum": -3600,
+              "maximum": 3600,
+              "default": 0
+            },
+            "spin": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 600,
+              "default": 0
+            },
+            "wire": {
+              "type": "boolean",
+              "default": false
+            },
+            "fx": {
+              "$ref": "#/$defs/fx"
+            }
+          },
+          "required": [
+            "type",
+            "rect",
+            "src",
+            "color"
+          ]
         }
       ]
     },
@@ -838,6 +900,82 @@
           "minimum": -720,
           "maximum": 720,
           "default": 0
+        },
+        "keys": {
+          "description": "Schlüsselbilder, nach Zeit sortiert",
+          "type": "array",
+          "maxItems": 120,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t"
+            ],
+            "properties": {
+              "t": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 120
+              },
+              "x": {
+                "type": "number",
+                "minimum": -3600,
+                "maximum": 3600,
+                "default": 0
+              },
+              "y": {
+                "type": "number",
+                "minimum": -3600,
+                "maximum": 3600,
+                "default": 0
+              },
+              "sx": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100,
+                "default": 1
+              },
+              "sy": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100,
+                "default": 1
+              },
+              "rotate": {
+                "type": "number",
+                "minimum": -3600,
+                "maximum": 3600,
+                "default": 0
+              },
+              "opacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 1
+              },
+              "rx": {
+                "type": "number",
+                "minimum": -3600,
+                "maximum": 3600,
+                "default": 0
+              },
+              "ry": {
+                "type": "number",
+                "minimum": -3600,
+                "maximum": 3600,
+                "default": 0
+              },
+              "ease": {
+                "enum": [
+                  "smooth",
+                  "linear",
+                  "hold",
+                  "back"
+                ],
+                "default": "smooth"
+              }
+            }
+          }
         }
       }
     }
