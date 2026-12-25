@@ -1659,6 +1659,57 @@
       }
     },
     {
+      "id": "frieren-nemophila-night",
+      "title": "Frieren – Nemophila Night",
+      "author": "VeridonNetzwerk",
+      "description": "Frieren in a field of blue flowers; the values are stars of a constellation.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Frieren: Beyond Journey's End",
+        "Frieren",
+        "stars",
+        "flowers",
+        "night",
+        "system monitor",
+        "clock",
+        "English",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "nature"
+      ],
+      "details": {
+        "anime": "Frieren: Beyond Journey's End",
+        "character": "Frieren",
+        "color": "navy",
+        "accent": "light blue"
+      },
+      "file": "themes/frieren-nemophila-night.detheme",
+      "preview": "previews/frieren-nemophila-night.png",
+      "size": 1888338,
+      "sha256": "b8b74bf46937489e04667f8617dfc59088c853ffd745a5f6648a6fedf440e71b",
+      "license": "CC-BY-4.0",
+      "ported_from": "Fan art, own theme layout",
+      "original_author": "mozuku1012",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "0315cc02e6ae543e",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/frieren-nemophila-night-320.jpg",
+        "640": "previews/sized/frieren-nemophila-night-640.jpg",
+        "1280": "previews/sized/frieren-nemophila-night-1280.jpg"
+      }
+    },
+    {
       "id": "frieren-dusk",
       "title": "Frieren – Dusk",
       "author": "VeridonNetzwerk",
