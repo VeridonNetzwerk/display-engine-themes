@@ -1,0 +1,39 @@
+{
+  "id": "rem-electric-blue",
+  "title": "Rem – Electric Blue",
+  "author": "VeridonNetzwerk",
+  "description": "A poster of Rem on electric blue with a handwritten weekday and slanted pink bars.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "Re:Zero",
+    "Rem",
+    "neon",
+    "poster",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "Re:Zero",
+    "character": "Rem",
+    "color": "blue",
+    "accent": "pink"
+  },
+  "file": "themes/rem-electric-blue.detheme",
+  "preview": "previews/rem-electric-blue.png",
+  "size": 306965,
+  "sha256": "945b56f08a1dd85cdffc537a1a71c88b033f07256690075b636083958e7de770",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "e80115bab7a03a6f"
+}
