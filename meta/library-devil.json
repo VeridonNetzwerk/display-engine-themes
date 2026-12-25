@@ -1,0 +1,39 @@
+{
+  "id": "library-devil",
+  "title": "Library Devil",
+  "author": "VeridonNetzwerk",
+  "description": "A blushing devil in a library, with speech bubbles for your PC values.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "library",
+    "horns",
+    "hearts",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "gaming",
+  "categories": [
+    "gaming",
+    "anime"
+  ],
+  "details": {
+    "game": "Drunken Goddess Reflux",
+    "character": "Femme Soule",
+    "color": "gray",
+    "accent": "pink"
+  },
+  "file": "themes/library-devil.detheme",
+  "preview": "previews/library-devil.png",
+  "size": 901666,
+  "sha256": "5537a733a5355dea1fa11d63456e4d76349df818648f5c3016c78b3e081e3be0",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "996efa13b4fc7db1"
+}
