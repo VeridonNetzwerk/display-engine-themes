@@ -653,6 +653,21 @@ class Extracts:
         return missing
 
 
+def disk_report(root):
+    """Ein Satz fürs Protokoll: welche Ordner wie viel Platz belegen."""
+    sizes = {}
+    for d, _, files in os.walk(root):
+        top = os.path.relpath(d, root).split(os.sep)[0]
+        for f in files:
+            try:
+                sizes[top] = sizes.get(top, 0) + os.path.getsize(os.path.join(d, f))
+            except OSError:
+                pass
+    big = sorted(sizes.items(), key=lambda x: -x[1])[:6]
+    parts = ", ".join(f"{'Dateien im Hauptordner' if k == '.' else k} {v / 1e6:.0f} MB" for k, v in big)
+    return f"{sum(sizes.values()) / 1e6:.0f} MB ({parts})"
+
+
 def catalog_loop():
     """Im Hintergrund: erst Auszüge anlegen (noch aus den lokalen Dateien), dann den Ordner
     schlank machen, danach jede Viertelstunde nach neuen Themes sehen."""
@@ -662,6 +677,8 @@ def catalog_loop():
             missing = EXTRACTS.fill()
             if first and CFG.slim:
                 log("Speicherplatz:", slimlib.slim(ROOT, CFG.branch))
+            if first:
+                log("Belegt:", disk_report(ROOT))
             first = False
             if missing:
                 log(missing, "Themes ließen sich noch nicht für die Katalog-Prüfung laden")
