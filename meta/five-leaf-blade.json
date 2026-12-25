@@ -1,0 +1,39 @@
+{
+  "id": "five-leaf-blade",
+  "title": "Five-Leaf Blade",
+  "author": "VeridonNetzwerk",
+  "description": "The broken sword lies across the display with the five-leaf clover in the middle.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "Black Clover",
+    "clover",
+    "sword",
+    "monochrome",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "minimal"
+  ],
+  "details": {
+    "anime": "Black Clover",
+    "color": "black",
+    "accent": "white"
+  },
+  "file": "themes/five-leaf-blade.detheme",
+  "preview": "previews/five-leaf-blade.png",
+  "size": 277171,
+  "sha256": "6c23a5a7fb9fde646b6aa1cd52a880c06dad18257fc659291ad259c3b2fcb1c4",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "53775c5943d5c8d1"
+}
