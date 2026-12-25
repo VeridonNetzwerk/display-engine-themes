@@ -142,6 +142,52 @@
       }
     },
     {
+      "id": "headphone-beat",
+      "title": "Headphone Beat",
+      "author": "VeridonNetzwerk",
+      "description": "A sketchbook page about music with a girl in headphones, level columns and notes.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "music",
+        "chibi",
+        "cute",
+        "system monitor",
+        "clock",
+        "English",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "music"
+      ],
+      "details": {
+        "artist": "Ado",
+        "color": "white",
+        "accent": "blue"
+      },
+      "file": "themes/headphone-beat.detheme",
+      "preview": "previews/headphone-beat.png",
+      "size": 321165,
+      "sha256": "b36b21a09e2cf2c72f1ccd5bef46be4dc1ebda40ebf2abdf4479ba16b9008d79",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "4074640a4ef7cb3b",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/headphone-beat-320.jpg",
+        "640": "previews/sized/headphone-beat-640.jpg",
+        "1280": "previews/sized/headphone-beat-1280.jpg"
+      }
+    },
+    {
       "id": "emilia-magenta-wind",
       "title": "Emilia – Magenta Wind",
       "author": "VeridonNetzwerk",
