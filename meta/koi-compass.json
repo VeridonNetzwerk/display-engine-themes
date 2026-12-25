@@ -1,0 +1,37 @@
+{
+  "id": "koi-compass",
+  "title": "Koi Compass",
+  "author": "VeridonNetzwerk",
+  "description": "Two koi around a compass, with a large serif clock and clean ink bars.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "koi",
+    "ink",
+    "monochrome",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "nature"
+  ],
+  "details": {
+    "color": "white",
+    "accent": "black"
+  },
+  "file": "themes/koi-compass.detheme",
+  "preview": "previews/koi-compass.png",
+  "size": 187506,
+  "sha256": "8e1519b0c14067ace10ef472f553a0030fac149351df9b309228853ddc4ffd0c",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "d5fd744d8c11f0d8"
+}
