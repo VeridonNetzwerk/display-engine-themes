@@ -1,0 +1,40 @@
+{
+  "id": "hoshino-halo-watch",
+  "title": "Hoshino – Halo Watch",
+  "author": "VeridonNetzwerk",
+  "description": "Her two eye colors become the CPU and GPU halos.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "Blue Archive",
+    "Hoshino Takanashi",
+    "halo",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "gaming",
+  "categories": [
+    "gaming",
+    "anime"
+  ],
+  "details": {
+    "game": "Blue Archive",
+    "character": "Hoshino Takanashi",
+    "anime": "Blue Archive",
+    "color": "gray",
+    "accent": "gold"
+  },
+  "file": "themes/hoshino-halo-watch.detheme",
+  "preview": "previews/hoshino-halo-watch.png",
+  "size": 672512,
+  "sha256": "d154de51f50b3601b651ba3add5eadb1c03081005835a2e503d09bca6063d3ea",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "8c9c14d2379a9951"
+}
