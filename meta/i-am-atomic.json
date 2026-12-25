@@ -1,0 +1,40 @@
+{
+  "id": "i-am-atomic",
+  "title": "I Am Atomic",
+  "author": "VeridonNetzwerk",
+  "description": "A red moon and floating rubble that glows with your PC load.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "The Eminence in Shadow",
+    "Cid Kagenou",
+    "moon",
+    "silhouette",
+    "atomic",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "The Eminence in Shadow",
+    "character": "Cid Kagenou",
+    "color": "purple",
+    "accent": "pink"
+  },
+  "file": "themes/i-am-atomic.detheme",
+  "preview": "previews/i-am-atomic.png",
+  "size": 962203,
+  "sha256": "657b78b9852ca3ced36861643f4ade525bc793564075d477886e014a5d0e5752",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "ddf0556451e02e14"
+}
