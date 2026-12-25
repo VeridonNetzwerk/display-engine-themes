@@ -110,6 +110,16 @@ class Duplicates(unittest.TestCase):
         self.assertEqual(worker.identify([b""], fake(["Miku", "", ""], True))[2], 54)
         self.assertEqual(worker.identify([b""], fake(["Miku", "Miku", "Miku"], False)), ("", "", 0))
 
+    def test_suggestions(self):
+        import worker
+
+        entry = {"tags": ["neon"], "categories": ["minimal"], "details": {"color": "red", "style": "clean"}}
+        answer = {"color": ["Red", "off-white", "black"], "style": "clean", "tags": "neon, city",
+                  "category": "nonsense", "game": "Kirby"}
+        got = {x["field"]: x["value"] for x in worker.suggest(b"", entry, lambda prompt, png: answer)}
+        # Nur alltägliche Farben, nichts Unverändertes, keine Fragen, die es in der Kategorie nicht gibt.
+        self.assertEqual(got, {"color": "red, black", "tags": "neon, city"})
+
 
 class Server(unittest.TestCase):
     @classmethod
