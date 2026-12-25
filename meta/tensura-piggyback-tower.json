@@ -1,0 +1,40 @@
+{
+  "id": "tensura-piggyback-tower",
+  "title": "Tensura – Piggyback Tower",
+  "author": "VeridonNetzwerk",
+  "description": "A piggyback tower next to stacked load bars.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "That Time I Got Reincarnated a",
+    "Rimuru",
+    "group",
+    "chibi",
+    "funny",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "That Time I Got Reincarnated as a Slime",
+    "character": "Rimuru, Milim, Veldora, Ramiris",
+    "color": "white",
+    "accent": "pink"
+  },
+  "file": "themes/tensura-piggyback-tower.detheme",
+  "preview": "previews/tensura-piggyback-tower.png",
+  "size": 311077,
+  "sha256": "e20d93f2ca014fd4f50bee0d3ba8de8146d64792f5fe8878c518ec209f1d2ec5",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "a1e9cca7d97f6ebe"
+}
