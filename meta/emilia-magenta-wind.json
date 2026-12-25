@@ -1,0 +1,41 @@
+{
+  "id": "emilia-magenta-wind",
+  "title": "Emilia – Magenta Wind",
+  "author": "VeridonNetzwerk",
+  "description": "Emilia on a bright magenta field with a huge plum clock and tilted ribbon bars.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "Re:Zero",
+    "Emilia",
+    "neon",
+    "magenta",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "Re:Zero",
+    "character": "Emilia",
+    "color": "magenta",
+    "accent": "purple"
+  },
+  "file": "themes/emilia-magenta-wind.detheme",
+  "preview": "previews/emilia-magenta-wind.png",
+  "size": 319280,
+  "sha256": "d9fd87745d87824a80b78ea3b7f519d80de519b9c4ab4f311437279879d6771a",
+  "license": "CC-BY-4.0",
+  "ported_from": "Fan art, own theme layout",
+  "original_author": "TianZ",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "77ce55c9f6bddc81"
+}
