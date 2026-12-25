@@ -1,0 +1,37 @@
+{
+  "id": "studio-bonsai",
+  "title": "Studio Bonsai",
+  "author": "VeridonNetzwerk",
+  "description": "A real bonsai on the left, a quiet editorial column on the right. Photo: unknown photographer, CC0.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "bonsai",
+    "japanese",
+    "photo",
+    "light",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "nature"
+  ],
+  "details": {
+    "color": "white",
+    "accent": "green"
+  },
+  "file": "themes/studio-bonsai.detheme",
+  "preview": "previews/studio-bonsai.png",
+  "size": 698965,
+  "sha256": "1515f51cb835d35be977becc0683b5d7cde1762eebfa4caa18e3e633aca474c3",
+  "license": "CC-BY-4.0",
+  "ported_from": "Photo (CC0), own theme layout",
+  "original_author": "unknown photographer",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "f3ad024978780a3e"
+}
