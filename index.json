@@ -49,6 +49,53 @@
       }
     },
     {
+      "id": "wings-of-freedom",
+      "title": "Wings of Freedom",
+      "author": "VeridonNetzwerk",
+      "description": "The Survey Corps wings with three gas canisters for your PC values.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Attack on Titan",
+        "Survey Corps",
+        "dark",
+        "emblem",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "Attack on Titan",
+        "color": "black",
+        "accent": "blue"
+      },
+      "file": "themes/wings-of-freedom.detheme",
+      "preview": "previews/wings-of-freedom.png",
+      "size": 324172,
+      "sha256": "e1f17c204d62500d4e17e4d7ba49f8c113d38fe02b17179a156c3567efc5207f",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "bd82e76c2722172a",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/wings-of-freedom-320.jpg",
+        "640": "previews/sized/wings-of-freedom-640.jpg",
+        "1280": "previews/sized/wings-of-freedom-1280.jpg"
+      }
+    },
+    {
       "id": "window-wave",
       "title": "Window Wave",
       "author": "VeridonNetzwerk",
@@ -278,6 +325,102 @@
       }
     },
     {
+      "id": "steins-gate-worldline",
+      "title": "Steins;Gate – Worldline",
+      "author": "VeridonNetzwerk",
+      "description": "A nixie tube clock and meter panels in front of broken clockwork.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Steins",
+        "Gate",
+        "Rintaro Okabe",
+        "nixie",
+        "clockwork",
+        "retro",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "scifi"
+      ],
+      "details": {
+        "anime": "Steins;Gate",
+        "character": "Rintaro Okabe, Kurisu Makise",
+        "color": "black",
+        "accent": "orange"
+      },
+      "file": "themes/steins-gate-worldline.detheme",
+      "preview": "previews/steins-gate-worldline.png",
+      "size": 375935,
+      "sha256": "5079772e189e28b8e3d414ee50433ffa2f1a45f189abbd1cff06d6e33a48dea5",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "9844d0ee0dd663cb",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/steins-gate-worldline-320.jpg",
+        "640": "previews/sized/steins-gate-worldline-640.jpg",
+        "1280": "previews/sized/steins-gate-worldline-1280.jpg"
+      }
+    },
+    {
+      "id": "spring-nap",
+      "title": "Spring Nap",
+      "author": "VeridonNetzwerk",
+      "description": "A cat sleeping on still water under blossoms; rings on the water show the load.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "cat",
+        "sakura",
+        "calm",
+        "system monitor",
+        "clock",
+        "English",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "nature"
+      ],
+      "details": {
+        "color": "cream",
+        "accent": "red"
+      },
+      "file": "themes/spring-nap.detheme",
+      "preview": "previews/spring-nap.png",
+      "size": 434003,
+      "sha256": "93e98e75d8390b9988cb03195236fff9329aabb38d50c33f683b86e48ae8508a",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "b7622e6f76d4485b",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/spring-nap-320.jpg",
+        "640": "previews/sized/spring-nap-640.jpg",
+        "1280": "previews/sized/spring-nap-1280.jpg"
+      }
+    },
+    {
       "id": "spectacle-cats",
       "title": "Spectacle Cats",
       "author": "VeridonNetzwerk",
@@ -367,6 +510,55 @@
         "320": "previews/sized/silhouette-drift-320.jpg",
         "640": "previews/sized/silhouette-drift-640.jpg",
         "1280": "previews/sized/silhouette-drift-1280.jpg"
+      }
+    },
+    {
+      "id": "reze-rec",
+      "title": "Reze – Rec",
+      "author": "VeridonNetzwerk",
+      "description": "A camcorder viewfinder over a purple night with a tape counter clock.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Chainsaw Man",
+        "Reze",
+        "VHS",
+        "night",
+        "retro",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "Chainsaw Man",
+        "character": "Reze",
+        "color": "purple",
+        "accent": "pink"
+      },
+      "file": "themes/reze-rec.detheme",
+      "preview": "previews/reze-rec.png",
+      "size": 705126,
+      "sha256": "4ada2c74ad2dee5fe962bcdf3295b2e41a56a3e026b43a07f99833b35c1986cc",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "92b2b72b82bdbddd",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/reze-rec-320.jpg",
+        "640": "previews/sized/reze-rec-640.jpg",
+        "1280": "previews/sized/reze-rec-1280.jpg"
       }
     },
     {
@@ -915,6 +1107,52 @@
       }
     },
     {
+      "id": "koi-compass",
+      "title": "Koi Compass",
+      "author": "VeridonNetzwerk",
+      "description": "Two koi around a compass, with a large serif clock and clean ink bars.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "koi",
+        "ink",
+        "monochrome",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "nature"
+      ],
+      "details": {
+        "color": "white",
+        "accent": "black"
+      },
+      "file": "themes/koi-compass.detheme",
+      "preview": "previews/koi-compass.png",
+      "size": 187506,
+      "sha256": "8e1519b0c14067ace10ef472f553a0030fac149351df9b309228853ddc4ffd0c",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "d5fd744d8c11f0d8",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/koi-compass-320.jpg",
+        "640": "previews/sized/koi-compass-640.jpg",
+        "1280": "previews/sized/koi-compass-1280.jpg"
+      }
+    },
+    {
       "id": "kitsune-moon",
       "title": "Kitsune Moon",
       "author": "VeridonNetzwerk",
@@ -1101,6 +1339,98 @@
       }
     },
     {
+      "id": "golden-howl",
+      "title": "Golden Howl",
+      "author": "VeridonNetzwerk",
+      "description": "An ink wolf under a golden moon; three golden rings show the load.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "wolf",
+        "ink",
+        "gold",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "nature"
+      ],
+      "details": {
+        "color": "white",
+        "accent": "gold"
+      },
+      "file": "themes/golden-howl.detheme",
+      "preview": "previews/golden-howl.png",
+      "size": 332308,
+      "sha256": "7cf4eb55bcf502c747aa675245123d45876e7e7331d83e9c32ce48467cc30193",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "171de266d8e6b111",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/golden-howl-320.jpg",
+        "640": "previews/sized/golden-howl-640.jpg",
+        "1280": "previews/sized/golden-howl-1280.jpg"
+      }
+    },
+    {
+      "id": "frost-blade",
+      "title": "Frost Blade",
+      "author": "VeridonNetzwerk",
+      "description": "A katana wrapped in pale blossoms across the whole display.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "katana",
+        "minimal",
+        "dark",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "minimal"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "light blue"
+      },
+      "file": "themes/frost-blade.detheme",
+      "preview": "previews/frost-blade.png",
+      "size": 195963,
+      "sha256": "78273a716f96f6a051c1b55d9a8592ab03be7403886de4c3d5e072376e7ec76e",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "eb6e780b60c1b63f",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/frost-blade-320.jpg",
+        "640": "previews/sized/frost-blade-640.jpg",
+        "1280": "previews/sized/frost-blade-1280.jpg"
+      }
+    },
+    {
       "id": "front-page",
       "title": "Front Page",
       "author": "VeridonNetzwerk",
@@ -1190,6 +1520,52 @@
         "320": "previews/sized/emilia-magenta-wind-320.jpg",
         "640": "previews/sized/emilia-magenta-wind-640.jpg",
         "1280": "previews/sized/emilia-magenta-wind-1280.jpg"
+      }
+    },
+    {
+      "id": "ember-fox",
+      "title": "Ember Fox",
+      "author": "VeridonNetzwerk",
+      "description": "A fire fox in the stars with three orbits for CPU, GPU and RAM.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "fox",
+        "space",
+        "painterly",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "nature"
+      ],
+      "details": {
+        "color": "dark blue",
+        "accent": "orange"
+      },
+      "file": "themes/ember-fox.detheme",
+      "preview": "previews/ember-fox.png",
+      "size": 460011,
+      "sha256": "907808ce6c7451d6f536ef8c9548efa228dfb40cc18f3683e54d31228dbebf4e",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "16db1531b1ffae9e",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/ember-fox-320.jpg",
+        "640": "previews/sized/ember-fox-640.jpg",
+        "1280": "previews/sized/ember-fox-1280.jpg"
       }
     },
     {
