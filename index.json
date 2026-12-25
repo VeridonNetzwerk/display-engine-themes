@@ -48,6 +48,52 @@
       }
     },
     {
+      "id": "kitsune-moon",
+      "title": "Kitsune Moon",
+      "author": "VeridonNetzwerk",
+      "description": "A fox silhouette under the moon; three small moons fill up with CPU, GPU and RAM.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "fox",
+        "moon",
+        "sakura",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "nature"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "pink"
+      },
+      "file": "themes/kitsune-moon.detheme",
+      "preview": "previews/kitsune-moon.png",
+      "size": 347205,
+      "sha256": "263d9216dd7492b618c27c889582d7e1d46271804989c545aff2ec4bf28bd207",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "c053fe423f71a7a0",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/kitsune-moon-320.jpg",
+        "640": "previews/sized/kitsune-moon-640.jpg",
+        "1280": "previews/sized/kitsune-moon-1280.jpg"
+      }
+    },
+    {
       "id": "emilia-magenta-wind",
       "title": "Emilia – Magenta Wind",
       "author": "VeridonNetzwerk",
