@@ -1027,6 +1027,251 @@
       }
     },
     {
+      "id": "oshi-no-ko-neon-yellow-ee022c",
+      "title": "Oshi no Ko – Neon Yellow",
+      "author": "VeridonNetzwerk",
+      "description": "A livestream screen with MEM-cho; CPU, GPU and RAM talk to you in chat bubbles.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Oshi no Ko",
+        "MEM-cho",
+        "neon",
+        "livestream",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "Oshi no Ko",
+        "character": "MEM-cho",
+        "color": "yellow",
+        "accent": "blue"
+      },
+      "file": "themes/oshi-no-ko-neon-yellow-ee022c.detheme",
+      "preview": "previews/oshi-no-ko-neon-yellow-ee022c.png",
+      "size": 609841,
+      "sha256": "e8d33bc1fc0227c0611fc5dca781dfe44b4298799dcf0e20dfba7ada800e0fc2",
+      "license": "CC-BY-4.0",
+      "ported_from": "Fan art, own theme layout",
+      "original_author": "@LATANIME_ONK",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "ee022cc463645d9c",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/oshi-no-ko-neon-yellow-ee022c-320.jpg",
+        "640": "previews/sized/oshi-no-ko-neon-yellow-ee022c-640.jpg",
+        "1280": "previews/sized/oshi-no-ko-neon-yellow-ee022c-1280.jpg"
+      }
+    },
+    {
+      "id": "oshi-no-ko-neon-yellow-e6fa9e",
+      "title": "Oshi no Ko – Neon Yellow",
+      "author": "VeridonNetzwerk",
+      "description": "A livestream screen with MEM-cho; CPU, GPU and RAM talk to you in chat bubbles.",
+      "display": "",
+      "width": 462,
+      "height": 1920,
+      "tags": [
+        "anime",
+        "Oshi no Ko",
+        "MEM-cho",
+        "neon",
+        "livestream",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "Oshi no Ko",
+        "character": "MEM-cho",
+        "color": "yellow",
+        "accent": "blue"
+      },
+      "file": "themes/oshi-no-ko-neon-yellow-e6fa9e.detheme",
+      "preview": "previews/oshi-no-ko-neon-yellow-e6fa9e.png",
+      "size": 1012446,
+      "sha256": "6ae68e9e3eca3c26ff246c0592546cf30fc4a6f1e727251c2bad7c36d74eb07a",
+      "license": "CC-BY-4.0",
+      "ported_from": "Fan art, own theme layout",
+      "original_author": "@LATANIME_ONK",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "e6fa9e97707e85c4",
+      "preview_size": [
+        462,
+        1920
+      ],
+      "sized": {
+        "320": "previews/sized/oshi-no-ko-neon-yellow-e6fa9e-320.jpg"
+      }
+    },
+    {
+      "id": "oshi-no-ko-neon-yellow-91bfe6",
+      "title": "Oshi no Ko – Neon Yellow",
+      "author": "VeridonNetzwerk",
+      "description": "A livestream screen with MEM-cho; CPU, GPU and RAM talk to you in chat bubbles.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "anime",
+        "Oshi no Ko",
+        "MEM-cho",
+        "neon",
+        "livestream",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "compact"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "Oshi no Ko",
+        "character": "MEM-cho",
+        "color": "yellow",
+        "accent": "blue"
+      },
+      "file": "themes/oshi-no-ko-neon-yellow-91bfe6.detheme",
+      "preview": "previews/oshi-no-ko-neon-yellow-91bfe6.png",
+      "size": 412089,
+      "sha256": "ecad75c289f3454af6270e0c132e67ac593b4c29a8cfb2cb608922a2f15ccf78",
+      "license": "CC-BY-4.0",
+      "ported_from": "Fan art, own theme layout",
+      "original_author": "@LATANIME_ONK",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "91bfe6c8da8e5313",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/oshi-no-ko-neon-yellow-91bfe6-320.jpg",
+        "640": "previews/sized/oshi-no-ko-neon-yellow-91bfe6-640.jpg"
+      }
+    },
+    {
+      "id": "oshi-no-ko-neon-yellow",
+      "title": "Oshi no Ko – Neon Yellow",
+      "author": "VeridonNetzwerk",
+      "description": "A livestream screen with MEM-cho; CPU, GPU and RAM talk to you in chat bubbles.",
+      "display": "",
+      "width": 720,
+      "height": 1280,
+      "tags": [
+        "anime",
+        "Oshi no Ko",
+        "MEM-cho",
+        "neon",
+        "livestream",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "Oshi no Ko",
+        "character": "MEM-cho",
+        "color": "yellow",
+        "accent": "blue"
+      },
+      "file": "themes/oshi-no-ko-neon-yellow.detheme",
+      "preview": "previews/oshi-no-ko-neon-yellow.png",
+      "size": 846746,
+      "sha256": "e43504fe5a147ab24ea6ec4178e5eacadc73e5a01b2a60bcddd3f738b656b4d0",
+      "license": "CC-BY-4.0",
+      "ported_from": "Fan art, own theme layout",
+      "original_author": "@LATANIME_ONK",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "c0c8b34bf6009b6b",
+      "preview_size": [
+        720,
+        1280
+      ],
+      "sized": {
+        "320": "previews/sized/oshi-no-ko-neon-yellow-320.jpg",
+        "640": "previews/sized/oshi-no-ko-neon-yellow-640.jpg"
+      }
+    },
+    {
+      "id": "oshi-no-ko-idol-circle",
+      "title": "Oshi no Ko – Idol Circle",
+      "author": "VeridonNetzwerk",
+      "description": "Three idols in three circles, one for each value.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Oshi no Ko",
+        "Ruby Hoshino",
+        "idol",
+        "group",
+        "pop",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "Oshi no Ko",
+        "character": "Ruby Hoshino, Kana Arima, MEM-cho",
+        "color": "cream",
+        "accent": "red"
+      },
+      "file": "themes/oshi-no-ko-idol-circle.detheme",
+      "preview": "previews/oshi-no-ko-idol-circle.png",
+      "size": 774968,
+      "sha256": "d4468a8c2ba083f5e67a6e7ed9eb1d2ee543fd19bb285bb5fc1ff909d3423942",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "37acaddda6863fbe",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/oshi-no-ko-idol-circle-320.jpg",
+        "640": "previews/sized/oshi-no-ko-idol-circle-640.jpg",
+        "1280": "previews/sized/oshi-no-ko-idol-circle-1280.jpg"
+      }
+    },
+    {
       "id": "orca-lighthouse",
       "title": "Orca Lighthouse",
       "author": "VeridonNetzwerk",
