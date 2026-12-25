@@ -1,0 +1,37 @@
+{
+  "id": "fox-mask-blade",
+  "title": "Fox Mask Blade",
+  "author": "VeridonNetzwerk",
+  "description": "A white fox mask under blossoms with three upright blades as load bars.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "kitsune",
+    "mask",
+    "katana",
+    "sakura",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "color": "navy",
+    "accent": "pink"
+  },
+  "file": "themes/fox-mask-blade.detheme",
+  "preview": "previews/fox-mask-blade.png",
+  "size": 323569,
+  "sha256": "e72bb4b7e1ca9c1d472c445df634062f662241bd5558b0c2bff7c1625894ca5b",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "755759c34d8d9005"
+}
