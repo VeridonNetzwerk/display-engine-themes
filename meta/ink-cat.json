@@ -1,0 +1,37 @@
+{
+  "id": "ink-cat",
+  "title": "Ink Cat",
+  "author": "VeridonNetzwerk",
+  "description": "A brush painting of a black cat; the values are red seal stamps.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "cat",
+    "ink",
+    "painting",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "nature"
+  ],
+  "details": {
+    "color": "white",
+    "accent": "red"
+  },
+  "file": "themes/ink-cat.detheme",
+  "preview": "previews/ink-cat.png",
+  "size": 434278,
+  "sha256": "5993be68a1a1efa4c90e97c34517093ef1346886ff2eccd347b81630f67e9ef4",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "044d05e31b42e39d"
+}
