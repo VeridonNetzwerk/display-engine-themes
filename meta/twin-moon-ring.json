@@ -1,0 +1,38 @@
+{
+  "id": "twin-moon-ring",
+  "title": "Twin Moon Ring",
+  "author": "VeridonNetzwerk",
+  "description": "A quiet valley inside a glowing ring; your values are small moons.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "scenery",
+    "calm",
+    "sunset",
+    "system monitor",
+    "clock",
+    "music",
+    "landscape"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "nature"
+  ],
+  "details": {
+    "color": "gray",
+    "accent": "coral"
+  },
+  "file": "themes/twin-moon-ring.detheme",
+  "preview": "previews/twin-moon-ring.png",
+  "size": 283453,
+  "sha256": "994dd8e3a1df341ebeae7e95b4d9f9e40febf3eb44f34f19b728fe69a95a57d5",
+  "license": "CC-BY-4.0",
+  "ported_from": "Fan art, own theme layout",
+  "original_author": "rednote ID 416538983",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "a1c958d4294cd29c"
+}
