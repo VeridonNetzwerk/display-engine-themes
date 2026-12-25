@@ -1106,6 +1106,52 @@
       }
     },
     {
+      "id": "life-and-death",
+      "title": "Life and Death",
+      "author": "VeridonNetzwerk",
+      "description": "A diagonal splits the display into Life with the clock and Death with your PC values.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "typography",
+        "gradient",
+        "flowers",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "minimal"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "pink"
+      },
+      "file": "themes/life-and-death.detheme",
+      "preview": "previews/life-and-death.png",
+      "size": 195956,
+      "sha256": "85476212fdc6c696114e98c6b7c852e95a4e6072055ea33c150ec042434f6fbd",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "09a4d75073f6d872",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/life-and-death-320.jpg",
+        "640": "previews/sized/life-and-death-640.jpg",
+        "1280": "previews/sized/life-and-death-1280.jpg"
+      }
+    },
+    {
       "id": "lazy-meadow",
       "title": "Lazy Meadow",
       "author": "VeridonNetzwerk",
@@ -1336,6 +1382,55 @@
       }
     },
     {
+      "id": "hoshino-halo-watch",
+      "title": "Hoshino – Halo Watch",
+      "author": "VeridonNetzwerk",
+      "description": "Her two eye colors become the CPU and GPU halos.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Blue Archive",
+        "Hoshino Takanashi",
+        "halo",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming",
+        "anime"
+      ],
+      "details": {
+        "game": "Blue Archive",
+        "character": "Hoshino Takanashi",
+        "anime": "Blue Archive",
+        "color": "gray",
+        "accent": "gold"
+      },
+      "file": "themes/hoshino-halo-watch.detheme",
+      "preview": "previews/hoshino-halo-watch.png",
+      "size": 672512,
+      "sha256": "d154de51f50b3601b651ba3add5eadb1c03081005835a2e503d09bca6063d3ea",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "8c9c14d2379a9951",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/hoshino-halo-watch-320.jpg",
+        "640": "previews/sized/hoshino-halo-watch-640.jpg",
+        "1280": "previews/sized/hoshino-halo-watch-1280.jpg"
+      }
+    },
+    {
       "id": "hollow-echo",
       "title": "Hollow Echo",
       "author": "VeridonNetzwerk",
@@ -1561,6 +1656,103 @@
         "320": "previews/sized/front-page-320.jpg",
         "640": "previews/sized/front-page-640.jpg",
         "1280": "previews/sized/front-page-1280.jpg"
+      }
+    },
+    {
+      "id": "frieren-dusk",
+      "title": "Frieren – Dusk",
+      "author": "VeridonNetzwerk",
+      "description": "Frieren in warm light with thin golden threads for the load.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Frieren: Beyond Journey's End",
+        "Frieren",
+        "gold",
+        "elf",
+        "system monitor",
+        "clock",
+        "English",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "Frieren: Beyond Journey's End",
+        "character": "Frieren",
+        "color": "black",
+        "accent": "gold"
+      },
+      "file": "themes/frieren-dusk.detheme",
+      "preview": "previews/frieren-dusk.png",
+      "size": 787335,
+      "sha256": "94e3b25cefddfdb08ebf7b24225ac965d4679e6f79678be8f88177b9cc7ccae5",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "53dc3a4dce212422",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/frieren-dusk-320.jpg",
+        "640": "previews/sized/frieren-dusk-640.jpg",
+        "1280": "previews/sized/frieren-dusk-1280.jpg"
+      }
+    },
+    {
+      "id": "emilia-violet",
+      "title": "Emilia – Violet",
+      "author": "VeridonNetzwerk",
+      "description": "Calm violet layout with a large white clock and three big numbers.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Re:Zero",
+        "Emilia",
+        "violet",
+        "minimal",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "Re:Zero",
+        "character": "Emilia",
+        "color": "purple",
+        "accent": "white"
+      },
+      "file": "themes/emilia-violet.detheme",
+      "preview": "previews/emilia-violet.png",
+      "size": 335759,
+      "sha256": "72de01c1faedfff8696e17b24821533dab3561d108831f943a89256f8a068d3e",
+      "license": "CC-BY-4.0",
+      "ported_from": "Fan art, own theme layout",
+      "original_author": "TianZ",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "5e8af2d35064ccce",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/emilia-violet-320.jpg",
+        "640": "previews/sized/emilia-violet-640.jpg",
+        "1280": "previews/sized/emilia-violet-1280.jpg"
       }
     },
     {
