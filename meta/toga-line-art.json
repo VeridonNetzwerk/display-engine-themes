@@ -1,0 +1,38 @@
+{
+  "id": "toga-line-art",
+  "title": "Toga – Line Art",
+  "author": "VeridonNetzwerk",
+  "description": "White line art on black; CPU, GPU and RAM are cat eyes filling up in yellow.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "My Hero Academia",
+    "Himiko Toga",
+    "line art",
+    "dark",
+    "system monitor",
+    "clock",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "My Hero Academia",
+    "character": "Himiko Toga",
+    "color": "black",
+    "accent": "yellow"
+  },
+  "file": "themes/toga-line-art.detheme",
+  "preview": "previews/toga-line-art.png",
+  "size": 327042,
+  "sha256": "fd1a2490ad5c8e99d555b4449cf071b06319b2293726946f8807a14757d0e008",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "775a50552734e6cb"
+}
