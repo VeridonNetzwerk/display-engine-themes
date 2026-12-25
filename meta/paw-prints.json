@@ -1,0 +1,36 @@
+{
+  "id": "paw-prints",
+  "title": "Paw Prints",
+  "author": "VeridonNetzwerk",
+  "description": "A cozy sticker portrait; paw prints fill up with CPU, GPU and RAM.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "cat ears",
+    "chibi",
+    "cute",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "color": "navy",
+    "accent": "blue"
+  },
+  "file": "themes/paw-prints.detheme",
+  "preview": "previews/paw-prints.png",
+  "size": 412893,
+  "sha256": "0046a169f40023b5a0b38bee81c6b3f67bae71fc1003ebef8b9b72eac9a16c3b",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "5dc4cf16c691b2ea"
+}
