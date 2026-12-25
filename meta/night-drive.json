@@ -1,0 +1,33 @@
+{
+  "id": "night-drive",
+  "title": "Night Drive",
+  "author": "VeridonNetzwerk",
+  "description": "A car cluster: processor on the left dial, graphics on the right.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "car",
+    "dashboard",
+    "needles",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "vehicles",
+  "categories": [
+    "vehicles"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "orange"
+  },
+  "file": "themes/night-drive.detheme",
+  "preview": "previews/night-drive.png",
+  "size": 293433,
+  "sha256": "8e80094caaf45c770b09a2c924a93f5c9c84f8ec083b13de8447167016ad90ea",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "4c9745d12ca1a105"
+}
