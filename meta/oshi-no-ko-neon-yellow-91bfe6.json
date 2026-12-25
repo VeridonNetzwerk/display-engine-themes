@@ -1,0 +1,41 @@
+{
+  "id": "oshi-no-ko-neon-yellow-91bfe6",
+  "title": "Oshi no Ko – Neon Yellow",
+  "author": "VeridonNetzwerk",
+  "description": "A livestream screen with MEM-cho; CPU, GPU and RAM talk to you in chat bubbles.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "anime",
+    "Oshi no Ko",
+    "MEM-cho",
+    "neon",
+    "livestream",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "compact"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "Oshi no Ko",
+    "character": "MEM-cho",
+    "color": "yellow",
+    "accent": "blue"
+  },
+  "file": "themes/oshi-no-ko-neon-yellow-91bfe6.detheme",
+  "preview": "previews/oshi-no-ko-neon-yellow-91bfe6.png",
+  "size": 412089,
+  "sha256": "ecad75c289f3454af6270e0c132e67ac593b4c29a8cfb2cb608922a2f15ccf78",
+  "license": "CC-BY-4.0",
+  "ported_from": "Fan art, own theme layout",
+  "original_author": "@LATANIME_ONK",
+  "added": "2026-12-25",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "91bfe6c8da8e5313"
+}
