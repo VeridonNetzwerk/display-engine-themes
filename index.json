@@ -1870,6 +1870,50 @@
       }
     },
     {
+      "id": "hu-tao-street-art",
+      "title": "Hu Tao – Street Art",
+      "author": "VeridonNetzwerk",
+      "description": "Hu Tao in front of a graffiti wall with spray paint columns for the load.",
+      "display": "",
+      "width": 480,
+      "height": 480,
+      "tags": [
+        "anime",
+        "Hu Tao",
+        "Genshin Impact",
+        "street art",
+        "system monitor",
+        "clock",
+        "English",
+        "round"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming"
+      ],
+      "details": {
+        "game": "Genshin Impact",
+        "character": "Hu Tao",
+        "color": "brown",
+        "accent": "orange"
+      },
+      "file": "themes/hu-tao-street-art.detheme",
+      "preview": "previews/hu-tao-street-art.png",
+      "size": 435504,
+      "sha256": "7292dc567e9f1ea3afc180ed5c2e32300218ecea0c474a73a2513bfc53d8d59f",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "34526eb9fdd2a5ea",
+      "preview_size": [
+        480,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/hu-tao-street-art-320.jpg"
+      }
+    },
+    {
       "id": "hoshino-halo-watch",
       "title": "Hoshino – Halo Watch",
       "author": "VeridonNetzwerk",
