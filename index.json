@@ -2,6 +2,53 @@
   "format": 1,
   "themes": [
     {
+      "id": "zero-two-red-line",
+      "title": "Zero Two – Red Line",
+      "author": "VeridonNetzwerk",
+      "description": "A quiet editorial layout in white with one red diagonal and large serif numbers.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "DARLING in the FRANXX",
+        "Zero Two",
+        "minimal",
+        "line art",
+        "system monitor",
+        "clock",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "DARLING in the FRANXX",
+        "character": "Zero Two",
+        "color": "white",
+        "accent": "red"
+      },
+      "file": "themes/zero-two-red-line.detheme",
+      "preview": "previews/zero-two-red-line.png",
+      "size": 200177,
+      "sha256": "48bb2a2194fda7c018ab31c8f5075734031b450d07928d6dabc915f9b7f10f5e",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-25",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "91b860482c080df7",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/zero-two-red-line-320.jpg",
+        "640": "previews/sized/zero-two-red-line-640.jpg",
+        "1280": "previews/sized/zero-two-red-line-1280.jpg"
+      }
+    },
+    {
       "id": "toga-line-art",
       "title": "Toga – Line Art",
       "author": "VeridonNetzwerk",
