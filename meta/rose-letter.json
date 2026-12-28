@@ -1,0 +1,36 @@
+{
+  "id": "rose-letter",
+  "title": "Rose Letter",
+  "author": "VeridonNetzwerk",
+  "description": "A macro photograph of a rose beside a handwritten dedication. Photo: unknown photographer, CC0.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "valentine",
+    "rose",
+    "romantic",
+    "photo",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "seasonal",
+  "categories": [
+    "seasonal"
+  ],
+  "details": {
+    "color": "red",
+    "accent": "beige"
+  },
+  "file": "themes/rose-letter.detheme",
+  "preview": "previews/rose-letter.png",
+  "size": 632486,
+  "sha256": "061387dcb4d22f9a59b89447e3a3095bdbf6f18decf57f3c260ecb1b888bf812",
+  "license": "CC-BY-4.0",
+  "ported_from": "Photo (CC0), own theme layout",
+  "original_author": "unknown photographer",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "cd6a191d625da2a5"
+}
