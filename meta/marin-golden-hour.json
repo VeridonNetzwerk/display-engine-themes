@@ -1,0 +1,39 @@
+{
+  "id": "marin-golden-hour",
+  "title": "Marin – Golden Hour",
+  "author": "VeridonNetzwerk",
+  "description": "Sewing room with Marin; measuring tapes show the load, a pattern tag shows the time.",
+  "display": "",
+  "width": 720,
+  "height": 1280,
+  "tags": [
+    "anime",
+    "My Dress-Up Darling",
+    "Marin Kitagawa",
+    "warm",
+    "sewing",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "portrait"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "color": "warm brown",
+    "accent": "gold",
+    "anime": "My Dress-Up Darling",
+    "character": "Marin Kitagawa"
+  },
+  "file": "themes/marin-golden-hour.detheme",
+  "preview": "previews/marin-golden-hour.png",
+  "size": 705971,
+  "sha256": "a2e43b21c9388083a89e773a2922e2826fcc8db28824fc3d870e7a4aaea14d70",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "8d8680c287e8231e"
+}
