@@ -1,0 +1,33 @@
+{
+  "id": "enso",
+  "title": "Enso",
+  "author": "VeridonNetzwerk",
+  "description": "A brushed zen circle that traces your processor's effort.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "zen",
+    "ink",
+    "japanese",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "color": "beige",
+    "accent": "black"
+  },
+  "file": "themes/enso.detheme",
+  "preview": "previews/enso.png",
+  "size": 1319196,
+  "sha256": "8d994d8ef868bf4064e7c28bec4e2d80dd782802fff3b6b8d2998c2b3f833cfc",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "638242199ea1bb29"
+}
