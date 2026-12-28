@@ -1,0 +1,34 @@
+{
+  "id": "plain-prompt",
+  "title": "Plain Prompt",
+  "author": "VeridonNetzwerk",
+  "description": "Your system as the output of a single shell command.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "terminal",
+    "shell",
+    "text",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "monitor",
+  "categories": [
+    "monitor",
+    "minimal"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "green"
+  },
+  "file": "themes/plain-prompt.detheme",
+  "preview": "previews/plain-prompt.png",
+  "size": 128638,
+  "sha256": "682cfc225538db2f7ec22ed224a95135fc755feae21900e60857b4fe0b29d4ba",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "e8268f1b9fbf927f"
+}
