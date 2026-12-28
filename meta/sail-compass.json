@@ -1,0 +1,34 @@
+{
+  "id": "sail-compass",
+  "title": "Sail Compass",
+  "author": "VeridonNetzwerk",
+  "description": "A ship's brass compass whose needle follows the wind.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "sailing",
+    "compass",
+    "nautical",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "nature",
+  "categories": [
+    "nature",
+    "vehicles"
+  ],
+  "details": {
+    "color": "dark blue",
+    "accent": "gold"
+  },
+  "file": "themes/sail-compass.detheme",
+  "preview": "previews/sail-compass.png",
+  "size": 1281152,
+  "sha256": "ad25efc5520fafd066692f3076ad3fb1f3e1f6d6b430f0e0d2adc028aca95fcc",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "8396d0b692af1c42"
+}
