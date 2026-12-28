@@ -1,0 +1,34 @@
+{
+  "id": "two-wheeler",
+  "title": "Two Wheeler",
+  "author": "VeridonNetzwerk",
+  "description": "A sport bike display with a sweeping rev arc and gear box.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "motorcycle",
+    "digital",
+    "lime",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "gaming",
+  "categories": [
+    "gaming",
+    "vehicles"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "green"
+  },
+  "file": "themes/two-wheeler.detheme",
+  "preview": "previews/two-wheeler.png",
+  "size": 78862,
+  "sha256": "94d13292e61c45be443e804ea43f6f1bee4751bf7fea918b1baee19a3cc58478",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "34dee89d876a62c5"
+}
