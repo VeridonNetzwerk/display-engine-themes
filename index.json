@@ -1992,6 +1992,53 @@
       }
     },
     {
+      "id": "oshi-no-ko-ruby-red-93a864",
+      "title": "Oshi no Ko – Ruby Red",
+      "author": "VeridonNetzwerk",
+      "description": "Magazine cover with Kana Arima, stacked serif clock and a table of contents for your PC.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "anime",
+        "Oshi no Ko",
+        "Kana Arima",
+        "red",
+        "magazine",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "compact"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "Oshi no Ko",
+        "character": "Kana Arima",
+        "color": "off white",
+        "accent": "crimson"
+      },
+      "file": "themes/oshi-no-ko-ruby-red-93a864.detheme",
+      "preview": "previews/oshi-no-ko-ruby-red-93a864.png",
+      "size": 326430,
+      "sha256": "ea4b555fd64852dd3dabf72dac6ba50ba03b462b631373a7ee6bdd9e7b5365fd",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "93a864bd9148c877",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/oshi-no-ko-ruby-red-93a864-320.jpg",
+        "640": "previews/sized/oshi-no-ko-ruby-red-93a864-640.jpg"
+      }
+    },
+    {
       "id": "opening-credits",
       "title": "Opening Credits",
       "author": "VeridonNetzwerk",
@@ -2074,6 +2121,150 @@
         "320": "previews/sized/one-line-320.jpg",
         "640": "previews/sized/one-line-640.jpg",
         "1280": "previews/sized/one-line-1280.jpg"
+      }
+    },
+    {
+      "id": "night-owl-hug-813cf5",
+      "title": "Night Owl Hug",
+      "author": "VeridonNetzwerk",
+      "description": "Scrapbook page with a taped photo of Nazuna and Ko; the load shows as hearts filling up.",
+      "display": "",
+      "width": 462,
+      "height": 1920,
+      "tags": [
+        "anime",
+        "Call of the Night",
+        "Nazuna Nanakusa",
+        "chibi",
+        "cute",
+        "scrapbook",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "Call of the Night",
+        "character": "Nazuna Nanakusa, Ko Yamori",
+        "color": "cream",
+        "accent": "pink"
+      },
+      "file": "themes/night-owl-hug-813cf5.detheme",
+      "preview": "previews/night-owl-hug-813cf5.png",
+      "size": 608218,
+      "sha256": "e18b2e98449c337cd8123fe4e5ea85fd82c294d8f64d7b953d9438ba674c7067",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "813cf53d586895c8",
+      "preview_size": [
+        462,
+        1920
+      ],
+      "sized": {
+        "320": "previews/sized/night-owl-hug-813cf5-320.jpg"
+      }
+    },
+    {
+      "id": "night-owl-hug-470eb1",
+      "title": "Night Owl Hug",
+      "author": "VeridonNetzwerk",
+      "description": "Scrapbook page with a taped photo of Nazuna and Ko; the load shows as hearts filling up.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "anime",
+        "Call of the Night",
+        "Nazuna Nanakusa",
+        "chibi",
+        "cute",
+        "scrapbook",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "compact"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "Call of the Night",
+        "character": "Nazuna Nanakusa, Ko Yamori",
+        "color": "cream",
+        "accent": "pink"
+      },
+      "file": "themes/night-owl-hug-470eb1.detheme",
+      "preview": "previews/night-owl-hug-470eb1.png",
+      "size": 363838,
+      "sha256": "b9323d937bb456266682c803b78635236addc54da2d1b94b8ad013df5a37f06d",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "470eb10a9e060865",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/night-owl-hug-470eb1-320.jpg",
+        "640": "previews/sized/night-owl-hug-470eb1-640.jpg"
+      }
+    },
+    {
+      "id": "night-owl-hug",
+      "title": "Night Owl Hug",
+      "author": "VeridonNetzwerk",
+      "description": "Scrapbook page with a taped photo of Nazuna and Ko; the load shows as hearts filling up.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Call of the Night",
+        "Nazuna Nanakusa",
+        "chibi",
+        "cute",
+        "scrapbook",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "Call of the Night",
+        "character": "Nazuna Nanakusa, Ko Yamori",
+        "color": "cream",
+        "accent": "pink"
+      },
+      "file": "themes/night-owl-hug.detheme",
+      "preview": "previews/night-owl-hug.png",
+      "size": 588403,
+      "sha256": "c5304f9ba4a40bb06669bc36b809711521499ec40e6ad20fa66017e42da0a3d6",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "7a95c610d0023da4",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/night-owl-hug-320.jpg",
+        "640": "previews/sized/night-owl-hug-640.jpg",
+        "1280": "previews/sized/night-owl-hug-1280.jpg"
       }
     },
     {
@@ -3658,6 +3849,100 @@
         "320": "previews/sized/full-moon-320.jpg",
         "640": "previews/sized/full-moon-640.jpg",
         "1280": "previews/sized/full-moon-1280.jpg"
+      }
+    },
+    {
+      "id": "frieren-party-menu-2552bb",
+      "title": "Frieren – Party Menu",
+      "author": "VeridonNetzwerk",
+      "description": "An RPG party menu: CPU, GPU and RAM as health bars for the hero party.",
+      "display": "",
+      "width": 462,
+      "height": 1920,
+      "tags": [
+        "anime",
+        "Frieren: Beyond Journey's End",
+        "Frieren",
+        "RPG",
+        "pixel menu",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "Frieren: Beyond Journey's End",
+        "character": "Frieren, Himmel, Heiter, Eisen",
+        "color": "purple",
+        "accent": "gold"
+      },
+      "file": "themes/frieren-party-menu-2552bb.detheme",
+      "preview": "previews/frieren-party-menu-2552bb.png",
+      "size": 379547,
+      "sha256": "2cb2f86cc6deea03abbbb10be15861aa4e59ad66c3dad6e54f48e376aa2317d9",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "2552bb8b4732f013",
+      "preview_size": [
+        462,
+        1920
+      ],
+      "sized": {
+        "320": "previews/sized/frieren-party-menu-2552bb-320.jpg"
+      }
+    },
+    {
+      "id": "frieren-party-menu",
+      "title": "Frieren – Party Menu",
+      "author": "VeridonNetzwerk",
+      "description": "An RPG party menu: CPU, GPU and RAM as health bars for the hero party.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Frieren: Beyond Journey's End",
+        "Frieren",
+        "RPG",
+        "pixel menu",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "Frieren: Beyond Journey's End",
+        "character": "Frieren, Himmel, Heiter, Eisen",
+        "color": "purple",
+        "accent": "gold"
+      },
+      "file": "themes/frieren-party-menu.detheme",
+      "preview": "previews/frieren-party-menu.png",
+      "size": 573268,
+      "sha256": "8948b85d1693ee61728b2ac922f32d4dd82fce918cdc4b6a3596d1b6867f654e",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "e31becd10a1d2ed1",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/frieren-party-menu-320.jpg",
+        "640": "previews/sized/frieren-party-menu-640.jpg",
+        "1280": "previews/sized/frieren-party-menu-1280.jpg"
       }
     },
     {
