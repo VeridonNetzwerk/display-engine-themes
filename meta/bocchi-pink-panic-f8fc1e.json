@@ -1,0 +1,39 @@
+{
+  "id": "bocchi-pink-panic-f8fc1e",
+  "title": "Bocchi – Pink Panic",
+  "author": "VeridonNetzwerk",
+  "description": "A pedalboard: three effect pedals whose knobs turn with CPU, GPU and RAM.",
+  "display": "",
+  "width": 462,
+  "height": 1920,
+  "tags": [
+    "anime",
+    "Bocchi the Rock!",
+    "Hitori Gotoh",
+    "pink",
+    "guitar",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "portrait"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "pink",
+    "anime": "Bocchi the Rock!",
+    "character": "Hitori Gotoh"
+  },
+  "file": "themes/bocchi-pink-panic-f8fc1e.detheme",
+  "preview": "previews/bocchi-pink-panic-f8fc1e.png",
+  "size": 948732,
+  "sha256": "544439de2abf22aab11ec0b997f9d1b3ad10921ce8853884b857d1806df17aee",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "f8fc1e6a912c8566"
+}
