@@ -1,0 +1,34 @@
+{
+  "id": "studio-faders",
+  "title": "Studio Faders",
+  "author": "VeridonNetzwerk",
+  "description": "A mixing desk: every sensor is a fader channel with its own colour.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "mixer",
+    "faders",
+    "studio",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "music",
+  "categories": [
+    "music",
+    "monitor"
+  ],
+  "details": {
+    "color": "gray",
+    "accent": "orange"
+  },
+  "file": "themes/studio-faders.detheme",
+  "preview": "previews/studio-faders.png",
+  "size": 635439,
+  "sha256": "79f57dad2e5a9de7492167cdca2cee2a0d27b8e8f62051180a59552c38eb56a8",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "8b88c59061e5a1a6"
+}
