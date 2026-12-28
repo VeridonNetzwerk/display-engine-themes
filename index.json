@@ -2,6 +2,51 @@
   "format": 1,
   "themes": [
     {
+      "id": "woodblock-bird",
+      "title": "Woodblock Bird",
+      "author": "VeridonNetzwerk",
+      "description": "A nineteenth century Japanese woodblock print with room for your numbers. Photo: artinstitutechicago, CC0.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "woodblock",
+        "hiroshige",
+        "japanese art",
+        "bird",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "nature",
+      "categories": [
+        "nature"
+      ],
+      "details": {
+        "color": "beige",
+        "accent": "red"
+      },
+      "file": "themes/woodblock-bird.detheme",
+      "preview": "previews/woodblock-bird.png",
+      "size": 1457186,
+      "sha256": "551d3945fa298e12529ec9c6c299ef904fbd6f0e27399b9bd68236986253d4e3",
+      "license": "CC-BY-4.0",
+      "ported_from": "Photo (CC0), own theme layout",
+      "original_author": "artinstitutechicago",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "89b5f20298291947",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/woodblock-bird-320.jpg",
+        "640": "previews/sized/woodblock-bird-640.jpg",
+        "1280": "previews/sized/woodblock-bird-1280.jpg"
+      }
+    },
+    {
       "id": "white-horns-da9967",
       "title": "White Horns",
       "author": "VeridonNetzwerk",
@@ -477,6 +522,49 @@
       }
     },
     {
+      "id": "two-wheeler",
+      "title": "Two Wheeler",
+      "author": "VeridonNetzwerk",
+      "description": "A sport bike display with a sweeping rev arc and gear box.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "motorcycle",
+        "digital",
+        "lime",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming",
+        "vehicles"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "green"
+      },
+      "file": "themes/two-wheeler.detheme",
+      "preview": "previews/two-wheeler.png",
+      "size": 78862,
+      "sha256": "94d13292e61c45be443e804ea43f6f1bee4751bf7fea918b1baee19a3cc58478",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "34dee89d876a62c5",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/two-wheeler-320.jpg",
+        "640": "previews/sized/two-wheeler-640.jpg",
+        "1280": "previews/sized/two-wheeler-1280.jpg"
+      }
+    },
+    {
       "id": "tree-rings",
       "title": "Tree Rings",
       "author": "VeridonNetzwerk",
@@ -517,6 +605,52 @@
         "320": "previews/sized/tree-rings-320.jpg",
         "640": "previews/sized/tree-rings-640.jpg",
         "1280": "previews/sized/tree-rings-1280.jpg"
+      }
+    },
+    {
+      "id": "tokyo-blue-hour",
+      "title": "Tokyo Blue Hour",
+      "author": "VeridonNetzwerk",
+      "description": "A real city skyline; the visualizer rises behind the clock. Photo: David Kernan, CC BY 4.0.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "tokyo",
+        "skyline",
+        "night",
+        "photo",
+        "system monitor",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "other",
+      "categories": [
+        "other"
+      ],
+      "details": {
+        "color": "dark blue",
+        "accent": "red"
+      },
+      "file": "themes/tokyo-blue-hour.detheme",
+      "preview": "previews/tokyo-blue-hour.png",
+      "size": 1955061,
+      "sha256": "0e09448906b5ffd7881aec97ea4de393fb7a6986887414469ecd021d55f971a0",
+      "license": "CC-BY-4.0",
+      "ported_from": "Photo (CC BY 4.0), own theme layout",
+      "original_author": "David Kernan",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "62b545007b72b867",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/tokyo-blue-hour-320.jpg",
+        "640": "previews/sized/tokyo-blue-hour-640.jpg",
+        "1280": "previews/sized/tokyo-blue-hour-1280.jpg"
       }
     },
     {
@@ -689,6 +823,94 @@
         "320": "previews/sized/studio-faders-320.jpg",
         "640": "previews/sized/studio-faders-640.jpg",
         "1280": "previews/sized/studio-faders-1280.jpg"
+      }
+    },
+    {
+      "id": "sticky-desk",
+      "title": "Sticky Desk",
+      "author": "VeridonNetzwerk",
+      "description": "Sticky notes pinned on a cork board, scribbled with your stats.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "cork board",
+        "notes",
+        "handwritten",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "color": "brown",
+        "accent": "yellow"
+      },
+      "file": "themes/sticky-desk.detheme",
+      "preview": "previews/sticky-desk.png",
+      "size": 722536,
+      "sha256": "90ae46fa9c2d335f8634dceec4b7a5892a1cbad560b34f9c949aa1e8d38bd774",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "93a1921f0a401394",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/sticky-desk-320.jpg",
+        "640": "previews/sized/sticky-desk-640.jpg",
+        "1280": "previews/sized/sticky-desk-1280.jpg"
+      }
+    },
+    {
+      "id": "stadium-night",
+      "title": "Stadium Night",
+      "author": "VeridonNetzwerk",
+      "description": "A stadium concert in full light, with the current song across the stage. Photo: Shixart1985, CC BY 2.0.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "concert",
+        "stage",
+        "lights",
+        "photo",
+        "system monitor",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "music",
+      "categories": [
+        "music"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "cyan"
+      },
+      "file": "themes/stadium-night.detheme",
+      "preview": "previews/stadium-night.png",
+      "size": 1817236,
+      "sha256": "dfb57a6a5bce08124fab5d9565f4d9f75cd600146f86676736ec3ce09dc769c0",
+      "license": "CC-BY-4.0",
+      "ported_from": "Photo (CC BY 2.0), own theme layout",
+      "original_author": "Shixart1985",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "c1a3395364969161",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/stadium-night-320.jpg",
+        "640": "previews/sized/stadium-night-640.jpg",
+        "1280": "previews/sized/stadium-night-1280.jpg"
       }
     },
     {
@@ -962,6 +1184,94 @@
       }
     },
     {
+      "id": "saturn-rings",
+      "title": "Saturn Rings",
+      "author": "VeridonNetzwerk",
+      "description": "Saturn's rings from a NASA probe, readouts aligned along the dark. Photo: NASA, Public domain (NASA).",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "saturn",
+        "space",
+        "nasa",
+        "monochrome",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "nature",
+      "categories": [
+        "nature"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "white"
+      },
+      "file": "themes/saturn-rings.detheme",
+      "preview": "previews/saturn-rings.png",
+      "size": 313524,
+      "sha256": "e176141ab31c13e69bdfade683b4251d7c74c8c3765118acf1238be97a785176",
+      "license": "CC-BY-4.0",
+      "ported_from": "Photo (Public domain (NASA)), own theme layout",
+      "original_author": "NASA",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "5f6abde22a25e81a",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/saturn-rings-320.jpg",
+        "640": "previews/sized/saturn-rings-640.jpg",
+        "1280": "previews/sized/saturn-rings-1280.jpg"
+      }
+    },
+    {
+      "id": "sail-compass",
+      "title": "Sail Compass",
+      "author": "VeridonNetzwerk",
+      "description": "A ship's brass compass whose needle follows the wind.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "sailing",
+        "compass",
+        "nautical",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "nature",
+      "categories": [
+        "nature",
+        "vehicles"
+      ],
+      "details": {
+        "color": "dark blue",
+        "accent": "gold"
+      },
+      "file": "themes/sail-compass.detheme",
+      "preview": "previews/sail-compass.png",
+      "size": 1281152,
+      "sha256": "ad25efc5520fafd066692f3076ad3fb1f3e1f6d6b430f0e0d2adc028aca95fcc",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "8396d0b692af1c42",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/sail-compass-320.jpg",
+        "640": "previews/sized/sail-compass-640.jpg",
+        "1280": "previews/sized/sail-compass-1280.jpg"
+      }
+    },
+    {
       "id": "ryo-yamada-vinyl-night-9c8c1e",
       "title": "Ryo Yamada – Vinyl Night",
       "author": "VeridonNetzwerk",
@@ -1205,6 +1515,51 @@
       }
     },
     {
+      "id": "rose-letter",
+      "title": "Rose Letter",
+      "author": "VeridonNetzwerk",
+      "description": "A macro photograph of a rose beside a handwritten dedication. Photo: unknown photographer, CC0.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "valentine",
+        "rose",
+        "romantic",
+        "photo",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "seasonal",
+      "categories": [
+        "seasonal"
+      ],
+      "details": {
+        "color": "red",
+        "accent": "beige"
+      },
+      "file": "themes/rose-letter.detheme",
+      "preview": "previews/rose-letter.png",
+      "size": 632486,
+      "sha256": "061387dcb4d22f9a59b89447e3a3095bdbf6f18decf57f3c260ecb1b888bf812",
+      "license": "CC-BY-4.0",
+      "ported_from": "Photo (CC0), own theme layout",
+      "original_author": "unknown photographer",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "cd6a191d625da2a5",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/rose-letter-320.jpg",
+        "640": "previews/sized/rose-letter-640.jpg",
+        "1280": "previews/sized/rose-letter-1280.jpg"
+      }
+    },
+    {
       "id": "reactor-core",
       "title": "Reactor Core",
       "author": "VeridonNetzwerk",
@@ -1417,6 +1772,51 @@
       }
     },
     {
+      "id": "planetary-parade",
+      "title": "Planetary Parade",
+      "author": "VeridonNetzwerk",
+      "description": "NASA's montage of the planets over a lunar horizon. Photo: NASA, Public domain (NASA).",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "planets",
+        "solar system",
+        "nasa",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "scifi",
+      "categories": [
+        "scifi",
+        "nature"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "orange"
+      },
+      "file": "themes/planetary-parade.detheme",
+      "preview": "previews/planetary-parade.png",
+      "size": 777434,
+      "sha256": "72313d70fb24dad1a4cd72281b958ea8f176aa3df767738ded958abf17d0ea13",
+      "license": "CC-BY-4.0",
+      "ported_from": "Photo (Public domain (NASA)), own theme layout",
+      "original_author": "NASA",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "3afb98db6f19290d",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/planetary-parade-320.jpg",
+        "640": "previews/sized/planetary-parade-640.jpg",
+        "1280": "previews/sized/planetary-parade-1280.jpg"
+      }
+    },
+    {
       "id": "plain-prompt",
       "title": "Plain Prompt",
       "author": "VeridonNetzwerk",
@@ -1545,6 +1945,53 @@
       }
     },
     {
+      "id": "palm-evening",
+      "title": "Palm Evening",
+      "author": "VeridonNetzwerk",
+      "description": "A leaning palm at sunset with the sea moving below. Photo: Vyacheslav Argenberg, CC BY 4.0.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "beach",
+        "palm",
+        "sunset",
+        "video",
+        "summer",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "seasonal",
+      "categories": [
+        "seasonal",
+        "nature"
+      ],
+      "details": {
+        "color": "brown",
+        "accent": "orange"
+      },
+      "file": "themes/palm-evening.detheme",
+      "preview": "previews/palm-evening.png",
+      "size": 1169050,
+      "sha256": "df73eb89d0f589c27694d044442057e52aa2d1dcc97353999753b17a264c5014",
+      "license": "CC-BY-4.0",
+      "ported_from": "Photo (CC BY 4.0), own theme layout",
+      "original_author": "Vyacheslav Argenberg",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "b0d6b814d5344548",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/palm-evening-320.jpg",
+        "640": "previews/sized/palm-evening-640.jpg",
+        "1280": "previews/sized/palm-evening-1280.jpg"
+      }
+    },
+    {
       "id": "opening-credits",
       "title": "Opening Credits",
       "author": "VeridonNetzwerk",
@@ -1627,6 +2074,51 @@
         "320": "previews/sized/one-line-320.jpg",
         "640": "previews/sized/one-line-640.jpg",
         "1280": "previews/sized/one-line-1280.jpg"
+      }
+    },
+    {
+      "id": "night-avenue",
+      "title": "Night Avenue",
+      "author": "VeridonNetzwerk",
+      "description": "Traffic streaming through a city seen from above. Photo: Felipe Valduga from Porto Alegre, Brazil, CC BY 2.0.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "city",
+        "traffic",
+        "aerial",
+        "night",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "other",
+      "categories": [
+        "other"
+      ],
+      "details": {
+        "color": "orange",
+        "accent": "blue"
+      },
+      "file": "themes/night-avenue.detheme",
+      "preview": "previews/night-avenue.png",
+      "size": 2397336,
+      "sha256": "937b1f8d28bcac21565cba4ed9dccd8bb33c49a2f378b2393d6c9737cbf6af78",
+      "license": "CC-BY-4.0",
+      "ported_from": "Photo (CC BY 2.0), own theme layout",
+      "original_author": "Felipe Valduga from Porto Alegre, Brazil",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "0e0cd2050bef1cd7",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/night-avenue-320.jpg",
+        "640": "previews/sized/night-avenue-640.jpg",
+        "1280": "previews/sized/night-avenue-1280.jpg"
       }
     },
     {
@@ -1878,6 +2370,90 @@
       }
     },
     {
+      "id": "mondrian-meter",
+      "title": "Mondrian Meter",
+      "author": "VeridonNetzwerk",
+      "description": "A composition of black lines and primary fields that fill with load.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "mondrian",
+        "modern art",
+        "primary",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "abstract",
+      "categories": [
+        "abstract"
+      ],
+      "details": {
+        "color": "white",
+        "accent": "blue"
+      },
+      "file": "themes/mondrian-meter.detheme",
+      "preview": "previews/mondrian-meter.png",
+      "size": 34657,
+      "sha256": "493507afd910b2a43aa1a50acdad09ba9353e246cb4d644906ccf2071849e9e0",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "7f91349ad7623f5e",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/mondrian-meter-320.jpg",
+        "640": "previews/sized/mondrian-meter-640.jpg",
+        "1280": "previews/sized/mondrian-meter-1280.jpg"
+      }
+    },
+    {
+      "id": "moire-waves",
+      "title": "Moire Waves",
+      "author": "VeridonNetzwerk",
+      "description": "Two sets of rings drifting across each other in pure black and white.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "moire",
+        "optical",
+        "video",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "abstract",
+      "categories": [
+        "abstract"
+      ],
+      "details": {
+        "color": "white",
+        "accent": "black"
+      },
+      "file": "themes/moire-waves.detheme",
+      "preview": "previews/moire-waves.png",
+      "size": 13236669,
+      "sha256": "a9abf8383e3c8e78d353ccaef397272ae98cab075b2abd1f8c79be68b9d3ac9d",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "9d8e6c9dacc23081",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/moire-waves-320.jpg",
+        "640": "previews/sized/moire-waves-640.jpg",
+        "1280": "previews/sized/moire-waves-1280.jpg"
+      }
+    },
+    {
       "id": "mixtape",
       "title": "Mixtape",
       "author": "VeridonNetzwerk",
@@ -1918,6 +2494,48 @@
         "320": "previews/sized/mixtape-320.jpg",
         "640": "previews/sized/mixtape-640.jpg",
         "1280": "previews/sized/mixtape-1280.jpg"
+      }
+    },
+    {
+      "id": "metro-lines",
+      "title": "Metro Lines",
+      "author": "VeridonNetzwerk",
+      "description": "A transit map where each line is a sensor and trains run on it.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "metro",
+        "map",
+        "transit",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "abstract",
+      "categories": [
+        "abstract"
+      ],
+      "details": {
+        "color": "white",
+        "accent": "blue"
+      },
+      "file": "themes/metro-lines.detheme",
+      "preview": "previews/metro-lines.png",
+      "size": 121685,
+      "sha256": "9084a41ca8d5a7920579150d5bbc022fcafb9246769cb10c1008163ca66489f2",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "e62f40c6568db461",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/metro-lines-320.jpg",
+        "640": "previews/sized/metro-lines-640.jpg",
+        "1280": "previews/sized/metro-lines-1280.jpg"
       }
     },
     {
@@ -2155,6 +2773,90 @@
       }
     },
     {
+      "id": "lava-lamp",
+      "title": "Lava Lamp",
+      "author": "VeridonNetzwerk",
+      "description": "Slow blobs rising and merging in warm colour.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "lava lamp",
+        "70s",
+        "video",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "abstract",
+      "categories": [
+        "abstract"
+      ],
+      "details": {
+        "color": "red",
+        "accent": "orange"
+      },
+      "file": "themes/lava-lamp.detheme",
+      "preview": "previews/lava-lamp.png",
+      "size": 778906,
+      "sha256": "fd42d330855c133debea723cbfdaae7f5587ce76ddb7f94affd00fcefa71de7d",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "6c62af33c6ebb8f9",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/lava-lamp-320.jpg",
+        "640": "previews/sized/lava-lamp-640.jpg",
+        "1280": "previews/sized/lava-lamp-1280.jpg"
+      }
+    },
+    {
+      "id": "kinetic-orbits",
+      "title": "Kinetic Orbits",
+      "author": "VeridonNetzwerk",
+      "description": "A kinetic sculpture of spinning arcs around each value.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "kinetic",
+        "arcs",
+        "spin",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "abstract",
+      "categories": [
+        "abstract"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "colorful"
+      },
+      "file": "themes/kinetic-orbits.detheme",
+      "preview": "previews/kinetic-orbits.png",
+      "size": 316834,
+      "sha256": "0f78e1814e742f9142ee585f239ee158d20c91504e647d7a74cb82cfff779e85",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "9be8d7d8fdd6381b",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/kinetic-orbits-320.jpg",
+        "640": "previews/sized/kinetic-orbits-640.jpg",
+        "1280": "previews/sized/kinetic-orbits-1280.jpg"
+      }
+    },
+    {
       "id": "jukebox-glow",
       "title": "Jukebox Glow",
       "author": "VeridonNetzwerk",
@@ -2195,6 +2897,94 @@
         "320": "previews/sized/jukebox-glow-320.jpg",
         "640": "previews/sized/jukebox-glow-640.jpg",
         "1280": "previews/sized/jukebox-glow-1280.jpg"
+      }
+    },
+    {
+      "id": "ink-bloom",
+      "title": "Ink Bloom",
+      "author": "VeridonNetzwerk",
+      "description": "Coloured ink unfolding in water, endlessly.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "ink",
+        "fluid",
+        "video",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "abstract",
+      "categories": [
+        "abstract"
+      ],
+      "details": {
+        "color": "white",
+        "accent": "magenta"
+      },
+      "file": "themes/ink-bloom.detheme",
+      "preview": "previews/ink-bloom.png",
+      "size": 1018249,
+      "sha256": "4730ccb4ae1eccdadc6a481b03c56dd19ac091f86e583898a750d333e1afddfc",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "cd175cdaa8ac3f59",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/ink-bloom-320.jpg",
+        "640": "previews/sized/ink-bloom-640.jpg",
+        "1280": "previews/sized/ink-bloom-1280.jpg"
+      }
+    },
+    {
+      "id": "ice-cave",
+      "title": "Ice Cave",
+      "author": "VeridonNetzwerk",
+      "description": "Inside a glacier: blue ice and frost-white numbers. Photo: Lianguanlun, CC BY 4.0.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "glacier",
+        "ice",
+        "cave",
+        "photo",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "nature"
+      ],
+      "details": {
+        "color": "light blue",
+        "accent": "white"
+      },
+      "file": "themes/ice-cave.detheme",
+      "preview": "previews/ice-cave.png",
+      "size": 1286469,
+      "sha256": "0df23b3a2112f79afa2cfa4454e534b98da0b1f4493c8e67eb07e719f5d751a5",
+      "license": "CC-BY-4.0",
+      "ported_from": "Photo (CC BY 4.0), own theme layout",
+      "original_author": "Lianguanlun",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "7ee00feb41ea9dcf",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/ice-cave-320.jpg",
+        "640": "previews/sized/ice-cave-640.jpg",
+        "1280": "previews/sized/ice-cave-1280.jpg"
       }
     },
     {
@@ -2282,6 +3072,51 @@
       }
     },
     {
+      "id": "hearthside",
+      "title": "Hearthside",
+      "author": "VeridonNetzwerk",
+      "description": "A real log fire with living flames. Photo: Vyacheslav Argenberg, CC BY 4.0.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "fireplace",
+        "winter",
+        "cozy",
+        "video",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "seasonal",
+      "categories": [
+        "seasonal"
+      ],
+      "details": {
+        "color": "brown",
+        "accent": "orange"
+      },
+      "file": "themes/hearthside.detheme",
+      "preview": "previews/hearthside.png",
+      "size": 1337413,
+      "sha256": "ab86a0841cd1f11cc8bbf874c4735c832dfa2fc59749f695bbee41da7a63c5b6",
+      "license": "CC-BY-4.0",
+      "ported_from": "Photo (CC BY 4.0), own theme layout",
+      "original_author": "Vyacheslav Argenberg",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "6b102a0ba4c1182b",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/hearthside-320.jpg",
+        "640": "previews/sized/hearthside-640.jpg",
+        "1280": "previews/sized/hearthside-1280.jpg"
+      }
+    },
+    {
       "id": "headphone-wave",
       "title": "Headphone Wave",
       "author": "VeridonNetzwerk",
@@ -2326,6 +3161,141 @@
       }
     },
     {
+      "id": "harbor-tower",
+      "title": "Harbor Tower",
+      "author": "VeridonNetzwerk",
+      "description": "A skyscraper glowing over the harbour under a cloudy evening sky. Photo: Wilfredo Rodríguez (Wilfredor), CC0.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "hong kong",
+        "skyscraper",
+        "harbour",
+        "photo",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "other",
+      "categories": [
+        "other"
+      ],
+      "details": {
+        "color": "gray",
+        "accent": "red"
+      },
+      "file": "themes/harbor-tower.detheme",
+      "preview": "previews/harbor-tower.png",
+      "size": 1364296,
+      "sha256": "21aca0c6fbc576f11fb0cc92b84efae76460d78f6f506334095e5d0bfe4bb409",
+      "license": "CC-BY-4.0",
+      "ported_from": "Photo (CC0), own theme layout",
+      "original_author": "Wilfredo Rodríguez (Wilfredor)",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "ef2cd53b45601fa7",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/harbor-tower-320.jpg",
+        "640": "previews/sized/harbor-tower-640.jpg",
+        "1280": "previews/sized/harbor-tower-1280.jpg"
+      }
+    },
+    {
+      "id": "goldfish-tank",
+      "title": "Goldfish Tank",
+      "author": "VeridonNetzwerk",
+      "description": "A real aquarium with goldfish; three slim bars rest on the glass. Photo: unknown photographer, CC0.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "aquarium",
+        "goldfish",
+        "photo",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "nature",
+      "categories": [
+        "nature"
+      ],
+      "details": {
+        "color": "green",
+        "accent": "orange"
+      },
+      "file": "themes/goldfish-tank.detheme",
+      "preview": "previews/goldfish-tank.png",
+      "size": 773605,
+      "sha256": "ea73ddcc28c22a95b7b7aaa3a1b8b3891a070e09492b3c730d294990e1734b25",
+      "license": "CC-BY-4.0",
+      "ported_from": "Photo (CC0), own theme layout",
+      "original_author": "unknown photographer",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "403c6b028f557138",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/goldfish-tank-320.jpg",
+        "640": "previews/sized/goldfish-tank-640.jpg",
+        "1280": "previews/sized/goldfish-tank-1280.jpg"
+      }
+    },
+    {
+      "id": "golden-screen",
+      "title": "Golden Screen",
+      "author": "VeridonNetzwerk",
+      "description": "An old Japanese folding screen with blossoms; numbers sit in ink on gold. Photo: unknown photographer, CC0.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "japanese art",
+        "blossom",
+        "gold",
+        "spring",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "seasonal",
+      "categories": [
+        "seasonal",
+        "nature"
+      ],
+      "details": {
+        "color": "gold",
+        "accent": "brown"
+      },
+      "file": "themes/golden-screen.detheme",
+      "preview": "previews/golden-screen.png",
+      "size": 1092214,
+      "sha256": "82d47c1e4138b67b60417bf70b58611e464ade4116d34a1b5b51fc8267f577af",
+      "license": "CC-BY-4.0",
+      "ported_from": "Photo (CC0), own theme layout",
+      "original_author": "unknown photographer",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "aa4b65f2b3e27c0e",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/golden-screen-320.jpg",
+        "640": "previews/sized/golden-screen-640.jpg",
+        "1280": "previews/sized/golden-screen-1280.jpg"
+      }
+    },
+    {
       "id": "giant-clock",
       "title": "Giant Clock",
       "author": "VeridonNetzwerk",
@@ -2365,6 +3335,52 @@
         "320": "previews/sized/giant-clock-320.jpg",
         "640": "previews/sized/giant-clock-640.jpg",
         "1280": "previews/sized/giant-clock-1280.jpg"
+      }
+    },
+    {
+      "id": "galactic-core",
+      "title": "Galactic Core",
+      "author": "VeridonNetzwerk",
+      "description": "The centre of the Milky Way as seen by NASA's observatories. Photo: NASA/JPL-Caltech/ESA/CXC/STScI, Public domain.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "milky way",
+        "nebula",
+        "space",
+        "nasa",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "scifi",
+      "categories": [
+        "scifi",
+        "abstract"
+      ],
+      "details": {
+        "color": "purple",
+        "accent": "pink"
+      },
+      "file": "themes/galactic-core.detheme",
+      "preview": "previews/galactic-core.png",
+      "size": 2298460,
+      "sha256": "3a43f8e8adec36886fa32726db70cb28b15cfaee235863a2bb404f34de6d69a4",
+      "license": "CC-BY-4.0",
+      "ported_from": "Photo (Public domain), own theme layout",
+      "original_author": "NASA/JPL-Caltech/ESA/CXC/STScI",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "ac48b0266d34b810",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/galactic-core-320.jpg",
+        "640": "previews/sized/galactic-core-640.jpg",
+        "1280": "previews/sized/galactic-core-1280.jpg"
       }
     },
     {
@@ -2551,6 +3567,51 @@
       "sized": {
         "320": "previews/sized/gabimaru-blade-field-0ddd77-320.jpg",
         "640": "previews/sized/gabimaru-blade-field-0ddd77-640.jpg"
+      }
+    },
+    {
+      "id": "full-moon",
+      "title": "Full Moon",
+      "author": "VeridonNetzwerk",
+      "description": "NASA photograph of the full moon with a calm ring of numbers. Photo: NASA, Public domain (NASA).",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "moon",
+        "night",
+        "nasa",
+        "photo",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "nature",
+      "categories": [
+        "nature"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "silver"
+      },
+      "file": "themes/full-moon.detheme",
+      "preview": "previews/full-moon.png",
+      "size": 225839,
+      "sha256": "7946cbef87e9effe3a1b1eb88a33c77cda8f88e6659dfb1b2f2ac6d2c6b4be58",
+      "license": "CC-BY-4.0",
+      "ported_from": "Photo (Public domain (NASA)), own theme layout",
+      "original_author": "NASA",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "30ad734b10a33f74",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/full-moon-320.jpg",
+        "640": "previews/sized/full-moon-640.jpg",
+        "1280": "previews/sized/full-moon-1280.jpg"
       }
     },
     {
@@ -2784,6 +3845,48 @@
       "sized": {
         "320": "previews/sized/frieren-grimoire-320.jpg",
         "640": "previews/sized/frieren-grimoire-640.jpg"
+      }
+    },
+    {
+      "id": "flow-field",
+      "title": "Flow Field",
+      "author": "VeridonNetzwerk",
+      "description": "Thousands of particles drawing silk ribbons.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "generative",
+        "particles",
+        "video",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "abstract",
+      "categories": [
+        "abstract"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "cyan"
+      },
+      "file": "themes/flow-field.detheme",
+      "preview": "previews/flow-field.png",
+      "size": 3059944,
+      "sha256": "9e9d90cc9104b4adc9d7b3aa9c806387ee935b1a0d45691c1133ae0d85bdbec0",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "d8bc1fa4754f8c88",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/flow-field-320.jpg",
+        "640": "previews/sized/flow-field-640.jpg",
+        "1280": "previews/sized/flow-field-1280.jpg"
       }
     },
     {
@@ -3318,6 +4421,52 @@
       }
     },
     {
+      "id": "dune-hour",
+      "title": "Dune Hour",
+      "author": "VeridonNetzwerk",
+      "description": "Golden light over desert dunes with airy, wide-set numbers. Photo: unknown photographer, CC0.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "desert",
+        "sunset",
+        "dunes",
+        "photo",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "nature"
+      ],
+      "details": {
+        "color": "orange",
+        "accent": "beige"
+      },
+      "file": "themes/dune-hour.detheme",
+      "preview": "previews/dune-hour.png",
+      "size": 1023666,
+      "sha256": "ea564dd650b3691e388d74c5df5ec57355987cf5ac364b5704aec014529aa232",
+      "license": "CC-BY-4.0",
+      "ported_from": "Photo (CC0), own theme layout",
+      "original_author": "unknown photographer",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "1d8c95b1d2d9a0c7",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/dune-hour-320.jpg",
+        "640": "previews/sized/dune-hour-640.jpg",
+        "1280": "previews/sized/dune-hour-1280.jpg"
+      }
+    },
+    {
       "id": "drafting-table",
       "title": "Drafting Table",
       "author": "VeridonNetzwerk",
@@ -3531,6 +4680,52 @@
       }
     },
     {
+      "id": "cloud-forest",
+      "title": "Cloud Forest",
+      "author": "VeridonNetzwerk",
+      "description": "Fog drifting over a mountain forest, type set like a travel poster. Photo: www.Pixel.la Free Stock Photos, CC0.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "mountains",
+        "fog",
+        "forest",
+        "photo",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "nature"
+      ],
+      "details": {
+        "color": "green",
+        "accent": "white"
+      },
+      "file": "themes/cloud-forest.detheme",
+      "preview": "previews/cloud-forest.png",
+      "size": 1218855,
+      "sha256": "b15f7753630e13cdd4997b362d99d897f6c3f0c997b99a76b56a95779594178c",
+      "license": "CC-BY-4.0",
+      "ported_from": "Photo (CC0), own theme layout",
+      "original_author": "www.Pixel.la Free Stock Photos",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "8f7435aabe1c1465",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/cloud-forest-320.jpg",
+        "640": "previews/sized/cloud-forest-640.jpg",
+        "1280": "previews/sized/cloud-forest-1280.jpg"
+      }
+    },
+    {
       "id": "clapper-take",
       "title": "Clapper Take",
       "author": "VeridonNetzwerk",
@@ -3611,6 +4806,51 @@
         "320": "previews/sized/cinema-marquee-320.jpg",
         "640": "previews/sized/cinema-marquee-640.jpg",
         "1280": "previews/sized/cinema-marquee-1280.jpg"
+      }
+    },
+    {
+      "id": "castle-at-dusk",
+      "title": "Castle at Dusk",
+      "author": "VeridonNetzwerk",
+      "description": "A castle town silhouette under a pink and violet sky, styled like a quest screen. Photo: Gary Campbell-Hall, CC BY 2.0.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "castle",
+        "dusk",
+        "fantasy",
+        "photo",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "film",
+      "categories": [
+        "film"
+      ],
+      "details": {
+        "color": "purple",
+        "accent": "pink"
+      },
+      "file": "themes/castle-at-dusk.detheme",
+      "preview": "previews/castle-at-dusk.png",
+      "size": 1640664,
+      "sha256": "8df68d27d12867cbcaec76a8d2e0d0a74de15adbf49023c8686009c86f0e07e6",
+      "license": "CC-BY-4.0",
+      "ported_from": "Photo (CC BY 2.0), own theme layout",
+      "original_author": "Gary Campbell-Hall",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "a74af0ccc597b13a",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/castle-at-dusk-320.jpg",
+        "640": "previews/sized/castle-at-dusk-640.jpg",
+        "1280": "previews/sized/castle-at-dusk-1280.jpg"
       }
     },
     {
@@ -3973,6 +5213,51 @@
         "320": "previews/sized/battle-cards-320.jpg",
         "640": "previews/sized/battle-cards-640.jpg",
         "1280": "previews/sized/battle-cards-1280.jpg"
+      }
+    },
+    {
+      "id": "arctic-light",
+      "title": "Arctic Light",
+      "author": "VeridonNetzwerk",
+      "description": "Real northern lights over a fjord, shimmering softly. Photo: unknown photographer, CC0.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "aurora",
+        "norway",
+        "night",
+        "video",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "nature",
+      "categories": [
+        "nature"
+      ],
+      "details": {
+        "color": "dark blue",
+        "accent": "green"
+      },
+      "file": "themes/arctic-light.detheme",
+      "preview": "previews/arctic-light.png",
+      "size": 1338613,
+      "sha256": "b05eb374bcac35a94df5300980362d156a567c9be55f1d002dd3f68cea4a43db",
+      "license": "CC-BY-4.0",
+      "ported_from": "Photo (CC0), own theme layout",
+      "original_author": "unknown photographer",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "139660c7270a6330",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/arctic-light-320.jpg",
+        "640": "previews/sized/arctic-light-640.jpg",
+        "1280": "previews/sized/arctic-light-1280.jpg"
       }
     },
     {
