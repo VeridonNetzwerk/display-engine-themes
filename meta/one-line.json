@@ -1,0 +1,33 @@
+{
+  "id": "one-line",
+  "title": "One Line",
+  "author": "VeridonNetzwerk",
+  "description": "A single horizon line. Time above, three numbers below.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "minimal",
+    "line",
+    "black",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "white"
+  },
+  "file": "themes/one-line.detheme",
+  "preview": "previews/one-line.png",
+  "size": 22192,
+  "sha256": "20a3b9efe859a660f663bf68f202f72e6f193e8613bea1be6d1120a291bc3b26",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "f722161e115c6c56"
+}
