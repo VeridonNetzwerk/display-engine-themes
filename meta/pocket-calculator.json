@@ -1,0 +1,33 @@
+{
+  "id": "pocket-calculator",
+  "title": "Pocket Calculator",
+  "author": "VeridonNetzwerk",
+  "description": "Readouts on a tidy industrial-design calculator face.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "calculator",
+    "industrial",
+    "buttons",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "color": "white",
+    "accent": "orange"
+  },
+  "file": "themes/pocket-calculator.detheme",
+  "preview": "previews/pocket-calculator.png",
+  "size": 262266,
+  "sha256": "d1ad61557fa7f035e1ce716eda7d1c74c3ddba36d8376ccfdcd28b0b251fe367",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "f13681ee29821579"
+}
