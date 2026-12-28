@@ -1,0 +1,41 @@
+{
+  "id": "ryo-yamada-vinyl-night-9c51a0",
+  "title": "Ryo Yamada – Vinyl Night",
+  "author": "VeridonNetzwerk",
+  "description": "A spinning record, a setlist of your PC values and a blue silhouette poster of Ryo.",
+  "display": "",
+  "width": 462,
+  "height": 1920,
+  "tags": [
+    "anime",
+    "Bocchi the Rock!",
+    "Ryo Yamada",
+    "vinyl",
+    "band",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "portrait"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "music"
+  ],
+  "details": {
+    "color": "blue",
+    "accent": "light blue",
+    "anime": "Bocchi the Rock!",
+    "character": "Ryo Yamada",
+    "artist": "Kessoku Band"
+  },
+  "file": "themes/ryo-yamada-vinyl-night-9c51a0.detheme",
+  "preview": "previews/ryo-yamada-vinyl-night-9c51a0.png",
+  "size": 732330,
+  "sha256": "c11f45089648e0699c8a763fa2b40b7755caf493b6537b755c48598d024761da",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "9c51a04befbd60db"
+}
