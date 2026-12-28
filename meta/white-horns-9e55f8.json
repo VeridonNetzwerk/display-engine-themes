@@ -1,0 +1,36 @@
+{
+  "id": "white-horns-9e55f8",
+  "title": "White Horns",
+  "author": "VeridonNetzwerk",
+  "description": "A poster where the numbers themselves are the design, next to a horned figure in white.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "minimal",
+    "typography",
+    "art",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "color": "gray blue",
+    "accent": "teal"
+  },
+  "file": "themes/white-horns-9e55f8.detheme",
+  "preview": "previews/white-horns-9e55f8.png",
+  "size": 324929,
+  "sha256": "933a28107ed0165b0c6af0de5f9e86ecabc96c23cab17524d878625f036ca6d0",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "9e55f8b174d72377"
+}
