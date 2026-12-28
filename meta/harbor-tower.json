@@ -1,0 +1,36 @@
+{
+  "id": "harbor-tower",
+  "title": "Harbor Tower",
+  "author": "VeridonNetzwerk",
+  "description": "A skyscraper glowing over the harbour under a cloudy evening sky. Photo: Wilfredo Rodríguez (Wilfredor), CC0.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "hong kong",
+    "skyscraper",
+    "harbour",
+    "photo",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "other",
+  "categories": [
+    "other"
+  ],
+  "details": {
+    "color": "gray",
+    "accent": "red"
+  },
+  "file": "themes/harbor-tower.detheme",
+  "preview": "previews/harbor-tower.png",
+  "size": 1364296,
+  "sha256": "21aca0c6fbc576f11fb0cc92b84efae76460d78f6f506334095e5d0bfe4bb409",
+  "license": "CC-BY-4.0",
+  "ported_from": "Photo (CC0), own theme layout",
+  "original_author": "Wilfredo Rodríguez (Wilfredor)",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "ef2cd53b45601fa7"
+}
