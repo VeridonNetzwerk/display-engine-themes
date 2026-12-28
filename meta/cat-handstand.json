@@ -1,0 +1,36 @@
+{
+  "id": "cat-handstand",
+  "title": "Cat Handstand",
+  "author": "VeridonNetzwerk",
+  "description": "A handstand full of cats; three cat trees show your PC values.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "cats",
+    "funny",
+    "cute",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "color": "cream",
+    "accent": "orange"
+  },
+  "file": "themes/cat-handstand.detheme",
+  "preview": "previews/cat-handstand.png",
+  "size": 280044,
+  "sha256": "4cf22658b00b7d5f425a40371ce9dfb5f0e58e77731cd1e2fba36436ee510687",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "e988be57edc9bbff"
+}
