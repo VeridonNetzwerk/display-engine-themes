@@ -1,0 +1,40 @@
+{
+  "id": "night-owl-hug",
+  "title": "Night Owl Hug",
+  "author": "VeridonNetzwerk",
+  "description": "Scrapbook page with a taped photo of Nazuna and Ko; the load shows as hearts filling up.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "Call of the Night",
+    "Nazuna Nanakusa",
+    "chibi",
+    "cute",
+    "scrapbook",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "Call of the Night",
+    "character": "Nazuna Nanakusa, Ko Yamori",
+    "color": "cream",
+    "accent": "pink"
+  },
+  "file": "themes/night-owl-hug.detheme",
+  "preview": "previews/night-owl-hug.png",
+  "size": 588403,
+  "sha256": "c5304f9ba4a40bb06669bc36b809711521499ec40e6ad20fa66017e42da0a3d6",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "7a95c610d0023da4"
+}
