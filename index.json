@@ -263,6 +263,49 @@
       }
     },
     {
+      "id": "wanted-poster",
+      "title": "Wanted Poster",
+      "author": "VeridonNetzwerk",
+      "description": "Frontier posters with a bounty on your hardest working parts.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "western",
+        "poster",
+        "vintage",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming",
+        "film"
+      ],
+      "details": {
+        "color": "beige",
+        "accent": "brown"
+      },
+      "file": "themes/wanted-poster.detheme",
+      "preview": "previews/wanted-poster.png",
+      "size": 1245429,
+      "sha256": "be85cb75092a0ab480cdf4002c602a1c5692e994499ab3e740462a7c2dd3428a",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "331f27228fc6a4d5",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/wanted-poster-320.jpg",
+        "640": "previews/sized/wanted-poster-640.jpg",
+        "1280": "previews/sized/wanted-poster-1280.jpg"
+      }
+    },
+    {
       "id": "vu-room",
       "title": "VU Room",
       "author": "VeridonNetzwerk",
@@ -348,6 +391,92 @@
       }
     },
     {
+      "id": "vinyl-lounge",
+      "title": "Vinyl Lounge",
+      "author": "VeridonNetzwerk",
+      "description": "A record turning on a walnut player, the cover on its label.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "vinyl",
+        "turntable",
+        "wood",
+        "system monitor",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "music",
+      "categories": [
+        "music"
+      ],
+      "details": {
+        "color": "brown",
+        "accent": "gold"
+      },
+      "file": "themes/vinyl-lounge.detheme",
+      "preview": "previews/vinyl-lounge.png",
+      "size": 1156022,
+      "sha256": "97b52bf0a84a434ae5ba603c4763598d0c6adb04b3b875e494a3619572ecac9a",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "026e71d1db8e6b25",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/vinyl-lounge-320.jpg",
+        "640": "previews/sized/vinyl-lounge-640.jpg",
+        "1280": "previews/sized/vinyl-lounge-1280.jpg"
+      }
+    },
+    {
+      "id": "vhs-pause",
+      "title": "VHS Pause",
+      "author": "VeridonNetzwerk",
+      "description": "A paused video tape with rolling tracking noise and on-screen text.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "vhs",
+        "retro",
+        "video",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "film",
+      "categories": [
+        "film",
+        "music"
+      ],
+      "details": {
+        "color": "blue",
+        "accent": "white"
+      },
+      "file": "themes/vhs-pause.detheme",
+      "preview": "previews/vhs-pause.png",
+      "size": 3456136,
+      "sha256": "54c9be73cd6da2ee06d5197b9c663b6a7fb81a6db3f7dd582fb80b94284a98f0",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "8e045878f4edc2dc",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/vhs-pause-320.jpg",
+        "640": "previews/sized/vhs-pause-640.jpg",
+        "1280": "previews/sized/vhs-pause-1280.jpg"
+      }
+    },
+    {
       "id": "thermal-lab",
       "title": "Thermal Lab",
       "author": "VeridonNetzwerk",
@@ -388,6 +517,50 @@
         "320": "previews/sized/thermal-lab-320.jpg",
         "640": "previews/sized/thermal-lab-640.jpg",
         "1280": "previews/sized/thermal-lab-1280.jpg"
+      }
+    },
+    {
+      "id": "sunset-drive",
+      "title": "Sunset Drive",
+      "author": "VeridonNetzwerk",
+      "description": "An endless synthwave grid rolling toward a striped sun.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "synthwave",
+        "grid",
+        "video",
+        "system monitor",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "scifi",
+      "categories": [
+        "scifi",
+        "music"
+      ],
+      "details": {
+        "color": "purple",
+        "accent": "magenta"
+      },
+      "file": "themes/sunset-drive.detheme",
+      "preview": "previews/sunset-drive.png",
+      "size": 852084,
+      "sha256": "c419de8993aa83c555c7dd3485438842d22fbed0aa34a1804c1245e37de23de6",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "c637f891890ed5d2",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/sunset-drive-320.jpg",
+        "640": "previews/sized/sunset-drive-640.jpg",
+        "1280": "previews/sized/sunset-drive-1280.jpg"
       }
     },
     {
@@ -989,6 +1162,49 @@
       }
     },
     {
+      "id": "radio-dial",
+      "title": "Radio Dial",
+      "author": "VeridonNetzwerk",
+      "description": "An old radio with a glowing tuning scale and a moving needle.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "radio",
+        "vintage",
+        "dial",
+        "system monitor",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "music",
+      "categories": [
+        "music"
+      ],
+      "details": {
+        "color": "brown",
+        "accent": "orange"
+      },
+      "file": "themes/radio-dial.detheme",
+      "preview": "previews/radio-dial.png",
+      "size": 1257537,
+      "sha256": "3fcc9a87165af13629c4dd7df65aca03a7d91fc6f8e87c5f7f164b24b816297d",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "84978bd5b20f159c",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/radio-dial-320.jpg",
+        "640": "previews/sized/radio-dial-640.jpg",
+        "1280": "previews/sized/radio-dial-1280.jpg"
+      }
+    },
+    {
       "id": "rack-blades",
       "title": "Rack Blades",
       "author": "VeridonNetzwerk",
@@ -1031,6 +1247,49 @@
       }
     },
     {
+      "id": "piano-roll",
+      "title": "Piano Roll",
+      "author": "VeridonNetzwerk",
+      "description": "Notes on a sequencer grid above a keyboard; lanes follow your sensors.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "piano",
+        "sequencer",
+        "notes",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "music",
+      "categories": [
+        "music",
+        "abstract"
+      ],
+      "details": {
+        "color": "gray",
+        "accent": "green"
+      },
+      "file": "themes/piano-roll.detheme",
+      "preview": "previews/piano-roll.png",
+      "size": 125184,
+      "sha256": "4414bd1af7c3500085eb674af16d8063ff6754f5b5cd7089fa907bdca673517d",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "8e567bb4995b7330",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/piano-roll-320.jpg",
+        "640": "previews/sized/piano-roll-640.jpg",
+        "1280": "previews/sized/piano-roll-1280.jpg"
+      }
+    },
+    {
       "id": "phosphor-scope",
       "title": "Phosphor Scope",
       "author": "VeridonNetzwerk",
@@ -1070,6 +1329,49 @@
         "320": "previews/sized/phosphor-scope-320.jpg",
         "640": "previews/sized/phosphor-scope-640.jpg",
         "1280": "previews/sized/phosphor-scope-1280.jpg"
+      }
+    },
+    {
+      "id": "opening-credits",
+      "title": "Opening Credits",
+      "author": "VeridonNetzwerk",
+      "description": "Elegant title sequence where every component gets a credit.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "credits",
+        "serif",
+        "cinematic",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "film",
+      "categories": [
+        "film",
+        "minimal"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "gold"
+      },
+      "file": "themes/opening-credits.detheme",
+      "preview": "previews/opening-credits.png",
+      "size": 176168,
+      "sha256": "7ef781d74d3658c301902abc52cdd2f6335a93060f2ea0b5ce8f540c108e4061",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "075fec9cadf3cdcd",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/opening-credits-320.jpg",
+        "640": "previews/sized/opening-credits-640.jpg",
+        "1280": "previews/sized/opening-credits-1280.jpg"
       }
     },
     {
@@ -1321,6 +1623,49 @@
       }
     },
     {
+      "id": "mixtape",
+      "title": "Mixtape",
+      "author": "VeridonNetzwerk",
+      "description": "A cassette whose reels spin while your track plays.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "cassette",
+        "tape",
+        "80s",
+        "system monitor",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "music",
+      "categories": [
+        "music"
+      ],
+      "details": {
+        "color": "orange",
+        "accent": "brown"
+      },
+      "file": "themes/mixtape.detheme",
+      "preview": "previews/mixtape.png",
+      "size": 908870,
+      "sha256": "a941c3c1926f58db8bf41b6c9c9f8e220ff8c8d14333ac731b3e1a751536d086",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "085c50b938ba0d7b",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/mixtape-320.jpg",
+        "640": "previews/sized/mixtape-640.jpg",
+        "1280": "previews/sized/mixtape-1280.jpg"
+      }
+    },
+    {
       "id": "marin-golden-hour-cd3bc0",
       "title": "Marin – Golden Hour",
       "author": "VeridonNetzwerk",
@@ -1555,6 +1900,49 @@
       }
     },
     {
+      "id": "jukebox-glow",
+      "title": "Jukebox Glow",
+      "author": "VeridonNetzwerk",
+      "description": "A diner jukebox with neon tubes, bubbles and your current song.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "jukebox",
+        "diner",
+        "neon",
+        "system monitor",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "music",
+      "categories": [
+        "music"
+      ],
+      "details": {
+        "color": "red",
+        "accent": "cyan"
+      },
+      "file": "themes/jukebox-glow.detheme",
+      "preview": "previews/jukebox-glow.png",
+      "size": 362017,
+      "sha256": "70ebb54363c305bdd353959cc77bebdffc8c4f585cc6adf9955cebad24fd3063",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "7c9a9205b6f5eec0",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/jukebox-glow-320.jpg",
+        "640": "previews/sized/jukebox-glow-640.jpg",
+        "1280": "previews/sized/jukebox-glow-1280.jpg"
+      }
+    },
+    {
       "id": "holo-globe",
       "title": "Holo Globe",
       "author": "VeridonNetzwerk",
@@ -1636,6 +2024,50 @@
         "320": "previews/sized/high-score-320.jpg",
         "640": "previews/sized/high-score-640.jpg",
         "1280": "previews/sized/high-score-1280.jpg"
+      }
+    },
+    {
+      "id": "headphone-wave",
+      "title": "Headphone Wave",
+      "author": "VeridonNetzwerk",
+      "description": "One calm waveform between two ear cups, with the song in the middle.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "headphones",
+        "waveform",
+        "clean",
+        "system monitor",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "music",
+      "categories": [
+        "music",
+        "minimal"
+      ],
+      "details": {
+        "color": "white",
+        "accent": "black"
+      },
+      "file": "themes/headphone-wave.detheme",
+      "preview": "previews/headphone-wave.png",
+      "size": 75662,
+      "sha256": "faaec151419c9559fbdba94a84f5a007d0905e2fdea24c76f9995f402b0f9c98",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "a48db4599e7e0ddf",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/headphone-wave-320.jpg",
+        "640": "previews/sized/headphone-wave-640.jpg",
+        "1280": "previews/sized/headphone-wave-1280.jpg"
       }
     },
     {
@@ -2058,6 +2490,49 @@
       }
     },
     {
+      "id": "film-strip",
+      "title": "Film Strip",
+      "author": "VeridonNetzwerk",
+      "description": "Frames of a running film reel, one for every reading.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "analog film",
+        "reel",
+        "sepia",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "film",
+      "categories": [
+        "film",
+        "abstract"
+      ],
+      "details": {
+        "color": "brown",
+        "accent": "beige"
+      },
+      "file": "themes/film-strip.detheme",
+      "preview": "previews/film-strip.png",
+      "size": 1201605,
+      "sha256": "9e03db03b64b5a4036154ac27db06d4fc69276812af57fed3247e1a141131c2d",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "bb4355b6042fac3a",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/film-strip-320.jpg",
+        "640": "previews/sized/film-strip-640.jpg",
+        "1280": "previews/sized/film-strip-1280.jpg"
+      }
+    },
+    {
       "id": "eris-guild-card-f53e0d",
       "title": "Eris – Guild Card",
       "author": "VeridonNetzwerk",
@@ -2463,6 +2938,131 @@
       }
     },
     {
+      "id": "countdown-leader",
+      "title": "Countdown Leader",
+      "author": "VeridonNetzwerk",
+      "description": "The classic projector countdown, sweeping forever.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "projector",
+        "countdown",
+        "video",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "film",
+      "categories": [
+        "film"
+      ],
+      "details": {
+        "color": "gray",
+        "accent": "white"
+      },
+      "file": "themes/countdown-leader.detheme",
+      "preview": "previews/countdown-leader.png",
+      "size": 2142225,
+      "sha256": "5ab76ef492ace6396dc2ff04ff2c4d804abc9ea3002d97575219ff3d2b842ed8",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "56eb5ed33c3d7830",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/countdown-leader-320.jpg",
+        "640": "previews/sized/countdown-leader-640.jpg",
+        "1280": "previews/sized/countdown-leader-1280.jpg"
+      }
+    },
+    {
+      "id": "clapper-take",
+      "title": "Clapper Take",
+      "author": "VeridonNetzwerk",
+      "description": "A film clapperboard with scene, take and roll taken from your PC.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "clapperboard",
+        "movie set",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "film",
+      "categories": [
+        "film"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "white"
+      },
+      "file": "themes/clapper-take.detheme",
+      "preview": "previews/clapper-take.png",
+      "size": 683763,
+      "sha256": "e31c9b04428c435e1f7f10c0386dc04e0c92a1eaa4b1ef0f63ae5e6e9e913e0b",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "109c62a361ce7921",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/clapper-take-320.jpg",
+        "640": "previews/sized/clapper-take-640.jpg",
+        "1280": "previews/sized/clapper-take-1280.jpg"
+      }
+    },
+    {
+      "id": "cinema-marquee",
+      "title": "Cinema Marquee",
+      "author": "VeridonNetzwerk",
+      "description": "A glowing theatre front with blinking bulbs announcing tonight's numbers.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "marquee",
+        "theatre",
+        "bulbs",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "film",
+      "categories": [
+        "film"
+      ],
+      "details": {
+        "color": "red",
+        "accent": "gold"
+      },
+      "file": "themes/cinema-marquee.detheme",
+      "preview": "previews/cinema-marquee.png",
+      "size": 390550,
+      "sha256": "9175517edd6a86e700ae7443b62495374d6b7c9c6f44ed0fdca124b8b46d9716",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "f042ca24df6779a2",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/cinema-marquee-320.jpg",
+        "640": "previews/sized/cinema-marquee-640.jpg",
+        "1280": "previews/sized/cinema-marquee-1280.jpg"
+      }
+    },
+    {
       "id": "bocchi-pink-panic-f8fc1e",
       "title": "Bocchi – Pink Panic",
       "author": "VeridonNetzwerk",
@@ -2779,6 +3379,48 @@
         "320": "previews/sized/battle-cards-320.jpg",
         "640": "previews/sized/battle-cards-640.jpg",
         "1280": "previews/sized/battle-cards-1280.jpg"
+      }
+    },
+    {
+      "id": "airlock",
+      "title": "Airlock",
+      "author": "VeridonNetzwerk",
+      "description": "A pressure door with a turning wheel and warning lamps.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "airlock",
+        "industrial",
+        "warning",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "other",
+      "categories": [
+        "other"
+      ],
+      "details": {
+        "color": "gray",
+        "accent": "yellow"
+      },
+      "file": "themes/airlock.detheme",
+      "preview": "previews/airlock.png",
+      "size": 1541335,
+      "sha256": "b45d1004b690c151008c3954d140afde0e48d3d42e955cb09b1ff1fc080fff32",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "03ce7eafe564416a",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/airlock-320.jpg",
+        "640": "previews/sized/airlock-640.jpg",
+        "1280": "previews/sized/airlock-1280.jpg"
       }
     },
     {
