@@ -1,0 +1,33 @@
+{
+  "id": "countdown-leader",
+  "title": "Countdown Leader",
+  "author": "VeridonNetzwerk",
+  "description": "The classic projector countdown, sweeping forever.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "projector",
+    "countdown",
+    "video",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "film",
+  "categories": [
+    "film"
+  ],
+  "details": {
+    "color": "gray",
+    "accent": "white"
+  },
+  "file": "themes/countdown-leader.detheme",
+  "preview": "previews/countdown-leader.png",
+  "size": 2142225,
+  "sha256": "5ab76ef492ace6396dc2ff04ff2c4d804abc9ea3002d97575219ff3d2b842ed8",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "56eb5ed33c3d7830"
+}
