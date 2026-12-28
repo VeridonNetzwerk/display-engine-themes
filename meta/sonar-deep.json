@@ -1,0 +1,33 @@
+{
+  "id": "sonar-deep",
+  "title": "Sonar Deep",
+  "author": "VeridonNetzwerk",
+  "description": "Submarine sonar with a rotating sweep and depth readouts.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "sonar",
+    "submarine",
+    "video",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "monitor",
+  "categories": [
+    "monitor"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "green"
+  },
+  "file": "themes/sonar-deep.detheme",
+  "preview": "previews/sonar-deep.png",
+  "size": 316558,
+  "sha256": "fb7f339cbcab13eb8b0a1a393b1cc9dc7a3136134ff5ab5d3776da39512699c8",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "0f269531177fa076"
+}
