@@ -1,0 +1,33 @@
+{
+  "id": "e-paper",
+  "title": "E-Paper",
+  "author": "VeridonNetzwerk",
+  "description": "Calm black on grey, like an electronic ink reader.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "eink",
+    "paper",
+    "monochrome",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "color": "gray",
+    "accent": "black"
+  },
+  "file": "themes/e-paper.detheme",
+  "preview": "previews/e-paper.png",
+  "size": 1270641,
+  "sha256": "ed7d8b817e1292711c73030bd5a1b136268c078f695e69a46874cbcd08c26d36",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "bf4e61337f01ae48"
+}
