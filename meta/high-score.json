@@ -1,0 +1,33 @@
+{
+  "id": "high-score",
+  "title": "High Score",
+  "author": "VeridonNetzwerk",
+  "description": "An arcade attract screen ranking your components by load.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "arcade",
+    "8-bit",
+    "neon",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "gaming",
+  "categories": [
+    "gaming"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "magenta"
+  },
+  "file": "themes/high-score.detheme",
+  "preview": "previews/high-score.png",
+  "size": 221945,
+  "sha256": "c67696332e2ef40bfac8398e3f56551ebf50c070a7da1a63d9016985db180657",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "1593a7d45cbad35b"
+}
