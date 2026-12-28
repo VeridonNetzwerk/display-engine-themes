@@ -1,0 +1,36 @@
+{
+  "id": "woodblock-bird",
+  "title": "Woodblock Bird",
+  "author": "VeridonNetzwerk",
+  "description": "A nineteenth century Japanese woodblock print with room for your numbers. Photo: artinstitutechicago, CC0.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "woodblock",
+    "hiroshige",
+    "japanese art",
+    "bird",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "nature",
+  "categories": [
+    "nature"
+  ],
+  "details": {
+    "color": "beige",
+    "accent": "red"
+  },
+  "file": "themes/woodblock-bird.detheme",
+  "preview": "previews/woodblock-bird.png",
+  "size": 1457186,
+  "sha256": "551d3945fa298e12529ec9c6c299ef904fbd6f0e27399b9bd68236986253d4e3",
+  "license": "CC-BY-4.0",
+  "ported_from": "Photo (CC0), own theme layout",
+  "original_author": "artinstitutechicago",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "89b5f20298291947"
+}
