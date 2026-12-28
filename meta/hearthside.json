@@ -1,0 +1,36 @@
+{
+  "id": "hearthside",
+  "title": "Hearthside",
+  "author": "VeridonNetzwerk",
+  "description": "A real log fire with living flames. Photo: Vyacheslav Argenberg, CC BY 4.0.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "fireplace",
+    "winter",
+    "cozy",
+    "video",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "seasonal",
+  "categories": [
+    "seasonal"
+  ],
+  "details": {
+    "color": "brown",
+    "accent": "orange"
+  },
+  "file": "themes/hearthside.detheme",
+  "preview": "previews/hearthside.png",
+  "size": 1337413,
+  "sha256": "ab86a0841cd1f11cc8bbf874c4735c832dfa2fc59749f695bbee41da7a63c5b6",
+  "license": "CC-BY-4.0",
+  "ported_from": "Photo (CC BY 4.0), own theme layout",
+  "original_author": "Vyacheslav Argenberg",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "6b102a0ba4c1182b"
+}
