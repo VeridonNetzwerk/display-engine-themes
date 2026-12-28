@@ -1,0 +1,37 @@
+{
+  "id": "galactic-core",
+  "title": "Galactic Core",
+  "author": "VeridonNetzwerk",
+  "description": "The centre of the Milky Way as seen by NASA's observatories. Photo: NASA/JPL-Caltech/ESA/CXC/STScI, Public domain.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "milky way",
+    "nebula",
+    "space",
+    "nasa",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "scifi",
+  "categories": [
+    "scifi",
+    "abstract"
+  ],
+  "details": {
+    "color": "purple",
+    "accent": "pink"
+  },
+  "file": "themes/galactic-core.detheme",
+  "preview": "previews/galactic-core.png",
+  "size": 2298460,
+  "sha256": "3a43f8e8adec36886fa32726db70cb28b15cfaee235863a2bb404f34de6d69a4",
+  "license": "CC-BY-4.0",
+  "ported_from": "Photo (Public domain), own theme layout",
+  "original_author": "NASA/JPL-Caltech/ESA/CXC/STScI",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "ac48b0266d34b810"
+}
