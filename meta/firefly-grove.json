@@ -1,0 +1,33 @@
+{
+  "id": "firefly-grove",
+  "title": "Firefly Grove",
+  "author": "VeridonNetzwerk",
+  "description": "Fireflies blinking between old trees at dusk.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "fireflies",
+    "forest",
+    "video",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "nature",
+  "categories": [
+    "nature"
+  ],
+  "details": {
+    "color": "green",
+    "accent": "gold"
+  },
+  "file": "themes/firefly-grove.detheme",
+  "preview": "previews/firefly-grove.png",
+  "size": 378001,
+  "sha256": "9717f4702ff8f88c4a214fc6f8d543bf8ff9f5a207ce36a0f4fe1bb311c0c185",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "37f3b95db0203216"
+}
