@@ -608,6 +608,53 @@
       }
     },
     {
+      "id": "torn-paper-heart",
+      "title": "Torn Paper Heart",
+      "author": "VeridonNetzwerk",
+      "description": "A peek through a heart-shaped tear, with small hearts for your PC values.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "heart",
+        "paper",
+        "cute",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "Wandering Witch: The Journey of Elaina",
+        "character": "Elaina",
+        "color": "white",
+        "accent": "blue"
+      },
+      "file": "themes/torn-paper-heart.detheme",
+      "preview": "previews/torn-paper-heart.png",
+      "size": 336933,
+      "sha256": "cc6b0c48059fa9f9defa518f093f85dd6012c12963b57810fcfa7b774f67aeb1",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "b9bb635252ad4977",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/torn-paper-heart-320.jpg",
+        "640": "previews/sized/torn-paper-heart-640.jpg",
+        "1280": "previews/sized/torn-paper-heart-1280.jpg"
+      }
+    },
+    {
       "id": "tokyo-blue-hour",
       "title": "Tokyo Blue Hour",
       "author": "VeridonNetzwerk",
@@ -4352,6 +4399,104 @@
         "320": "previews/sized/film-strip-320.jpg",
         "640": "previews/sized/film-strip-640.jpg",
         "1280": "previews/sized/film-strip-1280.jpg"
+      }
+    },
+    {
+      "id": "femmesoul-pink-splash",
+      "title": "FemmeSoul – Pink Splash",
+      "author": "VeridonNetzwerk",
+      "description": "She points at three drops that fill with your PC load.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "FemmeSoul",
+        "splash",
+        "pink",
+        "horns",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming",
+        "anime"
+      ],
+      "details": {
+        "game": "PUKEY GODDESS SHOT TRICK",
+        "character": "Femme Soule",
+        "color": "gray",
+        "accent": "pink"
+      },
+      "file": "themes/femmesoul-pink-splash.detheme",
+      "preview": "previews/femmesoul-pink-splash.png",
+      "size": 1153305,
+      "sha256": "7f60faeabca848fd10e22d6123653797507cafdd1309ee358e1cc7ca4355fb43",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "7b5a3711321384b9",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/femmesoul-pink-splash-320.jpg",
+        "640": "previews/sized/femmesoul-pink-splash-640.jpg",
+        "1280": "previews/sized/femmesoul-pink-splash-1280.jpg"
+      }
+    },
+    {
+      "id": "femme-soul-crimson-chapel",
+      "title": "Femme Soul – Crimson Chapel",
+      "author": "VeridonNetzwerk",
+      "description": "A horned girl in a crimson chapel; stained-glass windows show the load.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "FemmeSoul",
+        "gothic",
+        "horns",
+        "symmetry",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming",
+        "anime"
+      ],
+      "details": {
+        "game": "PUKEY GODDESS SHOT TRICK",
+        "character": "Femme Soul",
+        "color": "red",
+        "accent": "pink"
+      },
+      "file": "themes/femme-soul-crimson-chapel.detheme",
+      "preview": "previews/femme-soul-crimson-chapel.png",
+      "size": 841208,
+      "sha256": "4d4bd0cfb5b4c1fc0477c866fd849a12faeb5728a7b2a797ce9a9bdbbb3681f5",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "ebdb2efd8e9a9691",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/femme-soul-crimson-chapel-320.jpg",
+        "640": "previews/sized/femme-soul-crimson-chapel-640.jpg",
+        "1280": "previews/sized/femme-soul-crimson-chapel-1280.jpg"
       }
     },
     {
