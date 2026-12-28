@@ -3629,6 +3629,52 @@
       }
     },
     {
+      "id": "glass-shards",
+      "title": "Glass Shards",
+      "author": "VeridonNetzwerk",
+      "description": "A clean geometric portrait; diamonds cascade and fill with the load.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "geometric",
+        "minimal",
+        "monochrome",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "minimal"
+      ],
+      "details": {
+        "color": "white",
+        "accent": "gray"
+      },
+      "file": "themes/glass-shards.detheme",
+      "preview": "previews/glass-shards.png",
+      "size": 328137,
+      "sha256": "b460bbf698c5073e6882b84eb928525aef8e6da2e29b55017c9b26b126f5ba8c",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "c8365ad05b87ac37",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/glass-shards-320.jpg",
+        "640": "previews/sized/glass-shards-640.jpg",
+        "1280": "previews/sized/glass-shards-1280.jpg"
+      }
+    },
+    {
       "id": "giant-clock",
       "title": "Giant Clock",
       "author": "VeridonNetzwerk",
@@ -3714,6 +3760,53 @@
         "320": "previews/sized/galactic-core-320.jpg",
         "640": "previews/sized/galactic-core-640.jpg",
         "1280": "previews/sized/galactic-core-1280.jpg"
+      }
+    },
+    {
+      "id": "gabimaru-hell-s-fire",
+      "title": "Gabimaru – Hell's Fire",
+      "author": "VeridonNetzwerk",
+      "description": "Gabimaru in fire; three flames burn higher with the load.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Hell's Paradise",
+        "Gabimaru",
+        "fire",
+        "painterly",
+        "system monitor",
+        "clock",
+        "English",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "anime": "Hell's Paradise",
+        "character": "Gabimaru",
+        "color": "cream",
+        "accent": "red"
+      },
+      "file": "themes/gabimaru-hell-s-fire.detheme",
+      "preview": "previews/gabimaru-hell-s-fire.png",
+      "size": 440829,
+      "sha256": "b399a7389d196eff234904ee7bbab4913f6afc4d42cbf18dceb020859ffdfd45",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "878f1dbe91522a55",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/gabimaru-hell-s-fire-320.jpg",
+        "640": "previews/sized/gabimaru-hell-s-fire-640.jpg",
+        "1280": "previews/sized/gabimaru-hell-s-fire-1280.jpg"
       }
     },
     {
