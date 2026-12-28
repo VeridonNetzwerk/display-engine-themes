@@ -1,0 +1,39 @@
+{
+  "id": "86-squad-link-7d6237",
+  "title": "86 – Squad Link",
+  "author": "VeridonNetzwerk",
+  "description": "A mission screen with radar clock and call signs for CPU, GPU and RAM.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "anime",
+    "86 Eighty-Six",
+    "Lena",
+    "military",
+    "HUD",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "compact"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "color": "navy",
+    "accent": "light blue",
+    "anime": "86: Eighty Six",
+    "character": "Lena"
+  },
+  "file": "themes/86-squad-link-7d6237.detheme",
+  "preview": "previews/86-squad-link-7d6237.png",
+  "size": 328307,
+  "sha256": "976fcba252235fad66baf6dcaf06426e5fece353a0d8baa5a15d621813bc0cd8",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "7d62379e06042d48"
+}
