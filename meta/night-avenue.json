@@ -1,0 +1,36 @@
+{
+  "id": "night-avenue",
+  "title": "Night Avenue",
+  "author": "VeridonNetzwerk",
+  "description": "Traffic streaming through a city seen from above. Photo: Felipe Valduga from Porto Alegre, Brazil, CC BY 2.0.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "city",
+    "traffic",
+    "aerial",
+    "night",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "other",
+  "categories": [
+    "other"
+  ],
+  "details": {
+    "color": "orange",
+    "accent": "blue"
+  },
+  "file": "themes/night-avenue.detheme",
+  "preview": "previews/night-avenue.png",
+  "size": 2397336,
+  "sha256": "937b1f8d28bcac21565cba4ed9dccd8bb33c49a2f378b2393d6c9737cbf6af78",
+  "license": "CC-BY-4.0",
+  "ported_from": "Photo (CC BY 2.0), own theme layout",
+  "original_author": "Felipe Valduga from Porto Alegre, Brazil",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "0e0cd2050bef1cd7"
+}
