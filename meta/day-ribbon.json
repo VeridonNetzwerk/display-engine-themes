@@ -1,0 +1,33 @@
+{
+  "id": "day-ribbon",
+  "title": "Day Ribbon",
+  "author": "VeridonNetzwerk",
+  "description": "Huge weekday, date and a ribbon for each sensor.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "calendar",
+    "ribbon",
+    "teal",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "color": "green",
+    "accent": "white"
+  },
+  "file": "themes/day-ribbon.detheme",
+  "preview": "previews/day-ribbon.png",
+  "size": 51428,
+  "sha256": "138b1a86de607f8d557e16b5a75a542a2a03a9453c2b1af56a07dc158d336a4c",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "4b184b1d401e7998"
+}
