@@ -1,0 +1,35 @@
+{
+  "id": "goldfish-tank",
+  "title": "Goldfish Tank",
+  "author": "VeridonNetzwerk",
+  "description": "A real aquarium with goldfish; three slim bars rest on the glass. Photo: unknown photographer, CC0.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "aquarium",
+    "goldfish",
+    "photo",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "nature",
+  "categories": [
+    "nature"
+  ],
+  "details": {
+    "color": "green",
+    "accent": "orange"
+  },
+  "file": "themes/goldfish-tank.detheme",
+  "preview": "previews/goldfish-tank.png",
+  "size": 773605,
+  "sha256": "ea73ddcc28c22a95b7b7aaa3a1b8b3891a070e09492b3c730d294990e1734b25",
+  "license": "CC-BY-4.0",
+  "ported_from": "Photo (CC0), own theme layout",
+  "original_author": "unknown photographer",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "403c6b028f557138"
+}
