@@ -1,0 +1,36 @@
+{
+  "id": "planetary-parade",
+  "title": "Planetary Parade",
+  "author": "VeridonNetzwerk",
+  "description": "NASA's montage of the planets over a lunar horizon. Photo: NASA, Public domain (NASA).",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "planets",
+    "solar system",
+    "nasa",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "scifi",
+  "categories": [
+    "scifi",
+    "nature"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "orange"
+  },
+  "file": "themes/planetary-parade.detheme",
+  "preview": "previews/planetary-parade.png",
+  "size": 777434,
+  "sha256": "72313d70fb24dad1a4cd72281b958ea8f176aa3df767738ded958abf17d0ea13",
+  "license": "CC-BY-4.0",
+  "ported_from": "Photo (Public domain (NASA)), own theme layout",
+  "original_author": "NASA",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "3afb98db6f19290d"
+}
