@@ -1,0 +1,36 @@
+{
+  "id": "full-moon",
+  "title": "Full Moon",
+  "author": "VeridonNetzwerk",
+  "description": "NASA photograph of the full moon with a calm ring of numbers. Photo: NASA, Public domain (NASA).",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "moon",
+    "night",
+    "nasa",
+    "photo",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "nature",
+  "categories": [
+    "nature"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "silver"
+  },
+  "file": "themes/full-moon.detheme",
+  "preview": "previews/full-moon.png",
+  "size": 225839,
+  "sha256": "7946cbef87e9effe3a1b1eb88a33c77cda8f88e6659dfb1b2f2ac6d2c6b4be58",
+  "license": "CC-BY-4.0",
+  "ported_from": "Photo (Public domain (NASA)), own theme layout",
+  "original_author": "NASA",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "30ad734b10a33f74"
+}
