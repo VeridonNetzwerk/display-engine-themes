@@ -1,0 +1,39 @@
+{
+  "id": "oshi-no-ko-ruby-red-93a864",
+  "title": "Oshi no Ko – Ruby Red",
+  "author": "VeridonNetzwerk",
+  "description": "Magazine cover with Kana Arima, stacked serif clock and a table of contents for your PC.",
+  "display": "",
+  "width": 800,
+  "height": 480,
+  "tags": [
+    "anime",
+    "Oshi no Ko",
+    "Kana Arima",
+    "red",
+    "magazine",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "compact"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "Oshi no Ko",
+    "character": "Kana Arima",
+    "color": "off white",
+    "accent": "crimson"
+  },
+  "file": "themes/oshi-no-ko-ruby-red-93a864.detheme",
+  "preview": "previews/oshi-no-ko-ruby-red-93a864.png",
+  "size": 326430,
+  "sha256": "ea4b555fd64852dd3dabf72dac6ba50ba03b462b631373a7ee6bdd9e7b5365fd",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "93a864bd9148c877"
+}
