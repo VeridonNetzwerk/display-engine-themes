@@ -1,0 +1,32 @@
+{
+  "id": "clapper-take",
+  "title": "Clapper Take",
+  "author": "VeridonNetzwerk",
+  "description": "A film clapperboard with scene, take and roll taken from your PC.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "clapperboard",
+    "movie set",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "film",
+  "categories": [
+    "film"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "white"
+  },
+  "file": "themes/clapper-take.detheme",
+  "preview": "previews/clapper-take.png",
+  "size": 683763,
+  "sha256": "e31c9b04428c435e1f7f10c0386dc04e0c92a1eaa4b1ef0f63ae5e6e9e913e0b",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "109c62a361ce7921"
+}
