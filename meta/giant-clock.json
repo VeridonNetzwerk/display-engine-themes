@@ -1,0 +1,33 @@
+{
+  "id": "giant-clock",
+  "title": "Giant Clock",
+  "author": "VeridonNetzwerk",
+  "description": "Time as large as the display; your load sits quietly in the colon's shadow.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "typography",
+    "clock",
+    "bold",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "color": "orange",
+    "accent": "black"
+  },
+  "file": "themes/giant-clock.detheme",
+  "preview": "previews/giant-clock.png",
+  "size": 37456,
+  "sha256": "172c107833050337f909fa6e6cae669413bd6b603e54c254d5bfe574ec236449",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "656e1c676b0658a4"
+}
