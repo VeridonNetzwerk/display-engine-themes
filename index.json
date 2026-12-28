@@ -2,6 +2,1845 @@
   "format": 1,
   "themes": [
     {
+      "id": "snowy-santa-845551",
+      "title": "Snowy Santa",
+      "author": "VeridonNetzwerk",
+      "description": "An advent window with falling snow and your PC values hanging as baubles.",
+      "display": "",
+      "width": 462,
+      "height": 1920,
+      "tags": [
+        "anime",
+        "Christmas",
+        "winter",
+        "snow",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "seasonal",
+      "categories": [
+        "seasonal",
+        "anime"
+      ],
+      "details": {
+        "color": "dark green",
+        "accent": "red",
+        "occasion": "Christmas"
+      },
+      "file": "themes/snowy-santa-845551.detheme",
+      "preview": "previews/snowy-santa-845551.png",
+      "size": 694059,
+      "sha256": "6f01e85cf20dc497531e367263801bc6384af9251adffb7c9e45cf10609e2f18",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "8455510934c8ab97",
+      "preview_size": [
+        462,
+        1920
+      ],
+      "sized": {
+        "320": "previews/sized/snowy-santa-845551-320.jpg"
+      }
+    },
+    {
+      "id": "snowy-santa-79c95f",
+      "title": "Snowy Santa",
+      "author": "VeridonNetzwerk",
+      "description": "An advent window with falling snow and your PC values hanging as baubles.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Christmas",
+        "winter",
+        "snow",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "seasonal",
+      "categories": [
+        "seasonal",
+        "anime"
+      ],
+      "details": {
+        "color": "dark green",
+        "accent": "red",
+        "occasion": "Christmas"
+      },
+      "file": "themes/snowy-santa-79c95f.detheme",
+      "preview": "previews/snowy-santa-79c95f.png",
+      "size": 602544,
+      "sha256": "4259771bbe44d78599a8fc818e7d2ce24fe5bc4df0f404f181d0525dfb55a75c",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "79c95faaed783666",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/snowy-santa-79c95f-320.jpg",
+        "640": "previews/sized/snowy-santa-79c95f-640.jpg",
+        "1280": "previews/sized/snowy-santa-79c95f-1280.jpg"
+      }
+    },
+    {
+      "id": "snowy-santa-5a7c47",
+      "title": "Snowy Santa",
+      "author": "VeridonNetzwerk",
+      "description": "An advent window with falling snow and your PC values hanging as baubles.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "anime",
+        "Christmas",
+        "winter",
+        "snow",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "compact"
+      ],
+      "category": "seasonal",
+      "categories": [
+        "seasonal",
+        "anime"
+      ],
+      "details": {
+        "color": "dark green",
+        "accent": "red",
+        "occasion": "Christmas"
+      },
+      "file": "themes/snowy-santa-5a7c47.detheme",
+      "preview": "previews/snowy-santa-5a7c47.png",
+      "size": 387697,
+      "sha256": "78b6160e0f4b6ae641a4d0ddcf41ee25b39327c729c31feacb4d6660fdb89f32",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "5a7c474b237a7784",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/snowy-santa-5a7c47-320.jpg",
+        "640": "previews/sized/snowy-santa-5a7c47-640.jpg"
+      }
+    },
+    {
+      "id": "snowy-santa-058ff2",
+      "title": "Snowy Santa",
+      "author": "VeridonNetzwerk",
+      "description": "An advent window with falling snow and your PC values hanging as baubles.",
+      "display": "",
+      "width": 480,
+      "height": 480,
+      "tags": [
+        "anime",
+        "Christmas",
+        "winter",
+        "snow",
+        "system monitor",
+        "clock",
+        "English",
+        "round"
+      ],
+      "category": "seasonal",
+      "categories": [
+        "seasonal",
+        "anime"
+      ],
+      "details": {
+        "color": "dark green",
+        "accent": "red",
+        "occasion": "Christmas"
+      },
+      "file": "themes/snowy-santa-058ff2.detheme",
+      "preview": "previews/snowy-santa-058ff2.png",
+      "size": 356901,
+      "sha256": "64848a68dc458f153a2a9c660e39676972fddc1413f00a52b0de8319a423639b",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "058ff2dd409e841b",
+      "preview_size": [
+        480,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/snowy-santa-058ff2-320.jpg"
+      }
+    },
+    {
+      "id": "snowy-santa",
+      "title": "Snowy Santa",
+      "author": "VeridonNetzwerk",
+      "description": "An advent window with falling snow and your PC values hanging as baubles.",
+      "display": "",
+      "width": 720,
+      "height": 1280,
+      "tags": [
+        "anime",
+        "Christmas",
+        "winter",
+        "snow",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "seasonal",
+      "categories": [
+        "seasonal",
+        "anime"
+      ],
+      "details": {
+        "color": "dark green",
+        "accent": "red",
+        "occasion": "Christmas"
+      },
+      "file": "themes/snowy-santa.detheme",
+      "preview": "previews/snowy-santa.png",
+      "size": 739491,
+      "sha256": "22146c904ed7fd2d192d605057d19a66a62d69b4c8197e1a478b659502b3519d",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "e6c10344967b8118",
+      "preview_size": [
+        720,
+        1280
+      ],
+      "sized": {
+        "320": "previews/sized/snowy-santa-320.jpg",
+        "640": "previews/sized/snowy-santa-640.jpg"
+      }
+    },
+    {
+      "id": "ryo-yamada-vinyl-night-9c8c1e",
+      "title": "Ryo Yamada – Vinyl Night",
+      "author": "VeridonNetzwerk",
+      "description": "A spinning record, a setlist of your PC values and a blue silhouette poster of Ryo.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "anime",
+        "Bocchi the Rock!",
+        "Ryo Yamada",
+        "vinyl",
+        "band",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "compact"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "music"
+      ],
+      "details": {
+        "color": "blue",
+        "accent": "light blue",
+        "anime": "Bocchi the Rock!",
+        "character": "Ryo Yamada",
+        "artist": "Kessoku Band"
+      },
+      "file": "themes/ryo-yamada-vinyl-night-9c8c1e.detheme",
+      "preview": "previews/ryo-yamada-vinyl-night-9c8c1e.png",
+      "size": 361799,
+      "sha256": "3e2c45271db709b8b8b7d12d5f08790ac94c06757d661e9f45c087f5d519310a",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "9c8c1e417a545724",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/ryo-yamada-vinyl-night-9c8c1e-320.jpg",
+        "640": "previews/sized/ryo-yamada-vinyl-night-9c8c1e-640.jpg"
+      }
+    },
+    {
+      "id": "ryo-yamada-vinyl-night-9c51a0",
+      "title": "Ryo Yamada – Vinyl Night",
+      "author": "VeridonNetzwerk",
+      "description": "A spinning record, a setlist of your PC values and a blue silhouette poster of Ryo.",
+      "display": "",
+      "width": 462,
+      "height": 1920,
+      "tags": [
+        "anime",
+        "Bocchi the Rock!",
+        "Ryo Yamada",
+        "vinyl",
+        "band",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "music"
+      ],
+      "details": {
+        "color": "blue",
+        "accent": "light blue",
+        "anime": "Bocchi the Rock!",
+        "character": "Ryo Yamada",
+        "artist": "Kessoku Band"
+      },
+      "file": "themes/ryo-yamada-vinyl-night-9c51a0.detheme",
+      "preview": "previews/ryo-yamada-vinyl-night-9c51a0.png",
+      "size": 732330,
+      "sha256": "c11f45089648e0699c8a763fa2b40b7755caf493b6537b755c48598d024761da",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "9c51a04befbd60db",
+      "preview_size": [
+        462,
+        1920
+      ],
+      "sized": {
+        "320": "previews/sized/ryo-yamada-vinyl-night-9c51a0-320.jpg"
+      }
+    },
+    {
+      "id": "ryo-yamada-vinyl-night-92066b",
+      "title": "Ryo Yamada – Vinyl Night",
+      "author": "VeridonNetzwerk",
+      "description": "A spinning record, a setlist of your PC values and a blue silhouette poster of Ryo.",
+      "display": "",
+      "width": 480,
+      "height": 480,
+      "tags": [
+        "anime",
+        "Bocchi the Rock!",
+        "Ryo Yamada",
+        "vinyl",
+        "band",
+        "system monitor",
+        "clock",
+        "English",
+        "round"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "music"
+      ],
+      "details": {
+        "color": "blue",
+        "accent": "light blue",
+        "anime": "Bocchi the Rock!",
+        "character": "Ryo Yamada",
+        "artist": "Kessoku Band"
+      },
+      "file": "themes/ryo-yamada-vinyl-night-92066b.detheme",
+      "preview": "previews/ryo-yamada-vinyl-night-92066b.png",
+      "size": 224700,
+      "sha256": "f80bf9df2e52ded971ba582022ad4cca11e63765b4a819ad7035ba6514135cd6",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "92066b5ffa476432",
+      "preview_size": [
+        480,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/ryo-yamada-vinyl-night-92066b-320.jpg"
+      }
+    },
+    {
+      "id": "ryo-yamada-vinyl-night-1a372b",
+      "title": "Ryo Yamada – Vinyl Night",
+      "author": "VeridonNetzwerk",
+      "description": "A spinning record, a setlist of your PC values and a blue silhouette poster of Ryo.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Bocchi the Rock!",
+        "Ryo Yamada",
+        "vinyl",
+        "band",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "music"
+      ],
+      "details": {
+        "color": "blue",
+        "accent": "light blue",
+        "anime": "Bocchi the Rock!",
+        "character": "Ryo Yamada",
+        "artist": "Kessoku Band"
+      },
+      "file": "themes/ryo-yamada-vinyl-night-1a372b.detheme",
+      "preview": "previews/ryo-yamada-vinyl-night-1a372b.png",
+      "size": 577387,
+      "sha256": "43faaf2bddb75d806badffb7d0e3632d4901b73a22c95c90466367113706a65a",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "1a372b177346a938",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/ryo-yamada-vinyl-night-1a372b-320.jpg",
+        "640": "previews/sized/ryo-yamada-vinyl-night-1a372b-640.jpg",
+        "1280": "previews/sized/ryo-yamada-vinyl-night-1a372b-1280.jpg"
+      }
+    },
+    {
+      "id": "ryo-yamada-vinyl-night",
+      "title": "Ryo Yamada – Vinyl Night",
+      "author": "VeridonNetzwerk",
+      "description": "A spinning record, a setlist of your PC values and a blue silhouette poster of Ryo.",
+      "display": "",
+      "width": 720,
+      "height": 1280,
+      "tags": [
+        "anime",
+        "Bocchi the Rock!",
+        "Ryo Yamada",
+        "vinyl",
+        "band",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "music"
+      ],
+      "details": {
+        "color": "blue",
+        "accent": "light blue",
+        "anime": "Bocchi the Rock!",
+        "character": "Ryo Yamada",
+        "artist": "Kessoku Band"
+      },
+      "file": "themes/ryo-yamada-vinyl-night.detheme",
+      "preview": "previews/ryo-yamada-vinyl-night.png",
+      "size": 541469,
+      "sha256": "422bfafd2598c85d0de652c3a1f1e6eb133b95c51e42e57ec286ae56ca09e122",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "d14ac9465d629fc7",
+      "preview_size": [
+        720,
+        1280
+      ],
+      "sized": {
+        "320": "previews/sized/ryo-yamada-vinyl-night-320.jpg",
+        "640": "previews/sized/ryo-yamada-vinyl-night-640.jpg"
+      }
+    },
+    {
+      "id": "nazuna-santa-night-d38201",
+      "title": "Nazuna – Santa Night",
+      "author": "VeridonNetzwerk",
+      "description": "A manga page with Nazuna in a Santa hat; the values sit in speech bubbles.",
+      "display": "",
+      "width": 462,
+      "height": 1920,
+      "tags": [
+        "anime",
+        "Call of the Night",
+        "Nazuna Nanakusa",
+        "Christmas",
+        "manga",
+        "funny",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "seasonal"
+      ],
+      "details": {
+        "color": "white",
+        "accent": "red",
+        "anime": "Call of the Night",
+        "character": "Nazuna Nanakusa",
+        "occasion": "Christmas"
+      },
+      "file": "themes/nazuna-santa-night-d38201.detheme",
+      "preview": "previews/nazuna-santa-night-d38201.png",
+      "size": 602063,
+      "sha256": "e43e34a7fb1a150918923bec51b8b48e11f8515a91e49a0b3c49975b688daa75",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "d382016363a04a51",
+      "preview_size": [
+        462,
+        1920
+      ],
+      "sized": {
+        "320": "previews/sized/nazuna-santa-night-d38201-320.jpg"
+      }
+    },
+    {
+      "id": "nazuna-santa-night-d35be4",
+      "title": "Nazuna – Santa Night",
+      "author": "VeridonNetzwerk",
+      "description": "A manga page with Nazuna in a Santa hat; the values sit in speech bubbles.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "anime",
+        "Call of the Night",
+        "Nazuna Nanakusa",
+        "Christmas",
+        "manga",
+        "funny",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "compact"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "seasonal"
+      ],
+      "details": {
+        "color": "white",
+        "accent": "red",
+        "anime": "Call of the Night",
+        "character": "Nazuna Nanakusa",
+        "occasion": "Christmas"
+      },
+      "file": "themes/nazuna-santa-night-d35be4.detheme",
+      "preview": "previews/nazuna-santa-night-d35be4.png",
+      "size": 374254,
+      "sha256": "fd2cb0aa88e6ae5d362bee8a442e47f55a3ba21b2eaed21a28f6ed5da720950a",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "d35be4643a1394bd",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/nazuna-santa-night-d35be4-320.jpg",
+        "640": "previews/sized/nazuna-santa-night-d35be4-640.jpg"
+      }
+    },
+    {
+      "id": "nazuna-santa-night-1d3880",
+      "title": "Nazuna – Santa Night",
+      "author": "VeridonNetzwerk",
+      "description": "A manga page with Nazuna in a Santa hat; the values sit in speech bubbles.",
+      "display": "",
+      "width": 480,
+      "height": 480,
+      "tags": [
+        "anime",
+        "Call of the Night",
+        "Nazuna Nanakusa",
+        "Christmas",
+        "manga",
+        "funny",
+        "system monitor",
+        "clock",
+        "English",
+        "round"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "seasonal"
+      ],
+      "details": {
+        "color": "white",
+        "accent": "red",
+        "anime": "Call of the Night",
+        "character": "Nazuna Nanakusa",
+        "occasion": "Christmas"
+      },
+      "file": "themes/nazuna-santa-night-1d3880.detheme",
+      "preview": "previews/nazuna-santa-night-1d3880.png",
+      "size": 287515,
+      "sha256": "7ccd4eb4970ee3381516c8e9b05dd222c53af03e6b888160f6c04e0913ed8d52",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "1d388072229eee46",
+      "preview_size": [
+        480,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/nazuna-santa-night-1d3880-320.jpg"
+      }
+    },
+    {
+      "id": "nazuna-santa-night-07f140",
+      "title": "Nazuna – Santa Night",
+      "author": "VeridonNetzwerk",
+      "description": "A manga page with Nazuna in a Santa hat; the values sit in speech bubbles.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Call of the Night",
+        "Nazuna Nanakusa",
+        "Christmas",
+        "manga",
+        "funny",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "seasonal"
+      ],
+      "details": {
+        "color": "white",
+        "accent": "red",
+        "anime": "Call of the Night",
+        "character": "Nazuna Nanakusa",
+        "occasion": "Christmas"
+      },
+      "file": "themes/nazuna-santa-night-07f140.detheme",
+      "preview": "previews/nazuna-santa-night-07f140.png",
+      "size": 812792,
+      "sha256": "3e4f0358ce6db0d39d26438f3879fab8e086273cd3c206ab6fa23f1dcc78cf44",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "07f140a59acb3209",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/nazuna-santa-night-07f140-320.jpg",
+        "640": "previews/sized/nazuna-santa-night-07f140-640.jpg",
+        "1280": "previews/sized/nazuna-santa-night-07f140-1280.jpg"
+      }
+    },
+    {
+      "id": "nazuna-santa-night",
+      "title": "Nazuna – Santa Night",
+      "author": "VeridonNetzwerk",
+      "description": "A manga page with Nazuna in a Santa hat; the values sit in speech bubbles.",
+      "display": "",
+      "width": 720,
+      "height": 1280,
+      "tags": [
+        "anime",
+        "Call of the Night",
+        "Nazuna Nanakusa",
+        "Christmas",
+        "manga",
+        "funny",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "seasonal"
+      ],
+      "details": {
+        "color": "white",
+        "accent": "red",
+        "anime": "Call of the Night",
+        "character": "Nazuna Nanakusa",
+        "occasion": "Christmas"
+      },
+      "file": "themes/nazuna-santa-night.detheme",
+      "preview": "previews/nazuna-santa-night.png",
+      "size": 676977,
+      "sha256": "43f93304e1d0b3e55b36986dbc52818beb3ad58a7b3a655346d7c4701b3b5fa0",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "82a53477888fd192",
+      "preview_size": [
+        720,
+        1280
+      ],
+      "sized": {
+        "320": "previews/sized/nazuna-santa-night-320.jpg",
+        "640": "previews/sized/nazuna-santa-night-640.jpg"
+      }
+    },
+    {
+      "id": "marin-golden-hour-cd3bc0",
+      "title": "Marin – Golden Hour",
+      "author": "VeridonNetzwerk",
+      "description": "Sewing room with Marin; measuring tapes show the load, a pattern tag shows the time.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "My Dress-Up Darling",
+        "Marin Kitagawa",
+        "warm",
+        "sewing",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "warm brown",
+        "accent": "gold",
+        "anime": "My Dress-Up Darling",
+        "character": "Marin Kitagawa"
+      },
+      "file": "themes/marin-golden-hour-cd3bc0.detheme",
+      "preview": "previews/marin-golden-hour-cd3bc0.png",
+      "size": 515058,
+      "sha256": "fc2efaad1116784e23aa7aeadafe92b1bc618f0bc2e60a134ed97711b148ac81",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "cd3bc08d7ae6056d",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/marin-golden-hour-cd3bc0-320.jpg",
+        "640": "previews/sized/marin-golden-hour-cd3bc0-640.jpg",
+        "1280": "previews/sized/marin-golden-hour-cd3bc0-1280.jpg"
+      }
+    },
+    {
+      "id": "marin-golden-hour-60d412",
+      "title": "Marin – Golden Hour",
+      "author": "VeridonNetzwerk",
+      "description": "Sewing room with Marin; measuring tapes show the load, a pattern tag shows the time.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "anime",
+        "My Dress-Up Darling",
+        "Marin Kitagawa",
+        "warm",
+        "sewing",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "compact"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "warm brown",
+        "accent": "gold",
+        "anime": "My Dress-Up Darling",
+        "character": "Marin Kitagawa"
+      },
+      "file": "themes/marin-golden-hour-60d412.detheme",
+      "preview": "previews/marin-golden-hour-60d412.png",
+      "size": 365767,
+      "sha256": "0fdb72b2c092110667cbea9320e8bbeb0545b0c836eef2860e9cbc1a9c92b286",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "60d412e397384ee8",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/marin-golden-hour-60d412-320.jpg",
+        "640": "previews/sized/marin-golden-hour-60d412-640.jpg"
+      }
+    },
+    {
+      "id": "marin-golden-hour-60349c",
+      "title": "Marin – Golden Hour",
+      "author": "VeridonNetzwerk",
+      "description": "Sewing room with Marin; measuring tapes show the load, a pattern tag shows the time.",
+      "display": "",
+      "width": 480,
+      "height": 480,
+      "tags": [
+        "anime",
+        "My Dress-Up Darling",
+        "Marin Kitagawa",
+        "warm",
+        "sewing",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "round"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "warm brown",
+        "accent": "gold",
+        "anime": "My Dress-Up Darling",
+        "character": "Marin Kitagawa"
+      },
+      "file": "themes/marin-golden-hour-60349c.detheme",
+      "preview": "previews/marin-golden-hour-60349c.png",
+      "size": 292139,
+      "sha256": "f11a862c58ab4ecf4a4942922dba9fcea5710d0363ebbf129c1f3688d56c2557",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "60349c404958d75a",
+      "preview_size": [
+        480,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/marin-golden-hour-60349c-320.jpg"
+      }
+    },
+    {
+      "id": "marin-golden-hour-1c3b6a",
+      "title": "Marin – Golden Hour",
+      "author": "VeridonNetzwerk",
+      "description": "Sewing room with Marin; measuring tapes show the load, a pattern tag shows the time.",
+      "display": "",
+      "width": 462,
+      "height": 1920,
+      "tags": [
+        "anime",
+        "My Dress-Up Darling",
+        "Marin Kitagawa",
+        "warm",
+        "sewing",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "warm brown",
+        "accent": "gold",
+        "anime": "My Dress-Up Darling",
+        "character": "Marin Kitagawa"
+      },
+      "file": "themes/marin-golden-hour-1c3b6a.detheme",
+      "preview": "previews/marin-golden-hour-1c3b6a.png",
+      "size": 882932,
+      "sha256": "a21210e89c444e038df83f08818d41eaaf5566675b1e7673a55988c57ddbab95",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "1c3b6a1a3e490ff1",
+      "preview_size": [
+        462,
+        1920
+      ],
+      "sized": {
+        "320": "previews/sized/marin-golden-hour-1c3b6a-320.jpg"
+      }
+    },
+    {
+      "id": "marin-golden-hour",
+      "title": "Marin – Golden Hour",
+      "author": "VeridonNetzwerk",
+      "description": "Sewing room with Marin; measuring tapes show the load, a pattern tag shows the time.",
+      "display": "",
+      "width": 720,
+      "height": 1280,
+      "tags": [
+        "anime",
+        "My Dress-Up Darling",
+        "Marin Kitagawa",
+        "warm",
+        "sewing",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "warm brown",
+        "accent": "gold",
+        "anime": "My Dress-Up Darling",
+        "character": "Marin Kitagawa"
+      },
+      "file": "themes/marin-golden-hour.detheme",
+      "preview": "previews/marin-golden-hour.png",
+      "size": 705971,
+      "sha256": "a2e43b21c9388083a89e773a2922e2826fcc8db28824fc3d870e7a4aaea14d70",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "8d8680c287e8231e",
+      "preview_size": [
+        720,
+        1280
+      ],
+      "sized": {
+        "320": "previews/sized/marin-golden-hour-320.jpg",
+        "640": "previews/sized/marin-golden-hour-640.jpg"
+      }
+    },
+    {
+      "id": "gabimaru-blade-field-c4b3a1",
+      "title": "Gabimaru – Blade Field",
+      "author": "VeridonNetzwerk",
+      "description": "A misty field of swords; each blade is drawn as far as the load goes.",
+      "display": "",
+      "width": 462,
+      "height": 1920,
+      "tags": [
+        "anime",
+        "Hell's Paradise",
+        "Gabimaru",
+        "swords",
+        "dark",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "dark blue",
+        "accent": "light blue",
+        "anime": "Hell's Paradise",
+        "character": "Gabimaru"
+      },
+      "file": "themes/gabimaru-blade-field-c4b3a1.detheme",
+      "preview": "previews/gabimaru-blade-field-c4b3a1.png",
+      "size": 979927,
+      "sha256": "157d32b48634d2cec4890b491917845ca2f83c8be3e465ad3a48361fb5b39d1a",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "c4b3a1a088e2132d",
+      "preview_size": [
+        462,
+        1920
+      ],
+      "sized": {
+        "320": "previews/sized/gabimaru-blade-field-c4b3a1-320.jpg"
+      }
+    },
+    {
+      "id": "gabimaru-blade-field-7961fb",
+      "title": "Gabimaru – Blade Field",
+      "author": "VeridonNetzwerk",
+      "description": "A misty field of swords; each blade is drawn as far as the load goes.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Hell's Paradise",
+        "Gabimaru",
+        "swords",
+        "dark",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "dark blue",
+        "accent": "light blue",
+        "anime": "Hell's Paradise",
+        "character": "Gabimaru"
+      },
+      "file": "themes/gabimaru-blade-field-7961fb.detheme",
+      "preview": "previews/gabimaru-blade-field-7961fb.png",
+      "size": 539274,
+      "sha256": "faef03cacd22cfb57a555a2f80b8973a992dedb660c9711fb56af89f443dcb99",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "7961fb4f7299e505",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/gabimaru-blade-field-7961fb-320.jpg",
+        "640": "previews/sized/gabimaru-blade-field-7961fb-640.jpg",
+        "1280": "previews/sized/gabimaru-blade-field-7961fb-1280.jpg"
+      }
+    },
+    {
+      "id": "gabimaru-blade-field-4ddb33",
+      "title": "Gabimaru – Blade Field",
+      "author": "VeridonNetzwerk",
+      "description": "A misty field of swords; each blade is drawn as far as the load goes.",
+      "display": "",
+      "width": 480,
+      "height": 480,
+      "tags": [
+        "anime",
+        "Hell's Paradise",
+        "Gabimaru",
+        "swords",
+        "dark",
+        "system monitor",
+        "clock",
+        "English",
+        "round"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "dark blue",
+        "accent": "light blue",
+        "anime": "Hell's Paradise",
+        "character": "Gabimaru"
+      },
+      "file": "themes/gabimaru-blade-field-4ddb33.detheme",
+      "preview": "previews/gabimaru-blade-field-4ddb33.png",
+      "size": 272618,
+      "sha256": "0558f0f416a52da1f0dca231c76c4f65ef00917ff1de76696f2be8c6050c9f54",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "4ddb336bf1b22ebd",
+      "preview_size": [
+        480,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/gabimaru-blade-field-4ddb33-320.jpg"
+      }
+    },
+    {
+      "id": "gabimaru-blade-field-0ddd77",
+      "title": "Gabimaru – Blade Field",
+      "author": "VeridonNetzwerk",
+      "description": "A misty field of swords; each blade is drawn as far as the load goes.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "anime",
+        "Hell's Paradise",
+        "Gabimaru",
+        "swords",
+        "dark",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "compact"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "dark blue",
+        "accent": "light blue",
+        "anime": "Hell's Paradise",
+        "character": "Gabimaru"
+      },
+      "file": "themes/gabimaru-blade-field-0ddd77.detheme",
+      "preview": "previews/gabimaru-blade-field-0ddd77.png",
+      "size": 326342,
+      "sha256": "3457d1163b5e96cb71d6e9b1d2eb82877163a442127ff2fab086dd0fc9e9bf54",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "0ddd77fa8e3b55e2",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/gabimaru-blade-field-0ddd77-320.jpg",
+        "640": "previews/sized/gabimaru-blade-field-0ddd77-640.jpg"
+      }
+    },
+    {
+      "id": "eris-guild-card-f53e0d",
+      "title": "Eris – Guild Card",
+      "author": "VeridonNetzwerk",
+      "description": "An adventurer's guild card on parchment with strength, magic and stamina.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "anime",
+        "Mushoku Tensei",
+        "Eris Boreas Greyrat",
+        "fantasy",
+        "parchment",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "compact"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "slate",
+        "accent": "red",
+        "anime": "Mushoku Tensei",
+        "character": "Eris Boreas Greyrat"
+      },
+      "file": "themes/eris-guild-card-f53e0d.detheme",
+      "preview": "previews/eris-guild-card-f53e0d.png",
+      "size": 463901,
+      "sha256": "d521c4eb02527860aef034c464ee43591f935a4db97f5ea95392931233dd90ca",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "f53e0d3260b68012",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/eris-guild-card-f53e0d-320.jpg",
+        "640": "previews/sized/eris-guild-card-f53e0d-640.jpg"
+      }
+    },
+    {
+      "id": "eris-guild-card-d7e556",
+      "title": "Eris – Guild Card",
+      "author": "VeridonNetzwerk",
+      "description": "An adventurer's guild card on parchment with strength, magic and stamina.",
+      "display": "",
+      "width": 462,
+      "height": 1920,
+      "tags": [
+        "anime",
+        "Mushoku Tensei",
+        "Eris Boreas Greyrat",
+        "fantasy",
+        "parchment",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "slate",
+        "accent": "red",
+        "anime": "Mushoku Tensei",
+        "character": "Eris Boreas Greyrat"
+      },
+      "file": "themes/eris-guild-card-d7e556.detheme",
+      "preview": "previews/eris-guild-card-d7e556.png",
+      "size": 987653,
+      "sha256": "b37c2a079ac5863710f5fd03f76da45825168db0eabcd3e643d1bcb18c451520",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "d7e55679e5a3f619",
+      "preview_size": [
+        462,
+        1920
+      ],
+      "sized": {
+        "320": "previews/sized/eris-guild-card-d7e556-320.jpg"
+      }
+    },
+    {
+      "id": "eris-guild-card-a25dc1",
+      "title": "Eris – Guild Card",
+      "author": "VeridonNetzwerk",
+      "description": "An adventurer's guild card on parchment with strength, magic and stamina.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Mushoku Tensei",
+        "Eris Boreas Greyrat",
+        "fantasy",
+        "parchment",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "slate",
+        "accent": "red",
+        "anime": "Mushoku Tensei",
+        "character": "Eris Boreas Greyrat"
+      },
+      "file": "themes/eris-guild-card-a25dc1.detheme",
+      "preview": "previews/eris-guild-card-a25dc1.png",
+      "size": 1096566,
+      "sha256": "bfd7aab63a37f1f193a4ceb02bcee995bbe1a976730fca9d828e0bd6a4c5e038",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "a25dc192ab69b7df",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/eris-guild-card-a25dc1-320.jpg",
+        "640": "previews/sized/eris-guild-card-a25dc1-640.jpg",
+        "1280": "previews/sized/eris-guild-card-a25dc1-1280.jpg"
+      }
+    },
+    {
+      "id": "eris-guild-card-41918f",
+      "title": "Eris – Guild Card",
+      "author": "VeridonNetzwerk",
+      "description": "An adventurer's guild card on parchment with strength, magic and stamina.",
+      "display": "",
+      "width": 480,
+      "height": 480,
+      "tags": [
+        "anime",
+        "Mushoku Tensei",
+        "Eris Boreas Greyrat",
+        "fantasy",
+        "parchment",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "round"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "slate",
+        "accent": "red",
+        "anime": "Mushoku Tensei",
+        "character": "Eris Boreas Greyrat"
+      },
+      "file": "themes/eris-guild-card-41918f.detheme",
+      "preview": "previews/eris-guild-card-41918f.png",
+      "size": 345597,
+      "sha256": "6ad724e10b7699c814586f84bdcd2e76256eb88217bb457dd2f5f315a6c885b0",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "41918f05599ac878",
+      "preview_size": [
+        480,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/eris-guild-card-41918f-320.jpg"
+      }
+    },
+    {
+      "id": "eris-guild-card",
+      "title": "Eris – Guild Card",
+      "author": "VeridonNetzwerk",
+      "description": "An adventurer's guild card on parchment with strength, magic and stamina.",
+      "display": "",
+      "width": 720,
+      "height": 1280,
+      "tags": [
+        "anime",
+        "Mushoku Tensei",
+        "Eris Boreas Greyrat",
+        "fantasy",
+        "parchment",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "slate",
+        "accent": "red",
+        "anime": "Mushoku Tensei",
+        "character": "Eris Boreas Greyrat"
+      },
+      "file": "themes/eris-guild-card.detheme",
+      "preview": "previews/eris-guild-card.png",
+      "size": 911285,
+      "sha256": "c21d9db62c632cb6cf54b96cbb983cb84f4c13b3ea56ef48cfe4ad63eb4f3c42",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "e97fdc280c7cca00",
+      "preview_size": [
+        720,
+        1280
+      ],
+      "sized": {
+        "320": "previews/sized/eris-guild-card-320.jpg",
+        "640": "previews/sized/eris-guild-card-640.jpg"
+      }
+    },
+    {
+      "id": "bocchi-pink-panic-f8fc1e",
+      "title": "Bocchi – Pink Panic",
+      "author": "VeridonNetzwerk",
+      "description": "A pedalboard: three effect pedals whose knobs turn with CPU, GPU and RAM.",
+      "display": "",
+      "width": 462,
+      "height": 1920,
+      "tags": [
+        "anime",
+        "Bocchi the Rock!",
+        "Hitori Gotoh",
+        "pink",
+        "guitar",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "pink",
+        "anime": "Bocchi the Rock!",
+        "character": "Hitori Gotoh"
+      },
+      "file": "themes/bocchi-pink-panic-f8fc1e.detheme",
+      "preview": "previews/bocchi-pink-panic-f8fc1e.png",
+      "size": 948732,
+      "sha256": "544439de2abf22aab11ec0b997f9d1b3ad10921ce8853884b857d1806df17aee",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "f8fc1e6a912c8566",
+      "preview_size": [
+        462,
+        1920
+      ],
+      "sized": {
+        "320": "previews/sized/bocchi-pink-panic-f8fc1e-320.jpg"
+      }
+    },
+    {
+      "id": "bocchi-pink-panic-8c0409",
+      "title": "Bocchi – Pink Panic",
+      "author": "VeridonNetzwerk",
+      "description": "A pedalboard: three effect pedals whose knobs turn with CPU, GPU and RAM.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "anime",
+        "Bocchi the Rock!",
+        "Hitori Gotoh",
+        "pink",
+        "guitar",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "compact"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "pink",
+        "anime": "Bocchi the Rock!",
+        "character": "Hitori Gotoh"
+      },
+      "file": "themes/bocchi-pink-panic-8c0409.detheme",
+      "preview": "previews/bocchi-pink-panic-8c0409.png",
+      "size": 402892,
+      "sha256": "cf07d2c69f2a145106d3efea3082356ea39d40f690e9acd5974f7ed02f423d4d",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "8c0409f4c08f4ab6",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/bocchi-pink-panic-8c0409-320.jpg",
+        "640": "previews/sized/bocchi-pink-panic-8c0409-640.jpg"
+      }
+    },
+    {
+      "id": "bocchi-pink-panic-2a4db1",
+      "title": "Bocchi – Pink Panic",
+      "author": "VeridonNetzwerk",
+      "description": "A pedalboard: three effect pedals whose knobs turn with CPU, GPU and RAM.",
+      "display": "",
+      "width": 480,
+      "height": 480,
+      "tags": [
+        "anime",
+        "Bocchi the Rock!",
+        "Hitori Gotoh",
+        "pink",
+        "guitar",
+        "system monitor",
+        "clock",
+        "English",
+        "round"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "pink",
+        "anime": "Bocchi the Rock!",
+        "character": "Hitori Gotoh"
+      },
+      "file": "themes/bocchi-pink-panic-2a4db1.detheme",
+      "preview": "previews/bocchi-pink-panic-2a4db1.png",
+      "size": 363992,
+      "sha256": "f1d9722e3941dee3e05745e200abe3bb1169969798f9a723792879c32922d5cf",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "2a4db19e12515e5e",
+      "preview_size": [
+        480,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/bocchi-pink-panic-2a4db1-320.jpg"
+      }
+    },
+    {
+      "id": "bocchi-pink-panic-27ca08",
+      "title": "Bocchi – Pink Panic",
+      "author": "VeridonNetzwerk",
+      "description": "A pedalboard: three effect pedals whose knobs turn with CPU, GPU and RAM.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Bocchi the Rock!",
+        "Hitori Gotoh",
+        "pink",
+        "guitar",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "pink",
+        "anime": "Bocchi the Rock!",
+        "character": "Hitori Gotoh"
+      },
+      "file": "themes/bocchi-pink-panic-27ca08.detheme",
+      "preview": "previews/bocchi-pink-panic-27ca08.png",
+      "size": 630112,
+      "sha256": "12cd54cb2c3458fd9ea41afb7df16a3354811eaa535a8c6cf04da16182ec4d15",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "27ca086a926f8370",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/bocchi-pink-panic-27ca08-320.jpg",
+        "640": "previews/sized/bocchi-pink-panic-27ca08-640.jpg",
+        "1280": "previews/sized/bocchi-pink-panic-27ca08-1280.jpg"
+      }
+    },
+    {
+      "id": "bocchi-pink-panic",
+      "title": "Bocchi – Pink Panic",
+      "author": "VeridonNetzwerk",
+      "description": "A pedalboard: three effect pedals whose knobs turn with CPU, GPU and RAM.",
+      "display": "",
+      "width": 720,
+      "height": 1280,
+      "tags": [
+        "anime",
+        "Bocchi the Rock!",
+        "Hitori Gotoh",
+        "pink",
+        "guitar",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "pink",
+        "anime": "Bocchi the Rock!",
+        "character": "Hitori Gotoh"
+      },
+      "file": "themes/bocchi-pink-panic.detheme",
+      "preview": "previews/bocchi-pink-panic.png",
+      "size": 804727,
+      "sha256": "4510e5c174042c5e40a46004f8ebb71fbfc290f22e9cb20bb0ce5d6d43dca4b4",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "8e7ac6811affc690",
+      "preview_size": [
+        720,
+        1280
+      ],
+      "sized": {
+        "320": "previews/sized/bocchi-pink-panic-320.jpg",
+        "640": "previews/sized/bocchi-pink-panic-640.jpg"
+      }
+    },
+    {
+      "id": "86-squad-link-8036a1",
+      "title": "86 – Squad Link",
+      "author": "VeridonNetzwerk",
+      "description": "A mission screen with radar clock and call signs for CPU, GPU and RAM.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "86 Eighty-Six",
+        "Lena",
+        "military",
+        "HUD",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "navy",
+        "accent": "light blue",
+        "anime": "86: Eighty Six",
+        "character": "Lena"
+      },
+      "file": "themes/86-squad-link-8036a1.detheme",
+      "preview": "previews/86-squad-link-8036a1.png",
+      "size": 995782,
+      "sha256": "2ada1330a4031335e49fdd34221307f2bd5f01b7ac49fe9dc6831d3325d5b0f4",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "8036a1e102959bce",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/86-squad-link-8036a1-320.jpg",
+        "640": "previews/sized/86-squad-link-8036a1-640.jpg",
+        "1280": "previews/sized/86-squad-link-8036a1-1280.jpg"
+      }
+    },
+    {
+      "id": "86-squad-link-7d6237",
+      "title": "86 – Squad Link",
+      "author": "VeridonNetzwerk",
+      "description": "A mission screen with radar clock and call signs for CPU, GPU and RAM.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "anime",
+        "86 Eighty-Six",
+        "Lena",
+        "military",
+        "HUD",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "compact"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "navy",
+        "accent": "light blue",
+        "anime": "86: Eighty Six",
+        "character": "Lena"
+      },
+      "file": "themes/86-squad-link-7d6237.detheme",
+      "preview": "previews/86-squad-link-7d6237.png",
+      "size": 328307,
+      "sha256": "976fcba252235fad66baf6dcaf06426e5fece353a0d8baa5a15d621813bc0cd8",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "7d62379e06042d48",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/86-squad-link-7d6237-320.jpg",
+        "640": "previews/sized/86-squad-link-7d6237-640.jpg"
+      }
+    },
+    {
+      "id": "86-squad-link-48883d",
+      "title": "86 – Squad Link",
+      "author": "VeridonNetzwerk",
+      "description": "A mission screen with radar clock and call signs for CPU, GPU and RAM.",
+      "display": "",
+      "width": 480,
+      "height": 480,
+      "tags": [
+        "anime",
+        "86 Eighty-Six",
+        "Lena",
+        "military",
+        "HUD",
+        "system monitor",
+        "clock",
+        "English",
+        "round"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "navy",
+        "accent": "light blue",
+        "anime": "86: Eighty Six",
+        "character": "Lena"
+      },
+      "file": "themes/86-squad-link-48883d.detheme",
+      "preview": "previews/86-squad-link-48883d.png",
+      "size": 413163,
+      "sha256": "69e1e2297a6a74603c9b18a85a6337cf6b1b2f13ef6998da0d860c350944c48e",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "48883d3de0650f86",
+      "preview_size": [
+        480,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/86-squad-link-48883d-320.jpg"
+      }
+    },
+    {
+      "id": "86-squad-link-2afc38",
+      "title": "86 – Squad Link",
+      "author": "VeridonNetzwerk",
+      "description": "A mission screen with radar clock and call signs for CPU, GPU and RAM.",
+      "display": "",
+      "width": 462,
+      "height": 1920,
+      "tags": [
+        "anime",
+        "86 Eighty-Six",
+        "Lena",
+        "military",
+        "HUD",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "navy",
+        "accent": "light blue",
+        "anime": "86: Eighty Six",
+        "character": "Lena"
+      },
+      "file": "themes/86-squad-link-2afc38.detheme",
+      "preview": "previews/86-squad-link-2afc38.png",
+      "size": 672280,
+      "sha256": "ba80166ccfe2081e3895fcf1885aaa37192a1fefe576eb16b298e36e19b14cdf",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "2afc385966ab009b",
+      "preview_size": [
+        462,
+        1920
+      ],
+      "sized": {
+        "320": "previews/sized/86-squad-link-2afc38-320.jpg"
+      }
+    },
+    {
+      "id": "86-squad-link",
+      "title": "86 – Squad Link",
+      "author": "VeridonNetzwerk",
+      "description": "A mission screen with radar clock and call signs for CPU, GPU and RAM.",
+      "display": "",
+      "width": 720,
+      "height": 1280,
+      "tags": [
+        "anime",
+        "86 Eighty-Six",
+        "Lena",
+        "military",
+        "HUD",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "navy",
+        "accent": "light blue",
+        "anime": "86: Eighty Six",
+        "character": "Lena"
+      },
+      "file": "themes/86-squad-link.detheme",
+      "preview": "previews/86-squad-link.png",
+      "size": 814983,
+      "sha256": "875443c0d9c386f97e6d84a0b6093de06eed6726753fb40e9f2e22067a905c61",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "54755ca6c7b83ee3",
+      "preview_size": [
+        720,
+        1280
+      ],
+      "sized": {
+        "320": "previews/sized/86-squad-link-320.jpg",
+        "640": "previews/sized/86-squad-link-640.jpg"
+      }
+    },
+    {
       "id": "zero-two-red-line",
       "title": "Zero Two – Red Line",
       "author": "VeridonNetzwerk",
