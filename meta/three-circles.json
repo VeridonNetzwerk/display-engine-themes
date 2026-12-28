@@ -1,0 +1,33 @@
+{
+  "id": "three-circles",
+  "title": "Three Circles",
+  "author": "VeridonNetzwerk",
+  "description": "Three generous rings on soft pastel. Nothing else.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "rings",
+    "pastel",
+    "soft",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "color": "purple",
+    "accent": "pink"
+  },
+  "file": "themes/three-circles.detheme",
+  "preview": "previews/three-circles.png",
+  "size": 73843,
+  "sha256": "b22cfb8851059f5c69f5d2b15dd24ace27c82b895a83a4af326805e124033fc6",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "5faa7b90eb3e0d6c"
+}
