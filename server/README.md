@@ -163,6 +163,17 @@ erst ab `MIN_ACCOUNT_DAYS` Kontoalter (wie beim Einreichen), höchstens 300 Stim
 Konto, und nur für veröffentlichte Themes. Gespeichert wird pro Theme nur die GitHub-Konto-ID mit
 ihrer Stimme.
 
+## Displays
+
+Bei einem Display, das noch nie mit Display Engine geprüft wurde, fragt die App einmal, ob alles
+richtig aussieht (`GET /api/displays?model=…` sagt, ob noch gefragt werden soll: bis zu drei
+Antworten je Modell). Die Antwort kommt mit `POST /api/displays` ohne Konto und steht im Dashboard
+unter „Displays“ (`data/displays.json`).
+
+Gegen Unfug: Eine Antwort markiert nichts von selbst als geprüft. Je Adresse (bei IPv6 je /64)
+zählen ein Eintrag je Modell und höchstens drei Modelle; „Antworten verwerfen“ öffnet die Frage
+wieder. Ob wirklich ein Display angeschlossen war, kann der Server nicht prüfen.
+
 ## Meldungen
 
 In „Entdecken“ kann man ein Theme melden. `POST /api/reports` mit

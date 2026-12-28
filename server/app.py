@@ -20,6 +20,7 @@ Einstellungen über Umgebungsvariablen, siehe `server/README.md`.
 import base64
 import datetime
 import hashlib
+import ipaddress
 import html
 import http.client
 import io
@@ -497,6 +498,65 @@ class Reports:
         return n
 
 
+class DisplayReports:
+    """Antworten auf „Sieht auf deinem Display alles richtig aus?“ unter DATA_DIR/displays.json."""
+    # Antworten markieren nichts von selbst als geprüft; das entscheidet nur, wer das Dashboard liest.
+    ENOUGH = 3  # so viele Antworten je Modell, dann fragt die App nicht mehr
+    PER_ADDRESS = 3  # so viele Modelle darf eine Adresse melden; mehr Displays hat kaum jemand
+    LIMIT = 2000
+
+    def __init__(self, root):
+        self.path = os.path.join(root, "displays.json")
+        self.lock = threading.Lock()
+        self.items = []
+        if os.path.exists(self.path):
+            with open(self.path, encoding="utf-8") as f:
+                self.items = json.load(f)
+
+    def all(self):
+        with self.lock:
+            return list(self.items)
+
+    def ask(self, model):
+        return sum(r["model"] == model for r in self.all()) < self.ENOUGH
+
+    def add(self, item):
+        """False bei voller Liste, zweiter Antwort zum Modell oder zu vielen Modellen je Adresse."""
+        with self.lock:
+            mine = [r["model"] for r in self.items if r["ip_hash"] == item["ip_hash"]]
+            if len(self.items) >= self.LIMIT or item["model"] in mine or len(mine) >= self.PER_ADDRESS:
+                return False
+            self.items.append(item)
+            self._save()
+            return True
+
+    def drop(self, model):
+        """Antworten zu einem Modell verwerfen (Unfug); die App fragt dann wieder."""
+        with self.lock:
+            self.items = [r for r in self.items if r["model"] != model]
+            self._save()
+
+    def _save(self):
+            tmp = self.path + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                f.write(json.dumps(self.items, indent=2, ensure_ascii=False))
+            os.replace(tmp, self.path)
+
+
+def address_key(ip):
+    """Gehashte Adresse; bei IPv6 zählt das /64-Netz, sonst hätte jeder beliebig viele."""
+    if ":" in ip:
+        try:
+            ip = str(ipaddress.ip_network(ip.split("%")[0] + "/64", strict=False).network_address)
+        except ValueError:
+            pass
+    return hashlib.sha256(("de:" + ip).encode()).hexdigest()[:16]
+
+
+MODEL_ID = re.compile(r"^[a-z0-9][a-z0-9._-]{0,59}$")
+DISPLAY_FIELDS = ("vendor", "name", "family", "usb", "firmware", "framebuffer", "rotation", "app", "os")
+
+
 # Fassung der Prüfung (wie VERSION in tools/worker.py). Höher: alte Berichte gelten nicht mehr.
 AI_VERSION = 2
 
@@ -766,6 +826,7 @@ def clean_findings(raw):
 
 STORE = None
 REPORTS = None
+DISPLAYS = None
 AI_REPORTS = None
 EXTRACTS = None
 
@@ -2269,6 +2330,7 @@ def page(title, body, session=None, nav=""):
                                ("catalog", "/admin/katalog", "Katalog", "grid"),
                                ("suggest", "/admin/vorschlaege", "Vorschläge" + suggest_badge(), "check"),
                                ("reports", "/admin/meldungen", "Meldungen" + report_badge(), "flag"),
+                               ("displays", "/admin/displays", "Displays", "grid"),
                                ("terms", "/admin/begriffe", "Begriffe", "globe"))) + "</nav>"
         content = f"<main>{body}</main>"
     else:
@@ -2748,6 +2810,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.json(200, {"client_id": CFG.client_id, "max_upload": CFG.max_upload,
                                    "licenses": LICENSES, "repo": CFG.repo,
                                    "enabled": bool(CFG.client_id and CFG.bot_token)})
+        if p == "/api/displays":
+            return self.json(200, {"ask": DISPLAYS.ask(q.get("model", [""])[0])})
         if p == "/api/submissions":
             return self.api_mine()
         if p == "/api/votes":
@@ -2766,6 +2830,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.admin_list(s, q)
             if p == "/admin/vorschlaege":
                 return self.admin_suggestions(s)
+            if p == "/admin/displays":
+                return self.admin_displays(s)
             if p == "/admin/meldungen":
                 return self.admin_reports(s)
             if p == "/admin/begriffe":
@@ -2798,6 +2864,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.api_vote()
         if p == "/api/reports":
             return self.api_report()
+        if p == "/api/displays":
+            return self.api_display()
         if p == "/api/stats":
             return self.api_stats()
         if p == "/api/worker/report":
@@ -2827,6 +2895,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self.admin_report_action(s, p.rsplit("/", 1)[1], f)
             if p in ("/admin/begriffe/zuordnen", "/admin/begriffe/speichern", "/admin/begriffe/loeschen"):
                 return self.admin_terms_action(s, p.rsplit("/", 1)[1], f)
+            if p == "/admin/displays/verwerfen":
+                DISPLAYS.drop(f.get("model", ""))
+                log("Display-Antworten verworfen:", f.get("model", "")[:60], "von", s["login"])
+                return self.redirect("/admin/displays")
             if p == "/admin/antwort":
                 return self.admin_answer(s, f)
             if p == "/admin/vorschlag":
@@ -3020,6 +3092,51 @@ class Handler(BaseHTTPRequestHandler):
                 raw_url(f"previews/{tid}.png"), (CFG.public_url + "/admin/meldungen") if CFG.public_url else "",
                 0xDA373C)
         self.json(201, {"ok": True})
+
+    def api_display(self):
+        """{"model": Kennung, "ok": bool, dazu DISPLAY_FIELDS}. Ohne Anmeldung."""
+        if not REPORT_RATE.ok(self.client_ip()):
+            return self.error(429, "rate")
+        try:
+            body = json.loads(self.read_body(4096) or b"")
+            model, ok = body["model"], body["ok"]
+            fields = {k: clean(str(body.get(k, "")), 80) for k in DISPLAY_FIELDS}
+        except (ValueError, KeyError, TypeError, AttributeError):
+            return self.error(400, "bad_report")
+        if not isinstance(model, str) or not MODEL_ID.match(model) or not isinstance(ok, bool):
+            return self.error(400, "bad_report")
+        who = address_key(self.client_ip())
+        if not DISPLAYS.add({"model": model, "ok": ok, **fields, "at": now_iso(), "ip_hash": who}):
+            return self.json(200, {"ok": True, "duplicate": True})
+        log("Display:", model, "geht" if ok else "geht nicht")
+        discord(CFG.discord_reports, f"Display {'geht' if ok else 'geht NICHT'}: {fields['vendor']} {fields['name']}",
+                "", [("Modell", model, True), ("USB", fields["usb"] or "-", True), ("Version", fields["app"] or "-", True)],
+                "", (CFG.public_url + "/admin/displays") if CFG.public_url else "",
+                0x2DA44E if ok else 0xDA373C)
+        self.json(201, {"ok": True})
+
+    def admin_displays(self, s):
+        by = {}
+        for r in DISPLAYS.all():
+            by.setdefault(r["model"], []).append(r)
+        cards = ""
+        for model, rs in sorted(by.items(), key=lambda kv: max(r["at"] for r in kv[1]), reverse=True):
+            yes = sum(r["ok"] for r in rs)
+            rows = "".join(
+                f'<tr><td>{"geht" if r["ok"] else "<b>geht nicht</b>"}</td><td>{esc(r["usb"])}</td>'
+                f'<td>{esc(r["firmware"] or "-")}</td><td>{esc(r["framebuffer"])}, {esc(r["rotation"])}°</td>'
+                f'<td>{esc(r["app"])}, {esc(r["os"])}</td><td>{esc(ago(r["at"]))}</td></tr>'
+                for r in reversed(rs))
+            cards += (f'<div class="card"><h2>{esc(rs[-1]["vendor"])} {esc(rs[-1]["name"])}</h2>'
+                      f'<p class="muted">{esc(model)} · {esc(rs[-1]["family"])} · {yes}× geht, {len(rs) - yes}× geht nicht</p>'
+                      '<table><tr><th>Ergebnis</th><th>USB</th><th>Firmware</th><th>Bildspeicher</th>'
+                      f'<th>Programm</th><th>Wann</th></tr>{rows}</table>'
+                      '<form method="post" action="/admin/displays/verwerfen">'
+                      f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">'
+                      f'<input type="hidden" name="model" value="{esc(model)}">'
+                      '<button class="ghost">Antworten verwerfen</button></form></div>')
+        body = "<h1>Displays</h1>" + (cards or '<p class="muted">Noch keine Antworten.</p>')
+        self.send(200, page("Displays", body, s, "displays"))
 
     def api_submit(self):
         if not (CFG.client_id and CFG.bot_token):
@@ -3913,7 +4030,7 @@ class Server(ThreadingHTTPServer):
 
 
 def main():
-    global STORE, VOTES, REPORTS, STATS, AI_REPORTS, EXTRACTS
+    global STORE, VOTES, DISPLAYS, REPORTS, STATS, AI_REPORTS, EXTRACTS
     for stream in (sys.stdout, sys.stderr):
         try:
             stream.reconfigure(encoding="utf-8", errors="replace")
@@ -3922,6 +4039,7 @@ def main():
     STORE = Store(CFG.data)
     VOTES = Votes(CFG.data)
     REPORTS = Reports(CFG.data)
+    DISPLAYS = DisplayReports(CFG.data)
     STATS = Stats(CFG.data)
     AI_REPORTS = AiReports(CFG.data)
     EXTRACTS = Extracts(CFG.data)

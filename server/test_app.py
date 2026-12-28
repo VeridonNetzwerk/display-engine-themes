@@ -124,12 +124,34 @@ class Duplicates(unittest.TestCase):
         self.assertEqual(got, {"color": "red, black", "tags": "neon, city"})
 
 
+class Displays(unittest.TestCase):
+    def test_one_per_address_and_enough_after_three(self):
+        d = app.DisplayReports(tempfile.mkdtemp())
+        item = {"model": "x", "ok": True, "ip_hash": "a"}
+        self.assertTrue(d.add(item))
+        self.assertFalse(d.add(dict(item, ok=False)))
+        d.add(dict(item, ip_hash="b"))
+        self.assertTrue(d.ask("x"))
+        d.add(dict(item, ip_hash="c"))
+        self.assertFalse(d.ask("x"))
+        self.assertTrue(d.ask("y"))
+        # eine Adresse kann nicht jedes Modell durchmelden, Verwerfen öffnet die Frage wieder
+        for m in ("m1", "m2", "m3"):
+            self.assertTrue(d.add(dict(item, ip_hash="spam", model=m)))
+        self.assertFalse(d.add(dict(item, ip_hash="spam", model="m4")))
+        d.drop("x")
+        self.assertTrue(d.ask("x"))
+        self.assertEqual(app.address_key("2001:db8::1"), app.address_key("2001:db8::ffff"))
+        self.assertNotEqual(app.address_key("10.0.0.1"), app.address_key("10.0.0.2"))
+
+
 class Server(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         app.STORE, app.VOTES = app.Store(TMP), app.Votes(TMP)
         app.EXTRACTS = app.Extracts(TMP)
         app.AI_REPORTS = app.AiReports(TMP)
+        app.DISPLAYS = app.DisplayReports(TMP)
         app.REPORTS, app.STATS = app.Reports(TMP), app.Stats(TMP)
         app.published_entries = lambda: [dict(GOOD, id="a", preview="previews/a.png"),
                                          dict(GOOD, id="b", preview="previews/b.png")]
@@ -162,6 +184,16 @@ class Server(unittest.TestCase):
             self.assertEqual(self.go("GET", p)[0], 303)
             self.assertEqual(self.go("GET", p, Cookie="de_admin=" + "a" * 24)[0], 303, "abgelaufen")
             self.assertEqual(self.go("GET", p, Cookie="de_admin=" + "w" * 24)[0], 303, "kein Admin mehr")
+
+    def test_display_answers(self):
+        app.REPORT_RATE.hits.clear()
+        body = json.dumps({"model": "turzx-x", "ok": False, "name": "<b>", "usb": "1cbe:0092"})
+        self.assertEqual(self.go("POST", "/api/displays", body)[0], 201)
+        self.assertEqual(self.go("POST", "/api/displays", '{"model": "../x", "ok": true}')[0], 400)
+        self.assertEqual(json.loads(self.go("GET", "/api/displays?model=turzx-x")[1]), {"ask": True})
+        _, page, _ = self.go("GET", "/admin/displays", Cookie="de_admin=" + "c" * 24)
+        self.assertIn("geht nicht", page)
+        self.assertNotIn("<b></h2>", page)
 
     def test_review_mode(self):
         app.STORE.subs.clear()
