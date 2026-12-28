@@ -2,6 +2,224 @@
   "format": 1,
   "themes": [
     {
+      "id": "white-horns-da9967",
+      "title": "White Horns",
+      "author": "VeridonNetzwerk",
+      "description": "A poster where the numbers themselves are the design, next to a horned figure in white.",
+      "display": "",
+      "width": 480,
+      "height": 480,
+      "tags": [
+        "anime",
+        "minimal",
+        "typography",
+        "art",
+        "system monitor",
+        "clock",
+        "English",
+        "round"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "gray blue",
+        "accent": "teal"
+      },
+      "file": "themes/white-horns-da9967.detheme",
+      "preview": "previews/white-horns-da9967.png",
+      "size": 246490,
+      "sha256": "6d57f34bedbc386d09571c9d50cca25d2020881b4ef2d4ec39fc23002a336ce5",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "da996741763df2c1",
+      "preview_size": [
+        480,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/white-horns-da9967-320.jpg"
+      }
+    },
+    {
+      "id": "white-horns-9e55f8",
+      "title": "White Horns",
+      "author": "VeridonNetzwerk",
+      "description": "A poster where the numbers themselves are the design, next to a horned figure in white.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "minimal",
+        "typography",
+        "art",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "gray blue",
+        "accent": "teal"
+      },
+      "file": "themes/white-horns-9e55f8.detheme",
+      "preview": "previews/white-horns-9e55f8.png",
+      "size": 324929,
+      "sha256": "933a28107ed0165b0c6af0de5f9e86ecabc96c23cab17524d878625f036ca6d0",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "9e55f8b174d72377",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/white-horns-9e55f8-320.jpg",
+        "640": "previews/sized/white-horns-9e55f8-640.jpg",
+        "1280": "previews/sized/white-horns-9e55f8-1280.jpg"
+      }
+    },
+    {
+      "id": "white-horns-91b916",
+      "title": "White Horns",
+      "author": "VeridonNetzwerk",
+      "description": "A poster where the numbers themselves are the design, next to a horned figure in white.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "anime",
+        "minimal",
+        "typography",
+        "art",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "compact"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "gray blue",
+        "accent": "teal"
+      },
+      "file": "themes/white-horns-91b916.detheme",
+      "preview": "previews/white-horns-91b916.png",
+      "size": 256691,
+      "sha256": "5346deb383304cacff920310e1e576e92f7dc81910e4c87e6b50319466ccd9eb",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "91b9166d2d0c37fb",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/white-horns-91b916-320.jpg",
+        "640": "previews/sized/white-horns-91b916-640.jpg"
+      }
+    },
+    {
+      "id": "white-horns-24aa75",
+      "title": "White Horns",
+      "author": "VeridonNetzwerk",
+      "description": "A poster where the numbers themselves are the design, next to a horned figure in white.",
+      "display": "",
+      "width": 462,
+      "height": 1920,
+      "tags": [
+        "anime",
+        "minimal",
+        "typography",
+        "art",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "gray blue",
+        "accent": "teal"
+      },
+      "file": "themes/white-horns-24aa75.detheme",
+      "preview": "previews/white-horns-24aa75.png",
+      "size": 842639,
+      "sha256": "d0a9f181aa6288095e09f1d35642743fe270d589f087b8f1ff05ad0d574fb51d",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "24aa75b77feb34f8",
+      "preview_size": [
+        462,
+        1920
+      ],
+      "sized": {
+        "320": "previews/sized/white-horns-24aa75-320.jpg"
+      }
+    },
+    {
+      "id": "white-horns",
+      "title": "White Horns",
+      "author": "VeridonNetzwerk",
+      "description": "A poster where the numbers themselves are the design, next to a horned figure in white.",
+      "display": "",
+      "width": 720,
+      "height": 1280,
+      "tags": [
+        "anime",
+        "minimal",
+        "typography",
+        "art",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "gray blue",
+        "accent": "teal"
+      },
+      "file": "themes/white-horns.detheme",
+      "preview": "previews/white-horns.png",
+      "size": 487980,
+      "sha256": "305a9226b456b71aca73135b3f227109292bcdbcd07abd77ffa6e22bcf268762",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "17da91f1ff4eb94e",
+      "preview_size": [
+        720,
+        1280
+      ],
+      "sized": {
+        "320": "previews/sized/white-horns-320.jpg",
+        "640": "previews/sized/white-horns-640.jpg"
+      }
+    },
+    {
       "id": "snowy-santa-845551",
       "title": "Snowy Santa",
       "author": "VeridonNetzwerk",
@@ -1138,6 +1356,239 @@
       "sized": {
         "320": "previews/sized/gabimaru-blade-field-0ddd77-320.jpg",
         "640": "previews/sized/gabimaru-blade-field-0ddd77-640.jpg"
+      }
+    },
+    {
+      "id": "frieren-grimoire-c22c27",
+      "title": "Frieren – Grimoire",
+      "author": "VeridonNetzwerk",
+      "description": "Turning magic circles around the clock and three golden seals for the load.",
+      "display": "",
+      "width": 480,
+      "height": 480,
+      "tags": [
+        "anime",
+        "Frieren: Beyond Journey's End",
+        "Frieren",
+        "gold",
+        "magic",
+        "system monitor",
+        "clock",
+        "English",
+        "round"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "gold",
+        "anime": "Frieren: Beyond Journey's End",
+        "character": "Frieren"
+      },
+      "file": "themes/frieren-grimoire-c22c27.detheme",
+      "preview": "previews/frieren-grimoire-c22c27.png",
+      "size": 595090,
+      "sha256": "080d6a65d3b24e7c772787870bf9ff821a3e22bb5127974da799d7ba3402bba8",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "c22c27faa35a7b25",
+      "preview_size": [
+        480,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/frieren-grimoire-c22c27-320.jpg"
+      }
+    },
+    {
+      "id": "frieren-grimoire-952783",
+      "title": "Frieren – Grimoire",
+      "author": "VeridonNetzwerk",
+      "description": "Turning magic circles around the clock and three golden seals for the load.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Frieren: Beyond Journey's End",
+        "Frieren",
+        "gold",
+        "magic",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "gold",
+        "anime": "Frieren: Beyond Journey's End",
+        "character": "Frieren"
+      },
+      "file": "themes/frieren-grimoire-952783.detheme",
+      "preview": "previews/frieren-grimoire-952783.png",
+      "size": 1031019,
+      "sha256": "e61bde30e5d9fe6ae0a4e8d2b6fbb5e002e2416f37b77c4586e0b60d0714439d",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "952783d04af5a621",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/frieren-grimoire-952783-320.jpg",
+        "640": "previews/sized/frieren-grimoire-952783-640.jpg",
+        "1280": "previews/sized/frieren-grimoire-952783-1280.jpg"
+      }
+    },
+    {
+      "id": "frieren-grimoire-867d45",
+      "title": "Frieren – Grimoire",
+      "author": "VeridonNetzwerk",
+      "description": "Turning magic circles around the clock and three golden seals for the load.",
+      "display": "",
+      "width": 462,
+      "height": 1920,
+      "tags": [
+        "anime",
+        "Frieren: Beyond Journey's End",
+        "Frieren",
+        "gold",
+        "magic",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "gold",
+        "anime": "Frieren: Beyond Journey's End",
+        "character": "Frieren"
+      },
+      "file": "themes/frieren-grimoire-867d45.detheme",
+      "preview": "previews/frieren-grimoire-867d45.png",
+      "size": 1245946,
+      "sha256": "f7ff39d00774299b60f98f9522f59b801c1dde343949cc49f89fe747defee634",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "867d457085f50c38",
+      "preview_size": [
+        462,
+        1920
+      ],
+      "sized": {
+        "320": "previews/sized/frieren-grimoire-867d45-320.jpg"
+      }
+    },
+    {
+      "id": "frieren-grimoire-262f94",
+      "title": "Frieren – Grimoire",
+      "author": "VeridonNetzwerk",
+      "description": "Turning magic circles around the clock and three golden seals for the load.",
+      "display": "",
+      "width": 800,
+      "height": 480,
+      "tags": [
+        "anime",
+        "Frieren: Beyond Journey's End",
+        "Frieren",
+        "gold",
+        "magic",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "compact"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "gold",
+        "anime": "Frieren: Beyond Journey's End",
+        "character": "Frieren"
+      },
+      "file": "themes/frieren-grimoire-262f94.detheme",
+      "preview": "previews/frieren-grimoire-262f94.png",
+      "size": 679254,
+      "sha256": "4e688c281cb677d5098c57082d3f12450f537dd9930151a04e2aaecdbee96994",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "262f942247ce6cd1",
+      "preview_size": [
+        800,
+        480
+      ],
+      "sized": {
+        "320": "previews/sized/frieren-grimoire-262f94-320.jpg",
+        "640": "previews/sized/frieren-grimoire-262f94-640.jpg"
+      }
+    },
+    {
+      "id": "frieren-grimoire",
+      "title": "Frieren – Grimoire",
+      "author": "VeridonNetzwerk",
+      "description": "Turning magic circles around the clock and three golden seals for the load.",
+      "display": "",
+      "width": 720,
+      "height": 1280,
+      "tags": [
+        "anime",
+        "Frieren: Beyond Journey's End",
+        "Frieren",
+        "gold",
+        "magic",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "gold",
+        "anime": "Frieren: Beyond Journey's End",
+        "character": "Frieren"
+      },
+      "file": "themes/frieren-grimoire.detheme",
+      "preview": "previews/frieren-grimoire.png",
+      "size": 1240916,
+      "sha256": "c49c697c12189b0b89baf06dab88f48621ac0fae50db558eddd9c11774019498",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "808435f0cd837441",
+      "preview_size": [
+        720,
+        1280
+      ],
+      "sized": {
+        "320": "previews/sized/frieren-grimoire-320.jpg",
+        "640": "previews/sized/frieren-grimoire-640.jpg"
       }
     },
     {
