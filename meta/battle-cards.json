@@ -1,0 +1,33 @@
+{
+  "id": "battle-cards",
+  "title": "Battle Cards",
+  "author": "VeridonNetzwerk",
+  "description": "Trading cards for your processor, graphics card and memory.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "cards",
+    "tcg",
+    "holo",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "gaming",
+  "categories": [
+    "gaming"
+  ],
+  "details": {
+    "color": "purple",
+    "accent": "gold"
+  },
+  "file": "themes/battle-cards.detheme",
+  "preview": "previews/battle-cards.png",
+  "size": 270543,
+  "sha256": "48c1a8921f19e73455104838eb10d28a0796c69916225cc949aa275692300135",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "7a8e584d6015189b"
+}
