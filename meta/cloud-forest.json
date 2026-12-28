@@ -1,0 +1,37 @@
+{
+  "id": "cloud-forest",
+  "title": "Cloud Forest",
+  "author": "VeridonNetzwerk",
+  "description": "Fog drifting over a mountain forest, type set like a travel poster. Photo: www.Pixel.la Free Stock Photos, CC0.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "mountains",
+    "fog",
+    "forest",
+    "photo",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "nature"
+  ],
+  "details": {
+    "color": "green",
+    "accent": "white"
+  },
+  "file": "themes/cloud-forest.detheme",
+  "preview": "previews/cloud-forest.png",
+  "size": 1218855,
+  "sha256": "b15f7753630e13cdd4997b362d99d897f6c3f0c997b99a76b56a95779594178c",
+  "license": "CC-BY-4.0",
+  "ported_from": "Photo (CC0), own theme layout",
+  "original_author": "www.Pixel.la Free Stock Photos",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "8f7435aabe1c1465"
+}
