@@ -1,0 +1,33 @@
+{
+  "id": "cinema-marquee",
+  "title": "Cinema Marquee",
+  "author": "VeridonNetzwerk",
+  "description": "A glowing theatre front with blinking bulbs announcing tonight's numbers.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "marquee",
+    "theatre",
+    "bulbs",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "film",
+  "categories": [
+    "film"
+  ],
+  "details": {
+    "color": "red",
+    "accent": "gold"
+  },
+  "file": "themes/cinema-marquee.detheme",
+  "preview": "previews/cinema-marquee.png",
+  "size": 390550,
+  "sha256": "9175517edd6a86e700ae7443b62495374d6b7c9c6f44ed0fdca124b8b46d9716",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "f042ca24df6779a2"
+}
