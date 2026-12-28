@@ -1,0 +1,34 @@
+{
+  "id": "dot-matrix",
+  "title": "Dot Matrix",
+  "author": "VeridonNetzwerk",
+  "description": "Your load drawn as rows of dots, like an old scoreboard.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "dots",
+    "grid",
+    "amber",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "monitor",
+  "categories": [
+    "monitor",
+    "minimal"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "orange"
+  },
+  "file": "themes/dot-matrix.detheme",
+  "preview": "previews/dot-matrix.png",
+  "size": 113013,
+  "sha256": "bfbce1b892e4bf894f999dd01de32bd96f10aed66c52eefc46849b81321e3bed",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "4f4859906be0943c"
+}
