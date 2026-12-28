@@ -1,0 +1,42 @@
+{
+  "id": "nazuna-santa-night",
+  "title": "Nazuna – Santa Night",
+  "author": "VeridonNetzwerk",
+  "description": "A manga page with Nazuna in a Santa hat; the values sit in speech bubbles.",
+  "display": "",
+  "width": 720,
+  "height": 1280,
+  "tags": [
+    "anime",
+    "Call of the Night",
+    "Nazuna Nanakusa",
+    "Christmas",
+    "manga",
+    "funny",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "portrait"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "seasonal"
+  ],
+  "details": {
+    "color": "white",
+    "accent": "red",
+    "anime": "Call of the Night",
+    "character": "Nazuna Nanakusa",
+    "occasion": "Christmas"
+  },
+  "file": "themes/nazuna-santa-night.detheme",
+  "preview": "previews/nazuna-santa-night.png",
+  "size": 676977,
+  "sha256": "43f93304e1d0b3e55b36986dbc52818beb3ad58a7b3a655346d7c4701b3b5fa0",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "82a53477888fd192"
+}
