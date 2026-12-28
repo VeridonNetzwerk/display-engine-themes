@@ -477,6 +477,91 @@
       }
     },
     {
+      "id": "tree-rings",
+      "title": "Tree Rings",
+      "author": "VeridonNetzwerk",
+      "description": "A sawn trunk where every growth ring is a sensor.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "wood",
+        "rings",
+        "organic",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "nature"
+      ],
+      "details": {
+        "color": "brown",
+        "accent": "green"
+      },
+      "file": "themes/tree-rings.detheme",
+      "preview": "previews/tree-rings.png",
+      "size": 1240993,
+      "sha256": "d3a4e40ebdae6e3845dda4e85d35595402f705b9447db2a221f4ebeb30745dac",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "afceb6e09c2a902b",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/tree-rings-320.jpg",
+        "640": "previews/sized/tree-rings-640.jpg",
+        "1280": "previews/sized/tree-rings-1280.jpg"
+      }
+    },
+    {
+      "id": "three-circles",
+      "title": "Three Circles",
+      "author": "VeridonNetzwerk",
+      "description": "Three generous rings on soft pastel. Nothing else.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "rings",
+        "pastel",
+        "soft",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "color": "purple",
+        "accent": "pink"
+      },
+      "file": "themes/three-circles.detheme",
+      "preview": "previews/three-circles.png",
+      "size": 73843,
+      "sha256": "b22cfb8851059f5c69f5d2b15dd24ace27c82b895a83a4af326805e124033fc6",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "5faa7b90eb3e0d6c",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/three-circles-320.jpg",
+        "640": "previews/sized/three-circles-640.jpg",
+        "1280": "previews/sized/three-circles-1280.jpg"
+      }
+    },
+    {
       "id": "thermal-lab",
       "title": "Thermal Lab",
       "author": "VeridonNetzwerk",
@@ -1162,6 +1247,49 @@
       }
     },
     {
+      "id": "rain-window",
+      "title": "Rain Window",
+      "author": "VeridonNetzwerk",
+      "description": "Raindrops running down a window with blurred city lights behind.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "rain",
+        "cozy",
+        "video",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "nature"
+      ],
+      "details": {
+        "color": "dark blue",
+        "accent": "orange"
+      },
+      "file": "themes/rain-window.detheme",
+      "preview": "previews/rain-window.png",
+      "size": 1080369,
+      "sha256": "59eeffb3a858e63b18c398c98d75c5947771f2033a5f164ef263e6bc06cc9730",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "5494137d5847db70",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/rain-window-320.jpg",
+        "640": "previews/sized/rain-window-640.jpg",
+        "1280": "previews/sized/rain-window-1280.jpg"
+      }
+    },
+    {
       "id": "radio-dial",
       "title": "Radio Dial",
       "author": "VeridonNetzwerk",
@@ -1244,6 +1372,91 @@
         "320": "previews/sized/rack-blades-320.jpg",
         "640": "previews/sized/rack-blades-640.jpg",
         "1280": "previews/sized/rack-blades-1280.jpg"
+      }
+    },
+    {
+      "id": "pocket-calculator",
+      "title": "Pocket Calculator",
+      "author": "VeridonNetzwerk",
+      "description": "Readouts on a tidy industrial-design calculator face.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "calculator",
+        "industrial",
+        "buttons",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "color": "white",
+        "accent": "orange"
+      },
+      "file": "themes/pocket-calculator.detheme",
+      "preview": "previews/pocket-calculator.png",
+      "size": 262266,
+      "sha256": "d1ad61557fa7f035e1ce716eda7d1c74c3ddba36d8376ccfdcd28b0b251fe367",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "f13681ee29821579",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/pocket-calculator-320.jpg",
+        "640": "previews/sized/pocket-calculator-640.jpg",
+        "1280": "previews/sized/pocket-calculator-1280.jpg"
+      }
+    },
+    {
+      "id": "plain-prompt",
+      "title": "Plain Prompt",
+      "author": "VeridonNetzwerk",
+      "description": "Your system as the output of a single shell command.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "terminal",
+        "shell",
+        "text",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "monitor",
+      "categories": [
+        "monitor",
+        "minimal"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "green"
+      },
+      "file": "themes/plain-prompt.detheme",
+      "preview": "previews/plain-prompt.png",
+      "size": 128638,
+      "sha256": "682cfc225538db2f7ec22ed224a95135fc755feae21900e60857b4fe0b29d4ba",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "e8268f1b9fbf927f",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/plain-prompt-320.jpg",
+        "640": "previews/sized/plain-prompt-640.jpg",
+        "1280": "previews/sized/plain-prompt-1280.jpg"
       }
     },
     {
@@ -1372,6 +1585,48 @@
         "320": "previews/sized/opening-credits-320.jpg",
         "640": "previews/sized/opening-credits-640.jpg",
         "1280": "previews/sized/opening-credits-1280.jpg"
+      }
+    },
+    {
+      "id": "one-line",
+      "title": "One Line",
+      "author": "VeridonNetzwerk",
+      "description": "A single horizon line. Time above, three numbers below.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "minimal",
+        "line",
+        "black",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "white"
+      },
+      "file": "themes/one-line.detheme",
+      "preview": "previews/one-line.png",
+      "size": 22192,
+      "sha256": "20a3b9efe859a660f663bf68f202f72e6f193e8613bea1be6d1120a291bc3b26",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "f722161e115c6c56",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/one-line-320.jpg",
+        "640": "previews/sized/one-line-640.jpg",
+        "1280": "previews/sized/one-line-1280.jpg"
       }
     },
     {
@@ -2071,6 +2326,48 @@
       }
     },
     {
+      "id": "giant-clock",
+      "title": "Giant Clock",
+      "author": "VeridonNetzwerk",
+      "description": "Time as large as the display; your load sits quietly in the colon's shadow.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "typography",
+        "clock",
+        "bold",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "color": "orange",
+        "accent": "black"
+      },
+      "file": "themes/giant-clock.detheme",
+      "preview": "previews/giant-clock.png",
+      "size": 37456,
+      "sha256": "172c107833050337f909fa6e6cae669413bd6b603e54c254d5bfe574ec236449",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "656e1c676b0658a4",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/giant-clock-320.jpg",
+        "640": "previews/sized/giant-clock-640.jpg",
+        "1280": "previews/sized/giant-clock-1280.jpg"
+      }
+    },
+    {
       "id": "gabimaru-blade-field-c4b3a1",
       "title": "Gabimaru – Blade Field",
       "author": "VeridonNetzwerk",
@@ -2490,6 +2787,48 @@
       }
     },
     {
+      "id": "firefly-grove",
+      "title": "Firefly Grove",
+      "author": "VeridonNetzwerk",
+      "description": "Fireflies blinking between old trees at dusk.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "fireflies",
+        "forest",
+        "video",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "nature",
+      "categories": [
+        "nature"
+      ],
+      "details": {
+        "color": "green",
+        "accent": "gold"
+      },
+      "file": "themes/firefly-grove.detheme",
+      "preview": "previews/firefly-grove.png",
+      "size": 378001,
+      "sha256": "9717f4702ff8f88c4a214fc6f8d543bf8ff9f5a207ce36a0f4fe1bb311c0c185",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "37f3b95db0203216",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/firefly-grove-320.jpg",
+        "640": "previews/sized/firefly-grove-640.jpg",
+        "1280": "previews/sized/firefly-grove-1280.jpg"
+      }
+    },
+    {
       "id": "film-strip",
       "title": "Film Strip",
       "author": "VeridonNetzwerk",
@@ -2810,6 +3149,48 @@
       }
     },
     {
+      "id": "enso",
+      "title": "Enso",
+      "author": "VeridonNetzwerk",
+      "description": "A brushed zen circle that traces your processor's effort.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "zen",
+        "ink",
+        "japanese",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "color": "beige",
+        "accent": "black"
+      },
+      "file": "themes/enso.detheme",
+      "preview": "previews/enso.png",
+      "size": 1319196,
+      "sha256": "8d994d8ef868bf4064e7c28bec4e2d80dd782802fff3b6b8d2998c2b3f833cfc",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "638242199ea1bb29",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/enso-320.jpg",
+        "640": "previews/sized/enso-640.jpg",
+        "1280": "previews/sized/enso-1280.jpg"
+      }
+    },
+    {
       "id": "element-table",
       "title": "Element Table",
       "author": "VeridonNetzwerk",
@@ -2850,6 +3231,48 @@
         "320": "previews/sized/element-table-320.jpg",
         "640": "previews/sized/element-table-640.jpg",
         "1280": "previews/sized/element-table-1280.jpg"
+      }
+    },
+    {
+      "id": "e-paper",
+      "title": "E-Paper",
+      "author": "VeridonNetzwerk",
+      "description": "Calm black on grey, like an electronic ink reader.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "eink",
+        "paper",
+        "monochrome",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "color": "gray",
+        "accent": "black"
+      },
+      "file": "themes/e-paper.detheme",
+      "preview": "previews/e-paper.png",
+      "size": 1270641,
+      "sha256": "ed7d8b817e1292711c73030bd5a1b136268c078f695e69a46874cbcd08c26d36",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "bf4e61337f01ae48",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/e-paper-320.jpg",
+        "640": "previews/sized/e-paper-640.jpg",
+        "1280": "previews/sized/e-paper-1280.jpg"
       }
     },
     {
@@ -2938,6 +3361,49 @@
       }
     },
     {
+      "id": "dot-matrix",
+      "title": "Dot Matrix",
+      "author": "VeridonNetzwerk",
+      "description": "Your load drawn as rows of dots, like an old scoreboard.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "dots",
+        "grid",
+        "amber",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "monitor",
+      "categories": [
+        "monitor",
+        "minimal"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "orange"
+      },
+      "file": "themes/dot-matrix.detheme",
+      "preview": "previews/dot-matrix.png",
+      "size": 113013,
+      "sha256": "bfbce1b892e4bf894f999dd01de32bd96f10aed66c52eefc46849b81321e3bed",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "4f4859906be0943c",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/dot-matrix-320.jpg",
+        "640": "previews/sized/dot-matrix-640.jpg",
+        "1280": "previews/sized/dot-matrix-1280.jpg"
+      }
+    },
+    {
       "id": "departure-board",
       "title": "Departure Board",
       "author": "VeridonNetzwerk",
@@ -2978,6 +3444,48 @@
         "320": "previews/sized/departure-board-320.jpg",
         "640": "previews/sized/departure-board-640.jpg",
         "1280": "previews/sized/departure-board-1280.jpg"
+      }
+    },
+    {
+      "id": "day-ribbon",
+      "title": "Day Ribbon",
+      "author": "VeridonNetzwerk",
+      "description": "Huge weekday, date and a ribbon for each sensor.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "calendar",
+        "ribbon",
+        "teal",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal"
+      ],
+      "details": {
+        "color": "green",
+        "accent": "white"
+      },
+      "file": "themes/day-ribbon.detheme",
+      "preview": "previews/day-ribbon.png",
+      "size": 51428,
+      "sha256": "138b1a86de607f8d557e16b5a75a542a2a03a9453c2b1af56a07dc158d336a4c",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "4b184b1d401e7998",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/day-ribbon-320.jpg",
+        "640": "previews/sized/day-ribbon-640.jpg",
+        "1280": "previews/sized/day-ribbon-1280.jpg"
       }
     },
     {
@@ -3380,6 +3888,49 @@
         "320": "previews/sized/block-stack-320.jpg",
         "640": "previews/sized/block-stack-640.jpg",
         "1280": "previews/sized/block-stack-1280.jpg"
+      }
+    },
+    {
+      "id": "bauhaus-study",
+      "title": "Bauhaus Study",
+      "author": "VeridonNetzwerk",
+      "description": "Circle, square and triangle in primary colours, each holding a value.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "bauhaus",
+        "geometric",
+        "primary",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "minimal",
+      "categories": [
+        "minimal",
+        "abstract"
+      ],
+      "details": {
+        "color": "beige",
+        "accent": "red"
+      },
+      "file": "themes/bauhaus-study.detheme",
+      "preview": "previews/bauhaus-study.png",
+      "size": 116121,
+      "sha256": "0a1b1986c020c789ce4a0f06902616d8c88a205e62ed51be7b9b4ccf553f81c4",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "50fcfe915c54e83a",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/bauhaus-study-320.jpg",
+        "640": "previews/sized/bauhaus-study-640.jpg",
+        "1280": "previews/sized/bauhaus-study-1280.jpg"
       }
     },
     {
