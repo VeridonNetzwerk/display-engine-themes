@@ -2533,6 +2533,49 @@
       }
     },
     {
+      "id": "falling-leaves",
+      "title": "Falling Leaves",
+      "author": "VeridonNetzwerk",
+      "description": "Autumn leaves tumbling down over layered amber hills.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "autumn",
+        "leaves",
+        "video",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "seasonal",
+      "categories": [
+        "seasonal",
+        "nature"
+      ],
+      "details": {
+        "color": "orange",
+        "accent": "brown"
+      },
+      "file": "themes/falling-leaves.detheme",
+      "preview": "previews/falling-leaves.png",
+      "size": 653434,
+      "sha256": "9086ca000637ac7916e5cb32f54868398a44f53fa888cd2941a92a51fa77862c",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "27e951ddb2fb73e7",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/falling-leaves-320.jpg",
+        "640": "previews/sized/falling-leaves-640.jpg",
+        "1280": "previews/sized/falling-leaves-1280.jpg"
+      }
+    },
+    {
       "id": "eris-guild-card-f53e0d",
       "title": "Eris – Guild Card",
       "author": "VeridonNetzwerk",
