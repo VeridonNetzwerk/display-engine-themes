@@ -1,0 +1,33 @@
+{
+  "id": "mondrian-meter",
+  "title": "Mondrian Meter",
+  "author": "VeridonNetzwerk",
+  "description": "A composition of black lines and primary fields that fill with load.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "mondrian",
+    "modern art",
+    "primary",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "abstract",
+  "categories": [
+    "abstract"
+  ],
+  "details": {
+    "color": "white",
+    "accent": "blue"
+  },
+  "file": "themes/mondrian-meter.detheme",
+  "preview": "previews/mondrian-meter.png",
+  "size": 34657,
+  "sha256": "493507afd910b2a43aa1a50acdad09ba9353e246cb4d644906ccf2071849e9e0",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "7f91349ad7623f5e"
+}
