@@ -1,0 +1,38 @@
+{
+  "id": "gabimaru-hell-s-fire",
+  "title": "Gabimaru – Hell's Fire",
+  "author": "VeridonNetzwerk",
+  "description": "Gabimaru in fire; three flames burn higher with the load.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "Hell's Paradise",
+    "Gabimaru",
+    "fire",
+    "painterly",
+    "system monitor",
+    "clock",
+    "English",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "Hell's Paradise",
+    "character": "Gabimaru",
+    "color": "cream",
+    "accent": "red"
+  },
+  "file": "themes/gabimaru-hell-s-fire.detheme",
+  "preview": "previews/gabimaru-hell-s-fire.png",
+  "size": 440829,
+  "sha256": "b399a7389d196eff234904ee7bbab4913f6afc4d42cbf18dceb020859ffdfd45",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "878f1dbe91522a55"
+}
