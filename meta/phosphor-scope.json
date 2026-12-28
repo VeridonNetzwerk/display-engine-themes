@@ -1,0 +1,33 @@
+{
+  "id": "phosphor-scope",
+  "title": "Phosphor Scope",
+  "author": "VeridonNetzwerk",
+  "description": "Two-channel oscilloscope with green phosphor traces for CPU and GPU load.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "oscilloscope",
+    "green",
+    "lab",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "monitor",
+  "categories": [
+    "monitor"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "green"
+  },
+  "file": "themes/phosphor-scope.detheme",
+  "preview": "previews/phosphor-scope.png",
+  "size": 73737,
+  "sha256": "d1cb5cc742cb910b3c80398732866012acd3373ca22e16f77c59d76c9237382b",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "b78a6fd37d73855a"
+}
