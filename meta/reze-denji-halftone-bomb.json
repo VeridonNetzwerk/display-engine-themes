@@ -1,0 +1,40 @@
+{
+  "id": "reze-denji-halftone-bomb",
+  "title": "Reze & Denji – Halftone Bomb",
+  "author": "VeridonNetzwerk",
+  "description": "A comic panel on halftone dots with bombs that fill up with the load.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "Chainsaw Man",
+    "Reze",
+    "manga",
+    "halftone",
+    "bomb",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "Chainsaw Man",
+    "character": "Reze, Denji",
+    "color": "cream",
+    "accent": "red"
+  },
+  "file": "themes/reze-denji-halftone-bomb.detheme",
+  "preview": "previews/reze-denji-halftone-bomb.png",
+  "size": 1196053,
+  "sha256": "733acea48fcb40ec3205007302911072400f86ee9c1ee9693b3fd898134df52e",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "0944d60dd363ac9a"
+}
