@@ -1,0 +1,33 @@
+{
+  "id": "holo-globe",
+  "title": "Holo Globe",
+  "author": "VeridonNetzwerk",
+  "description": "A rotating wireframe planet with orbiting telemetry.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "hologram",
+    "globe",
+    "video",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "scifi",
+  "categories": [
+    "scifi"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "cyan"
+  },
+  "file": "themes/holo-globe.detheme",
+  "preview": "previews/holo-globe.png",
+  "size": 717305,
+  "sha256": "a7dbb876d6dd49aa415e5fd77fe40b8173ede9eee83f217131b635db554dde73",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "5e89fab357775a6c"
+}
