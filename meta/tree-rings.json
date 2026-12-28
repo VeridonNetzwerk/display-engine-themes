@@ -1,0 +1,34 @@
+{
+  "id": "tree-rings",
+  "title": "Tree Rings",
+  "author": "VeridonNetzwerk",
+  "description": "A sawn trunk where every growth ring is a sensor.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "wood",
+    "rings",
+    "organic",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "nature"
+  ],
+  "details": {
+    "color": "brown",
+    "accent": "green"
+  },
+  "file": "themes/tree-rings.detheme",
+  "preview": "previews/tree-rings.png",
+  "size": 1240993,
+  "sha256": "d3a4e40ebdae6e3845dda4e85d35595402f705b9447db2a221f4ebeb30745dac",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "afceb6e09c2a902b"
+}
