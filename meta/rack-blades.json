@@ -1,0 +1,33 @@
+{
+  "id": "rack-blades",
+  "title": "Rack Blades",
+  "author": "VeridonNetzwerk",
+  "description": "A server rack: each blade is one part of your PC with LEDs and throughput.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "server",
+    "rack",
+    "leds",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "monitor",
+  "categories": [
+    "monitor"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "cyan"
+  },
+  "file": "themes/rack-blades.detheme",
+  "preview": "previews/rack-blades.png",
+  "size": 108986,
+  "sha256": "8cbfac8110a8254b5941f2d76f0b691d7b9f89a6860da60590afa53234032577",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "bce03759e2a86927"
+}
