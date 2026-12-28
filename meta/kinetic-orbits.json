@@ -1,0 +1,33 @@
+{
+  "id": "kinetic-orbits",
+  "title": "Kinetic Orbits",
+  "author": "VeridonNetzwerk",
+  "description": "A kinetic sculpture of spinning arcs around each value.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "kinetic",
+    "arcs",
+    "spin",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "abstract",
+  "categories": [
+    "abstract"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "colorful"
+  },
+  "file": "themes/kinetic-orbits.detheme",
+  "preview": "previews/kinetic-orbits.png",
+  "size": 316834,
+  "sha256": "0f78e1814e742f9142ee585f239ee158d20c91504e647d7a74cb82cfff779e85",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "9be8d7d8fdd6381b"
+}
