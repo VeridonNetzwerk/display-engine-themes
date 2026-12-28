@@ -1,0 +1,36 @@
+{
+  "id": "castle-at-dusk",
+  "title": "Castle at Dusk",
+  "author": "VeridonNetzwerk",
+  "description": "A castle town silhouette under a pink and violet sky, styled like a quest screen. Photo: Gary Campbell-Hall, CC BY 2.0.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "castle",
+    "dusk",
+    "fantasy",
+    "photo",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "film",
+  "categories": [
+    "film"
+  ],
+  "details": {
+    "color": "purple",
+    "accent": "pink"
+  },
+  "file": "themes/castle-at-dusk.detheme",
+  "preview": "previews/castle-at-dusk.png",
+  "size": 1640664,
+  "sha256": "8df68d27d12867cbcaec76a8d2e0d0a74de15adbf49023c8686009c86f0e07e6",
+  "license": "CC-BY-4.0",
+  "ported_from": "Photo (CC BY 2.0), own theme layout",
+  "original_author": "Gary Campbell-Hall",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "a74af0ccc597b13a"
+}
