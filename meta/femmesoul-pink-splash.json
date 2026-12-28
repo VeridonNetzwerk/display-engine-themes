@@ -1,0 +1,40 @@
+{
+  "id": "femmesoul-pink-splash",
+  "title": "FemmeSoul – Pink Splash",
+  "author": "VeridonNetzwerk",
+  "description": "She points at three drops that fill with your PC load.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "FemmeSoul",
+    "splash",
+    "pink",
+    "horns",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "gaming",
+  "categories": [
+    "gaming",
+    "anime"
+  ],
+  "details": {
+    "game": "PUKEY GODDESS SHOT TRICK",
+    "character": "Femme Soule",
+    "color": "gray",
+    "accent": "pink"
+  },
+  "file": "themes/femmesoul-pink-splash.detheme",
+  "preview": "previews/femmesoul-pink-splash.png",
+  "size": 1153305,
+  "sha256": "7f60faeabca848fd10e22d6123653797507cafdd1309ee358e1cc7ca4355fb43",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "7b5a3711321384b9"
+}
