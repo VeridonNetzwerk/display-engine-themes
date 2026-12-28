@@ -1,0 +1,34 @@
+{
+  "id": "radio-dial",
+  "title": "Radio Dial",
+  "author": "VeridonNetzwerk",
+  "description": "An old radio with a glowing tuning scale and a moving needle.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "radio",
+    "vintage",
+    "dial",
+    "system monitor",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "music",
+  "categories": [
+    "music"
+  ],
+  "details": {
+    "color": "brown",
+    "accent": "orange"
+  },
+  "file": "themes/radio-dial.detheme",
+  "preview": "previews/radio-dial.png",
+  "size": 1257537,
+  "sha256": "3fcc9a87165af13629c4dd7df65aca03a7d91fc6f8e87c5f7f164b24b816297d",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "84978bd5b20f159c"
+}
