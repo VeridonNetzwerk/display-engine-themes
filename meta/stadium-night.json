@@ -1,0 +1,37 @@
+{
+  "id": "stadium-night",
+  "title": "Stadium Night",
+  "author": "VeridonNetzwerk",
+  "description": "A stadium concert in full light, with the current song across the stage. Photo: Shixart1985, CC BY 2.0.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "concert",
+    "stage",
+    "lights",
+    "photo",
+    "system monitor",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "music",
+  "categories": [
+    "music"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "cyan"
+  },
+  "file": "themes/stadium-night.detheme",
+  "preview": "previews/stadium-night.png",
+  "size": 1817236,
+  "sha256": "dfb57a6a5bce08124fab5d9565f4d9f75cd600146f86676736ec3ce09dc769c0",
+  "license": "CC-BY-4.0",
+  "ported_from": "Photo (CC BY 2.0), own theme layout",
+  "original_author": "Shixart1985",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "c1a3395364969161"
+}
