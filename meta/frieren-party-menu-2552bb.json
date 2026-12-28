@@ -1,0 +1,39 @@
+{
+  "id": "frieren-party-menu-2552bb",
+  "title": "Frieren – Party Menu",
+  "author": "VeridonNetzwerk",
+  "description": "An RPG party menu: CPU, GPU and RAM as health bars for the hero party.",
+  "display": "",
+  "width": 462,
+  "height": 1920,
+  "tags": [
+    "anime",
+    "Frieren: Beyond Journey's End",
+    "Frieren",
+    "RPG",
+    "pixel menu",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "portrait"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "Frieren: Beyond Journey's End",
+    "character": "Frieren, Himmel, Heiter, Eisen",
+    "color": "purple",
+    "accent": "gold"
+  },
+  "file": "themes/frieren-party-menu-2552bb.detheme",
+  "preview": "previews/frieren-party-menu-2552bb.png",
+  "size": 379547,
+  "sha256": "2cb2f86cc6deea03abbbb10be15861aa4e59ad66c3dad6e54f48e376aa2317d9",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "2552bb8b4732f013"
+}
