@@ -1,0 +1,34 @@
+{
+  "id": "vinyl-lounge",
+  "title": "Vinyl Lounge",
+  "author": "VeridonNetzwerk",
+  "description": "A record turning on a walnut player, the cover on its label.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "vinyl",
+    "turntable",
+    "wood",
+    "system monitor",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "music",
+  "categories": [
+    "music"
+  ],
+  "details": {
+    "color": "brown",
+    "accent": "gold"
+  },
+  "file": "themes/vinyl-lounge.detheme",
+  "preview": "previews/vinyl-lounge.png",
+  "size": 1156022,
+  "sha256": "97b52bf0a84a434ae5ba603c4763598d0c6adb04b3b875e494a3619572ecac9a",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "026e71d1db8e6b25"
+}
