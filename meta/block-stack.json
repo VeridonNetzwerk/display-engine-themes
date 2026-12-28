@@ -1,0 +1,35 @@
+{
+  "id": "block-stack",
+  "title": "Block Stack",
+  "author": "VeridonNetzwerk",
+  "description": "Falling-block wells that fill up with your sensors.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "puzzle",
+    "blocks",
+    "arcade",
+    "system monitor",
+    "English",
+    "landscape",
+    "tetris"
+  ],
+  "category": "gaming",
+  "categories": [
+    "gaming",
+    "abstract"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "colorful"
+  },
+  "file": "themes/block-stack.detheme",
+  "preview": "previews/block-stack.png",
+  "size": 130293,
+  "sha256": "2bba663e795cc636e508f756ec02781c13d8165fb2aa50536cfb5600a11b20d3",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "007d56f10b84d1e4"
+}
