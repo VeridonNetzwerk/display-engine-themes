@@ -1,0 +1,34 @@
+{
+  "id": "vhs-pause",
+  "title": "VHS Pause",
+  "author": "VeridonNetzwerk",
+  "description": "A paused video tape with rolling tracking noise and on-screen text.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "vhs",
+    "retro",
+    "video",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "film",
+  "categories": [
+    "film",
+    "music"
+  ],
+  "details": {
+    "color": "blue",
+    "accent": "white"
+  },
+  "file": "themes/vhs-pause.detheme",
+  "preview": "previews/vhs-pause.png",
+  "size": 3456136,
+  "sha256": "54c9be73cd6da2ee06d5197b9c663b6a7fb81a6db3f7dd582fb80b94284a98f0",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "8e045878f4edc2dc"
+}
