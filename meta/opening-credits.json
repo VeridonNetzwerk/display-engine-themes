@@ -1,0 +1,34 @@
+{
+  "id": "opening-credits",
+  "title": "Opening Credits",
+  "author": "VeridonNetzwerk",
+  "description": "Elegant title sequence where every component gets a credit.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "credits",
+    "serif",
+    "cinematic",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "film",
+  "categories": [
+    "film",
+    "minimal"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "gold"
+  },
+  "file": "themes/opening-credits.detheme",
+  "preview": "previews/opening-credits.png",
+  "size": 176168,
+  "sha256": "7ef781d74d3658c301902abc52cdd2f6335a93060f2ea0b5ce8f540c108e4061",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "075fec9cadf3cdcd"
+}
