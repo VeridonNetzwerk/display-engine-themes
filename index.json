@@ -220,6 +220,49 @@
       }
     },
     {
+      "id": "warp-drive",
+      "title": "Warp Drive",
+      "author": "VeridonNetzwerk",
+      "description": "A looping hyperspace tunnel behind a minimal flight HUD.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "hyperspace",
+        "video",
+        "tunnel",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "scifi",
+      "categories": [
+        "scifi",
+        "abstract"
+      ],
+      "details": {
+        "color": "purple",
+        "accent": "cyan"
+      },
+      "file": "themes/warp-drive.detheme",
+      "preview": "previews/warp-drive.png",
+      "size": 734032,
+      "sha256": "ad71a63dd8dc71733f2c962c8a4640d10d0a40482d00654e1b7dbbc4e3c0b362",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "101c346ba13aa929",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/warp-drive-320.jpg",
+        "640": "previews/sized/warp-drive-640.jpg",
+        "1280": "previews/sized/warp-drive-1280.jpg"
+      }
+    },
+    {
       "id": "vu-room",
       "title": "VU Room",
       "author": "VeridonNetzwerk",
@@ -260,6 +303,48 @@
         "320": "previews/sized/vu-room-320.jpg",
         "640": "previews/sized/vu-room-640.jpg",
         "1280": "previews/sized/vu-room-1280.jpg"
+      }
+    },
+    {
+      "id": "vital-signs",
+      "title": "Vital Signs",
+      "author": "VeridonNetzwerk",
+      "description": "A hospital patient monitor: CPU is the heartbeat, GPU the breathing.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "medical",
+        "ecg",
+        "pulse",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "monitor",
+      "categories": [
+        "monitor"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "green"
+      },
+      "file": "themes/vital-signs.detheme",
+      "preview": "previews/vital-signs.png",
+      "size": 76698,
+      "sha256": "3348ace59af596cf95c78dfdb5523d70f5c78e2a388a073ae08e4cd2cbd04692",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "51cea8a8439802c5",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/vital-signs-320.jpg",
+        "640": "previews/sized/vital-signs-640.jpg",
+        "1280": "previews/sized/vital-signs-1280.jpg"
       }
     },
     {
@@ -346,6 +431,48 @@
         "320": "previews/sized/studio-faders-320.jpg",
         "640": "previews/sized/studio-faders-640.jpg",
         "1280": "previews/sized/studio-faders-1280.jpg"
+      }
+    },
+    {
+      "id": "sonar-deep",
+      "title": "Sonar Deep",
+      "author": "VeridonNetzwerk",
+      "description": "Submarine sonar with a rotating sweep and depth readouts.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "sonar",
+        "submarine",
+        "video",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "monitor",
+      "categories": [
+        "monitor"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "green"
+      },
+      "file": "themes/sonar-deep.detheme",
+      "preview": "previews/sonar-deep.png",
+      "size": 316558,
+      "sha256": "fb7f339cbcab13eb8b0a1a393b1cc9dc7a3136134ff5ab5d3776da39512699c8",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "0f269531177fa076",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/sonar-deep-320.jpg",
+        "640": "previews/sized/sonar-deep-640.jpg",
+        "1280": "previews/sized/sonar-deep-1280.jpg"
       }
     },
     {
@@ -817,6 +944,48 @@
       "sized": {
         "320": "previews/sized/ryo-yamada-vinyl-night-320.jpg",
         "640": "previews/sized/ryo-yamada-vinyl-night-640.jpg"
+      }
+    },
+    {
+      "id": "reactor-core",
+      "title": "Reactor Core",
+      "author": "VeridonNetzwerk",
+      "description": "A fusion core with nested rings for load, temperature and memory.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "reactor",
+        "rings",
+        "glow",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "scifi",
+      "categories": [
+        "scifi"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "cyan"
+      },
+      "file": "themes/reactor-core.detheme",
+      "preview": "previews/reactor-core.png",
+      "size": 327324,
+      "sha256": "0756549421f34a2335efd9079c311c296729ee2efba14bea82fe6a7a41238cd5",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "bc4fba6c8481ef16",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/reactor-core-320.jpg",
+        "640": "previews/sized/reactor-core-640.jpg",
+        "1280": "previews/sized/reactor-core-1280.jpg"
       }
     },
     {
@@ -1383,6 +1552,90 @@
       "sized": {
         "320": "previews/sized/marin-golden-hour-320.jpg",
         "640": "previews/sized/marin-golden-hour-640.jpg"
+      }
+    },
+    {
+      "id": "holo-globe",
+      "title": "Holo Globe",
+      "author": "VeridonNetzwerk",
+      "description": "A rotating wireframe planet with orbiting telemetry.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "hologram",
+        "globe",
+        "video",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "scifi",
+      "categories": [
+        "scifi"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "cyan"
+      },
+      "file": "themes/holo-globe.detheme",
+      "preview": "previews/holo-globe.png",
+      "size": 717305,
+      "sha256": "a7dbb876d6dd49aa415e5fd77fe40b8173ede9eee83f217131b635db554dde73",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "5e89fab357775a6c",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/holo-globe-320.jpg",
+        "640": "previews/sized/holo-globe-640.jpg",
+        "1280": "previews/sized/holo-globe-1280.jpg"
+      }
+    },
+    {
+      "id": "high-score",
+      "title": "High Score",
+      "author": "VeridonNetzwerk",
+      "description": "An arcade attract screen ranking your components by load.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "arcade",
+        "8-bit",
+        "neon",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "magenta"
+      },
+      "file": "themes/high-score.detheme",
+      "preview": "previews/high-score.png",
+      "size": 221945,
+      "sha256": "c67696332e2ef40bfac8398e3f56551ebf50c070a7da1a63d9016985db180657",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "1593a7d45cbad35b",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/high-score-320.jpg",
+        "640": "previews/sized/high-score-640.jpg",
+        "1280": "previews/sized/high-score-1280.jpg"
       }
     },
     {
@@ -2082,6 +2335,48 @@
       }
     },
     {
+      "id": "dungeon-inventory",
+      "title": "Dungeon Inventory",
+      "author": "VeridonNetzwerk",
+      "description": "An RPG status screen: health is your free CPU, mana your GPU, the bag holds memory.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "rpg",
+        "pixel",
+        "fantasy",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming"
+      ],
+      "details": {
+        "color": "brown",
+        "accent": "gold"
+      },
+      "file": "themes/dungeon-inventory.detheme",
+      "preview": "previews/dungeon-inventory.png",
+      "size": 522954,
+      "sha256": "3d4c0508e1c68f9f022bbf3e1bae61a74468d2d52a7f5e4dfc041c8ec9fac292",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "7931a4d9ed7c7df2",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/dungeon-inventory-320.jpg",
+        "640": "previews/sized/dungeon-inventory-640.jpg",
+        "1280": "previews/sized/dungeon-inventory-1280.jpg"
+      }
+    },
+    {
       "id": "drafting-table",
       "title": "Drafting Table",
       "author": "VeridonNetzwerk",
@@ -2122,6 +2417,49 @@
         "320": "previews/sized/drafting-table-320.jpg",
         "640": "previews/sized/drafting-table-640.jpg",
         "1280": "previews/sized/drafting-table-1280.jpg"
+      }
+    },
+    {
+      "id": "departure-board",
+      "title": "Departure Board",
+      "author": "VeridonNetzwerk",
+      "description": "A split-flap departure board listing your components as flights.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "airport",
+        "split flap",
+        "yellow",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "monitor",
+      "categories": [
+        "monitor",
+        "vehicles"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "yellow"
+      },
+      "file": "themes/departure-board.detheme",
+      "preview": "previews/departure-board.png",
+      "size": 380309,
+      "sha256": "d3e831b3490109c6e63a7e48a787135f46a876d985550815942b6ce9eb5b0096",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "779de5abf19bc127",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/departure-board-320.jpg",
+        "640": "previews/sized/departure-board-640.jpg",
+        "1280": "previews/sized/departure-board-1280.jpg"
       }
     },
     {
@@ -2355,6 +2693,92 @@
       "sized": {
         "320": "previews/sized/bocchi-pink-panic-320.jpg",
         "640": "previews/sized/bocchi-pink-panic-640.jpg"
+      }
+    },
+    {
+      "id": "block-stack",
+      "title": "Block Stack",
+      "author": "VeridonNetzwerk",
+      "description": "Falling-block wells that fill up with your sensors.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "puzzle",
+        "blocks",
+        "arcade",
+        "system monitor",
+        "English",
+        "landscape",
+        "tetris"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming",
+        "abstract"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "colorful"
+      },
+      "file": "themes/block-stack.detheme",
+      "preview": "previews/block-stack.png",
+      "size": 130293,
+      "sha256": "2bba663e795cc636e508f756ec02781c13d8165fb2aa50536cfb5600a11b20d3",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "007d56f10b84d1e4",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/block-stack-320.jpg",
+        "640": "previews/sized/block-stack-640.jpg",
+        "1280": "previews/sized/block-stack-1280.jpg"
+      }
+    },
+    {
+      "id": "battle-cards",
+      "title": "Battle Cards",
+      "author": "VeridonNetzwerk",
+      "description": "Trading cards for your processor, graphics card and memory.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "cards",
+        "tcg",
+        "holo",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming"
+      ],
+      "details": {
+        "color": "purple",
+        "accent": "gold"
+      },
+      "file": "themes/battle-cards.detheme",
+      "preview": "previews/battle-cards.png",
+      "size": 270543,
+      "sha256": "48c1a8921f19e73455104838eb10d28a0796c69916225cc949aa275692300135",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "7a8e584d6015189b",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/battle-cards-320.jpg",
+        "640": "previews/sized/battle-cards-640.jpg",
+        "1280": "previews/sized/battle-cards-1280.jpg"
       }
     },
     {
