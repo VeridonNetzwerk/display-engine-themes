@@ -1,0 +1,34 @@
+{
+  "id": "falling-leaves",
+  "title": "Falling Leaves",
+  "author": "VeridonNetzwerk",
+  "description": "Autumn leaves tumbling down over layered amber hills.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "autumn",
+    "leaves",
+    "video",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "seasonal",
+  "categories": [
+    "seasonal",
+    "nature"
+  ],
+  "details": {
+    "color": "orange",
+    "accent": "brown"
+  },
+  "file": "themes/falling-leaves.detheme",
+  "preview": "previews/falling-leaves.png",
+  "size": 653434,
+  "sha256": "9086ca000637ac7916e5cb32f54868398a44f53fa888cd2941a92a51fa77862c",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "27e951ddb2fb73e7"
+}
