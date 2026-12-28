@@ -1,0 +1,37 @@
+{
+  "id": "golden-screen",
+  "title": "Golden Screen",
+  "author": "VeridonNetzwerk",
+  "description": "An old Japanese folding screen with blossoms; numbers sit in ink on gold. Photo: unknown photographer, CC0.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "japanese art",
+    "blossom",
+    "gold",
+    "spring",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "seasonal",
+  "categories": [
+    "seasonal",
+    "nature"
+  ],
+  "details": {
+    "color": "gold",
+    "accent": "brown"
+  },
+  "file": "themes/golden-screen.detheme",
+  "preview": "previews/golden-screen.png",
+  "size": 1092214,
+  "sha256": "82d47c1e4138b67b60417bf70b58611e464ade4116d34a1b5b51fc8267f577af",
+  "license": "CC-BY-4.0",
+  "ported_from": "Photo (CC0), own theme layout",
+  "original_author": "unknown photographer",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "aa4b65f2b3e27c0e"
+}
