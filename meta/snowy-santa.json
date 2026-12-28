@@ -1,0 +1,38 @@
+{
+  "id": "snowy-santa",
+  "title": "Snowy Santa",
+  "author": "VeridonNetzwerk",
+  "description": "An advent window with falling snow and your PC values hanging as baubles.",
+  "display": "",
+  "width": 720,
+  "height": 1280,
+  "tags": [
+    "anime",
+    "Christmas",
+    "winter",
+    "snow",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "portrait"
+  ],
+  "category": "seasonal",
+  "categories": [
+    "seasonal",
+    "anime"
+  ],
+  "details": {
+    "color": "dark green",
+    "accent": "red",
+    "occasion": "Christmas"
+  },
+  "file": "themes/snowy-santa.detheme",
+  "preview": "previews/snowy-santa.png",
+  "size": 739491,
+  "sha256": "22146c904ed7fd2d192d605057d19a66a62d69b4c8197e1a478b659502b3519d",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "e6c10344967b8118"
+}
