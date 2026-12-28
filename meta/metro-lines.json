@@ -1,0 +1,33 @@
+{
+  "id": "metro-lines",
+  "title": "Metro Lines",
+  "author": "VeridonNetzwerk",
+  "description": "A transit map where each line is a sensor and trains run on it.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "metro",
+    "map",
+    "transit",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "abstract",
+  "categories": [
+    "abstract"
+  ],
+  "details": {
+    "color": "white",
+    "accent": "blue"
+  },
+  "file": "themes/metro-lines.detheme",
+  "preview": "previews/metro-lines.png",
+  "size": 121685,
+  "sha256": "9084a41ca8d5a7920579150d5bbc022fcafb9246769cb10c1008163ca66489f2",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "e62f40c6568db461"
+}
