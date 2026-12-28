@@ -1,0 +1,37 @@
+{
+  "id": "dune-hour",
+  "title": "Dune Hour",
+  "author": "VeridonNetzwerk",
+  "description": "Golden light over desert dunes with airy, wide-set numbers. Photo: unknown photographer, CC0.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "desert",
+    "sunset",
+    "dunes",
+    "photo",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "nature"
+  ],
+  "details": {
+    "color": "orange",
+    "accent": "beige"
+  },
+  "file": "themes/dune-hour.detheme",
+  "preview": "previews/dune-hour.png",
+  "size": 1023666,
+  "sha256": "ea564dd650b3691e388d74c5df5ec57355987cf5ac364b5704aec014529aa232",
+  "license": "CC-BY-4.0",
+  "ported_from": "Photo (CC0), own theme layout",
+  "original_author": "unknown photographer",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "1d8c95b1d2d9a0c7"
+}
