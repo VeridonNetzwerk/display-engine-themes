@@ -1,0 +1,33 @@
+{
+  "id": "airlock",
+  "title": "Airlock",
+  "author": "VeridonNetzwerk",
+  "description": "A pressure door with a turning wheel and warning lamps.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "airlock",
+    "industrial",
+    "warning",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "other",
+  "categories": [
+    "other"
+  ],
+  "details": {
+    "color": "gray",
+    "accent": "yellow"
+  },
+  "file": "themes/airlock.detheme",
+  "preview": "previews/airlock.png",
+  "size": 1541335,
+  "sha256": "b45d1004b690c151008c3954d140afde0e48d3d42e955cb09b1ff1fc080fff32",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "03ce7eafe564416a"
+}
