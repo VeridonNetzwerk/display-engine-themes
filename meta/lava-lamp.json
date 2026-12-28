@@ -1,0 +1,33 @@
+{
+  "id": "lava-lamp",
+  "title": "Lava Lamp",
+  "author": "VeridonNetzwerk",
+  "description": "Slow blobs rising and merging in warm colour.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "lava lamp",
+    "70s",
+    "video",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "abstract",
+  "categories": [
+    "abstract"
+  ],
+  "details": {
+    "color": "red",
+    "accent": "orange"
+  },
+  "file": "themes/lava-lamp.detheme",
+  "preview": "previews/lava-lamp.png",
+  "size": 778906,
+  "sha256": "fd42d330855c133debea723cbfdaae7f5587ce76ddb7f94affd00fcefa71de7d",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "6c62af33c6ebb8f9"
+}
