@@ -1,0 +1,36 @@
+{
+  "id": "spider-lily-fox",
+  "title": "Spider Lily Fox",
+  "author": "VeridonNetzwerk",
+  "description": "A nine-tailed fox peeks up between red spider lilies; your PC values are paper lanterns.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "fox",
+    "kitsune",
+    "japanese",
+    "system monitor",
+    "clock",
+    "English",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "nature"
+  ],
+  "details": {
+    "color": "red",
+    "accent": "gold"
+  },
+  "file": "themes/spider-lily-fox.detheme",
+  "preview": "previews/spider-lily-fox.png",
+  "size": 1599056,
+  "sha256": "3712705c2eb568520310b55c56988836eb9b311806f03cdaeacec2a68333fdbc",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "0d9aecbbe2ab71b0"
+}
