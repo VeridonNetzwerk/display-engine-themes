@@ -1,0 +1,33 @@
+{
+  "id": "moire-waves",
+  "title": "Moire Waves",
+  "author": "VeridonNetzwerk",
+  "description": "Two sets of rings drifting across each other in pure black and white.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "moire",
+    "optical",
+    "video",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "abstract",
+  "categories": [
+    "abstract"
+  ],
+  "details": {
+    "color": "white",
+    "accent": "black"
+  },
+  "file": "themes/moire-waves.detheme",
+  "preview": "previews/moire-waves.png",
+  "size": 13236669,
+  "sha256": "a9abf8383e3c8e78d353ccaef397272ae98cab075b2abd1f8c79be68b9d3ac9d",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "9d8e6c9dacc23081"
+}
