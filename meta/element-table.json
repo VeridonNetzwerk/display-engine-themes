@@ -1,0 +1,34 @@
+{
+  "id": "element-table",
+  "title": "Element Table",
+  "author": "VeridonNetzwerk",
+  "description": "Your hardware as chemical elements in a periodic table.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "chemistry",
+    "tiles",
+    "colorful",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "monitor",
+  "categories": [
+    "monitor",
+    "abstract"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "colorful"
+  },
+  "file": "themes/element-table.detheme",
+  "preview": "previews/element-table.png",
+  "size": 341538,
+  "sha256": "059dc32c97a92489d4fe97e07017807071b7a76b9e0cd36fd2b5e2b71704fb14",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "1c423e839d15e640"
+}
