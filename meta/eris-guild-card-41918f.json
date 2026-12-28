@@ -1,0 +1,39 @@
+{
+  "id": "eris-guild-card-41918f",
+  "title": "Eris – Guild Card",
+  "author": "VeridonNetzwerk",
+  "description": "An adventurer's guild card on parchment with strength, magic and stamina.",
+  "display": "",
+  "width": 480,
+  "height": 480,
+  "tags": [
+    "anime",
+    "Mushoku Tensei",
+    "Eris Boreas Greyrat",
+    "fantasy",
+    "parchment",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "round"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "color": "slate",
+    "accent": "red",
+    "anime": "Mushoku Tensei",
+    "character": "Eris Boreas Greyrat"
+  },
+  "file": "themes/eris-guild-card-41918f.detheme",
+  "preview": "previews/eris-guild-card-41918f.png",
+  "size": 345597,
+  "sha256": "6ad724e10b7699c814586f84bdcd2e76256eb88217bb457dd2f5f315a6c885b0",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "41918f05599ac878"
+}
