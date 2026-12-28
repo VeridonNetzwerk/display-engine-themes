@@ -1,0 +1,34 @@
+{
+  "id": "vu-room",
+  "title": "VU Room",
+  "author": "VeridonNetzwerk",
+  "description": "Three warm analog VU meters with real moving needles.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "analog",
+    "vu meter",
+    "warm",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "music",
+  "categories": [
+    "music",
+    "monitor"
+  ],
+  "details": {
+    "color": "brown",
+    "accent": "gold"
+  },
+  "file": "themes/vu-room.detheme",
+  "preview": "previews/vu-room.png",
+  "size": 857954,
+  "sha256": "3743b3d17f8b1423681edb20c9e4aa23cc19c330a84bc16bccfc07995f85db53",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "96af70195cba4659"
+}
