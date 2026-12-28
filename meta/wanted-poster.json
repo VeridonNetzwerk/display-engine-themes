@@ -1,0 +1,34 @@
+{
+  "id": "wanted-poster",
+  "title": "Wanted Poster",
+  "author": "VeridonNetzwerk",
+  "description": "Frontier posters with a bounty on your hardest working parts.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "western",
+    "poster",
+    "vintage",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "gaming",
+  "categories": [
+    "gaming",
+    "film"
+  ],
+  "details": {
+    "color": "beige",
+    "accent": "brown"
+  },
+  "file": "themes/wanted-poster.detheme",
+  "preview": "previews/wanted-poster.png",
+  "size": 1245429,
+  "sha256": "be85cb75092a0ab480cdf4002c602a1c5692e994499ab3e740462a7c2dd3428a",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "331f27228fc6a4d5"
+}
