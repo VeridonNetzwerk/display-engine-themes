@@ -1,0 +1,38 @@
+{
+  "id": "palm-evening",
+  "title": "Palm Evening",
+  "author": "VeridonNetzwerk",
+  "description": "A leaning palm at sunset with the sea moving below. Photo: Vyacheslav Argenberg, CC BY 4.0.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "beach",
+    "palm",
+    "sunset",
+    "video",
+    "summer",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "seasonal",
+  "categories": [
+    "seasonal",
+    "nature"
+  ],
+  "details": {
+    "color": "brown",
+    "accent": "orange"
+  },
+  "file": "themes/palm-evening.detheme",
+  "preview": "previews/palm-evening.png",
+  "size": 1169050,
+  "sha256": "df73eb89d0f589c27694d044442057e52aa2d1dcc97353999753b17a264c5014",
+  "license": "CC-BY-4.0",
+  "ported_from": "Photo (CC BY 4.0), own theme layout",
+  "original_author": "Vyacheslav Argenberg",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "b0d6b814d5344548"
+}
