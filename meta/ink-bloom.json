@@ -1,0 +1,33 @@
+{
+  "id": "ink-bloom",
+  "title": "Ink Bloom",
+  "author": "VeridonNetzwerk",
+  "description": "Coloured ink unfolding in water, endlessly.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "ink",
+    "fluid",
+    "video",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "abstract",
+  "categories": [
+    "abstract"
+  ],
+  "details": {
+    "color": "white",
+    "accent": "magenta"
+  },
+  "file": "themes/ink-bloom.detheme",
+  "preview": "previews/ink-bloom.png",
+  "size": 1018249,
+  "sha256": "4730ccb4ae1eccdadc6a481b03c56dd19ac091f86e583898a750d333e1afddfc",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "cd175cdaa8ac3f59"
+}
