@@ -1,0 +1,34 @@
+{
+  "id": "piano-roll",
+  "title": "Piano Roll",
+  "author": "VeridonNetzwerk",
+  "description": "Notes on a sequencer grid above a keyboard; lanes follow your sensors.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "piano",
+    "sequencer",
+    "notes",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "music",
+  "categories": [
+    "music",
+    "abstract"
+  ],
+  "details": {
+    "color": "gray",
+    "accent": "green"
+  },
+  "file": "themes/piano-roll.detheme",
+  "preview": "previews/piano-roll.png",
+  "size": 125184,
+  "sha256": "4414bd1af7c3500085eb674af16d8063ff6754f5b5cd7089fa907bdca673517d",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "8e567bb4995b7330"
+}
