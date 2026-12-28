@@ -1,0 +1,33 @@
+{
+  "id": "reactor-core",
+  "title": "Reactor Core",
+  "author": "VeridonNetzwerk",
+  "description": "A fusion core with nested rings for load, temperature and memory.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "reactor",
+    "rings",
+    "glow",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "scifi",
+  "categories": [
+    "scifi"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "cyan"
+  },
+  "file": "themes/reactor-core.detheme",
+  "preview": "previews/reactor-core.png",
+  "size": 327324,
+  "sha256": "0756549421f34a2335efd9079c311c296729ee2efba14bea82fe6a7a41238cd5",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "bc4fba6c8481ef16"
+}
