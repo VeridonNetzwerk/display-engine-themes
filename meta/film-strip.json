@@ -1,0 +1,34 @@
+{
+  "id": "film-strip",
+  "title": "Film Strip",
+  "author": "VeridonNetzwerk",
+  "description": "Frames of a running film reel, one for every reading.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "analog film",
+    "reel",
+    "sepia",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "film",
+  "categories": [
+    "film",
+    "abstract"
+  ],
+  "details": {
+    "color": "brown",
+    "accent": "beige"
+  },
+  "file": "themes/film-strip.detheme",
+  "preview": "previews/film-strip.png",
+  "size": 1201605,
+  "sha256": "9e03db03b64b5a4036154ac27db06d4fc69276812af57fed3247e1a141131c2d",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "bb4355b6042fac3a"
+}
