@@ -1,20 +1,20 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Display Engine – Annahme eigener Themes und Prüf-Dashboard.
+"""Display Engine – Acceptance of custom themes and review dashboard.
 
-Läuft als einzelner Python-Prozess (nur Standardbibliothek, dazu optional `jsonschema`), etwa in
-einem Pterodactyl-Container. Ablauf:
+Runs as a single Python process (standard library only, plus optionally `jsonschema`), roughly in
+a Pterodactyl container. Process:
 
-1. Display Engine meldet sich per GitHub-Gerätecode an und lädt ein Theme hoch
-   (`POST /api/submissions`). Der Server prüft das GitHub-Konto und die Datei und legt sie
-   in `DATA_DIR` ab. Öffentlich ist danach noch nichts.
-2. Die Verwaltung meldet sich im Dashboard (`/admin`) mit GitHub an, sieht sich Vorschau, jedes
-   Bild, Video und jeden Ton sowie alle Texte an und gibt frei, lehnt ab oder sperrt.
-3. Freigeben schreibt Theme, Vorschau und Eintrag mit einem Bot-Schlüssel ins Theme-Repository.
-   Dort baut ein Workflow `index.json` neu; ab dann erscheint das Theme in „Entdecken“.
-4. Likes und Dislikes (`/api/votes`): lesen darf jeder, abstimmen nur mit GitHub-Anmeldung,
-   eine Stimme pro Konto und Theme.
+1. The Display Engine logs in via GitHub device code and uploads a theme
+   (`POST /api/submissions`). The server checks the GitHub account and the file and stores it
+   in `DATA_DIR`. Nothing is public afterwards.
+2. Administration logs in to the dashboard (`/admin`) with GitHub, sees the preview, every
+   image, video and sound as well as all texts, and approves, rejects or blocks.
+3. Approving writes theme, preview and entry with a bot key into the theme repository.
+   There a workflow rebuilds `index.json`; from then on the theme appears in "Discover".
+4. Likes and dislikes (`/api/votes`): reading is allowed for everyone, voting only with GitHub login,
+   one vote per account and theme.
 
-Einstellungen über Umgebungsvariablen, siehe `server/README.md`.
+Settings via environment variables, see `server/README.md`.
 """
 
 import base64
@@ -51,8 +51,8 @@ VERSION = "1"
 
 
 def load_env_file(path):
-    """Liest `NAME=Wert`-Zeilen (z. B. `server.env` im Hauptordner). Echte Umgebungsvariablen
-    haben Vorrang. Nötig, weil Pterodactyl nur die Variablen des Eggs weitergibt."""
+    """Reads `NAME=value` lines (e.g. `server.env` in the main directory). Real environment variables
+    take precedence. Needed because Pterodactyl only passes on the variables of the egg."""
     try:
         with open(path, encoding="utf-8-sig") as f:
             lines = f.read().splitlines()
@@ -82,10 +82,10 @@ def env(name, default=""):
 
 
 def webhook(url):
-    """Nur echte Discord-Webhook-Adressen; alles andere wird ignoriert. Die Adresse ist geheim und
-    steht deshalb nie im Protokoll."""
+    """Only genuine Discord webhook URLs; anything else is ignored. The URL is secret and
+    therefore never appears in the log."""
     if url and not re.match(r"^https://(discord\.com|discordapp\.com)/api/webhooks/\d+/[\w-]+$", url):
-        print("Achtung: ein DISCORD_WEBHOOK_* ist keine discord.com/api/webhooks-Adresse und wird ignoriert",
+        print("Note: a DISCORD_WEBHOOK_* is not a discord.com/api/webhooks URL and is ignored",
               file=sys.stderr)
         return ""
     return url
@@ -110,55 +110,55 @@ class Config:
         self.max_pending_user = int(env("MAX_PENDING_PER_USER", "3"))
         self.max_per_day = int(env("MAX_PER_DAY", "10"))
         self.max_pending_total = int(env("MAX_PENDING_TOTAL", "200"))
-        # Schlüssel des Prüf-Workers (tools/worker.py); leer: kein Zugang.
+        # Key of the review worker (tools/worker.py); empty: no access.
         self.worker_key = env("WORKER_KEY")
         if self.worker_key and len(self.worker_key) < 40:
-            print("Achtung: WORKER_KEY ist kürzer als 40 Zeichen und wird ignoriert", file=sys.stderr)
+            print("Note: WORKER_KEY is shorter than 40 characters and is ignored", file=sys.stderr)
             self.worker_key = ""
-        # Themes und Vorschaubilder nicht im Container behalten. Von selbst an unter Pterodactyl.
+        # Do not keep themes and preview images in the container. Automatically under Pterodactyl.
         self.slim = env("SLIM_CHECKOUT", "1" if env("P_SERVER_UUID") else "0") == "1"
         self.github_api = env("GITHUB_API", "https://api.github.com")
         self.github_web = env("GITHUB_WEB", "https://github.com")
-        # Discord: neue und geänderte Themes in einen Kanal, Meldungen in einen anderen.
+        # Discord: new and changed themes into one channel, reports into another.
         self.discord_themes = webhook(env("DISCORD_WEBHOOK_THEMES"))
         self.discord_reports = webhook(env("DISCORD_WEBHOOK_REPORTS"))
 
 
 CFG = Config()
-# Eine Lizenz für alle Themes: nutzen, ändern, weitergeben, Urheber nennen.
-# Feste Kategorien, gleiche Kennungen wie in der App.
+# One license for all themes: use, modify, redistribute, credit the author. Fixed categories, same
+# identifiers as in the app.
 CATEGORIES = {"gaming", "anime", "scifi", "film", "music", "seasonal", "monitor", "minimal", "nature", "vehicles",
               "abstract", "other"}
-# Höchstens so viele Kategorien je Theme (wie MAX_CATEGORIES in store.rs).
+# At most as many categories per theme (as MAX_CATEGORIES in store.rs).
 MAX_CATEGORIES = 3
 LICENSES = ["CC-BY-4.0"]
-# Fragebogen beim Teilen, gleiche Schlüssel wie in der App (store.rs, QUESTIONS und COLORS).
+# Questionnaire when sharing, same keys as in the app (store.rs, QUESTIONS and COLORS).
 DETAIL_KEYS = {"language", "game", "anime", "character", "franchise", "hardware", "style", "motif", "brand", "model",
                "subject", "artist", "occasion", "color", "accent"}
 COLORS = {"black", "white", "red", "orange", "yellow", "green", "cyan", "blue", "purple", "pink", "magenta", "brown",
           "gray", "gold", "silver", "beige", "colorful"}
-# Fragen je Kategorie (wie QUESTIONS in store.rs); dazu bei allen „color“.
+# Questions per category (as QUESTIONS in store.rs); plus "color" for all.
 QUESTIONS = {"gaming": ["game", "character"], "anime": ["anime", "character"],
              "scifi": ["franchise", "character"], "monitor": ["hardware"], "minimal": ["style"],
              "nature": ["motif"], "vehicles": ["brand", "model"], "abstract": ["style"],
              "film": ["franchise", "character"], "music": ["artist"], "seasonal": ["occasion"],
              "other": ["subject"]}
-DETAIL_LABELS = {"game": "Spiel", "anime": "Anime", "character": "Figur / Objekt", "franchise": "Reihe",
-                 "hardware": "Hardware", "style": "Stil", "motif": "Motiv", "brand": "Marke",
-                 "model": "Modell", "subject": "Thema", "artist": "Künstler", "occasion": "Anlass",
-                 "color": "Hauptfarben",
-                 "accent": "Akzentfarben", "language": "Sprache"}
-# Fragen, die es bei jeder Kategorie gibt.
+DETAIL_LABELS = {"game": "Game", "anime": "Anime", "character": "Figure / object", "franchise": "Series",
+                 "hardware": "Hardware", "style": "Style", "motif": "Motif", "brand": "Brand",
+                 "model": "Model", "subject": "Theme", "artist": "Artist", "occasion": "Occasion",
+                 "color": "Main colors",
+                 "accent": "Accent colors", "language": "Language"}
+# Questions that exist for every category.
 COMMON_KEYS = ["language", "color", "accent"]
-CATEGORY_LABELS = {"gaming": "Gaming", "anime": "Anime", "scifi": "Sci-Fi", "film": "Film & Serien",
-                   "music": "Musik", "seasonal": "Saisonal", "monitor": "Systemmonitor",
-                   "minimal": "Minimal", "nature": "Natur", "vehicles": "Fahrzeuge", "abstract": "Abstrakt",
-                   "other": "Sonstiges"}
+CATEGORY_LABELS = {"gaming": "Gaming", "anime": "Anime", "scifi": "Sci-Fi", "film": "Film & TV",
+                   "music": "Music", "seasonal": "Seasonal", "monitor": "System monitor",
+                   "minimal": "Minimal", "nature": "Nature", "vehicles": "Vehicles", "abstract": "Abstract",
+                   "other": "Other"}
 
 
 def clean_categories(values):
-    """Bekannte Kategorien in Reihenfolge, ohne doppelte, höchstens MAX_CATEGORIES;
-    „Sonstiges“ nur allein."""
+    """Known categories in order, without duplicates, at most MAX_CATEGORIES;
+    "Other" only alone."""
     out = []
     for c in values:
         c = (c or "").strip()
@@ -170,7 +170,7 @@ def clean_categories(values):
 
 
 def cats_of(sub):
-    """Kategorien einer Einreichung (ältere haben nur „category“)."""
+    """Categories of a submission (older ones only have "category")."""
     return clean_categories(sub.get("categories") or [sub.get("category", "")])
 
 
@@ -179,14 +179,14 @@ def cats_text(sub, empty="automatisch"):
 
 
 def questions_of(cats):
-    """Fragen aller Kategorien, jede einmal."""
+    """Questions of all categories, each one once."""
     keys = []
     for c in cats:
         keys += [k for k in QUESTIONS.get(c, []) if k not in keys]
     return keys
 
 
-# Farbnamen → fester Schlüssel (sonst bleibt die Farbe freier Text).
+# Color names → fixed key (otherwise the color stays free text).
 COLOR_NAMES = {
     "black": ["schwarz", "dunkel", "black", "dark"], "white": ["weiss", "weiß", "hell", "white", "light"],
     "red": ["rot", "red"], "orange": ["orange"], "yellow": ["gelb", "yellow"], "green": ["grün", "gruen", "green"],
@@ -243,11 +243,11 @@ MSG = {
                     "There are too many open reports right now. Please try again later."),
 }
 
-# Gründe für „Theme melden“ (gleiche Schlüssel wie in der App).
-REPORT_REASONS = {"copyright": "Fremde Inhalte / Urheberrecht", "offensive": "Anstößig oder beleidigend",
-                  "broken": "Funktioniert nicht", "spam": "Spam oder Werbung", "other": "Etwas anderes"}
+# Reasons for "report theme" (same keys as in the app).
+REPORT_REASONS = {"copyright": "Third-party content / copyright", "offensive": "Offensive or insulting",
+                  "broken": "Does not work", "spam": "Spam or advertising", "other": "Something else"}
 
-# Sperrdauern im Dashboard: (Schlüssel, Text, Sekunden; 0 = dauerhaft).
+# Ban durations in the dashboard: (key, text, seconds; 0 = permanent).
 BAN_TIMES = [("1h", "1 Stunde", 3600), ("1d", "1 Tag", 86400), ("7d", "1 Woche", 7 * 86400),
              ("30d", "30 Tage", 30 * 86400), ("perm", "Dauerhaft", 0)]
 
@@ -312,15 +312,15 @@ def http_json(method, url, token=None, body=None, form=None, timeout=60):
 
 
 class GitHubDown(Exception):
-    """GitHub hat nicht geantwortet (Netz, Zeitüberschreitung, 5xx, Ratenlimit).
-    Sagt nichts über den Schlüssel: die App darf deshalb nicht abmelden."""
+    """GitHub did not respond (network, timeout, 5xx, rate limit).
+    Says nothing about the key: the app must therefore not sign out."""
 
 
 class UserCache:
-    """GitHub-Zugangsschlüssel → Konto, 6 Stunden zwischengespeichert (nur der Hash des Schlüssels).
+    """GitHub access token → account, cached for 6 hours (only the hash of the token).
 
-    Nur wenn GitHub den Schlüssel ausdrücklich ablehnt (401), gilt er als ungültig. Kann GitHub
-    nicht gefragt werden, hilft ein abgelaufener Eintrag weiter; sonst kommt `GitHubDown`."""
+    Only if GitHub explicitly rejects the token (401) is it considered invalid. If GitHub
+    cannot be queried, an expired entry still helps; otherwise `GitHubDown` is returned."""
 
     TTL = 6 * 3600
 
@@ -369,10 +369,10 @@ def account_days(user):
     return (datetime.datetime.now(datetime.timezone.utc) - created).days
 
 
-# -------------------------------------------------------------------------------------- Ablage
+# -------------------------------------------------------------------------------------- Storage
 
 class Store:
-    """Einreichungen unter DATA_DIR/submissions/<id>/ (theme.detheme, info.json)."""
+    """Submissions under DATA_DIR/submissions/<id>/ (theme.detheme, info.json)."""
 
     def __init__(self, root):
         self.root = root
@@ -429,7 +429,7 @@ class Store:
 
     @staticmethod
     def ban_active(b):
-        """Eine Sperre gilt bis `until` (ISO, UTC); ohne `until` dauerhaft."""
+        """A block applies until `until` (ISO, UTC); without `until` it is permanent."""
         return bool(b) and (not b.get("until") or b["until"] > now_iso())
 
     def is_banned(self, user_id):
@@ -457,8 +457,8 @@ class Store:
 
 
 class Reports:
-    """Meldungen aus „Entdecken“ unter DATA_DIR/reports.json. Status: open, done (erledigt,
-    Theme bleibt) oder removed (Theme entfernt)."""
+    """Reports from "Discover" under DATA_DIR/reports.json. Status: open, done (resolved,
+    theme stays) or removed (theme removed)."""
 
     def __init__(self, root):
         self.path = os.path.join(root, "reports.json")
@@ -487,7 +487,7 @@ class Reports:
         return [r for r in self.all() if r["status"] == "open"]
 
     def close_theme(self, tid, by, status, note=""):
-        """Alle offenen Meldungen eines Themes abschließen; gibt die Anzahl zurück."""
+        """Close all open messages of a theme; returns the number."""
         n = 0
         with self.lock:
             for r in self.items:
@@ -499,8 +499,9 @@ class Reports:
 
 
 class DisplayReports:
-    """Antworten auf „Sieht auf deinem Display alles richtig aus?“ unter DATA_DIR/displays.json."""
-    # Antworten markieren nichts von selbst als geprüft; das entscheidet nur, wer das Dashboard liest.
+    """Answers to "Does everything look correct on your display?" under DATA_DIR/displays.json."""
+    # Answers do not mark anything as reviewed automatically; only whoever reads the dashboard
+    # decides that.
     ENOUGH = 3  # so viele Antworten je Modell, dann fragt die App nicht mehr
     PER_ADDRESS = 3  # so viele Modelle darf eine Adresse melden; mehr Displays hat kaum jemand
     LIMIT = 2000
@@ -521,7 +522,7 @@ class DisplayReports:
         return sum(r["model"] == model for r in self.all()) < self.ENOUGH
 
     def add(self, item):
-        """False bei voller Liste, zweiter Antwort zum Modell oder zu vielen Modellen je Adresse."""
+        """False when the list is full, second response to the model or to too many models per address."""
         with self.lock:
             mine = [r["model"] for r in self.items if r["ip_hash"] == item["ip_hash"]]
             if len(self.items) >= self.LIMIT or item["model"] in mine or len(mine) >= self.PER_ADDRESS:
@@ -531,7 +532,7 @@ class DisplayReports:
             return True
 
     def drop(self, model):
-        """Antworten zu einem Modell verwerfen (Unfug); die App fragt dann wieder."""
+        """Discard responses to a model (nonsense); the app then asks again."""
         with self.lock:
             self.items = [r for r in self.items if r["model"] != model]
             self._save()
@@ -544,7 +545,7 @@ class DisplayReports:
 
 
 def address_key(ip):
-    """Gehashte Adresse; bei IPv6 zählt das /64-Netz, sonst hätte jeder beliebig viele."""
+    """Hashed address; for IPv6 the /64 network counts, otherwise everyone could have an arbitrary number."""
     if ":" in ip:
         try:
             ip = str(ipaddress.ip_network(ip.split("%")[0] + "/64", strict=False).network_address)
@@ -557,13 +558,13 @@ MODEL_ID = re.compile(r"^[a-z0-9][a-z0-9._-]{0,59}$")
 DISPLAY_FIELDS = ("vendor", "name", "family", "usb", "firmware", "framebuffer", "rotation", "app", "os")
 
 
-# Fassung der Prüfung (wie VERSION in tools/worker.py). Höher: alte Berichte gelten nicht mehr.
+# Version of the review (as VERSION in tools/worker.py). Higher: old reports no longer count.
 AI_VERSION = 2
 
 
 class AiReports:
-    """Berichte des Prüf-Workers in DATA_DIR/ai.json: Auftrag → {sha256, at, findings}. Auftrag ist
-    „s-<Einreichung>“ oder „p-<Kennung>“. Ein Bericht gilt nur für genau diese Datei."""
+    """Reports from the inspection Worker in DATA_DIR/ai.json: task → {sha256, at, findings}. The task is
+    "s-<submission>" or "p-<identifier>". A report is valid only for exactly this file."""
 
     def __init__(self, root):
         self.path = os.path.join(root, "ai.json")
@@ -576,7 +577,7 @@ class AiReports:
     def get(self, job, sha):
         with self.lock:
             r = self.data.get(job)
-            # Berichte älterer Worker zählen nicht mehr: alles wird neu geprüft.
+            # Reports from older workers no longer count: everything is reviewed anew.
             return r if r and r.get("sha256") == sha and r.get("v") == AI_VERSION else None
 
     def suggestions(self):
@@ -617,15 +618,15 @@ class AiReports:
 
 
 def worker_jobs():
-    """Was der Worker ansehen darf: wartende Einreichungen (älteste zuerst), dann veröffentlichte
-    Themes. [(Auftrag, Angaben)]"""
+    """What the worker is allowed to view: pending submissions (oldest first), then published
+    Themes. [(Order, Details)]"""
     out = [("s-" + s["id"], s) for s in reversed(STORE.all())
            if s["status"] == "pending" and os.path.exists(STORE.theme_path(s["id"]))]
     return out + [("p-" + e["id"], e) for e in published_cached() if THEME_ID.match(e.get("id", ""))]
 
 
 def job_data(job, entry):
-    """Theme-Datei eines Auftrags, None wenn GitHub sie gerade nicht liefert."""
+    """Theme file of an order, None if GitHub is not currently providing it."""
     if job.startswith("p-"):
         return published_theme(entry)
     with open(STORE.theme_path(entry["id"]), "rb") as f:
@@ -633,8 +634,8 @@ def job_data(job, entry):
 
 
 def published_theme(entry):
-    """Datei eines veröffentlichten Themes: aus dem Checkout, sonst von GitHub. Nur mit der
-    Prüfsumme aus dem Katalog."""
+    """File of a published theme: from the checkout, otherwise from GitHub. Only with the
+    checksum from the catalog."""
     tid, want = entry.get("id", ""), entry.get("sha256", "")
     if not THEME_ID.match(tid) or not want:
         return None
@@ -650,14 +651,14 @@ def published_theme(entry):
             with urllib.request.urlopen(raw_url(f"themes/{tid}.detheme"), timeout=60) as r:
                 data = r.read(limit + 1)
         except (OSError, ValueError, http.client.HTTPException) as e:
-            log("Theme nicht ladbar:", tid, type(e).__name__)
+            log("Theme not loadable:", tid, type(e).__name__)
             return None
     return data if hashlib.sha256(data).hexdigest() == want else None
 
 
 class Extracts:
-    """Kleine Auszüge veröffentlichter Themes in DATA_DIR/katalog/<Kennung>.json: theme.json,
-    Schriftnamen und Fingerabdruck. Damit laufen Regeln und Duplikat-Suche ohne die großen Dateien."""
+    """Small extracts of published themes in DATA_DIR/katalog/<identifier>.json: theme.json,
+    font names and fingerprint. This allows rules and duplicate search to run without the large files."""
 
     def __init__(self, root):
         self.dir = os.path.join(root, "katalog")
@@ -665,7 +666,7 @@ class Extracts:
         self.fps = {}
 
     def fp(self, entry):
-        """Fingerabdruck, im Speicher gemerkt: Die Übersicht fragt ihn je Einreichung für alle Themes."""
+        """Fingerprint, remembered in storage: The overview queries it per submission for all themes."""
         key = (entry.get("id"), entry.get("sha256"))
         if key not in self.fps:
             x = self.get(entry)
@@ -675,7 +676,7 @@ class Extracts:
         return self.fps[key]
 
     def get(self, entry):
-        """Auszug zur aktuellen Fassung oder None."""
+        """Excerpt of the current version or None."""
         try:
             with open(os.path.join(self.dir, f"{entry['id']}.json"), encoding="utf-8") as f:
                 x = json.load(f)
@@ -695,7 +696,7 @@ class Extracts:
         os.replace(path + ".tmp", path)
 
     def fill(self):
-        """Fehlende Auszüge anlegen, Auszüge entfernter Themes löschen. Gibt, wie viele noch fehlen."""
+        """Create missing excerpts, delete excerpts of removed themes. Reports how many are still missing."""
         entries = [e for e in published_entries() if THEME_ID.match(e.get("id", "")) and e.get("sha256")]
         missing = 0
         for e in entries:
@@ -714,7 +715,7 @@ class Extracts:
 
 
 def disk_report(root):
-    """Ein Satz fürs Protokoll: welche Ordner wie viel Platz belegen."""
+    """A sentence for the record: which folders take up how much space."""
     sizes = {}
     for d, _, files in os.walk(root):
         top = os.path.relpath(d, root).split(os.sep)[0]
@@ -729,31 +730,31 @@ def disk_report(root):
 
 
 def catalog_loop():
-    """Im Hintergrund: erst Auszüge anlegen (noch aus den lokalen Dateien), dann den Ordner
-    schlank machen, danach jede Viertelstunde nach neuen Themes sehen."""
+    """In the background: first create excerpts (still from the local files), then slim down the
+    folder, then check for new themes every quarter hour."""
     first = True
     while True:
         try:
             missing = EXTRACTS.fill()
             if first and CFG.slim:
-                log("Speicherplatz:", slimlib.slim(ROOT, CFG.branch))
+                log("Storage space:", slimlib.slim(ROOT, CFG.branch))
             if first:
-                log("Belegt:", disk_report(ROOT))
+                log("Used:", disk_report(ROOT))
             first = False
             if missing:
-                log(missing, "Themes ließen sich noch nicht für die Katalog-Prüfung laden")
+                log(missing, "Themes could not yet be loaded for the catalog check")
         except Exception as e:  # noqa: BLE001 - die Prüfung ist Beiwerk, der Server läuft weiter
-            log("Katalog-Pflege:", type(e).__name__, e)
+            log("Catalog maintenance:", type(e).__name__, e)
             first = False
         time.sleep(900)
 
 
-# Nur diese Angaben gehen an den Worker: kein Konto, keine IP.
+# Only these fields are sent to the worker: no account, no IP.
 WORKER_FIELDS = ("title", "description", "tags", "categories", "details")
 
 
 def clean_suggestions(raw):
-    """Vorschläge des Workers: {"field", "value"}; nur bekannte Felder und Werte."""
+    """Worker suggestions: {"field", "value"}; only known fields and values."""
     out = []
     for x in raw if isinstance(raw, list) else []:
         if not isinstance(x, dict) or not isinstance(x.get("value"), str):
@@ -777,7 +778,7 @@ def clean_suggestions(raw):
 
 
 def clean_questions(raw):
-    """Rückfragen des Workers: {"field", "text", "options"}; nur bekannte Felder."""
+    """Worker follow-up questions: {"field", "text", "options"}; only known fields."""
     out = []
     for x in raw if isinstance(raw, list) else []:
         if not isinstance(x, dict) or not isinstance(x.get("text"), str) or not clean(x["text"], 200):
@@ -811,7 +812,7 @@ def apply_suggestions(sub, chosen):
 
 
 def clean_findings(raw):
-    """Befunde des Workers: nur bekannte Stufen, kurze Texte. None: ungültig."""
+    """Worker findings: only known stages, short texts. None: invalid."""
     if not isinstance(raw, list) or len(raw) > 20:
         return None
     out = []
@@ -847,8 +848,8 @@ class RateLimit:
             v.append(t)
             self.hits[key] = v
             if len(self.hits) > 20000:
-                # Nur Abgelaufenes vergessen, dann die ältesten: Mit vielen Adressen ließen sich
-                # sonst alle Zähler auf null setzen.
+                # Forget only expired entries, then the oldest ones: with many addresses all
+                # counters could otherwise be reset to zero.
                 self.hits = {k: x for k, x in self.hits.items() if x and x[-1] > t - 3600}
                 for k in sorted(self.hits, key=lambda k: self.hits[k][-1])[:max(0, len(self.hits) - 15000)]:
                     del self.hits[k]
@@ -857,7 +858,7 @@ class RateLimit:
 
 SUBMIT_RATE = RateLimit(30)
 WORKER_FAILS = RateLimit(20)
-# Ein Upload braucht ausgepackt bis zu 96 MB Arbeitsspeicher.
+# An upload needs up to 96 MB of unpacked RAM.
 UPLOADS = threading.BoundedSemaphore(2)
 API_RATE = RateLimit(600)
 VOTE_RATE = RateLimit(300)
@@ -868,12 +869,12 @@ MAX_VALUES = 6
 
 
 def detail_values(v):
-    """Mehrere Antworten auf eine Frage stehen kommagetrennt in einem Text („Naruto, One Piece“)."""
+    """Multiple answers to a question are comma-separated in a single text ("Naruto, One Piece")."""
     return [x.strip() for x in v.split(",") if x.strip()]
 
 
 def color_key(x):
-    """Bekannte Farbe („Rot“, „red“) → Schlüssel, sonst der Text."""
+    """Known color ("Rot", "red") → key, otherwise the text."""
     f = fold(x)
     for k, names in COLOR_NAMES.items():
         if f == fold(k) or f in (fold(n) for n in names):
@@ -882,8 +883,8 @@ def color_key(x):
 
 
 def clean_details(raw):
-    """Antworten aus dem Fragebogen: nur bekannte Schlüssel, je Frage höchstens MAX_VALUES kurze
-    Antworten (doppelte fallen weg); bekannte Farben als Schlüssel."""
+    """Answers from the questionnaire: only known keys, at most MAX_VALUES short
+    answers per question (duplicates are dropped); known colors as keys."""
     try:
         d = json.loads(raw) if raw else {}
     except ValueError:
@@ -910,14 +911,14 @@ def clean_details(raw):
     return dict(list(out.items())[:10])
 
 
-# ------------------------------------------------------------------------------- Bewertungen
+# ------------------------------------------------------------------------------- Ratings
 
 TREND_DAYS = 30
 
 
 class Votes:
-    """Likes/Dislikes in DATA_DIR/votes.json: Theme → {GitHub-Konto-ID: [1 oder -1, Unix-Zeit]}.
-    Ältere Dateien haben nur die Zahl (ohne Zeit); solche Stimmen zählen nicht zum Trend."""
+    """Likes/Dislikes in DATA_DIR/votes.json: Theme → {GitHub account ID: [1 or -1, Unix time]}.
+    Older files contain only the number (without time); such votes do not count toward the trend."""
 
     def __init__(self, root):
         self.path = os.path.join(root, "votes.json")
@@ -934,7 +935,7 @@ class Votes:
         return x, 0
 
     def counts(self, tid):
-        """[Likes, Dislikes, Likes der letzten 30 Tage, Dislikes der letzten 30 Tage]"""
+        """[Likes, Dislikes, Likes of the last 30 days, Dislikes of the last 30 days]"""
         since = time.time() - TREND_DAYS * 86400
         v = [self._split(x) for x in self.data.get(tid, {}).values()]
         return [sum(x == 1 for x, _ in v), sum(x == -1 for x, _ in v),
@@ -954,7 +955,7 @@ class Votes:
         with self.lock:
             v = self.data.setdefault(tid, {})
             if vote:
-                # Gleiche Stimme noch einmal: Zeitpunkt bleibt (sonst ließe sich der Trend pflegen).
+                # Same vote again: timestamp stays (otherwise the trend could be manipulated).
                 old, ts = self._split(v.get(uid))
                 v[uid] = [vote, ts if old == vote and ts else int(time.time())]
             else:
@@ -972,9 +973,9 @@ VOTES = None
 
 
 class Stats:
-    """Anonyme Zahlen in DATA_DIR/stats.json: Theme → {"d": [...], "f": [...]} mit gekürzten
-    Hashes zufälliger Installations-Kennungen (kein Konto, keine IP). Jede Installation zählt je
-    Theme einmal als Download und höchstens einmal als Favorit."""
+    """Anonymous numbers in DATA_DIR/stats.json: Theme → {"d": [...], "f": [...]} with truncated
+    hashes of random installation identifiers (no account, no IP). Each installation counts once
+    per theme as a download and at most once as a favorite."""
 
     def __init__(self, root):
         self.path = os.path.join(root, "stats.json")
@@ -1017,8 +1018,8 @@ STATS_RATE = RateLimit(300)
 
 
 class KnownThemes:
-    """Kennungen veröffentlichter Themes: meta/ im Checkout, eigene Freigaben und index.json auf
-    GitHub (höchstens alle 10 Minuten geholt). Bewertet werden kann nur, was es gibt."""
+    """Identifiers of published themes: meta/ in the checkout, own releases and index.json on
+    GitHub (fetched at most every 10 minutes). Only what exists can be evaluated."""
 
     def __init__(self):
         self.lock = threading.Lock()
@@ -1057,14 +1058,14 @@ KNOWN = KnownThemes()
 
 
 def fold(s):
-    """Vergleichsschlüssel für Antworten: ohne Groß/klein, Akzente, Leer- und Satzzeichen."""
+    """Comparison key for answers: without upper/lowercase, accents, spaces and punctuation."""
     s = s.lower().replace("ß", "ss").replace("ä", "ae").replace("ö", "oe").replace("ü", "ue")
     s = unicodedata.normalize("NFKD", s)
     return "".join(c for c in s if c.isalnum())
 
 
 def published_entries():
-    """Veröffentlichte Themes (meta/ im Checkout und index.json auf GitHub), je Kennung einmal."""
+    """Published themes (meta/ in the checkout and index.json on GitHub), once per identifier."""
     entries = {}
     meta = os.path.join(ROOT, "meta")
     if os.path.isdir(meta):
@@ -1091,7 +1092,7 @@ _PUBLISHED = {"t": 0.0, "v": []}
 
 
 def published_cached(max_age=120):
-    """published_entries(), höchstens alle zwei Minuten neu (die Übersicht lädt oft)."""
+    """published_entries(), refreshed at most every two minutes (the overview loads often)."""
     if time.time() - _PUBLISHED["t"] > max_age:
         _PUBLISHED["v"] = published_entries()
         _PUBLISHED["t"] = time.time()
@@ -1099,8 +1100,8 @@ def published_cached(max_age=120):
 
 
 def fork_of(meta, entries):
-    """Vorbild eines Forks aus meta.fork_of. Gibt es die Kennung in „Entdecken“, zählen Titel
-    und Urheber von dort (nicht die Angaben im Theme); sonst bleibt nur der genannte Name."""
+    """Template for a fork from meta.fork_of. If the identifier exists in "Discover", take the title
+    and author from there (not the details in the theme); otherwise only the given name remains."""
     f = meta.get("fork_of") if isinstance(meta, dict) else None
     if not isinstance(f, dict):
         return None
@@ -1114,8 +1115,8 @@ def fork_of(meta, entries):
 
 
 def news_of(sub, entries):
-    """Was die Einreichung neu einführt: Kategorien ohne veröffentlichtes Theme und Antworten,
-    die es noch bei keinem Theme gibt (z. B. ein neues Spiel). [(Art, Text)]"""
+    """What the submission newly introduces: categories without a published theme and
+    answers that do not yet exist for any theme (e.g. a new game). [(Art, Text)]"""
     used = set()
     for e in entries:
         used.update(cats_of(e))
@@ -1131,8 +1132,8 @@ def news_of(sub, entries):
 
 
 def theme_fingerprint(data):
-    """Inhalt eines Themes ohne Vorschaubilder und ohne „meta“ (Name, Autor): gleich, wenn
-    jemand dasselbe Theme nur umbenannt oder neu gepackt noch einmal einreicht. None: kaputt."""
+    """Contents of a theme without preview images and without "meta" (name, author): identical, if
+    someone submits the same theme again just renamed or repacked. None: broken."""
     try:
         h = hashlib.sha256()
         with zipfile.ZipFile(io.BytesIO(data)) as z:
@@ -1154,7 +1155,7 @@ _FP_CACHE = {}
 
 
 def file_fingerprint(path):
-    """theme_fingerprint einer Datei, zwischengespeichert nach Pfad und Änderungszeit."""
+    """theme_fingerprint of a file, cached by path and modification time."""
     try:
         key = (path, os.path.getmtime(path))
     except OSError:
@@ -1168,8 +1169,8 @@ def file_fingerprint(path):
 
 
 def duplicates_of(sub, subs):
-    """Gleiche Themes: veröffentlichte (themes/ im Checkout) und andere Einreichungen, die
-    noch eine Datei haben. [(Text, Link)]"""
+    """Same themes: published ones (themes/ in the checkout) and other submissions that
+    still have a file. [(Text, Link)]"""
     fp = file_fingerprint(STORE.theme_path(sub["id"]))
     if not fp:
         return []
@@ -1180,10 +1181,10 @@ def duplicates_of(sub, subs):
     for x in subs:
         if x["id"] != sub["id"] and x["status"] in ("pending", "approved", "publishing") \
                 and file_fingerprint(STORE.theme_path(x["id"])) == fp:
-            # Schon über themes/ gefunden? Dann nicht doppelt nennen.
+            # Already found under themes/? Then do not name it twice.
             if x.get("theme_id") and any(x["theme_id"] in t for t, _ in out):
                 continue
-            out.append((f"„{x['title']}“ von {x['login']} ({status_text(x['status'])})", f"/admin/s/{x['id']}"))
+            out.append((f"„{x['title']}“ by {x['login']} ({status_text(x['status'])})", f"/admin/s/{x['id']}"))
     return out
 
 
@@ -1191,7 +1192,7 @@ _RULES_CACHE = {}
 
 
 def rule_findings(path, entry):
-    """Befunde der festen Regeln (tools/rules.py), zwischengespeichert nach Datei und Angaben."""
+    """Findings of the fixed rules (tools/rules.py), cached by file and details."""
     try:
         key = (path, os.path.getmtime(path), hashlib.sha256(json.dumps(
             [entry.get(k) for k in ("title", "tags", "category", "categories", "details", "description",
@@ -1207,24 +1208,24 @@ def rule_findings(path, entry):
 
 
 def catalog_findings(entry):
-    """Befunde der festen Regeln für ein veröffentlichtes Theme; None: Auszug fehlt noch."""
+    """Findings of the fixed rules for a published theme; None: excerpt still missing."""
     x = EXTRACTS.get(entry)
     if not x:
         return None
     if x["theme"] is None:
-        return [ruleslib.finding(ruleslib.PROBLEM, "broken", f"Theme ließ sich nicht prüfen ({x['fonts'][0][1]}).")]
+        return [ruleslib.finding(ruleslib.PROBLEM, "broken", f"Theme could not be checked ({x['fonts'][0][1]}).")]
     return ruleslib.check_extract(lambda: (x["theme"], x["fonts"]), entry)
 
 
 def verdict(found):
-    """(CSS-Klasse, Text) der Gesamteinschätzung."""
+    """(CSS class, text) of the overall assessment."""
     if any(f["level"] == ruleslib.PROBLEM for f in found):
         return "rejected", "Problem"
     return ("warn", "Warnung") if found else ("approved", "Regeln: passt")
 
 
 def verdict_pill(found):
-    """Probleme (rot) und Warnungen (gelb) getrennt gezählt; ohne Befund grün."""
+    """Problems (red) and warnings (yellow) counted separately; green if no findings."""
     if found is None:
         return ""
     groups = [("rejected", "Problem", [f for f in found if f["level"] == ruleslib.PROBLEM]),
@@ -1235,36 +1236,36 @@ def verdict_pill(found):
 
 
 def ai_box(job, sha):
-    """Bericht des Workers auf der Prüfseite ("" ohne eingerichteten Worker und Bericht)."""
+    """Worker report on the check page ("" without a configured worker and report)."""
     r = AI_REPORTS.get(job, sha)
     if not r and not CFG.worker_key:
         return ""
     if not r:
-        return '<div class="box"><h3>Bildprüfung (KI)</h3><p class="muted" style="margin:0">Noch nicht angesehen.</p></div>'
+        return '<div class="box"><h3>Image check (AI)</h3><p class="muted" style="margin:0">Not viewed yet.</p></div>'
     found = r["findings"]
-    pill = verdict_pill(found) if found else '<span class="pill approved">nichts gefunden</span>'
-    return (f'<div class="box"><h3>Bildprüfung (KI)</h3><p style="margin:0 0 8px">{pill} '
+    pill = verdict_pill(found) if found else '<span class="pill approved">nothing found</span>'
+    return (f'<div class="box"><h3>Image check (AI)</h3><p style="margin:0 0 8px">{pill} '
             f'<span class="muted small">{ago(r["at"])}</span></p>{findings_list(found)}'
-            '<p class="muted small" style="margin:8px 0 0">Lokale KI, kann sich irren und etwas übersehen.</p></div>')
+            '<p class="muted small" style="margin:8px 0 0">Local AI, can be wrong and overlook something.</p></div>')
 
 
 def findings_list(found):
     return '<ul class="finds">' + "".join(
-        f'<li class="{f["level"]}"><b>{"Problem" if f["level"] == ruleslib.PROBLEM else "Warnung"}</b> {esc(f["text"])}</li>'
+        f'<li class="{f["level"]}"><b>{"Problem" if f["level"] == ruleslib.PROBLEM else "Warning"}</b> {esc(f["text"])}</li>'
         for f in found) + "</ul>"
 
 
 def dup_chips(dups):
-    return "".join(f'<span class="chip dup" title="{esc(t)}">⧉ Duplikat</span>' for t, _ in dups[:1])
+    return "".join(f'<span class="chip dup" title="{esc(t)}">⧉ Duplicate</span>' for t, _ in dups[:1])
 
 
 def news_chips(news):
-    return "".join(f'<span class="chip new" title="Gibt es noch bei keinem veröffentlichten Theme">'
+    return "".join(f'<span class="chip new" title="Does not exist for any published theme yet">'
                    f'★ {esc(a)}: {esc(t)}</span>' for a, t in news)
 
 
 def existing_answers(entries=None):
-    """Antworten veröffentlichter Themes je Frage: {Schlüssel: {fold(Antwort): Antwort}}."""
+    """Number of answers per question for published themes: {key: {fold(answer): answer}}."""
     out = {}
     for e in published_entries() if entries is None else entries:
         for k, v in (e.get("details") or {}).items():
@@ -1275,8 +1276,8 @@ def existing_answers(entries=None):
 
 
 def answer_stats(entries):
-    """Für die Tag-Auswahl der Prüfseite: je Frage (und „tags“) [Antwort, Anzahl Themes, Likes],
-    Farben deutsch; bekannte Farben stehen immer zur Wahl."""
+    """For the tag selection on the review page: per question (and "tags") [answer, number of themes, likes],
+    colors in German; known colors are always available for selection."""
     acc = {}
     for e in entries:
         likes = VOTES.counts(e.get("id", ""))[0] if VOTES else 0
@@ -1301,9 +1302,9 @@ def answer_stats(entries):
 
 
 def answer_parents(entries):
-    """Zu welchen übergeordneten Antworten eine Antwort gehört: {"character": {"kirby":
-    ["game:kirbyplanetrobobot"]}}. So schlägt die Prüfseite (wie die App) zu einem Spiel oder
-    Anime nur dessen Figuren vor."""
+    """Which parent answers an answer belongs to: {"character": {"kirby":
+    ["game:kirbyplanetrobobot"]}}. That way the check page (like the app) only suggests characters for a game or
+    anime."""
     firsts = {q[0] for q in QUESTIONS.values() if q}
     rel = {}
     for e in entries:
@@ -1321,22 +1322,22 @@ def answer_parents(entries):
 
 
 def canonical_details(details, known):
-    """Gleiche Antwort anders geschrieben („genshin impact“, „Genshin-Impact“): die Schreibweise
-    des schon veröffentlichten Themes nehmen, damit der Filter in „Entdecken“ nicht zerfällt."""
+    """Same answer written differently ("genshin impact", "Genshin-Impact"): take the spelling
+    of the already published theme, so that the filter in "Discover" doesn't break."""
     out = {}
     for k, v in details.items():
         out[k] = ", ".join(known.get(k, {}).get(fold(x), x) for x in detail_values(v))
     return out
 
 
-# ---------------------------------------------------------------------------------- Begriffe
+# ---------------------------------------------------------------------------------- Terms
 
 _TERMS = {"t": 0.0, "v": None}
 TERMS_LOCK = threading.Lock()
 
 
 def terms_groups(max_age=60):
-    """Begriffsgruppen aus terms.json im Repository (über die API, nicht den Cache von raw.)."""
+    """Concept groups from terms.json in the repository (via the API, not the cache from raw.)."""
     if _TERMS["v"] is not None and time.time() - _TERMS["t"] < max_age:
         return _TERMS["v"]
     groups = []
@@ -1347,17 +1348,17 @@ def terms_groups(max_age=60):
         groups = parsed.get("groups", []) if parsed.get("format") == 1 else []
     except GitHubError as e:
         if e.status != 404:
-            log("terms.json nicht lesbar:", e)
+            log("terms.json not readable:", e)
             if _TERMS["v"] is not None:
                 return _TERMS["v"]
     except (OSError, ValueError, AttributeError) as e:
-        log("terms.json nicht lesbar:", e)
+        log("terms.json not readable:", e)
     _TERMS.update(t=time.time(), v=termslib.clean(groups)[0])
     return _TERMS["v"]
 
 
 def save_terms(groups, msg):
-    """Gruppen prüfen und als terms.json committen. Gibt die Probleme (leer: gespeichert)."""
+    """Check groups and commit as terms.json. Reports the problems (empty: saved)."""
     groups, problems = termslib.clean(groups)
     if problems:
         return problems
@@ -1372,8 +1373,8 @@ def group_title(g):
 
 
 def unassigned_answers(entries, groups):
-    """Antworten und Stichwörter veröffentlichter Themes ohne Begriffsgruppe:
-    [(Text, Anzahl Themes, Fragen)], häufigste zuerst. Bekannte Farben fehlen (die kennt die App)."""
+    """Answers and keywords of published themes without concept group:
+    [(Text, number of themes, questions)], most frequent first. Known colors are missing (the app knows them)."""
     owned = {termslib.fold(w) for g in groups for w in list(g["names"].values()) + g["aliases"]}
     known_colors = {termslib.fold(c) for c in list(COLOR_DE.values()) + list(COLORS)}
     acc = {}
@@ -1392,11 +1393,11 @@ def unassigned_answers(entries, groups):
     return out
 
 
-# ----------------------------------------------------------------------------------- Freigabe
+# ----------------------------------------------------------------------------------- Release
 
 def split_anim(data):
-    """Nimmt preview.gif aus der .detheme-Datei: Die Animation liegt in previews/, die Theme-Datei
-    bleibt so, wie auch ältere Versionen von Display Engine sie lesen. Gibt (Theme, GIF|None)."""
+    """Takes preview.gif from the .detheme file: the animation is located in previews/, the theme file
+    stays as is, just like older versions of Display Engine read it. Returns (Theme, GIF|None)."""
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         if "preview.gif" not in z.namelist():
             return data, None
@@ -1410,9 +1411,9 @@ def split_anim(data):
 
 
 def publish(sub, data, by):
-    """Schreibt Theme, Vorschau und meta/<id>.json in einem Commit ins Theme-Repository."""
+    """Write theme, preview and meta/<id>.json in one commit to the theme repository."""
     if not CFG.bot_token:
-        raise GitHubError(0, "GITHUB_BOT_TOKEN fehlt")
+        raise GitHubError(0, "GITHUB_BOT_TOKEN missing")
     api = f"{CFG.github_api}/repos/{CFG.repo}"
     tok = CFG.bot_token
     try:
@@ -1439,7 +1440,7 @@ def publish(sub, data, by):
         "width": sub.get("width", 0),
         "height": sub.get("height", 0),
         "tags": sub.get("tags", []),
-        # „category“ (erste) für ältere App-Versionen, „categories“ für alle.
+        # "category" (first) for older app versions, "categories" for all.
         **({"category": cats_of(sub)[0], "categories": cats_of(sub)} if cats_of(sub) else {}),
         **({"details": sub["details"]} if sub.get("details") else {}),
         "file": f"themes/{tid}.detheme",
@@ -1461,12 +1462,12 @@ def publish(sub, data, by):
         *([(entry["anim"], anim)] if anim else []),
         (f"meta/{tid}.json", (json.dumps(entry, indent=2, ensure_ascii=False) + "\n").encode()),
     ]
-    commit_files(files, f"Theme {tid} von {sub['login']} (freigegeben von {by})")
+    commit_files(files, f"Theme {tid} of {sub['login']} (published by {by})")
     return tid
 
 
 def commit_files(files, msg):
-    """Schreibt Dateien (Pfad, Bytes) als einen Commit auf den Zweig des Theme-Repositorys."""
+    """Writes files (path, bytes) as a commit to the branch of the theme repository."""
     api = f"{CFG.github_api}/repos/{CFG.repo}"
     tok = CFG.bot_token
     blobs = []
@@ -1492,11 +1493,11 @@ def commit_files(files, msg):
             if e.status != 422:
                 raise
             time.sleep(1)
-    raise GitHubError(409, "main hat sich mehrfach gleichzeitig geändert")
+    raise GitHubError(409, "main changed multiple times concurrently")
 
 
 def discord(url, title, text="", fields=(), image="", link="", color=0x5865F2):
-    """Nachricht an einen Discord-Webhook, im Hintergrund. Erwähnt niemanden (@everyone, Rollen)."""
+    """Send a message to a Discord webhook, in the background. Mentions no one (@everyone, roles)."""
     if not url:
         return
     embed = {"title": title[:256], "color": color, "timestamp": now_iso()}
@@ -1520,10 +1521,10 @@ def discord(url, title, text="", fields=(), image="", link="", color=0x5865F2):
                 if e.status == 429 and attempt < 2:
                     time.sleep(min(float(wait), 30))
                     continue
-                log("Discord-Nachricht ging nicht:", e.status)
+                log("Discord message failed:", e.status)
                 return
             except (OSError, ValueError) as e:
-                log("Discord nicht erreichbar:", type(e).__name__)
+                log("Discord unreachable:", type(e).__name__)
                 return
 
     threading.Thread(target=run, daemon=True).start()
@@ -1534,25 +1535,25 @@ def meta_link(tid):
 
 
 def theme_post(sub, tid, updated=False):
-    """Neues oder geändertes Theme im Theme-Kanal."""
+    """New or changed theme in the theme channel."""
     fields = [("Von", sub.get("author") or sub.get("login", ""), True),
-              ("Kategorie", cats_text(sub), True)]
+              ("Category", cats_text(sub), True)]
     if sub.get("width"):
-        fields.append(("Größe", f'{sub["width"]}×{sub["height"]}', True))
+        fields.append(("Size", f'{sub["width"]}×{sub["height"]}', True))
     if sub.get("tags"):
-        fields.append(("Stichwörter", ", ".join(sub["tags"][:12]), False))
-    discord(CFG.discord_themes, ("Theme geändert: " if updated else "Neues Theme: ") + sub["title"],
+        fields.append(("Keywords", ", ".join(sub["tags"][:12]), False))
+    discord(CFG.discord_themes, ("Theme changed: " if updated else "New theme: ") + sub["title"],
             sub.get("description", ""), fields, raw_url(f"previews/{tid}.png"), meta_link(tid),
             0xF0B232 if updated else 0x23A55A)
 
 
 def remove_theme(tid, by, reason):
-    """Ein veröffentlichtes Theme aus dem Repository nehmen (Datei, Vorschau, Animation, meta/).
-    Den Katalog baut danach der Workflow „index“ neu."""
+    """Take a published theme from the repository (file, preview, animation, meta/).
+    The workflow "index" then rebuilds the catalog."""
     if not CFG.bot_token:
-        raise GitHubError(0, "GITHUB_BOT_TOKEN fehlt")
+        raise GitHubError(0, "GITHUB_BOT_TOKEN missing")
     if not THEME_ID.match(tid or ""):
-        raise ValueError("ungültige Kennung")
+        raise ValueError("invalid identifier")
     api = f"{CFG.github_api}/repos/{CFG.repo}"
     _, cur = http_json("GET", f"{api}/contents/meta/{tid}.json?ref={CFG.branch}", token=CFG.bot_token)
     entry = json.loads(base64.b64decode(cur["content"]).decode("utf-8"))
@@ -1561,20 +1562,20 @@ def remove_theme(tid, by, reason):
         p = entry.get(k)
         if isinstance(p, str) and re.match(r"^(themes|previews)/[A-Za-z0-9_.-]+$", p) and ".." not in p:
             paths.append(p)
-    commit_files([(p, None) for p in paths], f"Theme {tid} entfernt (von {by}): {reason[:120]}")
+    commit_files([(p, None) for p in paths], f"Theme {tid} removed (by {by}): {reason[:120]}")
     return entry
 
 
 def publish_bg(sid, by):
-    """Freigabe im Hintergrund: Das Dashboard wartet nicht auf GitHub. Bei einem Fehler wartet
-    das Theme wieder, mit dem Fehler als Hinweis."""
+    """Background approval: The dashboard does not wait for GitHub. On an error
+    the theme waits again, with the error as a notice."""
     sub = STORE.get(sid)
     try:
         with open(STORE.theme_path(sid), "rb") as fh:
             data = fh.read()
         tid = publish(sub, data, by)
     except (GitHubError, OSError, KeyError, ValueError) as e:
-        log("Freigabe fehlgeschlagen:", sid, e)
+        log("Publishing failed:", sid, e)
         sub = STORE.get(sid)
         for k in ("decided_by", "decided_at"):
             sub.pop(k, None)
@@ -1590,10 +1591,10 @@ def publish_bg(sid, by):
 
 
 def update_meta(sub, by):
-    """Geänderte Angaben eines freigegebenen Themes in meta/<id>.json übernehmen. Den Katalog
-    (index.json) baut danach der Workflow „index“ neu."""
+    """Apply changed details of a released theme in meta/<id>.json. The catalog
+    (index.json) is then rebuilt by the "index" workflow."""
     if not CFG.bot_token:
-        raise GitHubError(0, "GITHUB_BOT_TOKEN fehlt")
+        raise GitHubError(0, "GITHUB_BOT_TOKEN missing")
     tid = sub["theme_id"]
     api = f"{CFG.github_api}/repos/{CFG.repo}"
     _, cur = http_json("GET", f"{api}/contents/meta/{tid}.json?ref={CFG.branch}", token=CFG.bot_token)
@@ -1607,7 +1608,7 @@ def update_meta(sub, by):
         else:
             entry.pop(k, None)
     commit_files([(f"meta/{tid}.json", (json.dumps(entry, indent=2, ensure_ascii=False) + "\n").encode())],
-                 f"Angaben von {tid} geändert (von {by})")
+                 f"Details of {tid} changed (by {by})")
 
 
 # --------------------------------------------------------------------------------- Dashboard
@@ -1836,11 +1837,11 @@ function autoSave() {
   if (!form) return;
   const note = document.createElement("p");
   note.className = "muted small";
-  note.textContent = "Änderungen werden automatisch gespeichert.";
+  note.textContent = "Changes are saved automatically.";
   form.append(note);
   form.querySelector("button.save")?.remove();
   const state = () => new URLSearchParams(new FormData(form)).toString();
-  // Veröffentlichte Themes: jedes Speichern ist ein Commit, deshalb länger warten.
+  // Published themes: every save is a commit, so wait longer.
   const wait = form.action.includes("/admin/theme/") ? 4000 : 800;
   let saved = state(), seen = saved, since = Date.now(), busy = false;
   setInterval(async () => {
@@ -1855,14 +1856,14 @@ function autoSave() {
       saved = now;
       note.textContent = "Gespeichert ✓";
     } catch {
-      note.textContent = "Speichern ging nicht, neuer Versuch …";
+      note.textContent = "Saving failed, retrying …";
       since = Date.now();
     }
     busy = false;
   }, 300);
 }
 
-// Prüfmodus mit der Tastatur: Pfeile blättern, Esc beendet.
+// Review mode with the keyboard: arrow keys page through, Esc exits.
 function reviewKeys() {
   if (!document.getElementById("rquit")) return;
   document.addEventListener("keydown", e => {
@@ -2196,28 +2197,28 @@ def raw_url(path):
 
 
 def thumb_cell(x):
-    """Kleines Vorschaubild für die Tabelle. Freigegebene Themes kommen aus dem Repository (Klick
-    lädt die Animation), wartende vom Server; abgelehnte haben keine Datei mehr."""
+    """Small preview image for the table. Approved themes come from the repository (click
+    loads the animation), pending ones from the server; rejected ones no longer have a file."""
     tid = x.get("theme_id")
     if x["status"] == "approved" and tid:
         png, gif = raw_url(f"previews/{tid}.png"), raw_url(f"previews/{tid}.gif")
     elif x["status"] == "publishing":
         png = gif = f'/admin/s/{x["id"]}/file?name=preview.png'
     else:
-        return '<span class="tmb none" title="Datei nach der Entscheidung gelöscht">–</span>'
+        return '<span class="tmb none" title="File deleted after the decision">–</span>'
     return (f'<button type="button" class="tmb" data-png="{esc(png)}" data-gif="{esc(gif)}" '
-            f'data-title="{esc(x["title"])}" title="Vorschau ansehen"><img loading="lazy" src="{esc(png)}" alt=""></button>')
+            f'data-title="{esc(x["title"])}" title="View preview"><img loading="lazy" src="{esc(png)}" alt=""></button>')
 
 
 def done_table(done, tools):
-    """Entschiedene Einreichungen als Tabelle; mit `tools` durchsuchbar, filterbar und sortierbar."""
+    """Decided submissions as a table; searchable, filterable and sortable with `tools`."""
     bar = ""
     if tools:
-        bar = ('<div class="toolbar"><span class="sbox"><input type="text" id="q" placeholder="Suchen: Titel, Konto, '
-               f'Kategorie, Grund …" autofocus>{icon("search")}</span>'
-               '<select id="st"><option value="">Alle Entscheidungen</option><option value="approved">freigegeben</option>'
-               '<option value="rejected">abgelehnt</option><option value="removed">entfernt</option></select>'
-               f'<span class="muted small"><b id="n">{len(done)}</b> Einträge</span></div>')
+        bar = ('<div class="toolbar"><span class="sbox"><input type="text" id="q" placeholder="Search: title, account, '
+               f'category, reason …" autofocus>{icon("search")}</span>'
+               '<select id="st"><option value="">All decisions</option><option value="approved">approved</option>'
+               '<option value="rejected">rejected</option><option value="removed">removed</option></select>'
+               f'<span class="muted small"><b id="n">{len(done)}</b> entries</span></div>')
     rows = ""
     for x in done:
         words = [x["title"], x["login"], x.get("theme_id", ""), cats_text(x, ""),
@@ -2235,9 +2236,9 @@ def done_table(done, tools):
                  f'<td class="muted" data-v="{esc(when)}">{esc(when[:10])} <span class="small">({ago(when)})</span></td>'
                  f'<td class="muted">{esc(x.get("decided_by", ""))}</td>'
                  f'<td class="muted">{esc(x.get("reason", ""))}</td></tr>')
-    return (bar + '<table class="list" id="done"><thead><tr><th></th><th data-sort="1">Theme</th><th data-sort="1">Von</th>'
-            '<th data-sort="1">Kategorie</th><th data-sort="1">Status</th><th data-sort="1">Entschieden</th>'
-            '<th data-sort="1">Durch</th><th>Grund</th></tr></thead><tbody>' + rows + '</tbody></table>')
+    return (bar + '<table class="list" id="done"><thead><tr><th></th><th data-sort="1">Theme</th><th data-sort="1">By</th>'
+            '<th data-sort="1">Category</th><th data-sort="1">Status</th><th data-sort="1">Decided</th>'
+            '<th data-sort="1">By</th><th>Reason</th></tr></thead><tbody>' + rows + '</tbody></table>')
 
 
 def esc(s):
@@ -2245,14 +2246,14 @@ def esc(s):
 
 
 def ago(iso):
-    """„vor 5 Min.“ aus einem ISO-Zeitstempel."""
+    """"5 min ago" from an ISO timestamp."""
     try:
         t = datetime.datetime.fromisoformat(iso)
     except (TypeError, ValueError):
         return ""
     sec = int((datetime.datetime.now(datetime.timezone.utc) - t).total_seconds())
     if sec < 60:
-        return "gerade eben"
+        return "just now"
     for n, unit in ((86400, "Tag"), (3600, "Std."), (60, "Min.")):
         if sec >= n:
             v = sec // n
@@ -2275,38 +2276,38 @@ def report_badge():
 
 
 def icon(name):
-    """Strich-Symbol wie in der App (24×24)."""
+    """Dash symbol as in the app (24×24)."""
     return (f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS[name]}"/></svg>')
 
 
 def oldest_pending(subs):
-    """Wartende Einreichungen, die älteste zuerst."""
+    """Pending submissions, oldest first."""
     return sorted((x for x in subs if x["status"] == "pending"), key=lambda x: x["created"])
 
 
 def review_queue():
-    """Reihenfolge im Prüfmodus: wie in der Übersicht, Alben bleiben beieinander."""
+    """Order in review mode: as in the overview, albums stay together."""
     return [x["id"] for g in albums(oldest_pending(STORE.all())) for x in g]
 
 
 def review_bar(stops, i, what):
-    """Leiste über der Prüfseite. `stops`: Adressen der Reihe nach, `i`: die aktuelle."""
+    """Bar above the review page. `stops`: addresses in order, `i`: the current one."""
     def link(j, key, text):
         ok = 0 <= j < len(stops)
         return f'<a id="{key}" href="{stops[j] if ok else "#"}"{"" if ok else " class=off"}>{text}</a>'
-    return (f'<div class="rbar"><b>Prüfmodus</b><span class="pos">{what} {i + 1} von {len(stops)} · '
-            f'älteste zuerst</span><span class="sp"></span>{link(i - 1, "rprev", "← Zurück")}'
-            f'{link(i + 1, "rnext", "Überspringen →")}<a id="rquit" href="/admin">Beenden (Esc)</a></div>')
+    return (f'<div class="rbar"><b>Review mode</b><span class="pos">{what} {i + 1} of {len(stops)} · '
+            f'oldest first</span><span class="sp"></span>{link(i - 1, "rprev", "← Back")}'
+            f'{link(i + 1, "rnext", "Skip →")}<a id="rquit" href="/admin">Quit (Esc)</a></div>')
 
 
 def publish_flash(q):
-    """Hinweis auf eine Freigabe, die im Hintergrund läuft."""
+    """Notice about an approval running in the background."""
     sid = (q.get("frei") or [""])[0]
     x = STORE.get(sid) if SUB_ID.match(sid) else None
     if not x:
         return ""
     return (f'<div class="flash" data-poll="{x["id"]}"><span class="spin"></span><span class="ft">„{esc(x["title"])}“ '
-            'wird im Hintergrund veröffentlicht. Du kannst direkt weitermachen.</span></div>')
+            ' is being published in the background. You can continue directly.</span></div>')
 
 
 def suggest_badge():
@@ -2315,35 +2316,35 @@ def suggest_badge():
 
 
 def page(title, body, session=None, nav=""):
-    """Seitenrahmen. Ohne Sitzung (Startseite, Fehler) steht der Inhalt in einer Karte in der Mitte."""
+    """Page frame. Without a session (home page, error) the content sits in a card in the center."""
     right = ""
     links = ""
     if session:
         right = (f'<div class="user"><div class="avatar">{esc(session["login"][:1])}</div>'
                  f'<span class="muted">{esc(session["login"])}</span>'
                  f'<form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{esc(session["csrf"])}">'
-                 '<button class="ghost">Abmelden</button></form></div>')
+                 '<button class="ghost">Log out</button></form></div>')
         links = '<nav class="nav">' + "".join(
             f'<a href="{h}"{" class=on" if nav == k else ""}>{icon(i)}{t}</a>'
-            for k, h, t, i in (("list", "/admin", "Übersicht", "grid"),
-                               ("done", "/admin?ansicht=entschieden", "Entschieden", "check"),
-                               ("catalog", "/admin/katalog", "Katalog", "grid"),
-                               ("suggest", "/admin/vorschlaege", "Vorschläge" + suggest_badge(), "check"),
-                               ("reports", "/admin/meldungen", "Meldungen" + report_badge(), "flag"),
+            for k, h, t, i in (("list", "/admin", "Overview", "grid"),
+                               ("done", "/admin?ansicht=entschieden", "Decided", "check"),
+                               ("catalog", "/admin/katalog", "Catalog", "grid"),
+                               ("suggest", "/admin/vorschlaege", "Suggestions" + suggest_badge(), "check"),
+                               ("reports", "/admin/meldungen", "Reports" + report_badge(), "flag"),
                                ("displays", "/admin/displays", "Displays", "grid"),
-                               ("terms", "/admin/begriffe", "Begriffe", "globe"))) + "</nav>"
+                               ("terms", "/admin/begriffe", "Terms", "globe"))) + "</nav>"
         content = f"<main>{body}</main>"
     else:
         content = f'<div class="hello"><div class="box"><img src="/static/icon.png" alt="">{body}</div></div>'
-    return (f'<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" '
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" '
             f'content="width=device-width,initial-scale=1"><title>{esc(title)} · Display Engine</title>'
             f'<link rel="icon" href="/static/icon.png"><style>{CSS}</style><script src="/static/admin.js" defer></script></head><body>'
             f'<header class="top"><a class="brand" href="/admin"><img src="/static/icon.png" alt="">Display Engine '
-            f'<span>Theme-Prüfung</span></a>{links}{right}</header>{content}</body></html>')
+            f'<span>Theme Check</span></a>{links}{right}</header>{content}</body></html>')
 
 
 def theme_texts(theme):
-    """Alle Texte, die ein Theme anzeigt oder beschreibt (zum Prüfen auf Anstößiges)."""
+    """All texts that a theme displays or describes (for checking for offensive content)."""
     out = []
     meta = theme.get("meta") or {}
     for k in ("name", "author", "license", "origin"):
@@ -2370,19 +2371,19 @@ def theme_texts(theme):
 
 
 def show_values(k, v):
-    """Antworten zum Anzeigen: bekannte Farben deutsch."""
+    """Answers for display: known colors in English."""
     vals = detail_values(v)
     names = COLOR_DE if k in ("color", "accent") else ruleslib.LANG_NAMES if k == "language" else {}
     return ", ".join(names.get(x, x) for x in vals)
 
 
 def edit_box(sub, sid, c, action=""):
-    """Formular „Angaben bearbeiten“ auf der Prüfseite. Alle Fragen stehen im Formular; die
-    gewählte Kategorie blendet die passenden ein (admin.js). Antworten und Stichwörter wählt man
-    wie in der App aus einer Liste (mit Anzahl Themes und Likes) oder legt sie neu an."""
+    """Form "Edit details" on the review page. All questions are in the form;
+    the selected category shows the matching ones (admin.js). Answers and keywords are selected
+    as in the app from a list (with number of themes and likes) or created anew."""
     entries = published_entries()
     chosen = cats_of(sub)
-    # Mehrere Kategorien: Kästchen zum Ankreuzen (keins = automatisch).
+    # Multiple categories: checkboxes to tick (none = automatic).
     opts = "".join(f'<label class="small"><input type="checkbox" name="cat_{k}" value="1"'
                    f'{" checked" if k in chosen else ""}> {esc(l)}</label> '
                    for k, l in CATEGORY_LABELS.items())
@@ -2399,23 +2400,23 @@ def edit_box(sub, sid, c, action=""):
                    f'<input type="text" class="tagval" name="d_{k}" maxlength="400" '
                    f'value="{esc(show_values(k, details.get(k, "")))}"></div>')
     data = json.dumps(answer_stats(entries), ensure_ascii=False).replace("</", "<\\/")
-    return ('<div class="box"><h3>Angaben bearbeiten</h3>'
+    return ('<div class="box"><h3>Edit details</h3>'
             f'<form class="stack edit" method="post" action="{action or f"/admin/s/{sid}/edit"}">{c}'
             f'<script type="application/json" id="answers">{data}</script>'
-            '<label class="small muted">Titel</label>'
+            '<label class="small muted">Title</label>'
             f'<input type="text" name="title" maxlength="80" required value="{esc(sub["title"])}">'
-            '<label class="small muted">Kategorien (mehrere möglich, keine = automatisch)</label>'
+            '<label class="small muted">Categories (multiple allowed, none = automatic)</label>'
             f'<div class="cats" data-cat="1" data-q="{esc(json.dumps(QUESTIONS))}">{opts}</div>'
             + fields +
-            '<div class="tagf" data-key="tags" data-max="12"><label class="small muted">Stichwörter</label>'
+            '<div class="tagf" data-key="tags" data-max="12"><label class="small muted">Keywords</label>'
             f'<input type="text" class="tagval" name="tags" maxlength="400" value="{esc(", ".join(sub.get("tags", [])))}"></div>'
-            '<label class="small muted">Beschreibung</label>'
+            '<label class="small muted">Description</label>'
             f'<textarea name="description" rows="3" maxlength="1000">{esc(sub.get("description", ""))}</textarea>'
             '<p class="ferr" hidden></p>'
-            + ('<p class="muted small" style="margin:0">Das Theme ist schon veröffentlicht: Speichern ändert '
-               'seinen Eintrag im Katalog (meta/), der Katalog wird danach automatisch neu gebaut.</p>'
-               '<button class="ok wide save">Speichern und im Katalog ändern</button>' if sub["status"] == "approved"
-               else '<button class="wide save">Speichern</button>') + '</form></div>')
+            + ('<p class="muted small" style="margin:0">The theme is already published: saving changes '
+               'its entry in the catalog (meta/), which is then rebuilt automatically.</p>'
+               '<button class="ok wide save">Save and update in catalog</button>' if sub["status"] == "approved"
+               else '<button class="wide save">Save</button>') + '</form></div>')
 
 
 REJECT_HINTS = ["Fremde Bilder oder Videos ohne Erlaubnis", "Vorschau passt nicht zum Theme",
@@ -2423,43 +2424,43 @@ REJECT_HINTS = ["Fremde Bilder oder Videos ohne Erlaubnis", "Vorschau passt nich
 
 
 def decide_dialogs(sub, sid, c):
-    """Die zweiten Fenster für Freigeben, Ablehnen (Grund Pflicht) und Sperren (Grund und Dauer)."""
+    """The second dialogs for approve, reject (reason required) and block (reason and duration)."""
     who = f'<b>{esc(sub["login"])}</b>'
     name = f'<b>„{esc(sub["title"])}“</b>'
     ok = (f'<dialog id="dlg-ok" class="dlg"><form method="post" action="/admin/s/{sid}/approve">{c}'
-          '<h3>Theme freigeben?</h3>'
+          '<h3>Approve theme?</h3>'
           f'<div class="dprev"><img src="/admin/s/{sid}/file?name=preview.png" alt=""></div>'
-          f'<p>{name} von {who} wird veröffentlicht und erscheint danach für alle in „Entdecken“.</p>'
-          '<p class="muted small">Vorschau, Dateien und Texte sollten vorher angesehen sein: nichts '
-          'Anstößiges, keine fremden Inhalte ohne Erlaubnis.</p>'
-          '<div class="dbtn"><button type="button" class="ghost" data-close>Abbrechen</button>'
-          '<button class="ok">Freigeben</button></div></form></dialog>')
+          f'<p>{name} by {who} will be published and then appears for everyone in “Discover”.</p>'
+          '<p class="muted small">Preview, files and texts should have been reviewed beforehand: nothing '
+          'offensive, no third-party content without permission.</p>'
+          '<div class="dbtn"><button type="button" class="ghost" data-close>Cancel</button>'
+          '<button class="ok">Approve</button></div></form></dialog>')
     hints = "".join(f'<button type="button" data-fill="{esc(h)}">{esc(h)}</button>' for h in REJECT_HINTS)
     no = (f'<dialog id="dlg-no" class="dlg"><form method="post" action="/admin/s/{sid}/reject">{c}'
-          '<h3>Theme ablehnen</h3>'
-          f'<p>{name} von {who} wird nicht veröffentlicht. Den Grund sieht der Einsender in Display Engine.</p>'
-          f'<label class="small muted">Grund *</label><div class="fills">{hints}</div>'
+          '<h3>Reject theme</h3>'
+          f'<p>{name} by {who} will not be published. The submitter sees the reason in Display Engine.</p>'
+          f'<label class="small muted">Reason *</label><div class="fills">{hints}</div>'
           '<textarea name="reason" rows="3" required minlength="3" maxlength="300" '
-          'placeholder="Warum wird das Theme abgelehnt?"></textarea>'
-          '<div class="dbtn"><button type="button" class="ghost" data-close>Abbrechen</button>'
-          '<button class="bad">Ablehnen</button></div></form></dialog>')
+          'placeholder="Why is the theme rejected?"></textarea>'
+          '<div class="dbtn"><button type="button" class="ghost" data-close>Cancel</button>'
+          '<button class="bad">Reject</button></div></form></dialog>')
     durs = "".join(f'<label><input type="radio" name="dauer" value="{k}"{" checked" if k == "7d" else ""} required>'
                    f'<span>{esc(t)}</span></label>' for k, t, _ in BAN_TIMES)
     ban = (f'<dialog id="dlg-ban" class="dlg"><form method="post" action="/admin/s/{sid}/ban">{c}'
-           f'<h3>{esc(sub["login"])} sperren</h3>'
-           f'<p>Lehnt {name} und alle anderen wartenden Themes von {who} ab. Während der Sperre kann das '
-           'Konto nichts einreichen, bewerten oder melden.</p>'
-           f'<label class="small muted">Dauer</label><div class="durs">{durs}</div>'
-           '<label class="small muted">Grund *</label>'
+           f'<h3>{esc(sub["login"])} block</h3>'
+           f'<p>Rejects {name} and all other pending themes from {who}. During the block, the '
+           'account cannot submit, rate or report.</p>'
+           f'<label class="small muted">Duration</label><div class="durs">{durs}</div>'
+           '<label class="small muted">Reason *</label>'
            '<textarea name="reason" rows="2" required minlength="3" maxlength="300" '
-           'placeholder="Steht beim Theme und in der Sperrliste"></textarea>'
-           '<div class="dbtn"><button type="button" class="ghost" data-close>Abbrechen</button>'
-           '<button class="bad">Ablehnen und sperren</button></div></form></dialog>')
+           'placeholder="Shown on the theme and in the block list"></textarea>'
+           '<div class="dbtn"><button type="button" class="ghost" data-close>Cancel</button>'
+           '<button class="bad">Reject and block</button></div></form></dialog>')
     return ok + no + ban
 
 
 def apply_edit(sub, f):
-    """Die Felder aus „Angaben bearbeiten“ in die Einreichung übernehmen."""
+    """Transfer the fields from "Edit details" into the submission."""
     title = album_name(clean(f.get("title", ""), 80))
     if title:
         sub["title"] = title
@@ -2473,8 +2474,8 @@ def apply_edit(sub, f):
 
 
 def week_chart(subs, weeks=12):
-    """Einreichungen je Woche (nach Eingang), gestapelt nach Ergebnis. SVG ohne Skript; Zahlen
-    stehen im Tooltip und in der Tabelle darunter. Farben: freigegeben, wartet, abgelehnt."""
+    """Submissions per week (by receipt), stacked by result. SVG without script; numbers
+    are in the tooltip and in the table below. Colors: approved, pending, rejected."""
     today = datetime.date.today()
     start = today - datetime.timedelta(days=today.weekday(), weeks=weeks - 1)
     rows = [[0, 0, 0] for _ in range(weeks)]
@@ -2496,7 +2497,7 @@ def week_chart(subs, weeks=12):
     bar = min(34, band * 0.62)
     series = (("approved", "freigegeben", "var(--ok)"), ("pending", "wartet", "var(--acc)"),
               ("rejected", "abgelehnt", "var(--bad)"))
-    out = [f'<svg class="wchart" viewBox="0 0 {w} {h}" role="img" aria-label="Einreichungen pro Woche">']
+    out = [f'<svg class="wchart" viewBox="0 0 {w} {h}" role="img" aria-label="Submissions per week">']
     for v in range(0, top + 1, step):
         y = pad + plot_h - v / top * plot_h
         out.append(f'<line class="gl" x1="{left}" x2="{w}" y1="{y:.1f}" y2="{y:.1f}"/>'
@@ -2508,7 +2509,7 @@ def week_chart(subs, weeks=12):
         kw = d0.isocalendar()[1]
         x = left + i * band + (band - bar) / 2
         tip = (f"KW {kw} ({d0:%d.%m.}–{d1:%d.%m.}): " + ", ".join(f"{n} {lab}" for n, (_, lab, _) in zip(r, series))
-               + f" – {sum(r)} insgesamt")
+               + f" – {sum(r)} total")
         g = [f'<g class="wk"><title>{esc(tip)}</title>'
              f'<rect class="hit" x="{left + i * band:.1f}" y="{pad}" width="{band:.1f}" height="{plot_h}"/>']
         y = pad + plot_h
@@ -2526,30 +2527,30 @@ def week_chart(subs, weeks=12):
                 g.append(f'<rect x="{x:.1f}" y="{seg_top + gap:.1f}" width="{bar:.1f}" height="{max(hh - gap, 0.5):.1f}" '
                          f'fill="{series[k][2]}"/>')
             y = seg_top
-        # Jede zweite Woche, von „diese Woche“ aus gezählt, damit nichts überlappt.
+        # Every second week, counted from "this week", so nothing overlaps.
         if (weeks - 1 - i) % 2 == 0:
             last = i == weeks - 1
             g.append(f'<text class="ax" x="{x + (bar if last else bar / 2):.1f}" y="{h - 6}" '
                      f'text-anchor="{"end" if last else "middle"}">'
-                     f'{"diese Woche" if i == weeks - 1 else f"KW {kw}"}</text>')
+                     f'{"this week" if i == weeks - 1 else f"KW {kw}"}</text>')
         out.append("".join(g) + "</g>")
-        table += (f"<tr><td>KW {kw} <span class='muted small'>{d0:%d.%m.}–{d1:%d.%m.}</span></td>"
+        table += (f"<tr><td>CW {kw} <span class='muted small'>{d0:%d.%m.}–{d1:%d.%m.}</span></td>"
                   + "".join(f"<td>{n}</td>" for n in r) + f"<td><b>{sum(r)}</b></td></tr>")
     out.append("</svg>")
     legend = ('<div class="legend">' + "".join(f'<span><i style="background:{c}"></i>{lab}</span>' for _, lab, c in series)
-              + f'<span class="muted small">{sum(map(sum, rows))} Einreichungen in {weeks} Wochen</span></div>')
-    tab = ('<details class="tview"><summary>Als Tabelle</summary><table class="list"><tr><th>Woche</th>'
+              + f'<span class="muted small">{sum(map(sum, rows))} Submissions in {weeks} weeks</span></div>')
+    tab = ('<details class="tview"><summary>As table</summary><table class="list"><tr><th>Week</th>'
            + "".join(f"<th>{lab}</th>" for _, lab, _ in series) + "<th>Summe</th></tr>" + table + "</table></details>")
     return '<div class="box chart">' + legend + "".join(out) + tab + "</div>"
 
 
 def fork_html(f):
-    """„Fork von“ im Dashboard: Titel (mit Verweis, falls geteilt) und Urheber."""
+    """"Fork of" in the dashboard: title (with link, if shared) and author."""
     t = esc(f.get("title", "")) or "<span class='muted'>?</span>"
     if f.get("id"):
         t = f"<a href='{esc(meta_link(f['id']))}' rel='noreferrer' target='_blank'>{t}</a>"
     else:
-        t += " <span class='muted'>(nicht in Entdecken)</span>"
+        t += " <span class='muted'>(not in Discover)</span>"
     return t + (f" · {esc(f['author'])}" if f.get("author") else "")
 
 
@@ -2557,7 +2558,7 @@ def sub_card(s, news=(), dups=()):
     ai = AI_REPORTS.get("s-" + s["id"], s.get("sha256"))
     chips = [esc(s["license"]), size_text(s.get("size", 0))]
     if s.get("ported_from"):
-        chips.insert(0, "Portiert")
+        chips.insert(0, "Ported")
     if s.get("fork_of"):
         chips.insert(0, "Fork")
     if s.get("width"):
@@ -2578,7 +2579,7 @@ SIZE_WORDS = {"vertical", "horizontal", "portrait", "landscape", "large", "small
 
 
 def album_name(title):
-    """Titel ohne Größenangaben am Ende: „Night Owl (800x480)“ → „Night Owl“."""
+    """Title without size information at the end: "Night Owl (800x480)" → "Night Owl"."""
     words = str(title).split()
     while len(words) > 1:
         w = words[-1].lower().strip("()[]_-–·/|")
@@ -2589,8 +2590,8 @@ def album_name(title):
 
 
 def albums(subs):
-    """Einreichungen nach Album: gleicher Name vom selben Konto (und selben Urheber), wie in
-    „Entdecken“. Reihenfolge der ersten Einreichung, größte Fassung zuerst."""
+    """Submissions by album: same name from the same account (and same author), as in
+    "Discover". Order of first submission, largest version first."""
     out = {}
     for s in subs:
         key = (album_name(s["title"]).lower(), s["login"].lower(), s.get("original_author", "").strip().lower())
@@ -2605,7 +2606,7 @@ def album_count(group):
 
 
 def album_card(group):
-    """Eine Karte für alle Fassungen; führt zur Albumseite."""
+    """One card for all versions; leads to the album page."""
     s = group[0]
     found = [f for x in group for f in (rule_findings(STORE.theme_path(x["id"]), x) or [])]
     sizes = "".join(f'<span class="chip">{x["width"]}×{x["height"]}</span>' for x in group if x.get("width"))
@@ -2618,8 +2619,8 @@ def album_card(group):
 
 
 def drop_false_origin(store):
-    """Einmalige Korrektur: Ein Upload-Skript hat eigene Themes als „Fan art“ von „Unknown“
-    gemeldet. Sie sind nicht umgewandelt."""
+    """One-time correction: An upload script reported its own themes as "fan art" of "Unknown"
+    They have not been converted."""
     for x in store.all():
         if x["status"] == "pending" and x.get("ported_from") == "Fan art, own theme layout" \
                 and x.get("original_author") == "Unknown":
@@ -2628,10 +2629,10 @@ def drop_false_origin(store):
 
 
 def drop_size_suffixes(store):
-    """Wartende Einreichungen von Größenzusätzen im Namen befreien."""
+    """Pending submissions exempt from the size add-ons in the name."""
     for x in store.all():
         title = x.get("title", "")
-        # Anderes Motiv als das Album „Gabimaru – Flames“: eigener Name, sonst verschmelzen beide.
+        # Different motif than the album "Gabimaru – Flames": own name, otherwise both would merge.
         new = "Gabimaru – Hell's Fire" if title == "Gabimaru – Flames (1920x462)" else album_name(title)
         if x["status"] == "pending" and new != title:
             x["title"] = new
@@ -2639,7 +2640,7 @@ def drop_size_suffixes(store):
 
 
 def add_languages(store):
-    """Wartende Einreichungen ohne Angabe zur Sprache bekommen sie aus ihren festen Texten."""
+    """Pending submissions without language information are given from their fixed texts."""
     for x in store.all():
         if x["status"] != "pending" or (x.get("details") or {}).get("language"):
             continue
@@ -2682,7 +2683,7 @@ class Handler(BaseHTTPRequestHandler):
     sys_version = ""
     timeout = 120
 
-    # ---------- Hilfen
+    # ---------- Help
     def log_message(self, fmt, *args):
         pass
 
@@ -2690,7 +2691,8 @@ class Handler(BaseHTTPRequestHandler):
         if CFG.trust_proxy:
             fwd = self.headers.get("X-Forwarded-For", "")
             if fwd:
-                # Der letzte Eintrag stammt vom eigenen Proxy; alles davor kann jeder selbst mitschicken.
+                # The last entry comes from your own proxy; everything before it anyone can send
+                # along themselves.
                 return fwd.split(",")[-1].strip()
         return self.client_address[0]
 
@@ -2753,8 +2755,8 @@ class Handler(BaseHTTPRequestHandler):
         return bytes(data)
 
     def drain(self, limit):
-        """Upload verwerfen, ohne ihn im Speicher zu halten: Wer mitten im Senden abgewiesen
-        wird, sieht sonst keinen Grund."""
+        """Discard the upload without keeping it in memory: Someone rejected mid-send
+        would otherwise see no reason."""
         try:
             n = min(int(self.headers.get("Content-Length", "")), limit)
         except ValueError:
@@ -2778,25 +2780,25 @@ class Handler(BaseHTTPRequestHandler):
             return None
         with SESS_LOCK:
             s = SESSIONS.get(m.group(1))
-            # Wer aus ADMINS verschwindet, ist auch in laufenden Sitzungen draußen.
+            # Anyone removed from ADMINS is also dropped from running sessions.
             if s and s["expires"] > time.time() and s["login"].lower() in CFG.admins:
                 return s
         return None
 
-    # ---------- Verteiler
+    # ---------- Distribution
     def do_HEAD(self):
         self.do_GET()
 
     def do_GET(self):
-        # Wer im Panel angemeldet ist, lädt pro Seite viele Vorschaubilder: kein Mengen-Limit.
+        # Anyone logged in to the panel loads many thumbnails per page: no quantity limit.
         if not self.session() and not self.path.startswith("/api/worker/") and not API_RATE.ok(self.client_ip()):
             return self.error(429, "rate")
         u = urllib.parse.urlsplit(self.path)
         p, q = u.path, urllib.parse.parse_qs(u.query)
         if p == "/":
-            return self.html(200, page("Theme-Prüfung", '<h1>Display Engine</h1><p>Hier kommen eigene Themes für '
+            return self.html(200, page("Theme check", '<h1>Display Engine</h1><p>Custom themes for '
                                        '„Entdecken“ an und werden von Hand geprüft, bevor sie öffentlich werden.</p>'
-                                       '<a class="btn" href="/admin">Zum Dashboard</a><p class="muted small">'
+                                       '<a class="btn" href="/admin">To dashboard</a><p class="muted small">'
                                        '<a href="https://github.com/VeridonNetzwerk/display-engine">Display Engine auf GitHub</a>'
                                        '</p>'))
         if p in ("/static/icon.png", "/favicon.ico"):
@@ -2853,7 +2855,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.admin_file(m.group(1), (q.get("name") or [""])[0])
             if m:
                 return self.admin_detail(s, m.group(1), q)
-        self.send(404, "Nicht gefunden")
+        self.send(404, "Not found")
 
     def do_POST(self):
         u = urllib.parse.urlsplit(self.path)
@@ -2874,7 +2876,7 @@ class Handler(BaseHTTPRequestHandler):
             s = self.session()
             f = self.form()
             if not s or not secrets.compare_digest(f.get("csrf", "").encode(), s["csrf"].encode()):
-                return self.send(403, "Sitzung abgelaufen – bitte neu anmelden.")
+                return self.send(403, "Session expired – please log in again.")
             if p == "/admin/logout":
                 with SESS_LOCK:
                     SESSIONS.pop(s["sid"], None)
@@ -2897,7 +2899,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.admin_terms_action(s, p.rsplit("/", 1)[1], f)
             if p == "/admin/displays/verwerfen":
                 DISPLAYS.drop(f.get("model", ""))
-                log("Display-Antworten verworfen:", f.get("model", "")[:60], "von", s["login"])
+                log("Display responses discarded:", f.get("model", "")[:60], "by", s["login"])
                 return self.redirect("/admin/displays")
             if p == "/admin/antwort":
                 return self.admin_answer(s, f)
@@ -2908,13 +2910,13 @@ class Handler(BaseHTTPRequestHandler):
                 if b:
                     log("entsperrt:", b.get("login"), "von", s["login"])
                 return self.redirect("/admin#sperren")
-        self.send(404, "Nicht gefunden")
+        self.send(404, "Not found")
 
-    # ---------- Prüf-Worker: Themes abholen, Berichte abgeben, sonst nichts
+    # ---------- Check worker: fetch themes, submit reports, nothing else
     def worker_ok(self):
-        """Prüft den Schlüssel in gleichbleibender Zeit. Falsche Versuche sind je IP begrenzt."""
+        """Checks the key in constant time. Failed attempts are limited per IP."""
         if not CFG.worker_key:
-            self.send(404, "Nicht gefunden")
+            self.send(404, "Not found")
             return False
         if secrets.compare_digest(self.bearer().encode(), CFG.worker_key.encode()):
             return True
@@ -2945,7 +2947,7 @@ class Handler(BaseHTTPRequestHandler):
             data = job_data(want, entry) if entry else None
             if data:
                 return self.send(200, data, "application/octet-stream")
-        self.send(404, "Nicht gefunden")
+        self.send(404, "Not found")
 
     def api_worker_report(self):
         if not self.worker_ok():
@@ -2964,7 +2966,7 @@ class Handler(BaseHTTPRequestHandler):
                        clean_questions(body.get("questions")))
         self.json(201, {"ok": True})
 
-    # ---------- API für Display Engine
+    # ---------- API for the display engine
     def api_user(self):
         try:
             user = USERS.get(self.bearer())
@@ -2987,14 +2989,14 @@ class Handler(BaseHTTPRequestHandler):
         self.json(200, {"login": user["login"], "submissions": mine})
 
     def api_votes(self):
-        """Zahlen für alle; mit gültiger Anmeldung dazu die eigenen Stimmen."""
+        """Numbers for everyone; with a valid login, add your own votes."""
         out = {"votes": VOTES.all(), "stats": STATS.all()}
         token = self.bearer()
         if token:
             try:
                 user = USERS.get(token)
             except GitHubDown:
-                # Zahlen trotzdem zeigen, eigene Stimmen fehlen diesmal. Die App bleibt angemeldet.
+                # Show the numbers anyway; own votes are missing this time. The app stays logged in.
                 out["github_down"] = True
                 self.json(200, out)
                 return
@@ -3005,7 +3007,7 @@ class Handler(BaseHTTPRequestHandler):
         self.json(200, out)
 
     def api_stats(self):
-        """{"theme": Kennung, "event": "download" | "fav" | "unfav", "client": 32 Hexzeichen}."""
+        """{"theme": identifier, "event": "download" | "fav" | "unfav", "client": 32 hex characters}."""
         if not STATS_RATE.ok(self.client_ip()):
             return self.error(429, "rate")
         try:
@@ -3023,7 +3025,7 @@ class Handler(BaseHTTPRequestHandler):
         self.json(200, {"theme": tid, "downloads": d, "favs": fav})
 
     def api_vote(self):
-        """{"theme": Kennung, "vote": 1 | -1 | 0}. Nur angemeldet, nicht gesperrt, Konto alt genug."""
+        """{"theme": identifier, "vote": 1 | -1 | 0}. Only logged in, not blocked, account old enough."""
         if not API_RATE.ok(self.client_ip()):
             return self.error(429, "rate")
         raw = self.read_body(4096)
@@ -3049,8 +3051,8 @@ class Handler(BaseHTTPRequestHandler):
         self.json(200, {"theme": tid, "up": up, "down": down, "mine": vote})
 
     def api_report(self):
-        """{"theme": Kennung, "reason": Grund-Schlüssel, "text": Freitext}. Anmeldung freiwillig;
-        je IP und Theme zählt eine offene Meldung."""
+        """{"theme": identifier, "reason": reason key, "text": free text}. Login is optional;
+        one open report per IP and theme."""
         if not REPORT_RATE.ok(self.client_ip()):
             return self.error(429, "rate")
         raw = self.read_body(8192)
@@ -3083,18 +3085,18 @@ class Handler(BaseHTTPRequestHandler):
         REPORTS.add({"id": secrets.token_hex(8), "theme": tid, "reason": reason, "text": text, "at": now_iso(),
                      "login": user["login"] if user else "", "user_id": user["id"] if user else None,
                      "ip_hash": who, "status": "open"})
-        log("Meldung:", tid, reason, user["login"] if user else "anonym")
+        log("Report:", tid, reason, user["login"] if user else "anonym")
         n = sum(r["theme"] == tid for r in open_) + 1
         title = next((x["title"] for x in STORE.all() if x.get("theme_id") == tid), tid)
-        discord(CFG.discord_reports, f"Meldung: {title}", text,
-                [("Grund", REPORT_REASONS[reason], True), ("Von", user["login"] if user else "anonym", True),
-                 ("Offene Meldungen", str(n), True)],
+        discord(CFG.discord_reports, f"Report: {title}", text,
+                [("Reason", REPORT_REASONS[reason], True), ("Von", user["login"] if user else "anonym", True),
+                 ("Open reports", str(n), True)],
                 raw_url(f"previews/{tid}.png"), (CFG.public_url + "/admin/meldungen") if CFG.public_url else "",
                 0xDA373C)
         self.json(201, {"ok": True})
 
     def api_display(self):
-        """{"model": Kennung, "ok": bool, dazu DISPLAY_FIELDS}. Ohne Anmeldung."""
+        """{"model": identifier, "ok": bool, plus DISPLAY_FIELDS}. Without login."""
         if not REPORT_RATE.ok(self.client_ip()):
             return self.error(429, "rate")
         try:
@@ -3108,9 +3110,9 @@ class Handler(BaseHTTPRequestHandler):
         who = address_key(self.client_ip())
         if not DISPLAYS.add({"model": model, "ok": ok, **fields, "at": now_iso(), "ip_hash": who}):
             return self.json(200, {"ok": True, "duplicate": True})
-        log("Display:", model, "geht" if ok else "geht nicht")
+        log("Display:", model, "geht" if ok else "doesn't work")
         discord(CFG.discord_reports, f"Display {'geht' if ok else 'geht NICHT'}: {fields['vendor']} {fields['name']}",
-                "", [("Modell", model, True), ("USB", fields["usb"] or "-", True), ("Version", fields["app"] or "-", True)],
+                "", [("Model", model, True), ("USB", fields["usb"] or "-", True), ("Version", fields["app"] or "-", True)],
                 "", (CFG.public_url + "/admin/displays") if CFG.public_url else "",
                 0x2DA44E if ok else 0xDA373C)
         self.json(201, {"ok": True})
@@ -3123,19 +3125,19 @@ class Handler(BaseHTTPRequestHandler):
         for model, rs in sorted(by.items(), key=lambda kv: max(r["at"] for r in kv[1]), reverse=True):
             yes = sum(r["ok"] for r in rs)
             rows = "".join(
-                f'<tr><td>{"geht" if r["ok"] else "<b>geht nicht</b>"}</td><td>{esc(r["usb"])}</td>'
+                f'<tr><td>{"geht" if r["ok"] else "<b>not working</b>"}</td><td>{esc(r["usb"])}</td>'
                 f'<td>{esc(r["firmware"] or "-")}</td><td>{esc(r["framebuffer"])}, {esc(r["rotation"])}°</td>'
                 f'<td>{esc(r["app"])}, {esc(r["os"])}</td><td>{esc(ago(r["at"]))}</td></tr>'
                 for r in reversed(rs))
             cards += (f'<div class="card"><h2>{esc(rs[-1]["vendor"])} {esc(rs[-1]["name"])}</h2>'
-                      f'<p class="muted">{esc(model)} · {esc(rs[-1]["family"])} · {yes}× geht, {len(rs) - yes}× geht nicht</p>'
+                      f'<p class="muted">{esc(model)} · {esc(rs[-1]["family"])} · {yes}× works, {len(rs) - yes}× does not work</p>'
                       '<table><tr><th>Ergebnis</th><th>USB</th><th>Firmware</th><th>Bildspeicher</th>'
                       f'<th>Programm</th><th>Wann</th></tr>{rows}</table>'
                       '<form method="post" action="/admin/displays/verwerfen">'
                       f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">'
                       f'<input type="hidden" name="model" value="{esc(model)}">'
-                      '<button class="ghost">Antworten verwerfen</button></form></div>')
-        body = "<h1>Displays</h1>" + (cards or '<p class="muted">Noch keine Antworten.</p>')
+                      '<button class="ghost">Discard responses</button></form></div>')
+        body = "<h1>Displays</h1>" + (cards or '<p class="muted">No responses yet.</p>')
         self.send(200, page("Displays", body, s, "displays"))
 
     def api_submit(self):
@@ -3143,7 +3145,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.error(409, "off")
         if not SUBMIT_RATE.ok(self.client_ip()):
             return self.error(429, "rate")
-        # Erst das Konto, dann der Upload: Ohne Anmeldung landet nichts im Speicher.
+        # First the account, then the upload: without login nothing lands in storage.
         try:
             user = USERS.get(self.bearer())
         except GitHubDown:
@@ -3156,7 +3158,7 @@ class Handler(BaseHTTPRequestHandler):
             self.receive(user)
 
     def receive(self, user):
-        """Der eigentliche Upload eines angemeldeten Kontos (höchstens zwei gleichzeitig)."""
+        """The actual upload of a logged-in account (at most two simultaneously)."""
         data = self.read_body(CFG.max_upload)
         if data is None:
             return self.error(413, "size", CFG.max_upload // (1024 * 1024))
@@ -3164,7 +3166,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.error(403, "young", CFG.min_account_days)
         subs = STORE.all()
         mine = [s for s in subs if s["user_id"] == user["id"]]
-        # Wer ins Panel darf (ADMINS), prüft ohnehin selbst: keine Mengen-Limits.
+        # Anyone allowed into the panel (ADMINS) checks it themselves anyway: no quantity limits.
         if user["login"].lower() not in CFG.admins:
             if sum(s["status"] == "pending" for s in mine) >= CFG.max_pending_user:
                 return self.error(429, "pending", CFG.max_pending_user)
@@ -3175,13 +3177,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self.error(429, "full")
 
         h = lambda k: urllib.parse.unquote(self.headers.get(k, ""))  # noqa: E731
-        # Alle Größen eines Albums heißen gleich; die Größe steht daneben, nicht im Namen.
+        # All sizes of an album have the same name; the size is shown next to it, not in the name.
         title = album_name(clean(h("X-DE-Title"), 80))
         desc = clean(h("X-DE-Description"), 1000, lines=True)
         tags = [clean(t, 30) for t in re.split(r"[,;]", h("X-DE-Tags")) if t.strip()][:12]
         details = clean_details(h("X-DE-Details"))
-        # Kategorien wie in der App (store.rs, CATEGORIES); leer = App leitet sie aus den Tags ab.
-        # Ältere Apps schicken nur eine („X-DE-Category“).
+        # Categories as in the app (store.rs, CATEGORIES); empty = the app derives them from the
+        # tags. Older apps send only one („X-DE-Category“).
         categories = clean_categories(h("X-DE-Categories").split(",") or [])
         if not categories:
             categories = clean_categories([h("X-DE-Category")])
@@ -3196,13 +3198,13 @@ class Handler(BaseHTTPRequestHandler):
             return self.error(400, "license")
         r = detheme.check(data, SCHEMA)
         if r.errors:
-            log("abgelehnt (Prüfung):", user["login"], r.errors[:3])
+            log("rejected (validation):", user["login"], r.errors[:3])
             return self.error(422, "invalid", details=r.errors[:20])
         meta = r.theme.get("meta") or {}
         if not details.get("language"):
             details["language"] = ruleslib.static_language(r.theme)
         canvas = r.theme.get("canvas") or {}
-        # Umgewandelt? Die Angabe im Theme zählt, die App schickt sie zusätzlich mit.
+        # Converted? The value in the theme counts; the app sends it along additionally.
         origin = clean(h("X-DE-Origin"), 100) or (clean(meta["origin"], 100) if isinstance(meta.get("origin"), str) else "")
         original = clean(h("X-DE-Original-Author"), 100)
         if origin and not original:
@@ -3235,9 +3237,9 @@ class Handler(BaseHTTPRequestHandler):
         }
         STORE.add(info, data)
         log("eingereicht:", info["id"], user["login"], repr(title), r.size, "Bytes")
-        discord(CFG.discord_themes, f"Neue Einreichung: {title}", desc,
-                [("Von", user["login"], True), ("Kategorie", cats_text(info), True),
-                 ("Wartend", str(sum(x["status"] == "pending" for x in subs) + 1), True)],
+        discord(CFG.discord_themes, f"New submission: {title}", desc,
+                [("From", user["login"], True), ("Category", cats_text(info), True),
+                 ("Pending", str(sum(x["status"] == "pending" for x in subs) + 1), True)],
                 link=(f"{CFG.public_url}/admin/s/{info['id']}" if CFG.public_url else ""), color=0x5865F2)
         self.json(201, {"id": info["id"], "status": "pending"})
 
@@ -3247,13 +3249,13 @@ class Handler(BaseHTTPRequestHandler):
             with open(os.path.join(HERE, "static", "icon.png"), "rb") as f:
                 data = f.read()
         except OSError:
-            return self.send(404, "Nicht gefunden")
+            return self.send(404, "Not found")
         self.send(200, data, "image/png", {"Cache-Control": "public, max-age=86400"})
 
     def admin_login(self):
         if not (CFG.client_id and CFG.client_secret and CFG.public_url):
-            return self.html(400, page("Nicht eingerichtet", "<p>GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET und "
-                                       "PUBLIC_URL müssen gesetzt sein.</p>"))
+            return self.html(400, page("Not configured", "<p>GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET and "
+                                       "PUBLIC_URL must be set.</p>"))
         state = secrets.token_urlsafe(24)
         with SESS_LOCK:
             t = time.time()
@@ -3269,44 +3271,44 @@ class Handler(BaseHTTPRequestHandler):
         state, code = (q.get("state") or [""])[0], (q.get("code") or [""])[0]
         with SESS_LOCK:
             ok = OAUTH_STATES.pop(state, 0) > time.time()
-        # Die Anmeldung muss in dem Browser enden, in dem sie begonnen hat.
+        # The login must end in the browser in which it was started.
         mine = re.search(r"(?:^|;\s*)de_state=([A-Za-z0-9_-]+)", self.headers.get("Cookie", ""))
         ok = ok and bool(mine) and secrets.compare_digest(mine.group(1).encode(), state.encode())
         if not ok or not code:
-            return self.html(400, page("Fehler", "<p>Anmeldung abgelaufen. <a href='/admin/login'>Neu anmelden</a></p>"))
-        # Fehler hier mit 400 beantworten, nicht 5xx: Ein Reverse Proxy ersetzt 5xx-Seiten oft
-        # durch seine eigene, dann sieht man den Grund nicht.
+            return self.html(400, page("Error", "<p>Login expired. <a href='/admin/login'>Log in again</a></p>"))
+        # Answer errors here with 400, not 5xx: a reverse proxy often replaces 5xx pages with its
+        # own, then you can't see the reason.
         def failed(reason):
-            log("Dashboard-Anmeldung fehlgeschlagen:", reason)
-            return self.html(400, page("Fehler", "<p>GitHub hat die Anmeldung nicht bestätigt.</p>"
-                                       f"<p class='muted'>Grund: <code>{esc(reason)}</code></p>"
-                                       "<p><a href='/admin/login'>Neu anmelden</a></p>"))
+            log("Dashboard login failed:", reason)
+            return self.html(400, page("Error", "<p>GitHub did not confirm the login.</p>"
+                                       f"<p class='muted'>Reason: <code>{esc(reason)}</code></p>"
+                                       "<p><a href='/admin/login'>Log in again</a></p>"))
         try:
             _, tok = http_json("POST", f"{CFG.github_web}/login/oauth/access_token", form={
                 "client_id": CFG.client_id, "client_secret": CFG.client_secret, "code": code,
                 "redirect_uri": CFG.public_url + "/admin/callback"})
         except (GitHubError, OSError) as e:
-            return failed(f"Token-Abfrage: {e}")
+            return failed(f"Token query: {e}")
         tok = tok if isinstance(tok, dict) else {}
         token = tok.get("access_token", "")
         if not token:
-            # GitHub antwortet hier mit 200 und z. B. error=incorrect_client_credentials,
-            # bad_verification_code oder redirect_uri_mismatch.
-            return failed(str(tok.get("error") or "kein Zugangsschlüssel"))
+            # GitHub answers here with 200 and e.g. error=incorrect_client_credentials,
+            # bad_verification_code or redirect_uri_mismatch.
+            return failed(str(tok.get("error") or "no access key"))
         try:
             _, u = http_json("GET", CFG.github_api + "/user", token=token)
         except (GitHubError, OSError) as e:
-            return failed(f"Konto-Abfrage: {e}")
+            return failed(f"Account query: {e}")
         if u["login"].lower() not in CFG.admins:
-            log("Dashboard verweigert für", u["login"])
-            return self.html(403, page("Kein Zugang", "<p>Dieses Konto darf das Dashboard nicht öffnen.</p>"))
+            log("Dashboard denied for", u["login"])
+            return self.html(403, page("No access", "<p>This account is not allowed to open the dashboard.</p>"))
         sid = secrets.token_urlsafe(32)
         with SESS_LOCK:
             for k in [k for k, v in SESSIONS.items() if v["expires"] < time.time()]:
                 del SESSIONS[k]
             SESSIONS[sid] = {"sid": sid, "login": u["login"], "csrf": secrets.token_urlsafe(24),
                              "expires": time.time() + 12 * 3600}
-        log("Dashboard: angemeldet", u["login"])
+        log("Dashboard: logged in", u["login"])
         self.redirect("/admin", {"Set-Cookie": f"de_admin={sid}; Max-Age=43200; Path=/; HttpOnly; Secure; SameSite=Lax"})
 
     def admin_list(self, s, q):
@@ -3318,50 +3320,50 @@ class Handler(BaseHTTPRequestHandler):
         bans = STORE.active_bans()
         view = (q.get("ansicht") or [""])[0]
         body = ('<div class="stats">'
-                f'<div class="stat"><b>{len(pending)}</b><span>warten auf Prüfung</span></div>'
+                f'<div class="stat"><b>{len(pending)}</b><span>awaiting review</span></div>'
                 f'<div class="stat ok"><b>{n_ok}</b><span>freigegeben</span></div>'
                 f'<div class="stat bad"><b>{n_bad}</b><span>abgelehnt</span></div>'
-                f'<div class="stat warn"><b>{len(bans)}</b><span>gesperrte Konten</span></div>'
-                f'<a class="stat rep" href="/admin/meldungen"><b>{len(REPORTS.open())}</b><span>offene Meldungen</span></a></div>')
+                f'<div class="stat warn"><b>{len(bans)}</b><span>locked accounts</span></div>'
+                f'<a class="stat rep" href="/admin/meldungen"><b>{len(REPORTS.open())}</b><span>open reports</span></a></div>')
         if view != "entschieden":
-            body += '<h2>Einreichungen pro Woche</h2>' + week_chart(subs)
+            body += '<h2>Submissions per week</h2>' + week_chart(subs)
         body += publish_flash(q)
         if view != "entschieden":
             groups = albums(pending)
-            body += (f'<h2>Wartet auf Prüfung <span class="count">{len(pending)}</span>'
-                     + (f' <span class="muted small">in {len(groups)} Gruppen</span>' if len(groups) < len(pending) else "")
+            body += (f'<h2>Awaiting review <span class="count">{len(pending)}</span>'
+                     + (f' <span class="muted small">in {len(groups)} groups</span>' if len(groups) < len(pending) else "")
                      + "</h2>")
             pub = published_cached() if pending else []
             body += ('<div class="grid">' + "".join(
                 sub_card(g[0], news_of(g[0], pub), duplicates_of(g[0], subs)) if len(g) == 1 else album_card(g)
                 for g in groups)
                      + "</div>") if pending else \
-                '<div class="empty"><i>✓</i><b>Alles geprüft</b>Neue Einreichungen erscheinen hier.</div>'
+                '<div class="empty"><i>✓</i><b>All reviewed</b>New submissions appear here.</div>'
         full = view == "entschieden"
         done.sort(key=lambda x: x.get("decided_at") or x["created"], reverse=True)
-        body += (f'<h2>{"Entschieden" if full else "Zuletzt entschieden"} <span class="count">{len(done)}</span></h2>')
+        body += (f'<h2>{"Decided" if full else "Recently decided"} <span class="count">{len(done)}</span></h2>')
         if done:
             body += done_table(done if full else done[:15], full)
             if not full and len(done) > 15:
-                body += '<p><a href="/admin?ansicht=entschieden">Alle anzeigen, suchen und sortieren</a></p>'
+                body += '<p><a href="/admin?ansicht=entschieden">Show all, search and sort</a></p>'
         else:
-            body += '<p class="muted">Noch nichts.</p>'
+            body += '<p class="muted">Nothing yet.</p>'
         if bans:
             c = f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">'
-            body += (f'<h2 id="sperren">Gesperrte Konten <span class="count">{len(bans)}</span></h2>'
-                     '<table class="list"><tr><th>Konto</th><th>Grund</th><th>Seit</th><th>Bis</th><th>Durch</th><th></th></tr>'
+            body += (f'<h2 id="sperren">Locked accounts <span class="count">{len(bans)}</span></h2>'
+                     '<table class="list"><tr><th>Account</th><th>Reason</th><th>Since</th><th>Until</th><th>By</th><th></th></tr>'
                      + "".join(
                          f'<tr><td>{esc(b["login"])}</td><td class="muted">{esc(b.get("reason", ""))}</td>'
                          f'<td class="muted">{esc(b["at"][:10])}</td>'
                          f'<td>{ban_until(b)}</td><td class="muted">{esc(b.get("by", ""))}</td>'
                          f'<td class="r"><form method="post" action="/admin/entsperren" '
-                         f'data-confirm="{esc(b["login"])} entsperren? Das Konto kann danach wieder einreichen, bewerten und melden.">'
-                         f'{c}<input type="hidden" name="uid" value="{esc(uid)}"><button class="ghost">Entsperren</button></form></td></tr>'
+                         f'data-confirm="{esc(b["login"])} unlock? The account can then submit, rate and report again.">'
+                         f'{c}<input type="hidden" name="uid" value="{esc(uid)}"><button class="ghost">Unlock</button></form></td></tr>'
                          for uid, b in bans) + "</table>")
-        self.html(200, page("Theme-Prüfung", body, s, "done" if view == "entschieden" else "list"))
+        self.html(200, page("Theme check", body, s, "done" if view == "entschieden" else "list"))
 
     def album_of(self, sid):
-        """Wartende Einreichungen aus dem Album von `sid` (leer: gibt es nicht mehr)."""
+        """Waiting submissions from the album of `sid` (empty: they no longer exist)."""
         pending = oldest_pending(STORE.all())
         return next((g for g in albums(pending) if any(x["id"] == sid for x in g)), [])
 
@@ -3375,19 +3377,19 @@ class Handler(BaseHTTPRequestHandler):
             f'<div><label class="pick"><input type="checkbox" form="album" name="s_{x["id"]}" value="1" checked> '
             f'{x.get("width", "?")}×{x.get("height", "?")}</label>'
             + sub_card(x, news_of(x, pub), duplicates_of(x, subs)) + "</div>" for x in group)
-        error = '<div class="flash">Zum Ablehnen bitte einen Grund angeben.</div>' if q.get("fehler") else ""
+        error = '<div class="flash">Please provide a reason for rejection.</div>' if q.get("fehler") else ""
         groups = albums(oldest_pending(STORE.all()))
         stops = [f"/admin/album/{g[0]['id']}" if len(g) > 1 else f"/admin/s/{g[0]['id']}" for g in groups]
         at = next(i for i, g in enumerate(groups) if any(x["id"] == sid for x in g))
-        body = (review_bar(stops, at, "Gruppe") + publish_flash(q)
+        body = (review_bar(stops, at, "Group") + publish_flash(q)
                 + f'<h2>{esc(album_name(group[0]["title"]))} '
                 f'<span class="count">{album_count(group)}</span></h2>{error}'
                 f'<form id="album" class="albumbar" method="post" action="/admin/album/{sid}/approve">{c}'
-                f'<button>Ausgewählte freigeben</button>'
-                f'<input type="text" name="reason" maxlength="300" placeholder="Grund zum Ablehnen">'
-                f'<button class="ghost" formaction="/admin/album/{sid}/reject">Ausgewählte ablehnen</button></form>'
+                f'<button>Release selected</button>'
+                f'<input type="text" name="reason" maxlength="300" placeholder="Reason for rejection">'
+                f'<button class="ghost" formaction="/admin/album/{sid}/reject">Reject selected</button></form>'
                 f'<div class="grid">{cards}</div>')
-        self.html(200, page("Album prüfen", body, s, "list"))
+        self.html(200, page("Review album", body, s, "list"))
 
     def admin_album_action(self, s, sid, action, f):
         group = self.album_of(sid)
@@ -3407,23 +3409,24 @@ class Handler(BaseHTTPRequestHandler):
                 STORE.drop_file(sub["id"])
                 log("abgelehnt:", sub["id"], sub["login"], "von", s["login"])
         if action == "approve" and chosen:
-            # Nacheinander: gleichzeitige Commits ins Repository würden sich gegenseitig stören.
+            # One after the other: simultaneous commits into the repository would interfere with
+            # each other.
             threading.Thread(target=lambda: [publish_bg(x["id"], s["login"]) for x in chosen], daemon=True).start()
-        # Weiter mit dem, was in der Reihenfolge nach diesem Album kommt.
+        # Continue with what comes after this album in the order.
         inside = {x["id"] for x in group}
         last = max((i for i, x in enumerate(queue) if x in inside), default=-1)
         flash = f"?frei={chosen[0]['id']}" if action == "approve" and chosen else ""
         self.redirect(self.review_next(queue[last + 1:], flash))
 
     def review_next(self, ids, flash=""):
-        """Adresse der nächsten wartenden Einreichung aus `ids`, sonst die Übersicht."""
+        """Address of the next pending submission from `ids`, otherwise the overview."""
         for x in ids:
             if (STORE.get(x) or {}).get("status") == "pending":
                 return f"/admin/s/{x}{flash}"
         return f"/admin{flash}"
 
     def suggestion_target(self, job, fresh=False):
-        """(Theme in der Form einer Einreichung, Bildadresse, Seite) zu einem Auftrag oder None."""
+        """(Theme in the form of a submission, image address, page) for an order or None."""
         if job.startswith("s-"):
             sub = STORE.get(job[2:])
             if not sub or sub["status"] != "pending":
@@ -3456,7 +3459,7 @@ class Handler(BaseHTTPRequestHandler):
                     old, new = show_values(field, old), show_values(field, new)
                 if old == new:
                     continue
-                label = {"tags": "Stichwörter", "category": "Kategorie"}.get(field, DETAIL_LABELS.get(field, field))
+                label = {"tags": "Keywords", "category": "Category"}.get(field, DETAIL_LABELS.get(field, field))
                 rows += (f'<label class="check"><input type="checkbox" name="s_{i}" value="1" checked><span>'
                          f'<b>{esc(label)}</b>: <span class="muted">{esc(old or "–")}</span> → {esc(new)}</span></label>')
             if not rows:
@@ -3465,8 +3468,8 @@ class Handler(BaseHTTPRequestHandler):
                          f'<input type="hidden" name="job" value="{esc(job)}">'
                          f'<a class="tmb big" href="{link}"><img loading="lazy" src="{esc(img)}" alt=""></a>'
                          f'<div class="rmain"><div class="rhead"><b>{esc(sub.get("title", ""))}</b></div>{rows}'
-                         '<div class="racts"><button class="ok" name="act" value="take">Übernehmen</button>'
-                         '<button class="ghost" name="act" value="drop">Ignorieren</button></div></div></form>')
+                         '<div class="racts"><button class="ok" name="act" value="take">Accept</button>'
+                         '<button class="ghost" name="act" value="drop">Ignore</button></div></div></form>')
         chat = ""
         for job, asked in AI_REPORTS.questions().items():
             target = self.suggestion_target(job)
@@ -3476,25 +3479,25 @@ class Handler(BaseHTTPRequestHandler):
             for i, q in enumerate(asked):
                 buttons = "".join(f'<button class="ghost" name="option" value="{esc(o)}">{esc(o)}</button>'
                                   for o in q["options"])
-                label = {"tags": "Stichwörter", "category": "Kategorie"}.get(q["field"],
+                label = {"tags": "Keywords", "category": "Category"}.get(q["field"],
                                                                              DETAIL_LABELS.get(q["field"], q["field"]))
                 chat += (f'<form class="chat" method="post" action="/admin/antwort">{c}'
                          f'<input type="hidden" name="job" value="{esc(job)}"><input type="hidden" name="i" value="{i}">'
                          f'<a class="tmb" href="{link}"><img loading="lazy" src="{esc(img)}" alt=""></a>'
                          f'<div class="bubble"><small class="muted">{esc(sub.get("title", ""))} · {esc(label)}</small>'
                          f'<p>{esc(q["text"])}</p><div class="answers">{buttons}</div>'
-                         '<div class="answers"><input name="text" maxlength="60" placeholder="Eigene Antwort …">'
-                         '<button class="ok">Senden</button>'
-                         '<button class="ghost" name="skip" value="1">Egal</button></div></div></form>')
+                         '<div class="answers"><input name="text" maxlength="60" placeholder="Own answer …">'
+                         '<button class="ok">Send</button>'
+                         '<button class="ghost" name="skip" value="1">Any</button></div></div></form>')
         if chat:
-            chat = '<h2>Fragen des Workers</h2><p class="muted">Deine Antwort steht danach im Theme.</p>' + chat
-        body = (chat + '<h2>Vorschläge des Workers</h2><p class="muted">Angehakte Änderungen werden übernommen. '
-                'Ein Stichwort, das danach kein Theme mehr hat, verschwindet von selbst aus den Filtern.</p>'
-                + ("".join(cards) or '<div class="empty"><i>✓</i><b>Nichts offen</b></div>'))
-        self.html(200, page("Vorschläge", body, s, "suggest"))
+            chat = '<h2>Worker Questions</h2><p class="muted">Your answer will appear in the theme afterwards.</p>' + chat
+        body = (chat + '<h2>Worker Suggestions</h2><p class="muted">Hooked changes are applied. '
+                'A keyword that no longer has a theme will disappear from the filters automatically.</p>'
+                + ("".join(cards) or '<div class="empty"><i>✓</i><b>Nothing open</b></div>'))
+        self.html(200, page("Suggestions", body, s, "suggest"))
 
     def admin_answer(self, s, f):
-        """Antwort auf eine Rückfrage: Sie kommt in das gefragte Feld, die Frage verschwindet."""
+        """Answer to a query: It goes into the queried field, the question disappears."""
         job, i = f.get("job", ""), int(f.get("i") or 0) if str(f.get("i", "0")).isdigit() else -1
         asked = AI_REPORTS.questions().get(job) or []
         if not 0 <= i < len(asked):
@@ -3505,7 +3508,7 @@ class Handler(BaseHTTPRequestHandler):
         if target:
             sub = dict(target[0])
             old = current_value(sub, field)
-            # Stichwörter kommen dazu, alles andere wird ersetzt.
+            # Keywords are added; everything else is replaced.
             new = f"{old}, {value}" if field == "tags" and old else value
             if field == "category":
                 new = next((k for k, v in CATEGORY_LABELS.items() if fold(value) in (fold(k), fold(v))), "")
@@ -3517,12 +3520,12 @@ class Handler(BaseHTTPRequestHandler):
                 try:
                     update_meta(sub, s["login"])
                 except (GitHubError, OSError, KeyError, ValueError) as e:
-                    log("Antwort nicht gespeichert:", job, e)
-                    return self.html(409, page("Fehler", f"<p>Ändern im Katalog ging nicht: {esc(e)}</p>"
-                                                         "<p><a href='/admin/vorschlaege'>Zurück</a></p>", s))
+                    log("Answer not saved:", job, e)
+                    return self.html(409, page("Error", f"<p>Change in catalog failed: {esc(e)}</p>"
+                                                         "<p><a href='/admin/vorschlaege'>Back</a></p>", s))
             else:
                 STORE.save(sub)
-            log("Rückfrage beantwortet:", job, field, "von", s["login"])
+            log("Query answered:", job, field, "von", s["login"])
         AI_REPORTS.drop_question(job, i)
         self.redirect("/admin/vorschlaege")
 
@@ -3539,12 +3542,12 @@ class Handler(BaseHTTPRequestHandler):
                     try:
                         update_meta(sub, s["login"])
                     except (GitHubError, OSError, KeyError, ValueError) as e:
-                        log("Vorschlag nicht gespeichert:", job, e)
-                        return self.html(409, page("Fehler", f"<p>Ändern im Katalog ging nicht: {esc(e)}</p>"
-                                                             "<p><a href='/admin/vorschlaege'>Zurück</a></p>", s))
+                        log("Suggestion not saved:", job, e)
+                        return self.html(409, page("Error", f"<p>Change in catalog failed: {esc(e)}</p>"
+                                                             "<p><a href='/admin/vorschlaege'>Back</a></p>", s))
                 else:
                     STORE.save(sub)
-                log("Vorschlag übernommen:", job, "von", s["login"])
+                log("Suggestion applied:", job, "von", s["login"])
         AI_REPORTS.drop_suggestions(job)
         self.redirect("/admin/vorschlaege")
 
@@ -3561,7 +3564,7 @@ class Handler(BaseHTTPRequestHandler):
         groups = {}
         for r in open_:
             groups.setdefault(r["theme"], []).append(r)
-        body = f'<h2>Offene Meldungen <span class="count">{len(open_)}</span></h2>'
+        body = f'<h2>Open Reports <span class="count">{len(open_)}</span></h2>'
         if not groups:
             body += '<div class="empty"><i>✓</i><b>Keine offenen Meldungen</b>Meldungen aus „Entdecken“ erscheinen hier.</div>'
         for tid, rs in sorted(groups.items(), key=lambda g: (-len(g[1]), g[1][-1]["at"])):
@@ -3578,25 +3581,25 @@ class Handler(BaseHTTPRequestHandler):
             body += (f'<div class="rcard"><button type="button" class="tmb big" data-png="{esc(png)}" data-gif="{esc(gif)}" '
                      f'data-title="{esc(title(tid))}"><img loading="lazy" src="{esc(png)}" alt=""></button>'
                      f'<div class="rmain"><div class="rhead"><b>{esc(title(tid))}</b> <code>{esc(tid)}</code>'
-                     f'<span class="muted small">von {esc(by or "?")}</span><span class="count">{len(rs)} '
-                     f'{"Meldung" if len(rs) == 1 else "Meldungen"}</span></div><ul class="rlist">{items}</ul>'
-                     f'<div class="racts"><a class="small" href="{esc(meta_link(tid))}" target="_blank" rel="noreferrer">Im Repository</a>'
+                     f'<span class="muted small">by {esc(by or "?")}</span><span class="count">{len(rs)} '
+                     f'{"Report" if len(rs) == 1 else "Reports"}</span></div><ul class="rlist">{items}</ul>'
+                     f'<div class="racts"><a class="small" href="{esc(meta_link(tid))}" target="_blank" rel="noreferrer">In repository</a>'
                      + (f'<a class="small" href="/admin/s/{sub["id"]}">Einreichung</a>' if sub else "")
                      + f'<form method="post" action="/admin/meldungen/erledigt">{c}<input type="hidden" name="theme" value="{esc(tid)}">'
-                     '<button class="ghost">Erledigt, Theme bleibt</button></form>'
-                     f'<button type="button" class="bad" data-dlg="rm-{esc(tid)}">Theme entfernen …</button></div></div>'
+                     '<button class="ghost">Done, theme stays</button></form>'
+                     f'<button type="button" class="bad" data-dlg="rm-{esc(tid)}">Remove theme …</button></div></div>'
                      f'<dialog id="rm-{esc(tid)}" class="dlg"><form method="post" action="/admin/meldungen/entfernen">{c}'
-                     f'<input type="hidden" name="theme" value="{esc(tid)}"><h3>Theme entfernen?</h3>'
-                     f'<p>{name} wird aus dem Repository gelöscht (Datei, Vorschau, Eintrag) und verschwindet nach dem '
-                     'nächsten Katalog-Bau aus „Entdecken“. Wer es schon geladen hat, behält es.</p>'
-                     '<label class="small muted">Grund *</label><textarea name="reason" rows="2" required minlength="3" '
+                     f'<input type="hidden" name="theme" value="{esc(tid)}"><h3>Remove theme?</h3>'
+                     f'<p>{name} will be deleted from the repository (file, preview, entry) and disappears from “Discover” after the '
+                     'next catalog build. Anyone who already loaded it keeps it.</p>'
+                     '<label class="small muted">Reason *</label><textarea name="reason" rows="2" required minlength="3" '
                      f'maxlength="300">{esc(REPORT_REASONS.get(rs[0]["reason"], ""))}</textarea>'
-                     '<div class="dbtn"><button type="button" class="ghost" data-close>Abbrechen</button>'
-                     '<button class="bad">Entfernen</button></div></form></dialog></div>')
+                     '<div class="dbtn"><button type="button" class="ghost" data-close>Cancel</button>'
+                     '<button class="bad">Remove</button></div></form></dialog></div>')
         done = [r for r in reps if r["status"] != "open"]
-        body += f'<h2>Erledigt <span class="count">{len(done)}</span></h2>'
+        body += f'<h2>Done <span class="count">{len(done)}</span></h2>'
         if done:
-            body += ('<table class="list"><tr><th>Theme</th><th>Grund</th><th>Text</th><th>Von</th><th>Gemeldet</th>'
+            body += ('<table class="list"><tr><th>Theme</th><th>Reason</th><th>Text</th><th>By</th><th>Reported</th>'
                      '<th>Ergebnis</th><th>Durch</th></tr>' + "".join(
                          f'<tr><td>{esc(title(r["theme"]))} <span class="id">{esc(r["theme"])}</span></td>'
                          f'<td>{esc(REPORT_REASONS.get(r["reason"], r["reason"]))}</td><td class="muted">{esc(r.get("text", ""))}</td>'
@@ -3605,12 +3608,12 @@ class Handler(BaseHTTPRequestHandler):
                          f'{"entfernt" if r["status"] == "removed" else "erledigt"}</span></td>'
                          f'<td class="muted">{esc(r.get("handled_by", ""))}</td></tr>' for r in done[:200]) + "</table>")
         else:
-            body += '<p class="muted">Noch nichts.</p>'
-        self.html(200, page("Meldungen", body, s, "reports"))
+            body += '<p class="muted">Nothing yet.</p>'
+        self.html(200, page("Reports", body, s, "reports"))
 
     def catalog_sub(self, tid):
-        """Ein veröffentlichtes Theme in der Form einer Einreichung (für „Angaben bearbeiten“).
-        Die Angaben kommen frisch aus meta/, damit gerade Gespeichertes gleich dasteht."""
+        """A published theme in submission form (for "edit details").
+        The details come fresh from meta/, so just-saved data appears immediately."""
         entry = next((e for e in published_entries() if e.get("id") == tid), None)
         if not entry or not THEME_ID.match(tid):
             return None
@@ -3620,7 +3623,7 @@ class Handler(BaseHTTPRequestHandler):
                                           f"?ref={CFG.branch}", token=CFG.bot_token)
                 entry = dict(entry, **json.loads(base64.b64decode(cur["content"]).decode("utf-8")))
             except (GitHubError, OSError, KeyError, ValueError) as e:
-                log("meta nicht lesbar:", tid, e)
+                log("meta not readable:", tid, e)
         return {"theme_id": tid, "status": "approved", "title": entry.get("title", ""),
                 "description": entry.get("description", ""), "tags": entry.get("tags", []),
                 "category": entry.get("category", ""), "categories": entry.get("categories", []),
@@ -3629,31 +3632,31 @@ class Handler(BaseHTTPRequestHandler):
     def admin_theme(self, s, tid, q):
         sub = self.catalog_sub(tid)
         if not sub:
-            return self.send(404, "Nicht gefunden")
+            return self.send(404, "Not found")
         c = f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">'
-        note = ('<div class="callout new">Gespeichert. Der Katalog baut sich in ein, zwei Minuten neu.</div>'
+        note = ('<div class="callout new">Saved. The catalog rebuilds in a minute or two.</div>'
                 if "gespeichert" in q else "")
-        body = (f'<a class="back" href="/admin/katalog">← Katalog</a><div class="titlebar"><h1>{esc(sub["title"])}</h1></div>'
-                f'{note}<div class="layout"><div><div class="hero"><img src="{esc(raw_url(sub["preview"]))}" alt="Vorschau">'
+        body = (f'<a class="back" href="/admin/katalog">← Catalog</a><div class="titlebar"><h1>{esc(sub["title"])}</h1></div>'
+                f'{note}<div class="layout"><div><div class="hero"><img src="{esc(raw_url(sub["preview"]))}" alt="Preview">'
                 f'</div></div><aside class="side">{edit_box(sub, "", c, f"/admin/theme/{tid}/edit")}</aside></div>')
         self.html(200, page(sub["title"], body, s, "catalog"))
 
     def admin_theme_edit(self, s, tid, f):
         sub = self.catalog_sub(tid)
         if not sub:
-            return self.send(404, "Nicht gefunden")
+            return self.send(404, "Not found")
         apply_edit(sub, f)
         try:
             update_meta(sub, s["login"])
         except (GitHubError, OSError, KeyError, ValueError) as e:
-            log("Katalog-Änderung fehlgeschlagen:", tid, e)
-            return self.html(409, page("Fehler", f"<p>Ändern im Katalog ging nicht: {esc(e)}</p>"
-                                                 f"<p><a href='/admin/theme/{esc(tid)}'>Zurück</a></p>", s))
-        log("Angaben geändert:", tid, "von", s["login"])
+            log("Catalog change failed:", tid, e)
+            return self.html(409, page("Error", f"<p>Change in catalog failed: {esc(e)}</p>"
+                                                 f"<p><a href='/admin/theme/{esc(tid)}'>Back</a></p>", s))
+        log("Details changed:", tid, "von", s["login"])
         self.redirect(f"/admin/theme/{tid}?gespeichert=1")
 
     def admin_catalog(self, s):
-        """Feste Regeln über alle veröffentlichten Themes. Geändert wird hier nichts."""
+        """Fixed rules for all published themes. Nothing is changed here."""
         entries = [e for e in published_entries() if THEME_ID.match(e.get("id", ""))]
         twins = ruleslib.same_titles(entries)
         rows, missing, n = [], 0, {"rejected": 0, "warn": 0, "approved": 0}
@@ -3663,37 +3666,37 @@ class Handler(BaseHTTPRequestHandler):
             if found is None:
                 missing += 1
                 continue
-            # Text im Bild: Beim Freigeben hat das schon jemand gesehen.
+            # Text in the image: when it was released, someone had already seen it.
             found = [f for f in found if f["code"] != "words"]
             ai = AI_REPORTS.get("p-" + tid, e.get("sha256"))
             if ai:
                 found = found + [dict(f, text="KI: " + f["text"]) for f in ai["findings"]]
             if tid in twins:
-                found = found + [ruleslib.finding(ruleslib.UNSURE, "title", f"Gleicher Titel wie {', '.join(twins[tid])}")]
+                found = found + [ruleslib.finding(ruleslib.UNSURE, "title", f"Same title as {', '.join(twins[tid])}")]
             n[verdict(found)[0]] += 1
             rows.append((e, found))
         rows.sort(key=lambda r: (verdict(r[1])[0] != "rejected", -len(r[1]), str(r[0].get("title", "")).lower()))
         body = ('<div class="stats">'
-                f'<div class="stat bad"><b>{n["rejected"]}</b><span>mit Problem</span></div>'
-                f'<div class="stat warn"><b>{n["warn"]}</b><span>mit Warnung</span></div>'
+                f'<div class="stat bad"><b>{n["rejected"]}</b><span>with issue</span></div>'
+                f'<div class="stat warn"><b>{n["warn"]}</b><span>with warning</span></div>'
                 f'<div class="stat ok"><b>{n["approved"]}</b><span>passt</span></div></div>'
-                '<p class="muted">Feste Regeln über alle veröffentlichten Themes. Hier wird nichts von selbst geändert '
-                'oder entfernt.</p>')
+                '<p class="muted">Fixed rules for all published themes. Nothing here is changed automatically '
+                'or removed.</p>')
         if missing:
-            body += f'<p class="muted">{missing} Themes werden noch geladen und erscheinen in Kürze.</p>'
+            body += f'<p class="muted">{missing} Themes are still loading and will appear shortly.</p>'
         if rows:
-            body += '<table class="list"><tr><th></th><th>Theme</th><th>Befunde</th></tr>' + "".join(
+            body += '<table class="list"><tr><th></th><th>Theme</th><th>Findings</th></tr>' + "".join(
                 f'<tr><td><img loading="lazy" width="110" src="{esc(raw_url(e.get("preview") or ""))}" alt=""></td>'
                 f'<td><b>{esc(e.get("title", ""))}</b> <span class="muted">{esc(e.get("width"))} × {esc(e.get("height"))}</span><br><code>{esc(e["id"])}</code><br>{verdict_pill(f)}'
-                + f'<br><a class="small" href="/admin/theme/{esc(e["id"])}">Angaben ändern</a>'
+                + f'<br><a class="small" href="/admin/theme/{esc(e["id"])}">Edit details</a>'
                 + f'</td><td>{findings_list(f)}</td></tr>' for e, f in rows) + "</table>"
-        self.html(200, page("Katalog", body, s, "catalog"))
+        self.html(200, page("Catalog", body, s, "catalog"))
 
     def admin_terms(self, s, q, problems=()):
         groups = terms_groups()
         loose = unassigned_answers(published_cached(), groups)
         c = f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">'
-        opts = '<option value="">Neue Gruppe</option>' + "".join(
+        opts = '<option value="">New group</option>' + "".join(
             f'<option value="{esc(g["id"])}">{esc(group_title(g))}</option>'
             for g in sorted(groups, key=lambda g: group_title(g).lower()))
 
@@ -3706,41 +3709,41 @@ class Handler(BaseHTTPRequestHandler):
                 for l in termslib.LANGS)
             head = (f'<b>{esc(group_title(g))}</b> <span class="muted small">'
                     f'{esc(", ".join(list(names.values())[1:] + g.get("aliases", []))[:140])}</span>'
-                    if gid else "<b>Neue Gruppe anlegen</b>")
-            dele = (f'<button type="submit" class="bad" formaction="/admin/begriffe/loeschen">Gruppe löschen</button>'
+                    if gid else "<b>Create new group</b>")
+            dele = (f'<button type="submit" class="bad" formaction="/admin/begriffe/loeschen">Delete group</button>'
                     if gid else "")
             return (f'<details class="tgrp"{" open" if open_ else ""}><summary>{head}</summary>'
                     f'<form method="post" action="/admin/begriffe/speichern">{c}<input type="hidden" name="id" value="{esc(gid)}">'
                     f'<div class="tnames">{fields}</div>'
-                    '<label class="small muted">Weitere Schreibweisen (Komma oder neue Zeile; auch Denglisch, Tippvarianten)</label>'
+                    '<label class="small muted">Other spellings (comma or new line; also mixed German-English, typo variants)</label>'
                     f'<textarea name="aliases" rows="2" maxlength="2400">{esc(", ".join(g.get("aliases", [])))}</textarea>'
                     f'<div class="dbtn">{dele}<button>Speichern</button></div></form></details>')
 
-        body = ('<h2>Begriffe</h2><p class="muted">Dieselbe Sache in mehreren Sprachen und Schreibweisen '
+        body = ('<h2>Terms</h2><p class="muted">Same thing in several languages and spellings '
                 '(„Dunkelblau“, „dark blue“, „navy“). In „Entdecken“ findet die Suche dann jede davon, '
                 'Filter zählen sie zusammen und angezeigt wird der Name in der Sprache des Nutzers '
-                '(sonst Englisch, sonst wie getippt). Was Nutzer eintragen, bleibt unverändert; Eigennamen '
-                '(Spiele, Figuren) brauchen meist keine Gruppe. Änderungen erscheinen nach dem nächsten '
-                'Katalog-Bau (wenige Minuten).</p>')
+                '(otherwise English, otherwise as typed). What users enter remains unchanged; proper names '
+                '(Games, figures) usually need no group. Changes appear after the next '
+                'catalog build (a few minutes).</p>')
         if problems:
             body += '<div class="err">' + "<br>".join(esc(x) for x in problems) + "</div>"
-        body += f'<h2>Ohne Gruppe <span class="count">{len(loose)}</span></h2>'
+        body += f'<h2>Without group <span class="count">{len(loose)}</span></h2>'
         if loose:
-            body += ('<table class="list"><tr><th>Antwort / Stichwort</th><th>Frage</th><th>Themes</th><th>Zuordnen</th></tr>'
+            body += ('<table class="list"><tr><th>Answer / keyword</th><th>Question</th><th>Themes</th><th>Assign</th></tr>'
                      + "".join(
                          f'<tr><td>{esc(x)}</td><td class="muted">'
-                         f'{esc(", ".join(DETAIL_LABELS.get(k, "Stichwort") for k in sorted(keys)))}</td><td>{n}</td>'
+                         f'{esc(", ".join(DETAIL_LABELS.get(k, "Keyword") for k in sorted(keys)))}</td><td>{n}</td>'
                          f'<td><form method="post" action="/admin/begriffe/zuordnen" class="tassign">{c}'
                          f'<input type="hidden" name="value" value="{esc(x)}"><select name="group">{opts}</select>'
-                         '<button class="ghost">Zuordnen</button></form></td></tr>' for x, n, keys in loose[:300])
+                         '<button class="ghost">Assign</button></form></td></tr>' for x, n, keys in loose[:300])
                      + "</table>")
         else:
-            body += '<p class="muted">Alles zugeordnet.</p>'
-        body += f'<h2>Gruppen <span class="count">{len(groups)}</span></h2>'
+            body += '<p class="muted">All assigned.</p>'
+        body += f'<h2>Groups <span class="count">{len(groups)}</span></h2>'
         body += group_form({}, open_=not groups)
         focus = (q.get("g") or [""])[0]
         body += "".join(group_form(g, g["id"] == focus) for g in sorted(groups, key=lambda g: group_title(g).lower()))
-        self.html(200, page("Begriffe", body, s, "terms"))
+        self.html(200, page("Terms", body, s, "terms"))
 
     def admin_terms_action(self, s, action, f):
         with TERMS_LOCK:
@@ -3757,10 +3760,10 @@ class Handler(BaseHTTPRequestHandler):
                 else:
                     gid = termslib.make_id(value, {g["id"] for g in groups})
                     groups.append({"id": gid, "names": {}, "aliases": [value]})
-                    what = f"neue Gruppe {gid}"
+                    what = f"new group {gid}"
             elif action == "loeschen":
                 groups = [g for g in groups if g["id"] != gid]
-                what = f"{gid} gelöscht"
+                what = f"{gid} deleted"
                 gid = ""
             else:
                 names = {l: termslib.text(f.get("name_" + l, "")) for l in termslib.LANGS}
@@ -3775,14 +3778,14 @@ class Handler(BaseHTTPRequestHandler):
                 for g in groups:
                     if g["id"] == gid:
                         g.update(names=names, aliases=aliases)
-                what = f"{gid} gespeichert"
+                what = f"{gid} saved"
             try:
-                problems = save_terms(groups, f"Begriffe: {what} ({s['login']})")
+                problems = save_terms(groups, f"Terms: {what} ({s['login']})")
             except (GitHubError, OSError) as e:
-                problems = [f"Speichern ging nicht: {e}"]
+                problems = [f"Saving failed: {e}"]
         if problems:
             return self.admin_terms(s, {"g": [gid]}, problems)
-        log("Begriffe:", what, "von", s["login"])
+        log("Terms:", what, "von", s["login"])
         self.redirect(f"/admin/begriffe?g={urllib.parse.quote(gid)}" if gid else "/admin/begriffe")
 
     def admin_report_action(self, s, action, f):
@@ -3791,7 +3794,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.redirect("/admin/meldungen")
         if action == "erledigt":
             n = REPORTS.close_theme(tid, s["login"], "done")
-            log("Meldungen erledigt:", tid, n, "von", s["login"])
+            log("Messages resolved:", tid, n, "von", s["login"])
             return self.redirect("/admin/meldungen")
         reason = clean(f.get("reason", ""), 300)
         if not reason:
@@ -3799,96 +3802,96 @@ class Handler(BaseHTTPRequestHandler):
         try:
             remove_theme(tid, s["login"], reason)
         except (GitHubError, OSError, KeyError, ValueError) as e:
-            log("Entfernen fehlgeschlagen:", tid, e)
-            return self.html(409, page("Fehler", f"<p>Entfernen ging nicht: {esc(e)}</p>"
-                                                 "<p><a href='/admin/meldungen'>Zurück</a></p>", s))
+            log("Removal failed:", tid, e)
+            return self.html(409, page("Error", f"<p>Removal failed: {esc(e)}</p>"
+                                                 "<p><a href='/admin/meldungen'>Back</a></p>", s))
         for x in STORE.all():
             if x.get("theme_id") == tid:
-                x.update(status="removed", reason=f"Entfernt: {reason}", decided_by=s["login"], decided_at=now_iso())
+                x.update(status="removed", reason=f"Removed: {reason}", decided_by=s["login"], decided_at=now_iso())
                 STORE.save(x)
         n = REPORTS.close_theme(tid, s["login"], "removed", reason)
-        log("Theme entfernt:", tid, "von", s["login"], f"({n} Meldungen)")
-        discord(CFG.discord_reports, f"Theme entfernt: {tid}", reason, [("Durch", s["login"], True)], color=0x4E5058)
+        log("Theme removed:", tid, "von", s["login"], f"({n} messages)")
+        discord(CFG.discord_reports, f"Theme removed: {tid}", reason, [("By", s["login"], True)], color=0x4E5058)
         self.redirect("/admin/meldungen")
 
     def admin_detail(self, s, sid, q=None):
         sub = STORE.get(sid)
         if not sub:
-            return self.send(404, "Nicht gefunden")
+            return self.send(404, "Not found")
         rows = [("Von", f"<a href='https://github.com/{esc(sub['login'])}' rel='noreferrer' target='_blank'>{esc(sub['login'])}</a>"),
-                ("Eingereicht", f"{esc(sub['created'][:16].replace('T', ' '))} <span class='muted'>({ago(sub['created'])})</span>"),
+                ("Submitted", f"{esc(sub['created'][:16].replace('T', ' '))} <span class='muted'>({ago(sub['created'])})</span>"),
                 ("Display", f"{esc(sub.get('display') or 'beliebig')} · {sub.get('width')}×{sub.get('height')}"),
-                ("Lizenz", esc(sub["license"])), ("Größe", size_text(sub["size"])),
-                *([("Umgewandelt aus", esc(sub["ported_from"])),
-                   ("Original von", esc(sub.get("original_author", "")))] if sub.get("ported_from") else []),
-                *([("Fork von", fork_html(sub["fork_of"]))] if sub.get("fork_of") else []),
-                ("Stichwörter", esc(", ".join(sub.get("tags", []))) or "<span class='muted'>–</span>"),
-                ("Kategorie", esc(cats_text(sub, "")) or "<span class='muted'>automatisch</span>"),
+                ("License", esc(sub["license"])), ("Size", size_text(sub["size"])),
+                *([("Converted from", esc(sub["ported_from"])),
+                   ("Original by", esc(sub.get("original_author", "")))] if sub.get("ported_from") else []),
+                *([("Fork of", fork_html(sub["fork_of"]))] if sub.get("fork_of") else []),
+                ("Keywords", esc(", ".join(sub.get("tags", []))) or "<span class='muted'>–</span>"),
+                ("Category", esc(cats_text(sub, "")) or "<span class='muted'>automatic</span>"),
                 *[(esc(DETAIL_LABELS.get(k, k)), esc(show_values(k, v))) for k, v in sub.get("details", {}).items()],
                 ("SHA-256", f"<code>{esc(sub['sha256'][:16])}…</code>")]
         if sub.get("theme_id"):
-            rows.append(("Kennung", f"<code>{esc(sub['theme_id'])}</code>"))
+            rows.append(("Identifier", f"<code>{esc(sub['theme_id'])}</code>"))
             d, fav = STATS.get(sub["theme_id"]) if STATS else (0, 0)
             up, down = (VOTES.counts(sub["theme_id"])[:2]) if VOTES else (0, 0)
-            rows.append(("Zahlen", f"{d} Downloads · {fav} Favoriten · {up} Likes · {down} Dislikes"))
-        side = ('<div class="box"><h3>Angaben</h3><dl>'
+            rows.append(("Numbers", f"{d} Downloads · {fav} Favorites · {up} Likes · {down} Dislikes"))
+        side = ('<div class="box"><h3>Details</h3><dl>'
                 + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows) + "</dl></div>")
-        side += ("<div class='box'><h3>Beschreibung</h3><p class='desc'>"
-                 + (esc(sub["description"]) or "<span class='muted'>Keine Beschreibung.</span>") + "</p></div>")
+        side += ("<div class='box'><h3>Description</h3><p class='desc'>"
+                 + (esc(sub["description"]) or "<span class='muted'>No description.</span>") + "</p></div>")
         if sub.get("ported_from"):
             side += ("<div class='callout'>Umgewandeltes Theme. Bitte prüfen, ob „"
                      + esc(sub.get("original_author", "")) + "“ das Teilen erlaubt (z. B. eigenes Werk, "
-                     "freie Lizenz des Originals). Bilder und Videos aus Spielen, Anime oder Filmen "
-                     "gehören meist nicht dem Theme-Autor.</div>")
+                     "free license of the original). Images and videos from games, anime or films "
+                     "usually do not belong to the theme author.</div>")
         side += "".join(f"<div class='callout'>{esc(n)}</div>" for n in sub.get("notes", []))
         if sub["status"] == "pending":
             found = rule_findings(STORE.theme_path(sid), sub)
             if found is not None:
-                side += (f'<div class="box"><h3>Automatische Prüfung</h3><p style="margin:0 0 8px">{verdict_pill(found)}</p>'
+                side += (f'<div class="box"><h3>Automatic check</h3><p style="margin:0 0 8px">{verdict_pill(found)}</p>'
                          + findings_list(found)
-                         + '<p class="muted small" style="margin:8px 0 0">Feste Regeln, keine KI. Texte und Logos, die im '
-                           'Bild stecken, sehen sie nicht. Entscheiden musst du.</p></div>')
+                         + '<p class="muted small" style="margin:8px 0 0">Fixed rules, no AI. Text and logos embedded in the '
+                           'image are not detected. You must decide.</p></div>')
             side += ai_box("s-" + sid, sub.get("sha256"))
             dups = duplicates_of(sub, STORE.all())
             if dups:
-                side += ("<div class='callout dup'><b>Duplikat.</b> Genau dieses Theme gibt es schon "
-                         "(gleicher Inhalt, nur Name oder Vorschaubild können anders sein):<ul>"
+                side += ("<div class='callout dup'><b>Duplicate.</b> This exact theme already exists "
+                         "(same content, only name or preview image may differ):<ul>"
                          + "".join(f"<li><a href='{esc(u)}'>{esc(t)}</a></li>" if u else f"<li>{esc(t)}</li>"
                                    for t, u in dups) + "</ul></div>")
             news = news_of(sub, published_cached())
             if news:
-                side += ("<div class='callout new'><b>Neu im Katalog.</b> Diese Einreichung führt etwas ein, "
-                         "das es noch bei keinem Theme gibt. Bitte Schreibweise prüfen, sonst entstehen "
+                side += ("<div class='callout new'><b>New in catalog.</b> This submission introduces something "
+                         "not yet found in any theme. Please check spelling, otherwise duplicate "
                          "doppelte Filter in „Entdecken“.<div class='chips' style='margin-top:6px'>"
                          + news_chips(news) + "</div></div>")
             c = f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">'
             side += edit_box(sub, sid, c)
-            side += ('<div class="box"><h3>Entscheidung</h3><p class="muted small">Änderungen oben werden dabei '
-                     'mitgespeichert.</p><div class="acts">'
-                     '<button type="button" class="ok wide" data-dlg="dlg-ok">Freigeben …</button>'
-                     '<button type="button" class="bad wide" data-dlg="dlg-no">Ablehnen …</button>'
-                     '<button type="button" class="ghost wide" data-dlg="dlg-ban">Ablehnen und Konto sperren …</button>'
+            side += ('<div class="box"><h3>Decision</h3><p class="muted small">Changes above are saved along with it '
+                     '</p><div class="acts">'
+                     '<button type="button" class="ok wide" data-dlg="dlg-ok">Approve …</button>'
+                     '<button type="button" class="bad wide" data-dlg="dlg-no">Reject …</button>'
+                     '<button type="button" class="ghost wide" data-dlg="dlg-ban">Reject and block account …</button>'
                      '</div></div>' + decide_dialogs(sub, sid, c))
         else:
             if sub["status"] == "approved" and sub.get("theme_id"):
                 side += edit_box(sub, sid, f'<input type="hidden" name="csrf" value="{esc(s["csrf"])}">')
             dec = f"{esc(sub.get('decided_by', ''))} · {esc(sub.get('decided_at', '')[:16].replace('T', ' '))}"
-            side += (f"<div class='box'><h3>Entscheidung</h3><p style='margin:0'>"
+            side += (f"<div class='box'><h3>Decision</h3><p style='margin:0'>"
                      f"<span class='pill {sub['status']}'>{status_text(sub['status'])}</span> <span class='muted'>{dec}</span></p>"
                      + (f"<p class='desc' style='margin-top:8px'>{esc(sub['reason'])}</p>" if sub.get("reason") else "")
                      + "</div>")
         main = ""
         path = STORE.theme_path(sid)
         if os.path.exists(path):
-            main += (f'<div class="hero"><img src="/admin/s/{sid}/file?name=preview.png" alt="Vorschau"></div>'
-                     '<p class="hint">Das Vorschaubild erzeugt der Einsender selbst. Sieh dir deshalb auch jede Datei '
-                     'unten an.</p>')
+            main += (f'<div class="hero"><img src="/admin/s/{sid}/file?name=preview.png" alt="Preview"></div>'
+                     '<p class="hint">The preview image is created by the submitter. Therefore also check every file '
+                     'below.</p>')
             with open(path, "rb") as f:
                 data = f.read()
             with zipfile.ZipFile(io.BytesIO(data)) as z:
                 theme = json.loads(z.read("theme.json").decode("utf-8-sig"))
                 assets = [i for i in z.infolist() if i.filename.startswith("assets/") and not i.is_dir()]
-            main += f'<h2>Dateien <span class="count">{len(assets)}</span></h2>'
+            main += f'<h2>Files <span class="count">{len(assets)}</span></h2>'
             if assets:
                 main += '<div class="assets">'
                 for i in assets:
@@ -3906,22 +3909,22 @@ class Handler(BaseHTTPRequestHandler):
                     main += f"<figure>{media}{cap}</figure>"
                 main += "</div>"
             else:
-                main += '<p class="muted">Keine Bilder, Videos, Töne oder Schriften.</p>'
+                main += '<p class="muted">No images, videos, sounds or fonts.</p>'
             texts = theme_texts(theme)
-            main += f'<h2>Texte im Theme <span class="count">{len(texts)}</span></h2>'
+            main += f'<h2>Texts in theme <span class="count">{len(texts)}</span></h2>'
             main += ('<div class="box"><ul class="texts">' + "".join(
                 f"<li><code>{esc(w)}</code>{esc(t)}</li>" for w, t in texts) + "</ul></div>") if texts else \
-                '<p class="muted">Keine.</p>'
-            main += (f"<details><summary>theme.json anzeigen</summary>"
+                '<p class="muted">None.</p>'
+            main += (f"<details><summary>Show theme.json</summary>"
                      f"<pre>{esc(json.dumps(theme, indent=2, ensure_ascii=False))}</pre></details>")
         else:
-            main += ('<div class="empty"><b>Datei nicht mehr auf dem Server</b>Nach einer Entscheidung wird die '
-                     'hochgeladene Datei gelöscht.' + (f' Freigegebene Themes liegen im <a href="https://github.com/'
-                                                       f'{esc(CFG.repo)}" target="_blank">Repository</a>.'
+            main += ('<div class="empty"><b>File no longer on server</b>After a decision the '
+                     'uploaded file is deleted.' + (f' Approved themes are in the <a href="https://github.com/'
+                                                       f'{esc(CFG.repo)}" target="_blank">repository</a>.'
                                                        if sub["status"] == "approved" else "") + '</div>')
         queue = review_queue() if sub["status"] == "pending" else []
         bar = review_bar([f"/admin/s/{x}" for x in queue], queue.index(sid), "Theme") if sid in queue \
-            else '<a class="back" href="/admin">← Übersicht</a>'
+            else '<a class="back" href="/admin">← Overview</a>'
         body = (bar + publish_flash(q or {}) + f'<div class="titlebar"><h1>{esc(sub["title"])}</h1>'
                 f'<span class="pill {sub["status"]}">{status_text(sub["status"])}</span></div>'
                 f'<div class="layout"><div>{main}</div><aside class="side">{side}</aside></div>')
@@ -3931,16 +3934,16 @@ class Handler(BaseHTTPRequestHandler):
         sub = STORE.get(sid)
         path = STORE.theme_path(sid)
         if not sub or not os.path.exists(path) or not (name == "preview.png" or detheme.SAFE_ASSET.match(name)):
-            return self.send(404, "Nicht gefunden")
+            return self.send(404, "Not found")
         ext = name.rsplit(".", 1)[-1].lower()
         ctype = MIME.get(ext)
         if not ctype:
-            return self.send(404, "Nicht gefunden")
+            return self.send(404, "Not found")
         try:
             with zipfile.ZipFile(path) as z:
                 data = z.read(name)
         except KeyError:
-            return self.send(404, "Nicht gefunden")
+            return self.send(404, "Not found")
         h = {"Content-Security-Policy": "default-src 'none'; sandbox", "Accept-Ranges": "bytes",
              "Content-Disposition": "inline"}
         rng = re.match(r"^bytes=(\d*)-(\d*)$", self.headers.get("Range", ""))
@@ -3958,7 +3961,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send(200, data, ctype, h)
 
     def admin_edit(self, s, sid, f):
-        """Angaben vor der Freigabe ändern (Titel, Kategorie, Stichwörter, Antworten)."""
+        """Change details before release (title, category, keywords, answers)."""
         sub = STORE.get(sid)
         live = bool(sub and sub["status"] == "approved" and sub.get("theme_id"))
         if not sub or (sub["status"] != "pending" and not live):
@@ -3969,12 +3972,12 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 update_meta(sub, s["login"])
             except (GitHubError, OSError, KeyError, ValueError) as e:
-                log("Katalog-Änderung fehlgeschlagen:", sid, e)
-                return self.html(409, page("Fehler", f"<p>Ändern im Katalog ging nicht: {esc(e)}</p>"
-                                                     f"<p><a href='/admin/s/{sid}'>Zurück</a></p>", s))
+                log("Catalog change failed:", sid, e)
+                return self.html(409, page("Error", f"<p>Change in catalog failed: {esc(e)}</p>"
+                                                     f"<p><a href='/admin/s/{sid}'>Back</a></p>", s))
             theme_post(sub, sub["theme_id"], updated=True)
         STORE.save(sub)
-        log("Angaben geändert:", sid, "von", s["login"])
+        log("Details changed:", sid, "von", s["login"])
         self.redirect(f"/admin/s/{sid}?gespeichert=1")
 
     def admin_action(self, s, sid, action, f):
@@ -3983,15 +3986,15 @@ class Handler(BaseHTTPRequestHandler):
             return self.redirect(f"/admin/s/{sid}")
         queue = review_queue()
         at = queue.index(sid) if sid in queue else 0
-        # Erst alles danach, dann die übersprungenen davor.
+        # Everything after it first, then the skipped ones before it.
         rest = queue[at + 1:] + queue[:at]
         reason = clean(f.get("reason", ""), 300)
-        # Die Entscheidung schickt die Angaben mit: ungespeicherte Änderungen gehen nicht verloren.
+        # The decision sends the details along: unsaved changes are not lost.
         if "title" in f:
             apply_edit(sub, f)
             STORE.save(sub)
         if action == "approve":
-            # Sofort zurück zur Übersicht; GitHub braucht oft einige Sekunden.
+            # Return to the overview immediately; GitHub often needs a few seconds.
             sub.update(status="publishing", decided_by=s["login"], decided_at=now_iso())
             STORE.save(sub)
             threading.Thread(target=publish_bg, args=(sid, s["login"]), daemon=True).start()
@@ -4007,7 +4010,7 @@ class Handler(BaseHTTPRequestHandler):
                 STORE.ban({"id": sub["user_id"], "login": sub["login"]}, s["login"], reason, secs)
                 for other in STORE.all():
                     if other["user_id"] == sub["user_id"] and other["status"] == "pending" and other["id"] != sid:
-                        other.update(status="rejected", reason="Konto gesperrt", decided_by=s["login"], decided_at=now_iso())
+                        other.update(status="rejected", reason="Account locked", decided_by=s["login"], decided_at=now_iso())
                         STORE.save(other)
                         STORE.drop_file(other["id"])
             log("abgelehnt:" if action == "reject" else "gesperrt:", sid, sub["login"], "von", s["login"])
@@ -4021,8 +4024,8 @@ class Server(ThreadingHTTPServer):
     daemon_threads = True
 
     def handle_error(self, request, client_address):
-        """Abgebrochene Verbindungen (Browser schließt, Scanner, Zeitüberschreitung) sind normal
-        und kommen ohne Stacktrace ins Protokoll; alles andere wie gewohnt."""
+        """Aborted connections (browser closes, scanner, timeout) are normal
+        and are logged without a stack trace; everything else as usual."""
         err = sys.exc_info()[1]
         if isinstance(err, (ConnectionError, TimeoutError)):
             return
@@ -4048,27 +4051,27 @@ def main():
     add_languages(STORE)
     for x in STORE.all():
         if x["status"] == "publishing":
-            log("Freigabe unterbrochen (Neustart), wartet wieder:", x["id"])
+            log("Release interrupted (restart), waiting again:", x["id"])
             for k in ("decided_by", "decided_at"):
                 x.pop(k, None)
             x["status"] = "pending"
             STORE.save(x)
     if ENV_LOADED:
-        log(f"{ENV_LOADED} Einstellungen aus {ENV_FILE} gelesen")
-    log("Discord:", "Themes " + ("an" if CFG.discord_themes else "aus") + ", Meldungen "
+        log(f"{ENV_LOADED} Settings from {ENV_FILE} read")
+    log("Discord:", "Themes " + ("an" if CFG.discord_themes else "aus") + ", messages "
         + ("an" if CFG.discord_reports else "aus"))
     missing = [n for n, v in (("GITHUB_CLIENT_ID", CFG.client_id), ("GITHUB_CLIENT_SECRET", CFG.client_secret),
                               ("GITHUB_BOT_TOKEN", CFG.bot_token), ("PUBLIC_URL", CFG.public_url)) if not v]
     if missing:
-        log("Achtung, nicht gesetzt:", ", ".join(missing), "– Teilen oder Dashboard gehen dann nicht.")
+        log("Warning, not set:", ", ".join(missing), "– Sharing or dashboard won't work then.")
     try:
         import jsonschema  # noqa: F401,PLC0415
     except ImportError:
-        log("Achtung: jsonschema fehlt, theme.json wird nicht gegen das Schema geprüft.")
+        log("Warning: jsonschema missing, theme.json not validated against schema.")
     srv = Server((CFG.host, CFG.port), Handler)
     threading.Thread(target=catalog_loop, daemon=True).start()
-    log(f"Display Engine Share {VERSION} hört auf {CFG.host}:{CFG.port}, Repo {CFG.repo}, "
-        f"Daten in {CFG.data}, {sum(s['status'] == 'pending' for s in STORE.all())} wartend")
+    log(f"Display Engine Share {VERSION} stops {CFG.host}:{CFG.port}, repo {CFG.repo}, "
+        f"Data in {CFG.data}, {sum(s['status'] == 'pending' for s in STORE.all())} waiting")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

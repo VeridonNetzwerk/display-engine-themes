@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Hält die Kopie des Repositorys auf dem Server klein.
+"""Keeps the repository copy on the server small.
 
-Der Server braucht nur Programm und Angaben (server/, tools/, meta/). Themes und Vorschaubilder
-liegen auf GitHub. `slim()` stellt den Ordner so um, dass Git sie weder ablegt noch künftig beim
-`git pull` herunterlädt. Es ändert nichts, wenn eigene Änderungen an Dateien des Repositorys da
-sind, und fasst nicht von Git verwaltete Dateien (server.env, data/) nie an.
+The server only needs the program and metadata (server/, tools/, meta/). Themes and preview images
+are hosted on GitHub. `slim()` restructures the folder so that Git neither stores them nor downloads
+them again on future `git pull` runs. It changes nothing if there are your own modifications to files
+in the repository, and it never touches files not managed by Git (server.env, data/).
 """
 
 import os
@@ -24,7 +24,7 @@ def git(root, *args, git_dir=None, timeout=600):
 
 
 def remove(path):
-    """Ordner löschen, auch schreibgeschützte Git-Dateien. Reste stören nicht."""
+    """Delete folder, including read-only Git files. Leftovers don't matter."""
     for d, _, files in os.walk(path):
         for f in files:
             try:
@@ -42,7 +42,7 @@ def is_slim(root):
 
 
 def slim(root, branch):
-    """Stellt um. Gibt einen Satz fürs Protokoll. Bei einem Fehler bleibt alles, wie es war."""
+    """Switches over. Outputs a sentence for the log. On an error, everything stays as it was."""
     old, new, bak = (os.path.join(root, n) for n in (".git", ".git-neu", ".git-alt"))
     if not os.path.isdir(old):
         if not (os.path.exists(old) or not os.path.isdir(bak)):
@@ -73,9 +73,10 @@ def slim(root, branch):
         if git(root, "rev-parse", "HEAD", git_dir=new) != head:
             remove(new)
             return "GitHub ist schon weiter, Umstellung beim nächsten Start"
-        # Verzeichnis passend zum vorhandenen Ordner aufbauen, ohne Dateien zu ändern.
+        # Build the directory structure to match the existing folder, without changing any files.
         git(root, "read-tree", "HEAD", git_dir=new)
-        # Inhalte der übrigen Dateien aus der alten Kopie mitnehmen, sonst holt Git sie einzeln nach.
+        # Take the contents of the remaining files from the old copy; otherwise Git fetches them
+        # individually.
         keep = [x.split()[1] for x in git(root, "ls-files", "-s", "--", ":!themes", ":!previews").splitlines()]
         subprocess.run(["git", "-C", root, "pack-objects", "-q", os.path.join(new, "objects", "pack", "pack")],
                        input="\n".join(keep).encode() + b"\n", check=True, capture_output=True, timeout=300, cwd=root)
@@ -96,10 +97,10 @@ def slim(root, branch):
         os.rename(bak, old)
         raise
     remove(bak)
-    # Nur diese beiden Ordner; ihr Inhalt war eben noch unverändert der von GitHub.
+    # Only these two folders; their contents were still unchanged from GitHub just now.
     for d in ("themes", "previews"):
         remove(os.path.join(root, d))
-    # Erst jetzt markieren: Solange die Dateien da sind, nimmt Git die Markierung wieder weg.
+    # Mark them only now: as long as the files are present, Git removes the marking again.
     names = git(root, "ls-files", "-z", "themes", "previews")
     if names:
         subprocess.run(["git", "-C", root, "update-index", "-z", "--skip-worktree", "--stdin"],

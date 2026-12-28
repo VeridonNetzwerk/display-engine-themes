@@ -1,14 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Baut index.json aus meta/*.json und prüft dabei jedes Theme erneut.
+"""Build index.json from meta/*.json and re-check every theme in the process.
 
-    python tools/index.py           index.json schreiben (und kleine Vorschaubilder)
-    python tools/index.py --check   nur prüfen (für Pull Requests), nichts schreiben
+    python tools/index.py           write index.json (and small preview images)
+    python tools/index.py --check   only check (for pull requests), write nothing
 
-Zu jedem Vorschaubild entstehen verkleinerte JPEGs in previews/sized/<id>-<Breite>.jpg (Breiten
-in SIZES, nur kleiner als das Original). Display Engine lädt davon nur die Größe, die es gerade
-braucht. Dafür ist Pillow nötig.
+For each preview image, downscaled JPEGs are created in previews/sized/<id>-<width>.jpg (widths
+in SIZES, only smaller than the original). The Display Engine loads only the size it currently
+needs from these. Pillow is required for this.
 
-Fehlerhafte Einträge brechen mit Exit-Code 1 ab.
+Invalid entries abort with exit code 1.
 """
 
 import hashlib
@@ -29,8 +29,8 @@ SIZED = os.path.join(ROOT, "previews", "sized")
 
 
 def sized_previews(tid, png_path, write):
-    """Verkleinerte Fassungen eines Vorschaubilds. Gibt (Breite, Höhe) des Originals und
-    {Breite: Pfad} zurück; mit write werden fehlende Dateien erzeugt."""
+    """Reduced versions of a preview image. Returns (width, height) of the original and
+    {width: path}; with write, missing files are created."""
     from PIL import Image  # nur hier gebraucht
 
     with Image.open(png_path) as img:
@@ -105,14 +105,14 @@ def main():
     if problems:
         print("\n".join(problems))
         sys.exit(1)
-    # Kleine Vorschaubilder entfernter Themes löschen.
+    # Delete small preview images of removed themes.
     wanted = {os.path.basename(p) for t in themes for p in t.get("sized", {}).values()}
     if not check_only and os.path.isdir(SIZED):
         for n in os.listdir(SIZED):
             if n not in wanted:
                 os.remove(os.path.join(SIZED, n))
     themes.sort(key=lambda t: (t.get("added", ""), t["id"]), reverse=True)
-    # Begriffsgruppen (terms.json): Fehler darin halten den Katalog nicht auf.
+    # Errors in term groups (terms.json) do not keep the catalog up.
     try:
         groups, bad = terms_mod.clean(terms_mod.load(ROOT))
     except (OSError, ValueError) as e:

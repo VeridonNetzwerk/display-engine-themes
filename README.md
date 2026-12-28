@@ -1,85 +1,80 @@
 # Display Engine Themes
 
-**Themes ausschließlich für [Display Engine](https://github.com/VeridonNetzwerk/display-engine)**,
-das freie Programm für kleine USB-PC-Displays. Diese Sammlung erscheint in Display Engine im
-Reiter **„Entdecken“**.
+**Themes for [Display Engine](https://github.com/VeridonNetzwerk/display-engine) only**, the free
+program for small USB PC displays. This collection appears in Display Engine in the **"Discover"**
+tab.
 
-> Die Dateien hier sind `.detheme`-Pakete. Sie funktionieren **nur in Display Engine**, nicht in
-> den Apps der Display-Hersteller (TURZX, Turing, WeAct, Thermalright …) und nicht in Wallpaper
-> Engine. Themes aus Hersteller-Apps lassen sich in Display Engine über den Reiter „Konverter“
-> umwandeln; hier liegen nur die fertigen Display-Engine-Themes.
+> The files here are `.detheme` packages. They work **only in Display Engine**, not in the apps of
+> the display manufacturers (TURZX, Turing, WeAct, Thermalright …) and not in Wallpaper Engine.
+> Themes from vendor apps can be converted in Display Engine in the "Converter" tab.
 
-*English: Themes for [Display Engine](https://github.com/VeridonNetzwerk/display-engine) only.
-They appear in the app's "Discover" tab. The `.detheme` files do not work in vendor apps or in
-Wallpaper Engine. To share your own theme, select it in the library and click "Share on Discover";
-you sign in with GitHub, and every theme is reviewed by hand before it is published.*
+## Using themes
 
-## Themes nutzen
+Open the **Discover** tab in Display Engine, select a theme, **Download**. Done,
+it then appears in the library. Free, no account required.
 
-In Display Engine den Reiter **Entdecken** öffnen, Theme auswählen, **Herunterladen**. Fertig,
-es liegt danach in der Bibliothek. Kostenlos, ohne Konto.
+## Sharing your own theme
 
-## Eigenes Theme teilen
+1. In Display Engine, select the theme in the **Library** and click
+   **"Share to "Discover" …"** on the right.
+2. The first time, **sign in with GitHub**: The program shows a code that you confirm on
+   github.com. Display Engine only reads your public name, it does not get access to
+   your repositories.
+3. Enter name, description and keywords, confirm that you have the rights,
+   **Upload**. You can see the status afterwards in the same window under "Your submissions".
 
-1. In Display Engine das Theme in der **Bibliothek** auswählen und rechts
-   **„Auf „Entdecken“ teilen …“** klicken.
-2. Beim ersten Mal **mit GitHub anmelden**: Das Programm zeigt einen Code, den du auf
-   github.com bestätigst. Display Engine liest dabei nur deinen öffentlichen Namen, es bekommt
-   keinen Zugriff auf deine Repositorys.
-3. Name, Beschreibung und Stichwörter eintragen, bestätigen, dass du die Rechte hast,
-   **Hochladen**. Den Stand siehst du danach im selben Fenster unter „Deine Einreichungen“.
+In detail: [EINREICHEN.md](EINREICHEN.md).
 
-Ausführlich: [EINREICHEN.md](EINREICHEN.md).
+## How the collection stays clean
 
-## Wie die Sammlung sauber bleibt
+Nothing becomes public automatically. Every submission goes through two stages.
 
-Öffentlich wird nichts automatisch. Jede Einreichung durchläuft zwei Stufen.
+1. **Automatic check** on upload ([`server/`](server), [`tools/detheme.py`](tools/detheme.py)):
+   - only `theme.json`, `preview.png` and files under `assets/`, no paths leading outside;
+   - only images, fonts, videos and sounds, and every file must match its
+     extension **according to its content** (a renamed `.exe` gets caught);
+   - limits against oversized files and ZIP bombs, `theme.json` against the
+     [JSON schema](tools/detheme-1.schema.json);
+   - spam protection: sign-in with GitHub, account at least 7 days old, at most 3 themes per
+     account in review at the same time, at most 10 per day; banned accounts can no longer
+     upload anything.
+2. **Manual approval:** The administration reviews the preview in the server dashboard, every
+   image, video and sound as well as all texts, and approves, rejects with a reason, or
+   bans the account. Only after approval does the server write the theme into this repository,
+   and it appears in "Discover".
 
-1. **Automatische Prüfung** beim Hochladen ([`server/`](server), [`tools/detheme.py`](tools/detheme.py)):
-   - nur `theme.json`, `preview.png` und Dateien unter `assets/`, keine Pfade nach außen;
-   - nur Bilder, Schriften, Videos und Töne, und jede Datei muss **nach ihrem Inhalt** zu ihrer
-     Endung passen (eine umbenannte `.exe` fällt auf);
-   - Grenzen gegen übergroße Dateien und ZIP-Bomben, `theme.json` gegen das
-     [JSON-Schema](tools/detheme-1.schema.json);
-   - Schutz vor Spam: Anmeldung mit GitHub, Konto mindestens 7 Tage alt, höchstens 3 Themes je
-     Konto gleichzeitig in Prüfung, höchstens 10 am Tag; gesperrte Konten können nichts mehr
-     hochladen.
-2. **Freigabe von Hand:** Die Verwaltung sieht sich im Dashboard des Servers Vorschau, jedes
-   Bild, Video und jeden Ton sowie alle Texte an und gibt frei, lehnt mit Begründung ab oder
-   sperrt das Konto. Erst nach der Freigabe schreibt der Server das Theme in dieses Repository,
-   und es steht in „Entdecken“.
+Themes are pure data: the Display Engine never executes code from a theme and checks every
+downloaded file once more (SHA-256 checksum and the same check as when opening a
+file).
 
-Themes sind reine Daten: Display Engine führt aus einem Theme nie Code aus und prüft jede
-heruntergeladene Datei noch einmal (SHA-256-Prüfsumme und dieselbe Prüfung wie beim Öffnen einer
-Datei).
+**Found something that doesn't belong here?** →
+[Report a theme](../../issues/new?template=melden.yml). A theme is removed by deleting its files;
+the list then rebuilds itself afterwards.
 
-**Etwas gefunden, das hier nicht hingehört?** →
-[Theme melden](../../issues/new?template=melden.yml). Entfernt wird ein Theme, indem seine Dateien
-gelöscht werden; die Liste baut sich danach selbst neu.
-
-## Aufbau
+## Structure
 
 ```
-index.json            Liste für „Entdecken“ (wird automatisch gebaut, nicht von Hand ändern)
-meta/<id>.json        Angaben zu einem Theme
-themes/<id>.detheme   das Theme
-previews/<id>.png     Vorschaubild
-tools/                Prüfung (detheme.py) und Liste (index.py)
-server/               Annahme der Einreichungen und Prüf-Dashboard, siehe server/README.md
+index.json            List for "Discover" (built automatically, don't edit by hand)
+meta/<id>.json        Information about a theme
+themes/<id>.detheme   the theme
+previews/<id>.png     preview image
+tools/                Validation (detheme.py) and list (index.py)
+server/               Accepting submissions and validation dashboard, see server/README.md
 ```
 
-Format der Liste: [docs/formats/store.md](https://github.com/VeridonNetzwerk/display-engine/blob/main/docs/formats/store.md)
-im Display-Engine-Repository.
+Format of the list: [docs/formats/store.md](https://github.com/VeridonNetzwerk/display-engine/blob/main/docs/formats/store.md)
+in the Display Engine repository.
 
-## Lizenzen
+## Licenses
 
-Alle Themes stehen unter derselben Lizenz: **CC BY 4.0**
-([in einfachen Worten](https://creativecommons.org/licenses/by/4.0/deed.de)). Jeder darf ein Theme
-kostenlos benutzen, verändern und weitergeben, solange der Urheber genannt wird. Eine Lizenz für
-alle, damit niemand Lizenzen vergleichen muss.
+All themes are under the same license: **CC BY 4.0**
+([in plain words](https://creativecommons.org/licenses/by/4.0/deed.de)). Anyone may use, modify and
+pass on a theme free of charge, as long as the author is credited. One license for everyone, so that
+nobody has to compare licenses.
 
-Umgewandelte Themes (z. B. aus TURZX) tragen zusätzlich `ported_from` (Herkunftsformat) und
-`original_author` (ursprünglicher Urheber) in `meta/<id>.json` und `index.json`. Beim Einreichen
-bestätigt man, dass man das Original selbst gemacht hat oder dessen Urheber das Teilen erlaubt.
-Forks (eigene Versionen eines Themes aus „Entdecken“) tragen `fork_of` (`id`, `title`, `author`
-des Vorbilds); der Server nimmt Titel und Urheber aus „Entdecken“, nicht aus dem Theme. Die Werkzeuge in `tools/` und `server/` stehen unter GPL-3.0-or-later.
+Converted themes (e.g. from TURZX) additionally carry `ported_from` (source format) and
+`original_author` (original author) in `meta/<id>.json` and `index.json`. When submitting, one confirms
+that one made the original oneself or that its author permits sharing it.
+Forks (own versions of a theme from "Discover") carry `fork_of` (`id`, `title`, `author`
+of the source); the server takes title and author from "Discover", not from the theme. The tools in `tools/` and `server/` are under GPL-3.0-or-later.
+

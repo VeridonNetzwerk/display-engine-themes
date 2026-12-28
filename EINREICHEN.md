@@ -1,46 +1,46 @@
-# Theme einreichen
+# Submit a theme
 
-Nur Themes für **Display Engine** (`.detheme`). Dateien für Hersteller-Apps werden abgelehnt.
+Only themes for **Display Engine** (`.detheme`). Files for manufacturer apps are rejected.
 
-## Was du brauchst
+## What you need
 
-- Display Engine und ein Theme in deiner Bibliothek (selbst im Editor gebaut oder umgewandelt).
-- Ein GitHub-Konto, das mindestens 7 Tage alt ist.
-- Die Rechte an allem im Theme: Bilder, Videos, Töne und Schriften müssen von dir sein oder unter
-  einer Lizenz stehen, die das Weitergeben erlaubt. **Bilder aus Anime, Filmen, Spielen oder
-  von Herstellern gehören meist anderen** und dürfen dann nicht hochgeladen werden.
+- Display Engine and a theme in your library (built yourself in the editor or converted).
+- A GitHub account that is at least 7 days old.
+- The rights to everything in the theme: images, videos, sounds and fonts must be yours or
+  licensed under a license that permits redistribution. **Images from anime, films, games or
+  from manufacturers usually belong to others** and may then not be uploaded.
 
-## Schritte
+## Steps
 
-1. Display Engine → **Bibliothek** → Theme auswählen → rechts **„Auf „Entdecken“ teilen …“**.
-2. Beim ersten Mal **„Mit GitHub anmelden“**:
-   - Im Browser öffnet sich `github.com/login/device`. Gib dort den Code aus dem Programm ein und
-     bestätige.
-   - Display Engine liest nur deinen öffentlichen GitHub-Namen; es bekommt keinen Zugriff auf
-     deine Repositorys. Die Anmeldung bleibt in der Windows-Anmeldeinformationsverwaltung
-     gespeichert, „Abmelden“ löscht sie.
-3. Angaben eintragen:
-   - **Name**, **Beschreibung** und **Stichwörter** erscheinen so in „Entdecken“.
-   - Die **Lizenz** ist für alle Themes gleich: CC BY 4.0. Jeder darf dein Theme benutzen,
-     verändern und weitergeben, solange dein Name genannt wird.
-   - **Umgewandelte Themes** (aus TURZX, Turing usw.): Trag ein, wer das Original gemacht hat,
-     und bestätige, dass du es teilen darfst (eigenes Werk oder Erlaubnis des Urhebers).
-   - **Forks** (mit **Forken** in der Bibliothek oder in „Entdecken“ angelegt): Das Vorbild steht
-     schon im Theme. „Entdecken“ zeigt deine Version als „Fork von …“ mit dem Original.
-   - Häkchen bei den **Rechten** setzen.
-4. **Hochladen.** Der Server prüft die Datei sofort. Klappt etwas nicht, steht der Grund im
-   Fenster.
-5. Danach wird das Theme von Hand angesehen. Den Stand siehst du jederzeit im selben Fenster
-   unter **„Deine Einreichungen“**: *wird geprüft*, *freigegeben* oder *abgelehnt* mit Grund.
+1. Display Engine → **Library** → select theme → right side **"Share to "Discover" …"**.
+2. The first time **"Sign in with GitHub"**:
+   - A browser opens `github.com/login/device`. Enter the code from the program there and
+     confirm.
+   - Display Engine only reads your public GitHub name; it does not get access to
+     your repositories. The sign-in stays saved in the Windows Credential Manager,
+     "Sign out" deletes it.
+3. Enter the details:
+   - **Name**, **description** and **keywords** appear like this in "Discover".
+   - The **license** is the same for all themes: CC BY 4.0. Anyone may use your theme,
+     change it and pass it on, as long as your name is credited.
+   - **Converted themes** (from TURZX, Turing etc.): Enter who made the original,
+     and confirm that you may share it (your own work or permission of the author).
+   - **Forks** (created with **Fork** in the library or in "Discover"): The source is
+     already listed in the theme. "Discover" shows your version as "Fork of …" with the original.
+   - Set the checkmark for the **rights**.
+4. **Upload.** The server checks the file immediately. If something fails, the reason is shown in
+   the window.
+5. After that the theme is reviewed by hand. You can see the status at any time in the same window
+   under **"Your submissions"**: *being reviewed*, *approved* or *rejected* with reason.
 
-Höchstens 3 Themes je Konto können gleichzeitig in Prüfung sein, höchstens 10 am Tag, und ein Theme
-darf höchstens 25 MB groß sein.
+At most 3 themes per account can be under review at the same time, at most 10 per day, and a theme
+can be at most 25 MB in size.
 
-## Ändern oder zurückziehen
+## Changing or withdrawing
 
-- Neue Version: einfach noch einmal hochladen und in der Beschreibung schreiben, welches Theme sie
-  ersetzt.
-- Zurückziehen: [„Theme melden“](../../issues/new?template=melden.yml), Grund „Anderes“.
+- New version: simply upload it again and state in the description which theme it
+  replaces.
+- Withdraw: ["Report theme"](../../issues/new?template=melden.yml), reason "Other".
 
 ---
 

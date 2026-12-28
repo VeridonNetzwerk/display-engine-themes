@@ -1,104 +1,104 @@
-# Server für eigene Themes
+# Server for custom themes
 
-Ein einzelnes Python-Programm ([`app.py`](app.py)), nur Standardbibliothek plus `jsonschema`.
-Es nimmt Themes aus Display Engine an, prüft sie und zeigt sie in einem Dashboard zur
-Freigabe von Hand. Freigegebene Themes schreibt es in dieses Repository.
+A single Python program ([`app.py`](app.py)), standard library only plus `jsonschema`.
+It takes themes from Display Engine, validates them and shows them in a dashboard for
+manual approval. Approved themes are written into this repository.
 
 ```
-Display Engine ──(GitHub-Anmeldung, Upload)──▶ Server ──(nach Freigabe)──▶ GitHub-Repository
-                                                 ▲                                 │
-                                   Verwaltung: /admin                      index.json → „Entdecken“
+Display Engine ──(GitHub login, upload)──▶ Server ──(after approval)──▶ GitHub repository
+                                            ▲                             │
+                              Administration: /admin              index.json → "Discover"
 ```
 
-- Display Engine: `POST /api/submissions` (Upload), `GET /api/submissions` (eigene Einreichungen),
+- Display Engine: `POST /api/submissions` (upload), `GET /api/submissions` (own submissions),
   `GET /api/config`.
-- Dashboard: `/admin`. Anmeldung mit GitHub, nur Namen aus `ADMINS`. Zeigt Vorschau, jede
-  Datei (Bilder, Videos, Töne), alle Texte und `theme.json`. Knöpfe **Freigeben**, **Ablehnen**
-  (mit Grund) und **Sperren**.
-- Nach einer Entscheidung wird die hochgeladene Datei auf dem Server gelöscht; nur die Angaben
-  bleiben.
+- Dashboard: `/admin`. Login with GitHub, only names from `ADMINS`. Shows preview, every
+  file (images, videos, sounds), all texts and `theme.json`. Buttons **Approve**, **Reject**
+  (with reason) and **Block**.
+- After a decision the uploaded file is deleted on the server; only the metadata
+  remains.
 
 ## 1. GitHub OAuth App
 
 GitHub → *Settings* → *Developer settings* → *OAuth Apps* → *New OAuth App*:
 
-| Feld | Wert |
+| Field | Value |
 |---|---|
 | Application name | Display Engine |
 | Homepage URL | `https://github.com/VeridonNetzwerk/display-engine` |
 | Authorization callback URL | `https://themes.example.org/admin/callback` |
-| **Enable Device Flow** | anhaken |
+| **Enable Device Flow** | check it |
 
-Danach *Generate a new client secret*. Die **Client ID** kommt nach `GITHUB_CLIENT_ID`, das
-Secret nach `GITHUB_CLIENT_SECRET`.
+Then *Generate a new client secret*. The **Client ID** goes into `GITHUB_CLIENT_ID`, the
+secret into `GITHUB_CLIENT_SECRET`.
 
-Die Client ID ist nicht geheim. Display Engine fragt sie beim Server ab (`/api/config`), sie
-muss also nicht ins Programm eingebaut werden. Die App fordert keine Berechtigungen an (leerer
-Scope), sie liest nur den öffentlichen Namen.
+The Client ID is not secret. Display Engine queries it from the server (`/api/config`), so it
+does not have to be built into the program. The app requests no permissions (empty
+scope), it only reads the public name.
 
-## 2. Bot-Token
+## 2. Bot token
 
 GitHub → *Settings* → *Developer settings* → *Personal access tokens* → *Fine-grained tokens* →
 *Generate new token*:
 
 - *Repository access*: **Only select repositories** → `display-engine-themes`
 - *Permissions* → *Repository permissions* → **Contents: Read and write** (Metadata: read
-  wird automatisch gesetzt). Sonst nichts.
-- Ablaufdatum setzen und rechtzeitig erneuern. Ist das Token abgelaufen, schlägt nur das
-  Freigeben fehl; nichts geht verloren.
+  is set automatically). Nothing else.
+- Set an expiration date and renew it in time. If the token expires, only publishing fails;
+  nothing is lost.
 
-Das Token kommt nach `GITHUB_BOT_TOKEN`.
+The token goes into `GITHUB_BOT_TOKEN`.
 
-## 3. Hosting (Beispiel: Pterodactyl)
+## 3. Hosting (example: Pterodactyl)
 
-Der Server läuft überall, wo Python 3 läuft. Als Beispiel ein Pterodactyl-Server mit einem
-allgemeinen **Python-Egg** (z. B. „Python Generic“ aus den
-Pelican-/Parkervcp-Eggs). Die Namen der Egg-Variablen können je nach Version abweichen;
-gemeint ist:
+The server runs anywhere Python 3 runs. As an example, a Pterodactyl server with a generic
+**Python egg** (e.g. "Python Generic" from the Pelican-/Parkervcp eggs). The names of the egg
+variables may differ depending on the version; what is meant is:
 
-| Egg-Variable | Wert |
+| Egg variable | Value |
 |---|---|
 | Git Repo Address (`GIT_ADDRESS`) | `https://github.com/VeridonNetzwerk/display-engine-themes` |
 | Install Branch (`BRANCH`) | `main` |
-| Auto Update (`AUTO_UPDATE`) | `1`. Holt beim Start die neueste Fassung |
+| Auto Update (`AUTO_UPDATE`) | `1`. Fetches the latest version at startup |
 | App py file (`PY_FILE`) | `server/app.py` |
 | Requirements file (`REQUIREMENTS_FILE`) | `server/requirements.txt` |
 
-- **Port:** Der Server hört auf dem zugewiesenen Port (`SERVER_PORT` setzt Pterodactyl selbst).
-- **Ressourcen:** 256 MB RAM und 1 CPU reichen. Speicher: Platz für die wartenden Themes
-  (höchstens `MAX_PENDING_TOTAL` × `MAX_UPLOAD_MB`, also 5 GB bei den Vorgaben).
-- **Speicherplatz des Repositorys:** Unter Pterodactyl entfernt der Server nach dem ersten Start
-  Themes, Vorschaubilder und deren Git-Verlauf aus dem Container (`server/slim.py`) und lädt sie bei
-  späteren Updates auch nicht mehr herunter. Für Regeln und Duplikat-Suche behält er kleine Auszüge
-  in `data/katalog/`. Abschalten: `SLIM_CHECKOUT=0`.
-- **Einstellungen:** Pterodactyl gibt nur die Variablen des Eggs in den Container. Deshalb im
-  Dateimanager `server/server.env.example` als **`server.env`** in den Hauptordner kopieren
-  (neben `README.md`) und ausfüllen. Die Datei steht in `.gitignore`, ein `git pull` lässt sie
-  in Ruhe.
-- **Daten:** in `data/` (Einreichungen, Sperrliste, Sitzungen, Bewertungen in `votes.json`, Meldungen in `reports.json`). Diesen Ordner sichern; ohne ihn
-  sind wartende Einreichungen und Sperren weg, die veröffentlichten Themes liegen aber
-  ohnehin auf GitHub.
+- **Port:** The server listens on the assigned port (`SERVER_PORT` is set by Pterodactyl itself).
+- **Resources:** 256 MB RAM and 1 CPU are enough. Storage: space for the pending themes
+  (at most `MAX_PENDING_TOTAL` × `MAX_UPLOAD_MB`, i.e. 5 GB with the specified settings).
+- **Repository disk space:** Under Pterodactyl the server removes themes, preview images and their
+  Git history from the container after the first start (`server/slim.py`) and no longer downloads
+  them on later updates either. For rules and duplicate detection it keeps small excerpts in
+  `data/katalog/`. To disable: `SLIM_CHECKOUT=0`.
+- **Settings:** Pterodactyl only passes the egg's variables into the container. Therefore copy
+  `server/server.env.example` in the file manager as **`server.env`** into the main folder
+  (next to `README.md`) and fill it out. The file is listed in `.gitignore`, so a `git pull`
+  leaves it alone.
+- **Data:** in `data/` (submissions, ban list, sessions, ratings in `votes.json`, reports in
+  `reports.json`). Back up this folder; without it pending submissions and bans are gone, but the
+  published themes are on GitHub anyway.
 
-Beim Start schreibt der Server in die Konsole, welche Einstellungen fehlen. Ohne
-`GITHUB_CLIENT_ID` oder `GITHUB_BOT_TOKEN` meldet `/api/config` „nicht eingerichtet“, und
-Display Engine zeigt das dem Nutzer an.
+On startup the server writes to the console which settings are missing. Without
+`GITHUB_CLIENT_ID` or `GITHUB_BOT_TOKEN`, `/api/config` reports "not configured", and
+Display Engine shows this to the user.
 
-### Sicherheit auf einem gemeinsamen Server
+### Security on a shared server
 
-- Der Container sieht nur seinen eigenen Ordner, nicht den Rest des Servers.
-- Der Server führt aus hochgeladenen Themes nichts aus: Er liest das ZIP, prüft die Dateien nach
-  ihrem Inhalt und speichert es unverändert. Videos und Bilder werden im Dashboard nur
-  angezeigt, mit einer Content-Security-Policy, die Skripte verbietet.
-- Uploads sind auf `MAX_UPLOAD_MB` begrenzt; ohne GitHub-Anmeldung wird nichts angenommen.
+- The container only sees its own folder, not the rest of the server.
+- The server does not execute anything from uploaded themes: it reads the ZIP, checks the files
+  by their content and stores it unchanged. Videos and images are only displayed in the dashboard,
+  with a Content-Security-Policy that forbids scripts.
+- Uploads are limited to `MAX_UPLOAD_MB`; without GitHub login nothing is accepted.
 
-## 4. HTTPS und Adresse
+## 4. HTTPS and address
 
-Display Engine spricht nur HTTPS. Der Python-Server selbst kann kein HTTPS. Davor gehört ein
-Reverse Proxy, der das Zertifikat hat:
+Display Engine only speaks HTTPS. The Python server itself cannot do HTTPS. In front of it there
+needs to be a reverse proxy that holds the certificate:
 
-1. **DNS:** deine Adresse (hier `themes.example.org`) als A-Eintrag auf die öffentliche IP des
-   Servers (oder als CNAME auf einen Namen, der schon dorthin zeigt).
-2. **Proxy** auf dem Server selbst (nicht im Container), z. B. Caddy, das Zertifikate selbst holt:
+1. **DNS:** your address (here `themes.example.org`) as an A record pointing to the public IP of
+   the server (or as a CNAME to a name that already points there).
+2. **Proxy** on the server itself (not in the container), e.g. Caddy, which fetches certificates
+   itself:
 
    ```
    themes.example.org {
@@ -109,7 +109,7 @@ Reverse Proxy, der das Zertifikat hat:
    }
    ```
 
-   oder nginx (Zertifikat z. B. mit certbot):
+   or nginx (certificate e.g. with certbot):
 
    ```nginx
    server {
@@ -127,103 +127,101 @@ Reverse Proxy, der das Zertifikat hat:
    }
    ```
 
-   Läuft auf dem Server schon nginx, reicht ein weiterer `server`-Block.
-3. Alternativ ein **Cloudflare Tunnel** (`cloudflared`), wenn Port 443 nicht frei erreichbar ist.
-   Dann muss am Router nichts geöffnet werden. Achtung: Cloudflare (kostenlos) lässt nur
-   Uploads bis 100 MB durch; das reicht.
-4. In `server.env`: `PUBLIC_URL=https://themes.example.org` und `TRUST_PROXY=1`.
-   `TRUST_PROXY=1` nur setzen, wenn der Port des Containers **nicht** direkt aus dem Internet
-   erreichbar ist, sonst könnte jemand seine IP fälschen. Die IP wird ohnehin nur gehasht und
-   gekürzt bei der Einreichung gespeichert; die Limits zählen je GitHub-Konto.
+   If nginx is already running on the server, one additional `server` block is enough.
+3. Alternatively a **Cloudflare Tunnel** (`cloudflared`), if port 443 is not directly reachable.
+   Then nothing has to be opened on the router. Note: Cloudflare (free tier) only allows
+   uploads up to 100 MB; that is sufficient.
+4. In `server.env`: `PUBLIC_URL=https://themes.example.org` and `TRUST_PROXY=1`.
+   Set `TRUST_PROXY=1` only if the container's port is **not** directly reachable from the
+   internet, otherwise someone could spoof their IP. The IP is in any case only hashed and
+   truncated when stored on submission; the limits count per GitHub account.
 
-Prüfen: `https://themes.example.org/api/health` muss `"ok": true` liefern, dann
-`https://themes.example.org/admin` öffnen und mit GitHub anmelden.
+Check: `https://themes.example.org/api/health` must return `"ok": true`, then
+open `https://themes.example.org/admin` and log in with GitHub.
 
-## Andere Adresse
+## Other address
 
-Display Engine fragt die Adresse, die beim Bauen eingebaut wurde. Ein eigener Build kann eine
-andere Adresse einbauen: Umgebungsvariable `DE_SHARE_URL` beim Bauen setzen.
+Display Engine queries the address that was baked in at build time. A separate build can bake in
+a different address: set the environment variable `DE_SHARE_URL` at build time.
 
-## Lokal testen
+## Test locally
 
 ```
 pip install -r server/requirements.txt
 PUBLIC_URL=http://127.0.0.1:8080 python server/app.py
 ```
 
-Ohne echte GitHub-Daten startet der Server, meldet aber „nicht eingerichtet“.
+Without real GitHub data the server starts, but reports "not set up".
 
-## Bewertungen
+## Votes
 
-`GET /api/votes` liefert für jedes Theme `[Likes, Dislikes, Likes der letzten 30 Tage,
-Dislikes der letzten 30 Tage]` (für „Im Trend“); mit `Authorization: Bearer …`
-dazu die eigenen Stimmen. `POST /api/votes` mit `{"theme": "<id>", "vote": 1 | -1 | 0}` setzt
-oder entfernt die eigene Stimme. Abstimmen geht nur angemeldet, nicht mit gesperrtem Konto und
-erst ab `MIN_ACCOUNT_DAYS` Kontoalter (wie beim Einreichen), höchstens 300 Stimmen pro Stunde und
-Konto, und nur für veröffentlichte Themes. Gespeichert wird pro Theme nur die GitHub-Konto-ID mit
-ihrer Stimme.
+`GET /api/votes` returns for each theme `[Likes, Dislikes, Likes of the last 30 days,
+Dislikes of the last 30 days]` (for "Trending"); with `Authorization: Bearer …`
+it also includes your own votes. `POST /api/votes` with `{"theme": "<id>", "vote": 1 | -1 | 0}` sets
+or removes your own vote. Voting is only possible when logged in, not with a suspended account, and
+only from `MIN_ACCOUNT_DAYS` account age onwards (as with submitting), at most 300 votes per hour and
+per account, and only for published themes. Stored per theme is only the GitHub account ID with
+its vote.
 
 ## Displays
 
-Bei einem Display, das noch nie mit Display Engine geprüft wurde, fragt die App einmal, ob alles
-richtig aussieht (`GET /api/displays?model=…` sagt, ob noch gefragt werden soll: bis zu drei
-Antworten je Modell). Die Antwort kommt mit `POST /api/displays` ohne Konto und steht im Dashboard
-unter „Displays“ (`data/displays.json`).
+For a display that has never been checked with Display Engine, the app asks once whether everything
+looks correct (`GET /api/displays?model=…` says whether it should still ask: up to three
+answers per model). The answer is submitted via `POST /api/displays` without an account and appears in the dashboard
+under "Displays" (`data/displays.json`).
 
-Gegen Unfug: Eine Antwort markiert nichts von selbst als geprüft. Je Adresse (bei IPv6 je /64)
-zählen ein Eintrag je Modell und höchstens drei Modelle; „Antworten verwerfen“ öffnet die Frage
-wieder. Ob wirklich ein Display angeschlossen war, kann der Server nicht prüfen.
+Against abuse: An answer does not mark anything as checked on its own. Per address (per /64 for IPv6)
+one entry per model counts and at most three models; "Discard answers" opens the question again. Whether a display was actually connected cannot be verified by the server.
 
-## Meldungen
+## Reports
 
-In „Entdecken“ kann man ein Theme melden. `POST /api/reports` mit
+In "Discover" you can report a theme. `POST /api/reports` with
 `{"theme": "<id>", "reason": "copyright" | "offensive" | "broken" | "spam" | "other", "text": "…"}`
-(Text höchstens 500 Zeichen, bei `other` Pflicht). Anmeldung ist freiwillig (`Authorization: Bearer`);
-gesperrte Konten dürfen nicht melden. Je IP 20 Meldungen pro Stunde, je IP oder Konto und Theme
-zählt eine offene Meldung.
+(text at most 500 characters, required for `other`). Login is optional (`Authorization: Bearer`);
+banned accounts may not report. Per IP 20 reports per hour, per IP or account and theme
+one open report counts.
 
-Im Dashboard unter „Meldungen“: **Erledigt** schließt die Meldungen, das Theme bleibt.
-**Theme entfernen** löscht Datei, Vorschau und `meta/<id>.json` mit einem Commit; der Katalog
-wird danach vom Workflow neu gebaut.
+In the dashboard under "Reports": **Resolve** closes the reports, the theme stays.
+**Remove theme** deletes the file, preview and `meta/<id>.json` in one commit; the catalog
+is rebuilt afterwards by the workflow.
 
-## Sperren
+## Bans
 
-Beim Sperren wählt man die Dauer (1 Stunde, 1 Tag, 1 Woche, 30 Tage oder dauerhaft). Abgelaufene
-Sperren gelten nicht mehr; in der Übersicht kann man Konten vorzeitig entsperren.
+When banning you choose the duration (1 hour, 1 day, 1 week, 30 days or permanent). Expired
+bans no longer apply; in the overview you can unban accounts early.
 
 ## Discord
 
-Optional zwei Webhooks in `server.env` (nie ins Repository):
+Optionally two webhooks in `server.env` (never into the repository):
 
-- `DISCORD_WEBHOOK_THEMES`: neue Einreichungen (mit Link ins Dashboard, ohne Bild), veröffentlichte Themes und geänderte Katalog-Einträge.
-- `DISCORD_WEBHOOK_REPORTS`: neue Meldungen und entfernte Themes.
+- `DISCORD_WEBHOOK_THEMES`: new submissions (with link to the dashboard, without image), published themes and changed catalog entries.
+- `DISCORD_WEBHOOK_REPORTS`: new reports and removed themes.
 
-Erlaubt sind nur Adressen `https://discord.com/api/webhooks/…`. Die Nachrichten erwähnen niemanden.
+Only addresses `https://discord.com/api/webhooks/…` are allowed. The messages mention nobody.
 
-## Anonyme Zahlen
+## Anonymous numbers
 
-`POST /api/stats` mit `{"theme": "<id>", "event": "download" | "fav" | "unfav", "client": "<32 Hexzeichen>"}`.
-`client` ist eine zufällige Kennung der Installation (kein Konto); gespeichert wird nur ein
-gekürzter Hash davon in `stats.json`. `GET /api/votes` liefert die Zahlen als
-`"stats": {"<id>": [Downloads, Favoriten]}`. In der App abschaltbar.
+`POST /api/stats` with `{"theme": "<id>", "event": "download" | "fav" | "unfav", "client": "<32 hex characters>"}`.
+`client` is a random identifier of the installation (not an account); only a
+truncated hash of it is stored in `stats.json`. `GET /api/votes` returns the numbers as
+`"stats": {"<id>": [Downloads, Favorites]}`. Can be switched off in the app.
 
-## Automatische Prüfung
+## Automatic checks
 
-**Feste Regeln** (`tools/rules.py`) laufen ohne KI auf dem Server mit. Jede Einreichung zeigt „Regeln: passt“,
-„unsicher“ oder „Problem“ mit Begründung, die Seite „Katalog“ prüft alle veröffentlichten Themes.
-Ohne Server: `python tools/rules.py`.
+**Fixed rules** (`tools/rules.py`) run on the server without AI. Every submission shows "Rules: pass",
+"uncertain" or "problem" with a reason; the "Catalog" page checks all published themes.
+Without server: `python tools/rules.py`.
 
-**Bildprüfung** (`tools/worker.py`, freiwillig) läuft auf dem eigenen PC mit einer lokalen KI (Magnitude) und sucht
-Hardware-Namen, Texte und Figuren, die im Bild stecken. Figuren bestimmt er in drei Versuchen mit
-Gegenprobe; was er nicht kennt, meldet er als unsicher. Dazu vergleicht er die Bilder aller Themes und meldet Duplikate.
+**Image check** (`tools/worker.py`, optional) runs on your own PC with a local AI (Magnitude) and looks for
+hardware names, texts and figures contained in the image. It determines figures in three attempts with
+cross-checking; what it does not know, it reports as uncertain. It also compares the images of all themes and reports duplicates.
 
-1. Auf dem PC: `python tools/worker.py --einrichten`. Das legt den Schlüssel in den Windows-Tresor und zeigt eine
-   Zeile `WORKER_KEY=…`.
-2. Diese Zeile in `server.env` eintragen und den Server neu starten.
-3. Auf dem PC: `python tools/worker.py`. Erst kommen wartende Einreichungen dran, dann der Katalog.
+1. On the PC: `python tools/worker.py --einrichten`. This stores the key in the Windows vault and shows a
+   line `WORKER_KEY=…`.
+2. Enter this line in `server.env` and restart the server.
+3. On the PC: `python tools/worker.py`. Pending submissions come first, then the catalog.
 
-Der Schlüssel erlaubt nur `/api/worker/next`, `/theme` und `/report`: Themes abholen und Berichte abgeben. Dashboard,
-Freigabe und Kontodaten sind damit nicht erreichbar. Neuer Schlüssel: Schritt 1 und 2 wiederholen, der alte gilt
-dann nicht mehr. Entscheiden muss immer ein Mensch.
+The key only allows `/api/worker/next`, `/theme` and `/report`: fetching themes and submitting reports. Dashboard,
+approval and account data are not reachable with it. New key: repeat steps 1 and 2; the old one then no longer works. A human must always make the decision.
 
 Tests: `python server/test_app.py`

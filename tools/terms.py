@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Begriffsgruppen für „Entdecken“ (terms.json): dieselbe Sache in mehreren Sprachen und
-Schreibweisen („Dunkelblau“, „dark blue“, „navy“).
+"""Term groups for "Discover" (terms.json): the same thing in several languages
+and spellings ("Dunkelblau", "dark blue", "navy").
 
 Format::
 
@@ -8,9 +8,9 @@ Format::
         {"id": "darkblue", "names": {"de": "Dunkelblau", "en": "Dark blue"}, "aliases": ["navy"]}
     ]}
 
-Antworten und Stichwörter der Themes bleiben, wie sie getippt wurden. Display Engine ordnet
-sie über diese Gruppen zu (Suche in allen Sprachen, Anzeige in der eigenen Sprache, Filter
-zählen zusammen). Die Gruppen stehen in index.json unter „terms“.
+Answers and keywords of the themes remain as they were typed. The Display Engine
+maps them via these groups (search in all languages, display in the user's own
+language, filters count together). The groups live in index.json under "terms".
 """
 
 import json
@@ -18,7 +18,7 @@ import os
 import re
 import unicodedata
 
-# Sprachen wie in Display Engine (crates/de-ui/lang).
+# Languages as in Display Engine (crates/de-ui/lang).
 LANGS = ["de", "en", "es", "fr", "it", "ja", "ko", "nl", "pl", "pt-BR", "ru", "tr", "zh-CN", "zh-TW"]
 LANG_NAMES = {"de": "Deutsch", "en": "Englisch", "es": "Spanisch", "fr": "Französisch", "it": "Italienisch",
               "ja": "Japanisch", "ko": "Koreanisch", "nl": "Niederländisch", "pl": "Polnisch",
@@ -31,8 +31,8 @@ MAX_LEN = 60
 
 
 def fold(s):
-    """Vergleichsschlüssel wie in Display Engine (fold_key): ohne Groß/klein, Akzente, Leer- und
-    Satzzeichen; ä → ae usw."""
+    """Comparison key as in Display Engine (fold_key): case-insensitive, no accents, spaces or
+    punctuation; ä → ae etc."""
     s = (s or "").lower().replace("ß", "ss").replace("ä", "ae").replace("ö", "oe").replace("ü", "ue")
     s = s.replace("æ", "ae").replace("ø", "oe").replace("œ", "oe")
     s = unicodedata.normalize("NFKD", s)
@@ -59,8 +59,8 @@ def fold_ascii(s):
 
 
 def clean(groups):
-    """Gültige Gruppen: bekannte Sprachen, kurze Texte, jede Schreibweise nur in einer Gruppe.
-    Gibt (Gruppen, Probleme)."""
+    """Valid groups: known languages, short texts, each spelling only in one group.
+    Returns (groups, problems)."""
     out, problems, owner, ids = [], [], {}, set()
     for g in groups if isinstance(groups, list) else []:
         if not isinstance(g, dict):
@@ -90,7 +90,7 @@ def clean(groups):
 
 
 def load(root):
-    """Gruppen aus <root>/terms.json (fehlt die Datei: keine)."""
+    """Groups from <root>/terms.json (file missing: none)."""
     p = os.path.join(root, "terms.json")
     if not os.path.isfile(p):
         return []

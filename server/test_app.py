@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Tests für Server und Prüfregeln, ohne Netz:  python server/test_app.py"""
+"""Tests for server and validation rules, without network:  python server/test_app.py"""
 
 import http.client
 import io
@@ -61,10 +61,10 @@ class Rules(unittest.TestCase):
         self.assertIn("language", codes(chinese))  # angegeben ist Englisch
         self.assertNotIn("language", codes(chinese, details={"language": "zh"}))
         self.assertIn("language", codes([text("CPU"), self.SENSOR], details={}))  # Angabe fehlt
-        # Zwei verlesene Kana zwischen chinesischen Wörtern machen daraus kein Japanisch.
+        # Two misread kana between Chinese words do not make it Japanese.
         self.assertEqual(app.ruleslib.script_of(["のて", "功率", "温度", "网络", "上行"]), "Chinesisch")
         self.assertEqual(app.ruleslib.script_of(["冬のバルコニー"]), "Japanisch")
-        # Nur Kürzel, Werte und Uhrzeit: keine Sprache, nie von selbst Englisch.
+        # Only abbreviations, values and time: no language, never English on its own.
         self.assertEqual(app.ruleslib.static_language({"layers": [text("CPU"), self.SENSOR]}), "none")
         self.assertEqual(app.ruleslib.static_language({"layers": [text("Memory usage")]}), "en")
 
@@ -120,7 +120,7 @@ class Duplicates(unittest.TestCase):
         answer = {"color": ["Red", "off-white", "black"], "style": "clean", "tags": "neon, city",
                   "category": "nonsense", "game": "Kirby"}
         got = {x["field"]: x["value"] for x in worker.suggest(b"", entry, lambda prompt, png: answer)}
-        # Nur alltägliche Farben, nichts Unverändertes, keine Fragen, die es in der Kategorie nicht gibt.
+        # Only everyday colors, nothing unchanged, no questions that do not exist in the category.
         self.assertEqual(got, {"color": "red, black", "tags": "neon, city"})
 
 
@@ -135,7 +135,7 @@ class Displays(unittest.TestCase):
         d.add(dict(item, ip_hash="c"))
         self.assertFalse(d.ask("x"))
         self.assertTrue(d.ask("y"))
-        # eine Adresse kann nicht jedes Modell durchmelden, Verwerfen öffnet die Frage wieder
+        # an address cannot memorize every model, Discard reopens the question
         for m in ("m1", "m2", "m3"):
             self.assertTrue(d.add(dict(item, ip_hash="spam", model=m)))
         self.assertFalse(d.add(dict(item, ip_hash="spam", model="m4")))
@@ -192,7 +192,7 @@ class Server(unittest.TestCase):
         self.assertEqual(self.go("POST", "/api/displays", '{"model": "../x", "ok": true}')[0], 400)
         self.assertEqual(json.loads(self.go("GET", "/api/displays?model=turzx-x")[1]), {"ask": True})
         _, page, _ = self.go("GET", "/admin/displays", Cookie="de_admin=" + "c" * 24)
-        self.assertIn("geht nicht", page)
+        self.assertIn("not working", page)
         self.assertNotIn("<b></h2>", page)
 
     def test_review_mode(self):
@@ -209,7 +209,7 @@ class Server(unittest.TestCase):
         at = [page.index(f"/admin/s/{sid}") for sid in ids]
         self.assertEqual(at, sorted(at), "älteste zuerst")
         _, page, _ = self.go("GET", f"/admin/s/{ids[1]}", Cookie=cookie)
-        self.assertIn("Theme 2 von 3", page)
+        self.assertIn("Theme 2 of 3", page)
         self.assertIn(f'id="rprev" href="/admin/s/{ids[0]}"', page)
         self.assertIn(f'id="rnext" href="/admin/s/{ids[2]}"', page)
 
@@ -226,7 +226,7 @@ class Server(unittest.TestCase):
     def test_catalog(self):
         st, page, _ = self.go("GET", "/admin/katalog", Cookie="de_admin=" + "c" * 24)
         self.assertEqual(st, 200)
-        self.assertIn("werden noch geladen", page)
+        self.assertIn("are still loading", page)
         data = package([text("RTX 3060")])
         e = dict(GOOD, id="a", sha256="1" * 64, preview="previews/a.png")
         old, app.published_entries = app.published_entries, lambda: [e]
@@ -261,7 +261,7 @@ class Server(unittest.TestCase):
         state = h["Set-Cookie"].split("de_state=")[1].split(";")[0]
         st, page, _ = self.go("GET", f"/admin/callback?code=x&state={state}")
         self.assertEqual(st, 400)
-        self.assertIn("abgelaufen", page)
+        self.assertIn("expired", page)
 
     def test_forwarded_for_cannot_be_faked(self):
         app.API_RATE.per_hour, old = 3, app.API_RATE.per_hour
@@ -370,7 +370,7 @@ class Server(unittest.TestCase):
             self.assertEqual(self.report(a, job, bad), 400)
         self.assertEqual(self.report(a, dict(job, sha256="0"), []), 400)
         self.assertEqual(self.report(a, job, [{"level": "unsure", "code": "ai", "text": "<script>böse</script>"}]), 201)
-        # Vorschläge: nur bekannte Felder und alltägliche Farben, und sie stehen im eigenen Reiter.
+        # Suggestions: only known fields and everyday colors, and they appear in their own tab.
         self.assertEqual(app.clean_suggestions([{"field": "color", "value": "off-white"},
                                                 {"field": "color", "value": "Weiß, off-white"},
                                                 {"field": "language", "value": "Japanisch"},
@@ -385,7 +385,7 @@ class Server(unittest.TestCase):
         self.assertEqual(st, 303)
         self.assertEqual(app.STORE.get(job["job"][2:])["tags"], ["Neon", "Stadt"])
         self.assertEqual(app.AI_REPORTS.suggestions(), {})
-        # Rückfrage: erscheint als Chat, die Antwort steht danach im Theme.
+        # Follow-up query: appears as chat, the answer then appears in the theme.
         body = {"job": job["job"], "sha256": job["sha256"], "findings": [{"level": "unsure", "code": "ai", "text": "<script>böse</script>"}], "v": app.AI_VERSION,
                 "questions": [{"field": "tags", "text": "Ist das eine Stadt?", "options": ["Stadt"]},
                               {"field": "hack", "text": "x"}]}
@@ -400,7 +400,7 @@ class Server(unittest.TestCase):
         page = self.go("GET", "/admin/s/" + sid, Cookie="de_admin=" + "c" * 24)[1]
         self.assertIn("&lt;script&gt;böse", page)
         self.assertNotIn("<script>böse", page)
-        # Der Schlüssel öffnet sonst nichts und entscheidet nichts.
+        # The key otherwise opens nothing and decides nothing.
         self.assertEqual(self.go("GET", "/admin", **a)[0], 303)
         self.assertEqual(self.go("POST", f"/admin/s/{sid}/approve", "csrf=geheim", **a)[0], 403)
         self.assertEqual(app.STORE.get(sid)["status"], "pending")

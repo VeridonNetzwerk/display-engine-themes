@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Prüft eine .detheme-Datei (ZIP), ohne etwas zu entpacken oder auszuführen.
+"""Checks a .detheme file (ZIP) without extracting or executing anything.
 
-Dieselben Grenzen wie in Display Engine (crates/de-theme/src/package.rs), dazu:
-- jede Datei muss nach ihrem Inhalt (nicht nur nach der Endung) zu ihrer Art passen,
-- ein Vorschaubild (preview.png) ist Pflicht,
-- theme.json wird gegen das JSON-Schema geprüft, falls `jsonschema` installiert ist.
+Same limits as in Display Engine (crates/de-theme/src/package.rs), plus:
+- every file must match its type by content (not just by extension),
+- a preview image (preview.png) is required,
+- theme.json is validated against the JSON schema, if `jsonschema` is installed.
 """
 
 import hashlib
@@ -27,13 +27,13 @@ IMAGE = {"png", "jpg", "jpeg", "gif", "webp", "bmp"}
 FONT = {"ttf", "otf"}
 VIDEO = {"mp4", "m4v", "mov", "wmv", "avi", "mkv"}
 AUDIO = {"mp3", "wav", "m4a", "aac", "wma", "flac", "ogg"}
-# 3D-Objekte: reine Geometrie, Display Engine liest daraus nur Punkte und Flächen.
+# 3D objects: pure geometry, the Display Engine reads only points and faces from it.
 MODEL = {"obj", "stl"}
 
 def safe_asset(name):
-    """Wie `safe_name` in Display Engine (de-theme/src/package.rs): `assets/<name>`, Name aus
-    Buchstaben und Ziffern jeder Schrift (auch z. B. Chinesisch) sowie - _ . und Leerzeichen,
-    höchstens 128 Byte, beginnt nicht mit einem Punkt, kein „..“."""
+    """As in `safe_name` in Display Engine (de-theme/src/package.rs): `assets/<name>`, name consisting of
+    letters and digits of any script (e.g. also Chinese) as well as - _ . and spaces,
+    at most 128 bytes, does not start with a dot, no ".."."""
     if not name.startswith("assets/"):
         return False
     rest = name[len("assets/"):]
@@ -54,7 +54,7 @@ SAFE_ASSET = _SafeAsset()
 def _magic_ok(ext, data):
     h = data[:16]
     if ext == "obj":
-        # Text ohne Nullbytes mit mindestens einem Eckpunkt
+        # Text without null bytes with at least one vertex
         return b"\0" not in data and (data.startswith(b"v ") or b"\nv " in data)
     if ext == "stl":
         if len(data) >= 84 and 84 + 50 * int.from_bytes(data[80:84], "little") == len(data):
@@ -118,15 +118,15 @@ class Result:
         self.notes = []
         self.theme = None
         self.preview = None
-        # Kurze Vorschau-Animation (preview.gif), freiwillig
+        # Short preview animation (preview.gif), optional
         self.anim = None
         self.sha256 = None
         self.size = 0
 
 
 def check(data, schema_path=None):
-    """Prüft die Bytes einer .detheme-Datei. Gibt ein `Result` zurück, auch bei absichtlich
-    kaputten Dateien (defekte Kompression, endlos verschachteltes JSON)."""
+    """Checks the bytes of a .detheme file. Returns a `Result`, even for intentionally
+    broken files (corrupted compression, endlessly nested JSON)."""
     r = Result()
     try:
         return _check(data, schema_path, r)

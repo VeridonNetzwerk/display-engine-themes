@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Feste Prüfregeln für Themes, ohne KI: Hinweise für die Prüfung von Hand.
+"""Fixed check rules for themes, without AI: notes for manual checking.
 
-`check(data, entry)` nimmt die Bytes einer .detheme-Datei und die Angaben dazu und gibt eine
-Liste von Befunden: ``{"level": "problem" | "unsure", "code": …, "text": …}``. Entschieden wird
-damit nichts. In Bilder eingebrannte Texte sehen diese Regeln nicht.
+`check(data, entry)` takes the bytes of a .detheme file and the associated details and returns a
+list of findings: ``{"level": "problem" | "unsure", "code": …, "text": …}``. Nothing is decided
+by it. Text baked into images is not visible to these rules.
 
-    python tools/rules.py             alle veröffentlichten Themes prüfen
-    python tools/rules.py <Kennung>…  nur diese
+    python tools/rules.py             check all published themes
+    python tools/rules.py <ID>…       only these
 """
 
 import io
@@ -20,7 +20,7 @@ import zipfile
 PROBLEM, UNSURE = "problem", "unsure"
 MAX_THEME_JSON = 2 * 1024 * 1024
 
-# Fragen je Kategorie, wie QUESTIONS in Display Engine (store.rs) und server/app.py.
+# Questions per category, as QUESTIONS in Display Engine (store.rs) and server/app.py.
 QUESTIONS = {"gaming": ["game", "character"], "anime": ["anime", "character"],
              "scifi": ["franchise", "character"], "monitor": ["hardware"], "minimal": ["style"],
              "nature": ["motif"], "vehicles": ["brand", "model"], "abstract": ["style"],
@@ -30,23 +30,23 @@ LABELS = {"language": "Sprache", "game": "Spiel", "anime": "Anime", "character":
           "hardware": "Hardware", "style": "Stil", "motif": "Motiv", "brand": "Marke", "model": "Modell",
           "subject": "Thema", "artist": "Künstler", "occasion": "Anlass"}
 
-# Platzhalter, die Display Engine kennt (render.rs, system_texts).
+# Placeholders known to the Display Engine (render.rs, system_texts).
 TOKENS = {"cpu.name", "gpu.name", "mem.name", "weather.text", "weather.condition", "weather.place",
           "media.title", "media.artist", "media.album", "media.position", "media.duration", "mic.state"}
 
-# Ein bestimmtes Modell: Das gilt nur für den PC des Erstellers.
+# A specific model: this only applies to the creator's PC.
 MODEL = re.compile(
     r"\b(ryzen\s*(threadripper|\d)|threadripper|core\s*(ultra|i\d)|i[3579][\s-]*\d{4,5}|r[3579][\s-]*\d{4}"
     r"|(rtx|gtx|rx|arc)\s*[ab]?\d{3,4}|radeon\s*\w*\s*\d{3,4}|geforce\s*\w*\s*\d{3,4}|xeon\s*\w*\d"
     r"|\d{4,5}(x3d|kf?|ti)\b|ddr\d[\s-]*\d{3,5}|\d+\s*[gt]b?\s*(ddr\d|ram|hdd|ssd|nvme)"
     r"|(ddr\d|ram|hdd|ssd|nvme|vengeance|fury)\s*\d+\s*[gt]b?\b)", re.I)
-# Hersteller oder Speicherriegel ohne Modell, oder eine nackte Speichergröße.
+# Manufacturer or memory module without model, or a bare memory size.
 BRAND = re.compile(r"\b(kingston|corsair|vengeance|hyperx|g\.?skill|crucial|gigabyte|sapphire|powercolor|zotac|palit|xfx"
                    r"|ddr[345]|samsung|geforce|radeon|ryzen)\b|^\W*\d{1,3}\s*[gt]b?$", re.I)
 FILL_IN = re.compile(r"\b(your|dein)\b.*\b(cpu|gpu|ram|model|name)\b|^(cpu|gpu|ram)[\s_-]*(name|model|modell)$|lorem ipsum", re.I)
 FIXED_TIME = re.compile(r"^\s*(\d{1,2}:\d{2}(:\d{2})?|\d{1,4}[./-]\d{1,2}[./-]\d{1,4})\s*$")
 FIXED_VALUE = re.compile(r"^\s*(?!0\D)\d+([.,]\d+)?\s*(%|°\s*[CF]?|[MG]Hz|RPM|U/min|FPS|W|[KMG]B/s)\s*$", re.I)
-# Abkürzungen, Einheiten und Namen, die in jeder Sprache gleich sind.
+# Abbreviations, units and names that are the same in every language.
 NEUTRAL = set("""cpu gpu ram vram gram hdd ssd nvme rom lan wlan wifi eth net internet usb pc fps rpm mhz ghz hz mb gb tb kb kbs mbs gbs
 w v c f k m g r s h ms max min ok ddr ddr4 ddr5 rtx gtx rx amd intel nvidia ryzen geforce radeon rog msi asus nzxt lian li turzx turing
 cyberpunk dl ul dn no temp info system radio volt watt mark ii iii iv vi vii viii x""".split())
@@ -59,7 +59,7 @@ OTHER_LATIN = {"Italienisch": set("ventola uso temperatura potenza orologio cons
 LANG_TAGS = {"english", "englisch", "german", "deutsch", "chinese", "chinesisch", "japanese", "japanisch", "korean", "koreanisch",
              "russian", "russisch", "spanish", "spanisch", "french", "französisch", "italian", "italienisch", "portuguese",
              "portugiesisch", "polish", "polnisch", "turkish", "türkisch", "dutch", "niederländisch"}
-# Schriften, die man in der Regel nicht weitergeben darf (Windows, Apple, Hersteller, Kaufschriften).
+# Fonts that you normally may not redistribute (Windows, Apple, manufacturer, purchased fonts).
 FONTS = re.compile(r"arial|segoe|calibri|consola|cambria|verdana|tahoma|georgia|impact|times new|yahei|msyh|simhei|simsun|meiryo"
                    r"|helvetica|san francisco|sf ?pro|sf ?compact|myriad|futura|frutiger|univers|din ?pro|gotham|proxima|nvidia"
                    r"|geforce|rog ?fonts|tw cen|bahnschrift|bank gothic|eurostile|avenir", re.I)
@@ -79,7 +79,7 @@ def _quote(items, n=4):
 
 
 def font_family(data):
-    """Familienname aus der name-Tabelle einer TTF/OTF-Datei ("" bei Fehlern)."""
+    """Surname from the name table of a TTF/OTF file ("" on errors)."""
     try:
         for i in range(int.from_bytes(data[4:6], "big")):
             rec = data[12 + i * 16:28 + i * 16]
@@ -99,9 +99,9 @@ def font_family(data):
 
 
 def script_of(texts):
-    """Schrift, die nicht lateinisch ist: Sprache oder ""."""
+    """Script that is not Latin: language or ""."""
     s = "".join(texts)
-    # Japanisch mischt viele Kana unter die Zeichen. Ein, zwei einzelne sind meist verlesen.
+    # Japanese mixes many kana among the characters. One or two single ones are usually misread.
     kana, han = len(re.findall("[\u3040-\u30ff]", s)), len(re.findall("[\u4e00-\u9fff]", s))
     if kana and kana * 3 >= han:
         return "Japanisch"
@@ -115,7 +115,7 @@ def script_of(texts):
 
 
 def language(texts):
-    """Sprache der festen Texte: ("", Wörter) ohne eindeutige Sprache."""
+    """Language of fixed texts: ("", words) without a distinct language."""
     other = script_of(texts)
     if other:
         return other, []
@@ -129,14 +129,14 @@ def language(texts):
     return ("Englisch" if words else ""), words
 
 
-# Schlüssel der Angabe „language“ (wie LANGUAGES in store.rs); „none“: kein fester Text.
+# Key of the field "language" (as LANGUAGES in store.rs); "none": no fixed text.
 LANG_NAMES = {"none": "Keine", "en": "Englisch", "de": "Deutsch", "ja": "Japanisch", "zh": "Chinesisch",
               "ko": "Koreanisch", "ru": "Russisch", "es": "Spanisch", "fr": "Französisch", "it": "Italienisch",
               "pt": "Portugiesisch", "pl": "Polnisch", "tr": "Türkisch", "nl": "Niederländisch"}
 
 
 def language_key(x):
-    """„Englisch“, „en“, „None“ → Schlüssel, sonst der Text."""
+    """"English", "en", "None" → key, otherwise the text."""
     f = fold(x)
     english = {"english": "en", "german": "de", "japanese": "ja", "chinese": "zh", "korean": "ko", "russian": "ru",
                "spanish": "es", "french": "fr", "italian": "it", "portuguese": "pt", "polish": "pl",
@@ -145,15 +145,15 @@ def language_key(x):
 
 
 def static_language(theme, extra=()):
-    """Sprache der festen Texte eines Themes (dazu `extra`, z. B. aus Bildern) als Schlüssel.
-    Werte, Uhrzeit und Datum zählen nicht: die stellt das Programm in der Sprache des Nutzers dar."""
+    """Language of the fixed texts of a theme (including `extra`, e.g. from images) as key.
+    Time and date don't count: the program displays them in the user's language."""
     texts = [str(l.get("text", "")) for l in (theme.get("layers") or [])
              if isinstance(l, dict) and l.get("type") == "text"]
     return language_key(language(texts + list(extra))[0] or "none")
 
 
 def _box(layer, canvas):
-    """Ungefähr belegte Fläche eines Textes in Pixeln, oder None."""
+    """Approximate occupied area of a text in pixels, or None."""
     r, st = layer.get("rect"), layer.get("style")
     if not isinstance(r, dict) or not isinstance(st, dict):
         return None
@@ -186,7 +186,7 @@ def layout(layers, canvas):
         for b in range(a + 1, len(boxes)):
             (_, la, p), (_, lb, q) = boxes[a], boxes[b]
             na, nb = (str(l.get("text") or l.get("sensor") or "Uhr").strip() for l in (la, lb))
-            # Gleicher Text doppelt ist ein Schatten; Satz- und Einheitenzeichen dürfen nah stehen.
+            # The same text twice is a shadow; sentence and unit symbols may be close together.
             if na == nb or min(len(fold(na)), len(fold(nb))) < 2:
                 continue
             iw, ih = min(p[2], q[2]) - max(p[0], q[0]), min(p[3], q[3]) - max(p[1], q[1])
@@ -199,7 +199,7 @@ def layout(layers, canvas):
 
 
 def check_entry(entry):
-    """Regeln für die Angaben: Kategorien, Antworten, Beschreibung."""
+    """Rules for the entries: categories, answers, description."""
     out = []
     cats = entry.get("categories") or [c for c in [entry.get("category")] if c]
     details = {k: v for k, v in (entry.get("details") or {}).items() if isinstance(v, str) and v.strip()}
@@ -225,7 +225,7 @@ def check_entry(entry):
 
 
 def check_theme(theme, entry, fonts=()):
-    """Regeln für theme.json. `fonts`: (Dateiname, Familie) der mitgelieferten Schriften."""
+    """Rules for theme.json. `fonts`: (filename, family) of the bundled fonts."""
     out = []
     canvas = theme.get("canvas") or {}
     layers = [l for l in theme.get("layers") or [] if isinstance(l, dict)]
@@ -268,7 +268,7 @@ def check_theme(theme, entry, fonts=()):
 
 
 def extract(data):
-    """(theme.json, Schriften) aus einer .detheme-Datei: mehr brauchen die Regeln nicht."""
+    """(theme.json, fonts) from a .detheme file: the rules don't need anything more."""
     fonts = []
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         if z.getinfo("theme.json").file_size > MAX_THEME_JSON:
@@ -281,7 +281,7 @@ def extract(data):
 
 
 def check(data, entry):
-    """Alle Regeln. Probleme zuerst."""
+    """All rules. Problems first."""
     return check_extract(lambda: extract(data), entry)
 
 
@@ -295,10 +295,10 @@ def check_extract(get, entry):
 
 
 def same_titles(entries):
-    """Veröffentlichte Themes mit gleichem Titel in gleicher Größe: {Kennung: [andere Kennungen]}."""
+    """Published themes with the same title in the same size: {Identifier: [other identifiers]}."""
     by = {}
     for e in entries:
-        # Verschiedene Größen mit gleichem Namen sind ein Album, keine Doppelung.
+        # Different sizes with the same name are an album, not a duplication.
         by.setdefault((fold(e.get("title", "")), e.get("width"), e.get("height")), []).append(e.get("id", ""))
     return {i: [x for x in ids if x != i] for (t, *_), ids in by.items() if t and len(ids) > 1 for i in ids}
 

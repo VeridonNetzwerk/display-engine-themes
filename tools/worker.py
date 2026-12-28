@@ -1,13 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Prüf-Worker: sieht sich die Bilder von Themes mit einer lokalen KI an und schickt dem Server
-einen Bericht. Entscheiden kann er nichts, dafür hat sein Schlüssel keine Rechte.
+"""Check worker: looks at the theme images with a local AI and sends a report to the server.
+It can't decide anything; its key has no rights.
 
-    python tools/worker.py --einrichten        Schlüssel erzeugen und im Windows-Tresor ablegen
-    python tools/worker.py                     läuft, bis man ihn beendet (Strg+C)
-    python tools/worker.py --einmal            offene Themes abarbeiten, dann aufhören
-    python tools/worker.py --lokal <Kennung>…  veröffentlichte Themes nur hier prüfen, nichts senden
+    python tools/worker.py --setup        generate a key and store it in the Windows vault
+    python tools/worker.py                runs until you stop it (Ctrl+C)
+    python tools/worker.py --once         process open themes, then stop
+    python tools/worker.py --local <ID>…  check published themes only here, send nothing
 
-Nötig: Windows, Pillow und Magnitude (http://127.0.0.1:10100). Die Themes gehen nur an diese lokale KI.
+Required: Windows, Pillow and Magnitude (http://127.0.0.1:10100). The themes go only to this local AI.
 """
 
 import argparse
@@ -33,7 +33,7 @@ import rules  # noqa: E402
 SERVER = "https://themes.tabemono.me"
 AI = "http://127.0.0.1:10100/inference/v1"
 MODEL = "IQ2"
-# Fassung der Prüfung (wie AI_VERSION in server/app.py). Höher: Der Server lässt alles neu prüfen.
+# Version of the check (as AI_VERSION in server/app.py). Higher: the server re-checks everything.
 VERSION = 2
 TARGET = "DisplayEngine/Worker"
 SIDE = 1280         # längste Seite der Bilder für die KI
@@ -77,7 +77,7 @@ COLOR_WORDS = ("black", "white", "red", "orange", "yellow", "green", "cyan", "bl
                "brown", "gray", "gold", "silver", "beige", "colorful")
 
 
-# ------------------------------------------------------------------------------- Windows-Tresor
+# ------------------------------------------------------------------------------- Windows safe
 
 class _Cred(ctypes.Structure):
     _fields_ = [("Flags", wintypes.DWORD), ("Type", wintypes.DWORD), ("TargetName", wintypes.LPWSTR),
@@ -107,10 +107,10 @@ def save_key(key):
         raise ctypes.WinError(ctypes.get_last_error())
 
 
-# --------------------------------------------------------------------------------------- Lokale KI
+# --------------------------------------------------------------------------------------- Local AI
 
 class Busy(Exception):
-    """Die lokale KI ist nicht erreichbar, belegt oder hat keinen Speicher: später noch einmal."""
+    """The local AI is unreachable, busy, or has no memory: try again later."""
 
 
 def ai_key():
@@ -139,8 +139,8 @@ def model_id():
 
 
 def ask(prompt, png, effort="none"):
-    """Eine Bildfrage. Gibt das JSON-Objekt der Antwort, {} wenn das Modell Unsinn liefert.
-    `effort` „high“: Das Modell denkt vor der Antwort nach (dauert deutlich länger)."""
+    """An image question. Returns the JSON object of the answer, {} if the model produces nonsense.
+    `effort` "high": The model thinks before answering (takes significantly longer)."""
     content = [{"type": "text", "text": prompt}]
     if png:
         content.append({"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(png).decode()}})
@@ -160,10 +160,10 @@ def ask(prompt, png, effort="none"):
     return {}
 
 
-# ----------------------------------------------------------------------------------------- Prüfung
+# ----------------------------------------------------------------------------------------- Check
 
 def flat_image(raw):
-    """Bild (bei Animationen das erste) auf grauem Grund; None, wenn es zu groß ist."""
+    """Image (the first one for animations) on a gray background; None if it is too large."""
     from PIL import Image  # nur hier gebraucht
 
     Image.MAX_IMAGE_PIXELS = MAX_PIXELS
@@ -192,7 +192,7 @@ def small_png(raw):
 
 
 def tiles(im):
-    """Vier überlappende, vergrößerte Ausschnitte: Kleine Schrift geht im ganzen Bild unter."""
+    """Four overlapping, enlarged excerpts: Small text is illegible across the whole image."""
     w, h = im.size
     if max(w, h) < 400:
         return []
@@ -206,8 +206,8 @@ def tiles(im):
 
 
 def picture_hash(im):
-    """Fingerabdruck eines Bildes (dHash, 256 Bit): bleibt gleich bei anderer Größe, Kompression oder
-    Farbe. 0 bei fast leeren Bildern, die sich alle ähneln."""
+    """Fingerprint of an image (dHash, 256 bits): stays the same for different sizes, compression, or
+    color. 0 for nearly empty images that all look similar."""
     g = im.convert("L")
     px = g.resize((17, 16)).tobytes()
     if max(px) - min(px) < 24:
@@ -220,7 +220,7 @@ def picture_hash(im):
 
 
 def fingerprint(data):
-    """{"preview": Hash, "pics": [Hashes der großen Bilder]} für die Duplikat-Suche."""
+    """{"preview": Hash, "pics": [Hashes of the large images]} for the duplicate search."""
     out = {"preview": "0", "pics": [], "color": [], "shape": 0}
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         for i in z.infolist():
@@ -251,7 +251,7 @@ def near(a, b, limit=16):
 
 
 def duplicates(job, mine, index):
-    """Ähnliche Themes im Verzeichnis. `index`: Auftrag → {"title", "preview", "pics"}."""
+    """Similar themes in the directory. `index`: assignment → {"title", "preview", "pics"}."""
     same, art = [], []
     for other, o in index.items():
         if other == job:
@@ -259,7 +259,7 @@ def duplicates(job, mine, index):
         name = f"{o['title'][:24]} ({other[2:] if other.startswith('p-') else 'wartet'})"
         pic = any(near(a, b) for a in mine["pics"] for b in o["pics"])
         look = near(mine["preview"], o["preview"])
-        # Andere Farbe oder anderes Format ist eine Variante, kein Duplikat.
+        # A different colour or format is a variant, not a duplicate.
         color = mine["color"] and len(mine["color"]) == len(o["color"]) and \
             sum(abs(a - b) for a, b in zip(mine["color"], o["color"])) / len(o["color"]) < 6
         if look and color and mine["shape"] == o["shape"] and (pic or not mine["pics"]):
@@ -275,8 +275,8 @@ def duplicates(job, mine, index):
 
 
 def identify(pics, ask):
-    """Figur bestimmen: mehrere unabhängige Versuche, dann eine kritische Gegenprobe.
-    Gibt (Figur, Werk, Sicherheit 0–100)."""
+    """Determine the figure: several independent attempts, then a critical counter-check.
+    Returns (figure, work, safety 0–100)."""
     votes = {}
     tries = [ask(WHO, pics[n % len(pics)], "high") for n in range(3)]
     for d in tries:
@@ -302,7 +302,7 @@ def identify(pics, ask):
 
 
 def collage(pngs):
-    """Kleinere Bilder nebeneinander auf einem Blatt, damit eine Frage für alle reicht."""
+    """Smaller images side by side on one sheet, so that one question suffices for all."""
     from PIL import Image
 
     sheet = Image.new("RGB", (SIDE, SIDE), (90, 90, 90))
@@ -325,7 +325,7 @@ def one(v):
 
 
 def related(name, known):
-    """Steht der Name (oder ein Teil davon) schon in den Angaben?"""
+    """Is the name (or part of it) already in the details?"""
     whole = rules.fold(re.sub(r"\(.*?\)", "", name))
     parts = [rules.fold(w) for w in re.findall(r"\w{4,}", name) if w.lower() not in ("from", "series", "game", "anime", "with")]
     return bool(whole) and whole in known or any(p in known for p in parts)
@@ -336,8 +336,8 @@ def allowed_fields(cats):
 
 
 def suggest(picture, entry, ask, questions=None):
-    """Vorschläge für die Angaben: [{"field", "value"}], nur was sich wirklich ändern würde.
-    `questions` sammelt Rückfragen an den Menschen."""
+    """Suggestions for the fields: [{"field", "value"}], only what would actually change.
+    `questions` collects follow-up questions for the human."""
     details = entry.get("details") or {}
     cats = entry.get("categories") or []
     now = {"title": entry.get("title", ""), "tags": entry.get("tags") or [], "category": cats,
@@ -366,15 +366,15 @@ def suggest(picture, entry, ask, questions=None):
         old = entry.get("tags") or [] if field == "tags" else cats if field == "category" \
             else str(details.get(field, "")).split(",")
         old = {rules.fold(x) for x in old if x.strip()}
-        # Nichts Neues (oder nur weniger vom Gleichen): kein Vorschlag.
+        # Nothing new (or only less of the same): no suggestion.
         if field in allowed and values and not {rules.fold(x) for x in values} <= old:
             out.append({"field": field, "value": ", ".join(values)})
     return out
 
 
 def analyse(data, entry, ask=ask, job="", index=None, suggestions=None, questions=None):
-    """Ein Theme gründlich ansehen. Gibt Befunde wie tools/rules.py. `index` für die Duplikat-Suche,
-    `suggestions` sammelt Vorschläge für die Angaben, `questions` Rückfragen."""
+    """Examine a theme thoroughly. Returns findings such as tools/rules.py. `index` for the duplicate search,
+    `suggestions` collects suggestions for the entries, `questions` follow-up questions."""
     r = detheme.check(data)
     if r.errors:
         return [rules.finding(rules.PROBLEM, "broken", r.errors[0])]
@@ -413,8 +413,8 @@ def analyse(data, entry, ask=ask, job="", index=None, suggestions=None, question
     fixed = [t for t in baked if t not in model and (rules.FIXED_TIME.search(t) or rules.FIXED_VALUE.search(t))]
     if fixed:
         out.append(F(U, "ai-value", f"Fester Wert oder feste Uhrzeit steckt im Bild: {rules._quote(fixed)}"))
-    # Sprache: nur feste Texte (Ebenen und Bilder). Die Vorschau zeigt Datum und Werte in der Sprache
-    # des Programms, das zählt nicht.
+    # Language: only fixed texts (levels and images). The preview shows the date and values in the
+    # language of the program, which does not count.
     words = strings(see.get("words"), 12)
     lang = rules.static_language(r.theme, baked)
     stated = [rules.language_key(x) for x in str((entry.get("details") or {}).get("language", "")).split(",") if x.strip()]
@@ -424,7 +424,7 @@ def analyse(data, entry, ask=ask, job="", index=None, suggestions=None, question
                      if lang == "none" else f"Die festen Texte sind {name}, angegeben ist etwas anderes."))
         if suggestions is not None:
             suggestions.append({"field": "language", "value": lang})
-    # Fremde Schrift: genau sagen, was da steht und was es heißt.
+    # Foreign script: state exactly what is written there and what it means.
     foreign = [t for t in dict.fromkeys(baked + words) if rules.script_of([t])][:5]
     if foreign:
         meant = strings(ask(TRANSLATE % json.dumps(foreign, ensure_ascii=False), None).get("meanings"), 5)
@@ -481,7 +481,7 @@ INDEX = os.path.join(os.path.expanduser("~"), ".display-engine-worker.json")
 
 
 def refresh_index(base, key, skip):
-    """Fingerabdrücke aller Themes auf dem Server; geladen wird jedes nur einmal je Fassung."""
+    """Fingerprints of all themes on the server; each is loaded only once per version."""
     try:
         with open(INDEX, encoding="utf-8") as f:
             old = json.load(f)
@@ -506,8 +506,8 @@ def refresh_index(base, key, skip):
 
 
 def step(base, key, skip):
-    """Ein Theme prüfen. False: gerade nichts zu tun. Was sich nicht laden lässt, kommt nach
-    `skip` und hält die anderen nicht auf."""
+    """Check a theme. False: nothing to do right now. Anything that cannot be loaded goes into
+    `skip` and does not hold up the others."""
     job = json.loads(server(base, key, "/api/worker/next?skip=" + ",".join(sorted(skip)[:50])))
     if not job.get("job"):
         return False
