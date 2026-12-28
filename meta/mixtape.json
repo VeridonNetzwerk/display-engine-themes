@@ -1,0 +1,34 @@
+{
+  "id": "mixtape",
+  "title": "Mixtape",
+  "author": "VeridonNetzwerk",
+  "description": "A cassette whose reels spin while your track plays.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "cassette",
+    "tape",
+    "80s",
+    "system monitor",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "music",
+  "categories": [
+    "music"
+  ],
+  "details": {
+    "color": "orange",
+    "accent": "brown"
+  },
+  "file": "themes/mixtape.detheme",
+  "preview": "previews/mixtape.png",
+  "size": 908870,
+  "sha256": "a941c3c1926f58db8bf41b6c9c9f8e220ff8c8d14333ac731b3e1a751536d086",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "085c50b938ba0d7b"
+}
