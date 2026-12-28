@@ -1,0 +1,37 @@
+{
+  "id": "siamese-reef",
+  "title": "Siamese Reef",
+  "author": "VeridonNetzwerk",
+  "description": "A siamese cat among fish; your PC values float as air bubbles.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "cat",
+    "fish",
+    "painterly",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "nature"
+  ],
+  "details": {
+    "color": "cream",
+    "accent": "blue"
+  },
+  "file": "themes/siamese-reef.detheme",
+  "preview": "previews/siamese-reef.png",
+  "size": 551367,
+  "sha256": "c85d4620497057cbe1644119eea31186e23b9b96bb0b1fc9c243256dbe87db48",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "66b80e58d3a1d2f6"
+}
