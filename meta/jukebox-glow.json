@@ -1,0 +1,34 @@
+{
+  "id": "jukebox-glow",
+  "title": "Jukebox Glow",
+  "author": "VeridonNetzwerk",
+  "description": "A diner jukebox with neon tubes, bubbles and your current song.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "jukebox",
+    "diner",
+    "neon",
+    "system monitor",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "music",
+  "categories": [
+    "music"
+  ],
+  "details": {
+    "color": "red",
+    "accent": "cyan"
+  },
+  "file": "themes/jukebox-glow.detheme",
+  "preview": "previews/jukebox-glow.png",
+  "size": 362017,
+  "sha256": "70ebb54363c305bdd353959cc77bebdffc8c4f585cc6adf9955cebad24fd3063",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "7c9a9205b6f5eec0"
+}
