@@ -1,0 +1,38 @@
+{
+  "id": "torn-paper-heart",
+  "title": "Torn Paper Heart",
+  "author": "VeridonNetzwerk",
+  "description": "A peek through a heart-shaped tear, with small hearts for your PC values.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "heart",
+    "paper",
+    "cute",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "Wandering Witch: The Journey of Elaina",
+    "character": "Elaina",
+    "color": "white",
+    "accent": "blue"
+  },
+  "file": "themes/torn-paper-heart.detheme",
+  "preview": "previews/torn-paper-heart.png",
+  "size": 336933,
+  "sha256": "cc6b0c48059fa9f9defa518f093f85dd6012c12963b57810fcfa7b774f67aeb1",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "b9bb635252ad4977"
+}
