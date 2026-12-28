@@ -1,0 +1,34 @@
+{
+  "id": "drafting-table",
+  "title": "Drafting Table",
+  "author": "VeridonNetzwerk",
+  "description": "A blueprint of your machine with dimension lines instead of boxes.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "blueprint",
+    "drawing",
+    "technical",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "monitor",
+  "categories": [
+    "monitor",
+    "minimal"
+  ],
+  "details": {
+    "color": "blue",
+    "accent": "white"
+  },
+  "file": "themes/drafting-table.detheme",
+  "preview": "previews/drafting-table.png",
+  "size": 1793099,
+  "sha256": "d7fc47151d1cafd9b5c715ab4dffa5a2393958f7adef85598f2bceb5cacc4d8b",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "7ea2219634675117"
+}
