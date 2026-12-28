@@ -1,0 +1,41 @@
+{
+  "id": "subaru-echidna-meadow-dance",
+  "title": "Subaru & Echidna – Meadow Dance",
+  "author": "VeridonNetzwerk",
+  "description": "A dance in a flower meadow; three kites in the sky show your PC values.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "Re:Zero",
+    "Subaru Natsuki",
+    "meadow",
+    "sky",
+    "dance",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "nature"
+  ],
+  "details": {
+    "anime": "Re:Zero",
+    "character": "Subaru Natsuki, Echidna",
+    "color": "blue",
+    "accent": "yellow"
+  },
+  "file": "themes/subaru-echidna-meadow-dance.detheme",
+  "preview": "previews/subaru-echidna-meadow-dance.png",
+  "size": 2009236,
+  "sha256": "5e5195d72f2d8bf34c57cb1c9d285921183ae9833b76e6be3bb486f50ae56378",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "7aa23af587ee66e9"
+}
