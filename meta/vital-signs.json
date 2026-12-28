@@ -1,0 +1,33 @@
+{
+  "id": "vital-signs",
+  "title": "Vital Signs",
+  "author": "VeridonNetzwerk",
+  "description": "A hospital patient monitor: CPU is the heartbeat, GPU the breathing.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "medical",
+    "ecg",
+    "pulse",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "monitor",
+  "categories": [
+    "monitor"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "green"
+  },
+  "file": "themes/vital-signs.detheme",
+  "preview": "previews/vital-signs.png",
+  "size": 76698,
+  "sha256": "3348ace59af596cf95c78dfdb5523d70f5c78e2a388a073ae08e4cd2cbd04692",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "51cea8a8439802c5"
+}
