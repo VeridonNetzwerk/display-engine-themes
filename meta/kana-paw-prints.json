@@ -1,0 +1,40 @@
+{
+  "id": "kana-paw-prints",
+  "title": "Kana – Paw Prints",
+  "author": "VeridonNetzwerk",
+  "description": "All in pink, with paw prints that fill up with the load.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "Oshi no Ko",
+    "Kana Arima",
+    "pastel",
+    "paws",
+    "cute",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "anime": "Oshi no Ko",
+    "character": "Kana Arima",
+    "color": "pink",
+    "accent": "red"
+  },
+  "file": "themes/kana-paw-prints.detheme",
+  "preview": "previews/kana-paw-prints.png",
+  "size": 376116,
+  "sha256": "3892c37cef80afe0fdacf8e6ffc51564f7b0e530e422ec0c914c9aa444d32cf9",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "0c0fd5cb64bcdbe3"
+}
