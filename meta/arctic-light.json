@@ -1,0 +1,36 @@
+{
+  "id": "arctic-light",
+  "title": "Arctic Light",
+  "author": "VeridonNetzwerk",
+  "description": "Real northern lights over a fjord, shimmering softly. Photo: unknown photographer, CC0.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "aurora",
+    "norway",
+    "night",
+    "video",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "nature",
+  "categories": [
+    "nature"
+  ],
+  "details": {
+    "color": "dark blue",
+    "accent": "green"
+  },
+  "file": "themes/arctic-light.detheme",
+  "preview": "previews/arctic-light.png",
+  "size": 1338613,
+  "sha256": "b05eb374bcac35a94df5300980362d156a567c9be55f1d002dd3f68cea4a43db",
+  "license": "CC-BY-4.0",
+  "ported_from": "Photo (CC0), own theme layout",
+  "original_author": "unknown photographer",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "139660c7270a6330"
+}
