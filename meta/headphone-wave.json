@@ -1,0 +1,35 @@
+{
+  "id": "headphone-wave",
+  "title": "Headphone Wave",
+  "author": "VeridonNetzwerk",
+  "description": "One calm waveform between two ear cups, with the song in the middle.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "headphones",
+    "waveform",
+    "clean",
+    "system monitor",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "music",
+  "categories": [
+    "music",
+    "minimal"
+  ],
+  "details": {
+    "color": "white",
+    "accent": "black"
+  },
+  "file": "themes/headphone-wave.detheme",
+  "preview": "previews/headphone-wave.png",
+  "size": 75662,
+  "sha256": "faaec151419c9559fbdba94a84f5a007d0905e2fdea24c76f9995f402b0f9c98",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "a48db4599e7e0ddf"
+}
