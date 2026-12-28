@@ -1,0 +1,37 @@
+{
+  "id": "ice-cave",
+  "title": "Ice Cave",
+  "author": "VeridonNetzwerk",
+  "description": "Inside a glacier: blue ice and frost-white numbers. Photo: Lianguanlun, CC BY 4.0.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "glacier",
+    "ice",
+    "cave",
+    "photo",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "nature"
+  ],
+  "details": {
+    "color": "light blue",
+    "accent": "white"
+  },
+  "file": "themes/ice-cave.detheme",
+  "preview": "previews/ice-cave.png",
+  "size": 1286469,
+  "sha256": "0df23b3a2112f79afa2cfa4454e534b98da0b1f4493c8e67eb07e719f5d751a5",
+  "license": "CC-BY-4.0",
+  "ported_from": "Photo (CC BY 4.0), own theme layout",
+  "original_author": "Lianguanlun",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "7ee00feb41ea9dcf"
+}
