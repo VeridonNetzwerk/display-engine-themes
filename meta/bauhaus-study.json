@@ -1,0 +1,34 @@
+{
+  "id": "bauhaus-study",
+  "title": "Bauhaus Study",
+  "author": "VeridonNetzwerk",
+  "description": "Circle, square and triangle in primary colours, each holding a value.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "bauhaus",
+    "geometric",
+    "primary",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "abstract"
+  ],
+  "details": {
+    "color": "beige",
+    "accent": "red"
+  },
+  "file": "themes/bauhaus-study.detheme",
+  "preview": "previews/bauhaus-study.png",
+  "size": 116121,
+  "sha256": "0a1b1986c020c789ce4a0f06902616d8c88a205e62ed51be7b9b4ccf553f81c4",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "50fcfe915c54e83a"
+}
