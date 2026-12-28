@@ -1,0 +1,35 @@
+{
+  "id": "sunset-drive",
+  "title": "Sunset Drive",
+  "author": "VeridonNetzwerk",
+  "description": "An endless synthwave grid rolling toward a striped sun.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "synthwave",
+    "grid",
+    "video",
+    "system monitor",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "scifi",
+  "categories": [
+    "scifi",
+    "music"
+  ],
+  "details": {
+    "color": "purple",
+    "accent": "magenta"
+  },
+  "file": "themes/sunset-drive.detheme",
+  "preview": "previews/sunset-drive.png",
+  "size": 852084,
+  "sha256": "c419de8993aa83c555c7dd3485438842d22fbed0aa34a1804c1245e37de23de6",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "c637f891890ed5d2"
+}
