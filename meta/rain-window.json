@@ -1,0 +1,34 @@
+{
+  "id": "rain-window",
+  "title": "Rain Window",
+  "author": "VeridonNetzwerk",
+  "description": "Raindrops running down a window with blurred city lights behind.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "rain",
+    "cozy",
+    "video",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal",
+    "nature"
+  ],
+  "details": {
+    "color": "dark blue",
+    "accent": "orange"
+  },
+  "file": "themes/rain-window.detheme",
+  "preview": "previews/rain-window.png",
+  "size": 1080369,
+  "sha256": "59eeffb3a858e63b18c398c98d75c5947771f2033a5f164ef263e6bc06cc9730",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "5494137d5847db70"
+}
