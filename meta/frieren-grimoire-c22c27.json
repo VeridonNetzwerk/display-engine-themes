@@ -1,0 +1,38 @@
+{
+  "id": "frieren-grimoire-c22c27",
+  "title": "Frieren – Grimoire",
+  "author": "VeridonNetzwerk",
+  "description": "Turning magic circles around the clock and three golden seals for the load.",
+  "display": "",
+  "width": 480,
+  "height": 480,
+  "tags": [
+    "anime",
+    "Frieren: Beyond Journey's End",
+    "Frieren",
+    "gold",
+    "magic",
+    "system monitor",
+    "clock",
+    "English",
+    "round"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "gold",
+    "anime": "Frieren: Beyond Journey's End",
+    "character": "Frieren"
+  },
+  "file": "themes/frieren-grimoire-c22c27.detheme",
+  "preview": "previews/frieren-grimoire-c22c27.png",
+  "size": 595090,
+  "sha256": "080d6a65d3b24e7c772787870bf9ff821a3e22bb5127974da799d7ba3402bba8",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "c22c27faa35a7b25"
+}
