@@ -1,0 +1,34 @@
+{
+  "id": "departure-board",
+  "title": "Departure Board",
+  "author": "VeridonNetzwerk",
+  "description": "A split-flap departure board listing your components as flights.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "airport",
+    "split flap",
+    "yellow",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "monitor",
+  "categories": [
+    "monitor",
+    "vehicles"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "yellow"
+  },
+  "file": "themes/departure-board.detheme",
+  "preview": "previews/departure-board.png",
+  "size": 380309,
+  "sha256": "d3e831b3490109c6e63a7e48a787135f46a876d985550815942b6ce9eb5b0096",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "779de5abf19bc127"
+}
