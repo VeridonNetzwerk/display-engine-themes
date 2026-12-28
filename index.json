@@ -220,6 +220,135 @@
       }
     },
     {
+      "id": "vu-room",
+      "title": "VU Room",
+      "author": "VeridonNetzwerk",
+      "description": "Three warm analog VU meters with real moving needles.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "analog",
+        "vu meter",
+        "warm",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "music",
+      "categories": [
+        "music",
+        "monitor"
+      ],
+      "details": {
+        "color": "brown",
+        "accent": "gold"
+      },
+      "file": "themes/vu-room.detheme",
+      "preview": "previews/vu-room.png",
+      "size": 857954,
+      "sha256": "3743b3d17f8b1423681edb20c9e4aa23cc19c330a84bc16bccfc07995f85db53",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "96af70195cba4659",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/vu-room-320.jpg",
+        "640": "previews/sized/vu-room-640.jpg",
+        "1280": "previews/sized/vu-room-1280.jpg"
+      }
+    },
+    {
+      "id": "thermal-lab",
+      "title": "Thermal Lab",
+      "author": "VeridonNetzwerk",
+      "description": "Glass thermometers on lab paper show temperatures and load.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "thermometer",
+        "lab",
+        "light",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "monitor",
+      "categories": [
+        "monitor",
+        "minimal"
+      ],
+      "details": {
+        "color": "white",
+        "accent": "red"
+      },
+      "file": "themes/thermal-lab.detheme",
+      "preview": "previews/thermal-lab.png",
+      "size": 1139270,
+      "sha256": "e1b36ac464c8af3fe7b7eb2b09901539c3e499e08b61bdb4b4416c1a8f5b96ca",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "3e8bbadbfdba1efb",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/thermal-lab-320.jpg",
+        "640": "previews/sized/thermal-lab-640.jpg",
+        "1280": "previews/sized/thermal-lab-1280.jpg"
+      }
+    },
+    {
+      "id": "studio-faders",
+      "title": "Studio Faders",
+      "author": "VeridonNetzwerk",
+      "description": "A mixing desk: every sensor is a fader channel with its own colour.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "mixer",
+        "faders",
+        "studio",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "music",
+      "categories": [
+        "music",
+        "monitor"
+      ],
+      "details": {
+        "color": "gray",
+        "accent": "orange"
+      },
+      "file": "themes/studio-faders.detheme",
+      "preview": "previews/studio-faders.png",
+      "size": 635439,
+      "sha256": "79f57dad2e5a9de7492167cdca2cee2a0d27b8e8f62051180a59552c38eb56a8",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "8b88c59061e5a1a6",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/studio-faders-320.jpg",
+        "640": "previews/sized/studio-faders-640.jpg",
+        "1280": "previews/sized/studio-faders-1280.jpg"
+      }
+    },
+    {
       "id": "snowy-santa-845551",
       "title": "Snowy Santa",
       "author": "VeridonNetzwerk",
@@ -688,6 +817,90 @@
       "sized": {
         "320": "previews/sized/ryo-yamada-vinyl-night-320.jpg",
         "640": "previews/sized/ryo-yamada-vinyl-night-640.jpg"
+      }
+    },
+    {
+      "id": "rack-blades",
+      "title": "Rack Blades",
+      "author": "VeridonNetzwerk",
+      "description": "A server rack: each blade is one part of your PC with LEDs and throughput.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "server",
+        "rack",
+        "leds",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "monitor",
+      "categories": [
+        "monitor"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "cyan"
+      },
+      "file": "themes/rack-blades.detheme",
+      "preview": "previews/rack-blades.png",
+      "size": 108986,
+      "sha256": "8cbfac8110a8254b5941f2d76f0b691d7b9f89a6860da60590afa53234032577",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "bce03759e2a86927",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/rack-blades-320.jpg",
+        "640": "previews/sized/rack-blades-640.jpg",
+        "1280": "previews/sized/rack-blades-1280.jpg"
+      }
+    },
+    {
+      "id": "phosphor-scope",
+      "title": "Phosphor Scope",
+      "author": "VeridonNetzwerk",
+      "description": "Two-channel oscilloscope with green phosphor traces for CPU and GPU load.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "oscilloscope",
+        "green",
+        "lab",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "monitor",
+      "categories": [
+        "monitor"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "green"
+      },
+      "file": "themes/phosphor-scope.detheme",
+      "preview": "previews/phosphor-scope.png",
+      "size": 73737,
+      "sha256": "d1cb5cc742cb910b3c80398732866012acd3373ca22e16f77c59d76c9237382b",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "b78a6fd37d73855a",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/phosphor-scope-320.jpg",
+        "640": "previews/sized/phosphor-scope-640.jpg",
+        "1280": "previews/sized/phosphor-scope-1280.jpg"
       }
     },
     {
@@ -1823,6 +2036,92 @@
       "sized": {
         "320": "previews/sized/eris-guild-card-320.jpg",
         "640": "previews/sized/eris-guild-card-640.jpg"
+      }
+    },
+    {
+      "id": "element-table",
+      "title": "Element Table",
+      "author": "VeridonNetzwerk",
+      "description": "Your hardware as chemical elements in a periodic table.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "chemistry",
+        "tiles",
+        "colorful",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "monitor",
+      "categories": [
+        "monitor",
+        "abstract"
+      ],
+      "details": {
+        "color": "black",
+        "accent": "colorful"
+      },
+      "file": "themes/element-table.detheme",
+      "preview": "previews/element-table.png",
+      "size": 341538,
+      "sha256": "059dc32c97a92489d4fe97e07017807071b7a76b9e0cd36fd2b5e2b71704fb14",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "1c423e839d15e640",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/element-table-320.jpg",
+        "640": "previews/sized/element-table-640.jpg",
+        "1280": "previews/sized/element-table-1280.jpg"
+      }
+    },
+    {
+      "id": "drafting-table",
+      "title": "Drafting Table",
+      "author": "VeridonNetzwerk",
+      "description": "A blueprint of your machine with dimension lines instead of boxes.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "blueprint",
+        "drawing",
+        "technical",
+        "system monitor",
+        "English",
+        "landscape"
+      ],
+      "category": "monitor",
+      "categories": [
+        "monitor",
+        "minimal"
+      ],
+      "details": {
+        "color": "blue",
+        "accent": "white"
+      },
+      "file": "themes/drafting-table.detheme",
+      "preview": "previews/drafting-table.png",
+      "size": 1793099,
+      "sha256": "d7fc47151d1cafd9b5c715ab4dffa5a2393958f7adef85598f2bceb5cacc4d8b",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "7ea2219634675117",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/drafting-table-320.jpg",
+        "640": "previews/sized/drafting-table-640.jpg",
+        "1280": "previews/sized/drafting-table-1280.jpg"
       }
     },
     {
