@@ -1,0 +1,33 @@
+{
+  "id": "flow-field",
+  "title": "Flow Field",
+  "author": "VeridonNetzwerk",
+  "description": "Thousands of particles drawing silk ribbons.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "generative",
+    "particles",
+    "video",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "abstract",
+  "categories": [
+    "abstract"
+  ],
+  "details": {
+    "color": "black",
+    "accent": "cyan"
+  },
+  "file": "themes/flow-field.detheme",
+  "preview": "previews/flow-field.png",
+  "size": 3059944,
+  "sha256": "9e9d90cc9104b4adc9d7b3aa9c806387ee935b1a0d45691c1133ae0d85bdbec0",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "d8bc1fa4754f8c88"
+}
