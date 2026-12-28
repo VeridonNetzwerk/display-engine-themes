@@ -1,0 +1,37 @@
+{
+  "id": "glass-shards",
+  "title": "Glass Shards",
+  "author": "VeridonNetzwerk",
+  "description": "A clean geometric portrait; diamonds cascade and fill with the load.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "geometric",
+    "minimal",
+    "monochrome",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "anime",
+  "categories": [
+    "anime",
+    "minimal"
+  ],
+  "details": {
+    "color": "white",
+    "accent": "gray"
+  },
+  "file": "themes/glass-shards.detheme",
+  "preview": "previews/glass-shards.png",
+  "size": 328137,
+  "sha256": "b460bbf698c5073e6882b84eb928525aef8e6da2e29b55017c9b26b126f5ba8c",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "c8365ad05b87ac37"
+}
