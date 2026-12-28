@@ -1,0 +1,33 @@
+{
+  "id": "sticky-desk",
+  "title": "Sticky Desk",
+  "author": "VeridonNetzwerk",
+  "description": "Sticky notes pinned on a cork board, scribbled with your stats.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "cork board",
+    "notes",
+    "handwritten",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "minimal",
+  "categories": [
+    "minimal"
+  ],
+  "details": {
+    "color": "brown",
+    "accent": "yellow"
+  },
+  "file": "themes/sticky-desk.detheme",
+  "preview": "previews/sticky-desk.png",
+  "size": 722536,
+  "sha256": "90ae46fa9c2d335f8634dceec4b7a5892a1cbad560b34f9c949aa1e8d38bd774",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "93a1921f0a401394"
+}
