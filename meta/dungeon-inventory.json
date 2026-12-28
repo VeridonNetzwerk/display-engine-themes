@@ -1,0 +1,33 @@
+{
+  "id": "dungeon-inventory",
+  "title": "Dungeon Inventory",
+  "author": "VeridonNetzwerk",
+  "description": "An RPG status screen: health is your free CPU, mana your GPU, the bag holds memory.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "rpg",
+    "pixel",
+    "fantasy",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "gaming",
+  "categories": [
+    "gaming"
+  ],
+  "details": {
+    "color": "brown",
+    "accent": "gold"
+  },
+  "file": "themes/dungeon-inventory.detheme",
+  "preview": "previews/dungeon-inventory.png",
+  "size": 522954,
+  "sha256": "3d4c0508e1c68f9f022bbf3e1bae61a74468d2d52a7f5e4dfc041c8ec9fac292",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "7931a4d9ed7c7df2"
+}
