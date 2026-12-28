@@ -1,0 +1,40 @@
+{
+  "id": "femme-soul-crimson-chapel",
+  "title": "Femme Soul – Crimson Chapel",
+  "author": "VeridonNetzwerk",
+  "description": "A horned girl in a crimson chapel; stained-glass windows show the load.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "anime",
+    "FemmeSoul",
+    "gothic",
+    "horns",
+    "symmetry",
+    "system monitor",
+    "clock",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "gaming",
+  "categories": [
+    "gaming",
+    "anime"
+  ],
+  "details": {
+    "game": "PUKEY GODDESS SHOT TRICK",
+    "character": "Femme Soul",
+    "color": "red",
+    "accent": "pink"
+  },
+  "file": "themes/femme-soul-crimson-chapel.detheme",
+  "preview": "previews/femme-soul-crimson-chapel.png",
+  "size": 841208,
+  "sha256": "4d4bd0cfb5b4c1fc0477c866fd849a12faeb5728a7b2a797ce9a9bdbbb3681f5",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "ebdb2efd8e9a9691"
+}
