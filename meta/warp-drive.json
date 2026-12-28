@@ -1,0 +1,34 @@
+{
+  "id": "warp-drive",
+  "title": "Warp Drive",
+  "author": "VeridonNetzwerk",
+  "description": "A looping hyperspace tunnel behind a minimal flight HUD.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "hyperspace",
+    "video",
+    "tunnel",
+    "system monitor",
+    "English",
+    "landscape"
+  ],
+  "category": "scifi",
+  "categories": [
+    "scifi",
+    "abstract"
+  ],
+  "details": {
+    "color": "purple",
+    "accent": "cyan"
+  },
+  "file": "themes/warp-drive.detheme",
+  "preview": "previews/warp-drive.png",
+  "size": 734032,
+  "sha256": "ad71a63dd8dc71733f2c962c8a4640d10d0a40482d00654e1b7dbbc4e3c0b362",
+  "license": "CC-BY-4.0",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "101c346ba13aa929"
+}
