@@ -1,0 +1,37 @@
+{
+  "id": "tokyo-blue-hour",
+  "title": "Tokyo Blue Hour",
+  "author": "VeridonNetzwerk",
+  "description": "A real city skyline; the visualizer rises behind the clock. Photo: David Kernan, CC BY 4.0.",
+  "display": "",
+  "width": 1920,
+  "height": 462,
+  "tags": [
+    "tokyo",
+    "skyline",
+    "night",
+    "photo",
+    "system monitor",
+    "English",
+    "music",
+    "landscape"
+  ],
+  "category": "other",
+  "categories": [
+    "other"
+  ],
+  "details": {
+    "color": "dark blue",
+    "accent": "red"
+  },
+  "file": "themes/tokyo-blue-hour.detheme",
+  "preview": "previews/tokyo-blue-hour.png",
+  "size": 1955061,
+  "sha256": "0e09448906b5ffd7881aec97ea4de393fb7a6986887414469ecd021d55f971a0",
+  "license": "CC-BY-4.0",
+  "ported_from": "Photo (CC BY 4.0), own theme layout",
+  "original_author": "David Kernan",
+  "added": "2026-12-28",
+  "submitted_by": "VeridonNetzwerk",
+  "submission": "62b545007b72b867"
+}
