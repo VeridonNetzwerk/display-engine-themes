@@ -1011,6 +1011,51 @@
       }
     },
     {
+      "id": "spider-lily-fox",
+      "title": "Spider Lily Fox",
+      "author": "VeridonNetzwerk",
+      "description": "A nine-tailed fox peeks up between red spider lilies; your PC values are paper lanterns.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "fox",
+        "kitsune",
+        "japanese",
+        "system monitor",
+        "clock",
+        "English",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "nature"
+      ],
+      "details": {
+        "color": "red",
+        "accent": "gold"
+      },
+      "file": "themes/spider-lily-fox.detheme",
+      "preview": "previews/spider-lily-fox.png",
+      "size": 1599056,
+      "sha256": "3712705c2eb568520310b55c56988836eb9b311806f03cdaeacec2a68333fdbc",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "0d9aecbbe2ab71b0",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/spider-lily-fox-320.jpg",
+        "640": "previews/sized/spider-lily-fox-640.jpg",
+        "1280": "previews/sized/spider-lily-fox-1280.jpg"
+      }
+    },
+    {
       "id": "sonar-deep",
       "title": "Sonar Deep",
       "author": "VeridonNetzwerk",
@@ -1278,6 +1323,52 @@
       "sized": {
         "320": "previews/sized/snowy-santa-320.jpg",
         "640": "previews/sized/snowy-santa-640.jpg"
+      }
+    },
+    {
+      "id": "siamese-reef",
+      "title": "Siamese Reef",
+      "author": "VeridonNetzwerk",
+      "description": "A siamese cat among fish; your PC values float as air bubbles.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "cat",
+        "fish",
+        "painterly",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime",
+        "nature"
+      ],
+      "details": {
+        "color": "cream",
+        "accent": "blue"
+      },
+      "file": "themes/siamese-reef.detheme",
+      "preview": "previews/siamese-reef.png",
+      "size": 551367,
+      "sha256": "c85d4620497057cbe1644119eea31186e23b9b96bb0b1fc9c243256dbe87db48",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "66b80e58d3a1d2f6",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/siamese-reef-320.jpg",
+        "640": "previews/sized/siamese-reef-640.jpg",
+        "1280": "previews/sized/siamese-reef-1280.jpg"
       }
     },
     {
@@ -3374,6 +3465,98 @@
       }
     },
     {
+      "id": "hu-tao-street-art-fe7eff",
+      "title": "Hu Tao – Street Art",
+      "author": "VeridonNetzwerk",
+      "description": "Hu Tao in front of a graffiti wall with spray paint columns for the load.",
+      "display": "",
+      "width": 462,
+      "height": 1920,
+      "tags": [
+        "anime",
+        "Hu Tao",
+        "Genshin Impact",
+        "street art",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming"
+      ],
+      "details": {
+        "game": "Genshin Impact",
+        "character": "Hu Tao",
+        "color": "brown",
+        "accent": "orange"
+      },
+      "file": "themes/hu-tao-street-art-fe7eff.detheme",
+      "preview": "previews/hu-tao-street-art-fe7eff.png",
+      "size": 1045624,
+      "sha256": "e37b37693dc6a6e4dc785f92daa626a7d4a4d516e26332e45412e80708bda0a7",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "fe7effa9490b6621",
+      "preview_size": [
+        462,
+        1920
+      ],
+      "sized": {
+        "320": "previews/sized/hu-tao-street-art-fe7eff-320.jpg"
+      }
+    },
+    {
+      "id": "hu-tao-street-art-4dcac4",
+      "title": "Hu Tao – Street Art",
+      "author": "VeridonNetzwerk",
+      "description": "Hu Tao in front of a graffiti wall with spray paint columns for the load.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "Hu Tao",
+        "Genshin Impact",
+        "street art",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming"
+      ],
+      "details": {
+        "game": "Genshin Impact",
+        "character": "Hu Tao",
+        "color": "brown",
+        "accent": "orange"
+      },
+      "file": "themes/hu-tao-street-art-4dcac4.detheme",
+      "preview": "previews/hu-tao-street-art-4dcac4.png",
+      "size": 979206,
+      "sha256": "d26806de3b1d601f643d9832e15213aec84aee9ea0cfdefe92b623f03c1b4cd1",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "4dcac475efc1a4f2",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/hu-tao-street-art-4dcac4-320.jpg",
+        "640": "previews/sized/hu-tao-street-art-4dcac4-640.jpg",
+        "1280": "previews/sized/hu-tao-street-art-4dcac4-1280.jpg"
+      }
+    },
+    {
       "id": "hu-tao-street-art-340b66",
       "title": "Hu Tao – Street Art",
       "author": "VeridonNetzwerk",
@@ -3417,6 +3600,52 @@
       "sized": {
         "320": "previews/sized/hu-tao-street-art-340b66-320.jpg",
         "640": "previews/sized/hu-tao-street-art-340b66-640.jpg"
+      }
+    },
+    {
+      "id": "hu-tao-street-art-3348a4",
+      "title": "Hu Tao – Street Art",
+      "author": "VeridonNetzwerk",
+      "description": "Hu Tao in front of a graffiti wall with spray paint columns for the load.",
+      "display": "",
+      "width": 720,
+      "height": 1280,
+      "tags": [
+        "anime",
+        "Hu Tao",
+        "Genshin Impact",
+        "street art",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "portrait"
+      ],
+      "category": "gaming",
+      "categories": [
+        "gaming"
+      ],
+      "details": {
+        "game": "Genshin Impact",
+        "character": "Hu Tao",
+        "color": "brown",
+        "accent": "orange"
+      },
+      "file": "themes/hu-tao-street-art-3348a4.detheme",
+      "preview": "previews/hu-tao-street-art-3348a4.png",
+      "size": 806077,
+      "sha256": "276bbe8809852eef860943dd8c5dcbae0d47bc882bb25f9922da480a7e12133b",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "3348a46f2dfe22e4",
+      "preview_size": [
+        720,
+        1280
+      ],
+      "sized": {
+        "320": "previews/sized/hu-tao-street-art-3348a4-320.jpg",
+        "640": "previews/sized/hu-tao-street-art-3348a4-640.jpg"
       }
     },
     {
@@ -5523,6 +5752,51 @@
         "320": "previews/sized/cinema-marquee-320.jpg",
         "640": "previews/sized/cinema-marquee-640.jpg",
         "1280": "previews/sized/cinema-marquee-1280.jpg"
+      }
+    },
+    {
+      "id": "cat-handstand",
+      "title": "Cat Handstand",
+      "author": "VeridonNetzwerk",
+      "description": "A handstand full of cats; three cat trees show your PC values.",
+      "display": "",
+      "width": 1920,
+      "height": 462,
+      "tags": [
+        "anime",
+        "cats",
+        "funny",
+        "cute",
+        "system monitor",
+        "clock",
+        "English",
+        "music",
+        "landscape"
+      ],
+      "category": "anime",
+      "categories": [
+        "anime"
+      ],
+      "details": {
+        "color": "cream",
+        "accent": "orange"
+      },
+      "file": "themes/cat-handstand.detheme",
+      "preview": "previews/cat-handstand.png",
+      "size": 280044,
+      "sha256": "4cf22658b00b7d5f425a40371ce9dfb5f0e58e77731cd1e2fba36436ee510687",
+      "license": "CC-BY-4.0",
+      "added": "2026-12-28",
+      "submitted_by": "VeridonNetzwerk",
+      "submission": "e988be57edc9bbff",
+      "preview_size": [
+        1920,
+        462
+      ],
+      "sized": {
+        "320": "previews/sized/cat-handstand-320.jpg",
+        "640": "previews/sized/cat-handstand-640.jpg",
+        "1280": "previews/sized/cat-handstand-1280.jpg"
       }
     },
     {
